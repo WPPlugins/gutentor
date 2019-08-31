@@ -1,4 +1,4 @@
-=== Gutentor : WordPress Page Building Blocks with unlimited possibilities to design ===
+=== Gutentor : WordPress Page Building Blocks with Unlimited Possibilities to Design ===
 
 Contributors: gutentor
 Donate link: https://www.gutentor.com/
@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.2.2
 Requires PHP: 5.2.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,4 +155,10 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Changelog ==
 
-* 1.0.0 Initial Release
+= 1.0.1 - 2019-08-25 =
+* Fixed : Excerpt on blog block
+* Added : Missing Reorder and Delete options added on Accordion and Timeline Block single item
+* Added : PHP classes files added for each block
+
+= 1.0.0 - 2019-08-23 =
+* Initial Release

@@ -155,26 +155,48 @@ class Gutentor {
 		require_once GUTENTOR_PATH . 'includes/functions.php';
 		require_once GUTENTOR_PATH . 'includes/hooks.php';
 
-		/*repeater default attr*/
-        require_once GUTENTOR_PATH . 'includes/attributes/repeater-attributes.php';
-
         /* admin */
         require_once GUTENTOR_PATH . 'includes/admin/class-helper.php';
         require_once GUTENTOR_PATH . 'includes/admin/class-admin.php';
 
-		/*blog post*/
-		require_once GUTENTOR_PATH . 'includes/blocks/blog-post.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/template/blog-template1.php';
+        /*Blocks*/
+		/*block-base*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-block-base.php';
 
-		/*google map*/
-		require_once GUTENTOR_PATH . 'includes/blocks/google-map.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/advanced-import.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-about-block.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-accordion.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-advanced-columns.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-author-profile.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-blog-post.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-call-to-action.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-count-down.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-counter-box.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-divider.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-featured-block.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-gallery.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-google-map.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-icon-box.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-image-box.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-image-slider.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-opening-hours.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-pricing.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-progress-bar.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-restaurant-menu.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-single-column.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-social.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-tabs.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-team.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-testimonial.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-timeline.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-video-popup.php';
 
+		/*Advanced Import*/
+		require_once GUTENTOR_PATH . 'includes/tools/class-advanced-import.php';
+
+		/*Dynamic CSS*/
 		require_once GUTENTOR_PATH . 'includes/dynamic-css.php';
 
 		$this->loader = new Gutentor_Loader();
-
-
 	}
 
 	/**

@@ -874,7 +874,7 @@ class Gutentor_Hooks {
 	 * @param array $attributes
 	 * @return array | boolean
 	 */
-	function repeater_item_css($data,$attributes) {
+	function repeater_item_css( $data, $attributes ) {
 
 		$block_list = array('gutentor/blog-post');
 		$block_list = apply_filters('gutentor_repeater_style_access_block',$block_list);

@@ -12,9 +12,9 @@ if ( ! defined( 'WPINC' ) ) {
  * @package           Gutentor
  *
  * @wordpress-plugin
- * Plugin Name:       Gutentor : WordPress Page Building Blocks with unlimited possibilities to design
+ * Plugin Name:       Gutentor : WordPress Page Building Blocks with Unlimited Possibilities to Design
  * Description:       The most advanced yet easy drag & drop block page builder. Create masterpiece, pixel perfect websites using modern WordPress way. Work with any theme, create any design.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Gutentor
  * Author URI:        https://www.gutentor.com/
  * License:           GPL-2.0+
@@ -24,11 +24,13 @@ if ( ! defined( 'WPINC' ) ) {
  */
 
 /*Define Constants for this plugin*/
-define( 'GUTENTOR_VERSION', '1.0.0' );
+define( 'GUTENTOR_VERSION', '1.0.1' );
 define( 'GUTENTOR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GUTENTOR_URL', plugin_dir_url( __FILE__ ) );
 define( 'GUTENTOR_SCRIPT_PREFIX', ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min' );
 
+/*For Freemius*/
+//require GUTENTOR_PATH . 'freemius.php';
 
 /**
  * The code that runs during plugin activation.
@@ -53,7 +55,7 @@ require GUTENTOR_PATH . 'includes/init.php';
  */
 function deactivate_gutentor() {
 	require_once GUTENTOR_PATH . 'includes/deactivator.php';
-    Gutentor_Deactivator::deactivate();
+	Gutentor_Deactivator::deactivate();
 }
 
 register_activation_hook( __FILE__, 'activate_gutentor' );

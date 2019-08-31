@@ -7,9 +7,10 @@
  * @param {array} $attributes
  * @return {mix}
  */
-if(!function_exists('blog_post_template1')){
+if(!function_exists('gutentor_blog_post_template1')){
 
-    function blog_post_template1($data,$post,$attributes){
+    function gutentor_blog_post_template1($data,$post,$attributes){
+
 
         if('blog-template1' != $attributes['blockBlogTemplate']){
             return $data;
@@ -85,4 +86,4 @@ if(!function_exists('blog_post_template1')){
         return $output;
     }
 }
-add_filter('gutentor_save_blog_post_block_template_data','blog_post_template1',10,3);
+add_filter( 'gutentor_save_blog_post_block_template_data', 'gutentor_blog_post_template1', 10, 3 );
