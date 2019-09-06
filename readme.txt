@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.2.2
 Requires PHP: 5.2.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,7 @@ Gutentor is a lightweight WordPress plugin, it is optimized for performance. Inl
 * Author Profile
 * Blog Post
 * Call to Action
+* Content Box
 * Count Down
 * Counter
 * Divider
@@ -79,6 +80,8 @@ Here are the details of the Gutentor blocks:
 - **Blog :** The Blog Post block display collection of posts with different settings related to post items.
 
 - **Call to Action :** With this block, users can set a lovely form to make your website interactive and share information between the company and visitors.
+
+- **Content Box :** Content Box block is useful to preset plain title, content and button without image and icon.
 
 - **Countdown :** This block is useful for setting a countdown feature on your website. It is extremely helpful for any event show related website.
 
@@ -154,6 +157,12 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.2 - 2019-08-31 =
+* Fixed : Template library popup modal design
+* Fixed : icon picker design
+* Fixed : Advanced Column Custom Width
+* Added : Content Box Block
 
 = 1.0.1 - 2019-08-25 =
 * Fixed : Excerpt on blog block

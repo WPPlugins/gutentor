@@ -64,16 +64,6 @@
     gutentorDocument.on('click','.gutentor-countup',function() {
         $('.gutentor-countup-box').removeClass('hide-input');
     });
-    
-
-    //Filter button active class
-    $('.gutentor-filter-group').each( function( i, buttonGroup ) {
-        let $buttonGroup = $( buttonGroup );
-        $buttonGroup.on( 'click', '.gutentor-filter-btn', function() {
-            $buttonGroup.find('.gutentor-filter-btn-active').removeClass('gutentor-filter-btn-active');
-            $( this ).addClass('gutentor-filter-btn-active');
-        });
-    });
 
     //Circlar Progress Bar
     if ( progressBar.length ) {
@@ -392,29 +382,85 @@
     gutentorTabs();
 
     $(window).load(function(){
-        // init Isotope
-        let grid_wrapper = $('.gutentor-filter-container .grid-row').isotope({
+        //Gutentor filter Box
+        let buttonFilters = {},
+            buttonFilter = {},
+            qsRegex = {},
+            currentFilter;
+
+        $('.gutentor-filter-item-wrap').isotope({
             itemSelector: '.gutentor-gallery-item',
             layoutMode: 'fitRows',
-
+            filter: function() {
+                let $this = $(this);
+                let searchResult = currentFilter && qsRegex[currentFilter] ? $this.text().match( qsRegex[currentFilter] ) : true;
+                let buttonResult = currentFilter && buttonFilter[currentFilter] ? $this.is( buttonFilter[currentFilter] ) : true;
+                return searchResult && buttonResult;
+            },
         });
-
-        // bind filter button click
         $('.gutentor-filter-group').on( 'click', '.gutentor-filter-btn', function() {
             $(this).siblings().removeClass('gutentor-filter-btn-active');
             $( this ).addClass('gutentor-filter-btn-active');
 
-            let filterValue = $( this ).attr('data-filter');
-            let this_grid_wrapper = $(this).closest('.gutentor-filter-container').children('.grid-row');
-            this_grid_wrapper.isotope({ filter: filterValue });
+            let masonryBoxes = $( this ).closest('.gutentor-filter-wrapper');
+            currentFilter = masonryBoxes.attr('data-filter-number');
+            let $this = $(this);
+            // get group key
+            let $buttonGroup = $this.parents('.gutentor-filter-group');
+            let filterGroup = $buttonGroup.attr('data-filter-group');
+
+            // set filter for group
+            if( buttonFilters[currentFilter] === undefined ){
+                buttonFilters[currentFilter] = {};
+            }
+            buttonFilters[currentFilter][ filterGroup ] = $this.attr('data-filter');
+            // combine filters
+            if( buttonFilter[currentFilter] === undefined ){
+                buttonFilter[currentFilter] = {};
+            }
+            buttonFilter[currentFilter] = concatValues( buttonFilters[currentFilter] );
+            // Isotope arrange
+            let this_grid_wrapper = $(this).closest('.gutentor-filter-container').next('.gutentor-filter-item-wrap');
+            this_grid_wrapper.isotope();
         });
+        // use value of search field to filter
+        $('.gutentor-search-filter').keyup( debounce( function() {
+            let masonryBoxes = $( this ).closest('.gutentor-filter-wrapper');
+            currentFilter = masonryBoxes.attr('data-filter-number');
+            qsRegex[currentFilter] = new RegExp( $(this).val(), 'gi' );
+            let this_grid_wrapper = $(this).closest('.gutentor-filter-container').next('.gutentor-filter-item-wrap');
 
-        //Gutentor Gallery Box
-        let filterWrapper = $('.gutentor-filter-wrapper');
-        filterWrapper.each(function () {
+            this_grid_wrapper.isotope();
+        }) );
 
-            let masonryBoxes = $(this);
-            masonryBoxes.find('.image-gallery').magnificPopup({
+        // flatten object by concatting values
+        function concatValues( obj ) {
+            let value = '';
+            for ( let prop in obj ) {
+                value += obj[ prop ];
+            }
+            return value;
+        }
+
+        // debounce so filtering doesn't happen every millisecond
+        function debounce( fn, threshold ) {
+            let timeout;
+            threshold = threshold || 100;
+            return function debounced() {
+                clearTimeout( timeout );
+                let args = arguments;
+                let _this = this;
+                function delayed() {
+                    fn.apply( _this, args );
+                }
+                timeout = setTimeout( delayed, threshold );
+            };
+        }
+
+        gutentorDocument.find('.gutentor-filter-wrapper').each(function (i, item) {
+            let thisFilterWrap = $(this);
+            thisFilterWrap.attr('data-filter-number',i);
+            thisFilterWrap.find('.image-gallery').magnificPopup({
                 type: 'image',
                 closeBtnInside: false,
                 gallery: {
@@ -422,12 +468,11 @@
                 },
                 fixedContentPos: false
             });
-            container = masonryBoxes.find('.gutentor-filter-container .grid-row');
+            let container = thisFilterWrap.find('.gutentor-filter-item-wrap');
 
-            if (masonryBoxes.hasClass('enable-masonry')) {
-               container.isotope({ layoutMode: 'masonry' })
-           }
-
-       });
+            if (thisFilterWrap.hasClass('enable-masonry')) {
+                container.isotope({ layoutMode: 'masonry' })
+            }
+        });
     });
 })( jQuery );

@@ -169,6 +169,7 @@ class Gutentor {
 		require_once GUTENTOR_PATH . 'includes/blocks/class-author-profile.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-blog-post.php';/* ***Do not remove required for PHP BLOCK*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-call-to-action.php';
+		require_once GUTENTOR_PATH . 'includes/blocks/class-content-box.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-count-down.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-counter-box.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-divider.php';

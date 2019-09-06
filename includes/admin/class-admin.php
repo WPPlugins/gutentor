@@ -331,6 +331,10 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 			        'title'       => esc_html__( 'Callback To Action', 'gutentor' ),
 			        'description' => esc_html__( 'The Call to Action block helps user to trigger certain action with collection of button.It is usable to link learn more, download, buy etc.', 'gutentor' ),
 		        ),
+		        'content-box' => array(
+			        'title'       => esc_html__( 'Content Box', 'gutentor' ),
+			        'description' => esc_html__( 'Content Box block is useful to preset plain title, content and button without image and icon.', 'gutentor' ),
+		        ),
 		        'count-down'         => array(
 			        'title'       => esc_html__( 'Count Down', 'gutentor' ),
 			        'description' => esc_html__( 'This block is useful for setting a countdown feature on your website. It is extremely helpful for any event show related website.', 'gutentor' ),

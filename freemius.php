@@ -1,6 +1,6 @@
 <?php
-if ( ! function_exists( 'gutentor_fs' ) ) {
-	// Create a helper function for easy SDK access.
+if ( ! function_exists( 'gutentor_fs' )  && ! function_exists( 'gutentor_pro_fs' )) {
+
 	function gutentor_fs() {
 		global $gutentor_fs;
 
@@ -9,18 +9,24 @@ if ( ! function_exists( 'gutentor_fs' ) ) {
 			require_once dirname(__FILE__) . '/freemius/start.php';
 
 			$gutentor_fs = fs_dynamic_init( array(
-				'id'                  => '4439',
+				'id'                  => '4485',
 				'slug'                => 'gutentor',
+				'premium_slug'        => 'gutentor-pro',
 				'type'                => 'plugin',
-				'public_key'          => 'pk_beca06a73ff32d35cedb8fab511a3',
+				'public_key'          => 'pk_7315c4fcffd1d7225af32dfbceb0d',
 				'is_premium'          => false,
-				'has_addons'          => true,
-				'has_paid_plans'      => false,
+				'premium_suffix'      => 'Pro',
+				// If your plugin is a serviceware, set this option to false.
+				'has_premium_version' => false,
+				'has_addons'          => false,
+				'has_paid_plans'      => false,/*true*/
 				'menu'                => array(
 					'slug'           => 'gutentor',
 					'first-path'     => 'admin.php?page=gutentor',
-					'account'        => false,
-					'contact'        => false,
+					'account'       => false,
+					'pricing'       => false,
+					'contact'       => false,
+					'support'       => true,
 				),
 			) );
 		}
