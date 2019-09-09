@@ -388,6 +388,14 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 						'Iteration' => '',
 					)
 				),
+				'blockComponentTitleDesignEnable' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'blockComponentTitleSeperatorPosition'  => array(
+					'type' => 'string',
+					'default' => 'seperator-bottom',
+				),
 
 				/* block sub title*/
 				'blockComponentSubTitleEnable' => array(
@@ -493,6 +501,14 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 						'Speed'     => '',
 						'Iteration'     => '',
 					)
+				),
+				'blockComponentSubTitleDesignEnable' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'blockComponentSubTitleSeperatorPosition'  => array(
+					'type' => 'string',
+					'default' => 'seperator-bottom',
 				),
 
 				/* primary button */

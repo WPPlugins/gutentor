@@ -454,7 +454,8 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 					'Speed'     => '',
 					'Iteration' => '',
 				],
-
+				'blockComponentTitleDesignEnable' =>true,
+				'blockComponentTitleSeperatorPosition' => 'seperator-bottom',
 
 				/*Block Sub title*/
 				'blockComponentSubTitleEnable'          => false,
@@ -535,6 +536,8 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 					'Iteration'     => '',
 
 				],
+				'blockComponentSubTitleDesignEnable' =>false,
+				'blockComponentSubTitleSeperatorPosition' => 'seperator-bottom',
 
 				/*primary button*/
 				'blockComponentPrimaryButtonEnable' => false,

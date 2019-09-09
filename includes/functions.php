@@ -671,13 +671,13 @@ if (!function_exists('gutentor_border_shadow_css')) {
             return false;
         }
         $BoxShadowColor    = $BoxShadow['boxShadowColor'] ? $BoxShadow['boxShadowColor'] : '';
-        $BoxShadowX        = $BoxShadow['boxShadowX'] ? $BoxShadow['boxShadowX'] : '';
-        $BoxShadowY        = $BoxShadow['boxShadowY'] ? $BoxShadow['boxShadowY'] : '';
-        $BoxShadowBlur     = $BoxShadow['boxShadowBlur'] ? $BoxShadow['boxShadowBlur'] : '';
+        $BoxShadowX        = gutentor_not_empty($BoxShadow['boxShadowX']) ? $BoxShadow['boxShadowX'].'px' : '';
+        $BoxShadowY        = gutentor_not_empty($BoxShadow['boxShadowY']) ? $BoxShadow['boxShadowY'].'px' : '';
+        $BoxShadowBlur        = gutentor_not_empty($BoxShadow['boxShadowBlur']) ? $BoxShadow['boxShadowBlur'].'px' : '';
         $BoxShadowSpread   = $BoxShadow['boxShadowSpread'] ? $BoxShadow['boxShadowSpread'] : '';
+        $BoxShadowSpread        = gutentor_not_empty($BoxShadow['boxShadowSpread']) ? $BoxShadow['boxShadowSpread'].'px' : '';
         $BoxShadowPosition = $BoxShadow['boxShadowPosition'] ? $BoxShadow['boxShadowPosition'] : '';
-
-        $css = gutentor_generate_css('box-shadow', ($BoxShadowX && $BoxShadowY && $BoxShadowBlur && $BoxShadowSpread && $BoxShadowColor) ? $BoxShadowX . 'px ' . $BoxShadowY . 'px ' . $BoxShadowBlur . 'px ' . $BoxShadowSpread . 'px ' . gutentor_rgb_string($BoxShadowColor['rgb']) . ' ' . $BoxShadowPosition : null);
+        $css = gutentor_generate_css('box-shadow',($BoxShadowX && $BoxShadowY && $BoxShadowBlur && $BoxShadowSpread && $BoxShadowColor) ? $BoxShadowX.' '.$BoxShadowY.' '.$BoxShadowBlur.' '.$BoxShadowSpread .' '. gutentor_rgb_string($BoxShadowColor['rgb']) . ' ' . $BoxShadowPosition : null);
         return $css;
     }
 }

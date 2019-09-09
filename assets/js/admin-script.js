@@ -40,5 +40,15 @@
             settingAjax( action, block_id );
 
 		});
+
+        /*Video*/
+        $('.gutentor-getting-started-watch-video').magnificPopup({
+            disableOn: 700,
+            type: 'iframe',
+            mainClass: 'mfp-fade',
+            removalDelay: 160,
+            preloader: false,
+            fixedContentPos: false,
+        });
 	});
 })( jQuery );

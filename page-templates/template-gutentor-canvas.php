@@ -18,6 +18,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php
+do_action( 'wp_body_open' );
 /* Start the Loop */
 while (have_posts()) :
     the_post();

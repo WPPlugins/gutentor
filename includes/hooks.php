@@ -272,52 +272,52 @@ class Gutentor_Hooks {
 				'animate',
 				GUTENTOR_URL . '/assets/library/animatecss/animate' . GUTENTOR_SCRIPT_PREFIX . '.css',
 				array(),
-				'1.8.0'
+				'3.7.2'
 			);
 			
 
 			// Scripts.
 			wp_enqueue_script(
 				'countUp', // Handle.
-				plugins_url('assets/library/countUp/countUp.js', dirname(__FILE__)),// Block.build.js: We register the block here. Built with Webpack.
+				GUTENTOR_URL . '/assets/library/countUp/countUp' . GUTENTOR_SCRIPT_PREFIX . '.js',
 				array('jquery'), // Dependencies, defined above.
-				'', // Version: File modification time.
+				'2.0.4', // Version: File modification time.
 				true // Enqueue the script in the footer.
 			);
 
 			// Wow.
 			wp_enqueue_script(
-				'wowjs', // Handle.
-				plugins_url('assets/library/wow/wow.min.js', dirname(__FILE__)),// Block.build.js: We register the block here. Built with Webpack.
+				'wow', // Handle.
+				GUTENTOR_URL . '/assets/library/wow/wow' . GUTENTOR_SCRIPT_PREFIX . '.js',
 				array('jquery'), // Dependencies, defined above.
-				'', // Version: File modification time.
+				'1.2.1', // Version: File modification time.
 				true // Enqueue the script in the footer.
 			);
 
 			//Waypoint js
 			wp_enqueue_script(
 				'waypoints', // Handle.
-				plugins_url('assets/library/waypoints/jquery.waypoints.min.js', dirname(__FILE__)),// Block.build.js: We register the block here. Built with Webpack.
+				GUTENTOR_URL . '/assets/library/waypoints/jquery.waypoints' . GUTENTOR_SCRIPT_PREFIX . '.js',
 				array('jquery'), // Dependencies, defined above.
-				'', // Version: File modification time.
+				'4.0.1', // Version: File modification time.
 				true // Enqueue the script in the footer.
 			);
 
 			//Easy Pie Chart Js
 			wp_enqueue_script(
 				'jquery-easypiechart', // Handle.
-				plugins_url('assets/library/jquery-easypiechart/jquery.easypiechart.js', dirname(__FILE__)),// Block.build.js: We register the block here. Built with Webpack.
+				GUTENTOR_URL . '/assets/library/jquery-easypiechart/jquery.easypiechart' . GUTENTOR_SCRIPT_PREFIX . '.js',
 				array('jquery'), // Dependencies, defined above.
-				'', // Version: File modification time.
+				'2.1.7', // Version: File modification time.
 				true // Enqueue the script in the footer.
 			);
 
 			//Slick Slider Js
 			wp_enqueue_script(
-				'slick-slider-js', // Handle.
-				plugins_url('/assets/library/slick/slick.js', dirname(__FILE__)), // Block.build.js: We register the block here. Built with Webpack.
+				'slick', // Handle.
+				GUTENTOR_URL . '/assets/library/slick/slick' . GUTENTOR_SCRIPT_PREFIX . '.js',
 				array('jquery'), // Dependencies, defined above.
-				'', // Version: File modification time.
+				'1.8.1', // Version: File modification time.
 				true // Enqueue the script in the footer.
 			);
 
@@ -340,8 +340,8 @@ class Gutentor_Hooks {
 
 				wp_enqueue_script(
 					'gutentor-google-maps',
-					plugins_url('/assets/js/google-map-loader.js', dirname(__FILE__)),
-					'',
+					GUTENTOR_URL . '/assets/js/google-map-loader' . GUTENTOR_SCRIPT_PREFIX . '.js',
+					array('jquery'), // Dependencies, defined above.
 					'1.0.0',
 					true
 				);
@@ -350,7 +350,7 @@ class Gutentor_Hooks {
 					'google-maps',
 					'https://maps.googleapis.com/maps/api/js?key=' . $apikey . '&libraries=places&callback=initMapScript',
 					array( 'gutentor-google-maps' ),
-					'',
+					'1.0.0',
 					true
 				);
 			}
@@ -359,10 +359,10 @@ class Gutentor_Hooks {
 
         //Isotope Js
         wp_enqueue_script(
-            'isotope-js', // Handle.
-            plugins_url('/assets/library/isotope/isotope.pkgd.min.js', dirname(__FILE__)), // Block.build.js: We register the block here. Built with Webpack.
+            'isotope', // Handle.
+	        GUTENTOR_URL . '/assets/library/isotope/isotope.pkgd' . GUTENTOR_SCRIPT_PREFIX . '.js',
             array('jquery'), // Dependencies, defined above.
-            '', // Version: File modification time.
+            '3.0.6', // Version: File modification time.
             true // Enqueue the script in the footer.
         );
 
@@ -385,30 +385,32 @@ class Gutentor_Hooks {
 		// Styles.
 		wp_enqueue_style(
 			'fontawesome', // Handle.
-			plugins_url('assets/library/fontawesome/css/all.min.css', dirname(__FILE__))
+			GUTENTOR_URL . '/assets/library/fontawesome/css/all' . GUTENTOR_SCRIPT_PREFIX . '.css',
+			array(),
+			'5'
 		);
 
 		wp_enqueue_style(
 			'gutentor-css', // Handle.
-			plugins_url('dist/blocks.style.build.css', dirname(__FILE__)), // Block style CSS.
+			GUTENTOR_URL . '/dist/blocks.style.build.css',
 			array('wp-editor'), // Dependency to include the CSS after it.
-			filemtime(plugin_dir_path(__DIR__) . 'dist/blocks.style.build.css') // Version: File modification time.
+			GUTENTOR_VERSION // Version: File modification time.
 		);
 
         //magnify popup  Js
         wp_enqueue_script(
-            'magnific-popup-js', // Handle.
-            plugins_url('/assets/library/magnific-popup/jquery.magnific-popup.min.js', dirname(__FILE__)), // Block.build.js: We register the block here. Built with Webpack.
+            'magnific-popup', // Handle.
+	        GUTENTOR_URL . '/assets/library/magnific-popup/jquery.magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.js',
             array('jquery'), // Dependencies, defined above.
-            '', // Version: File modification time.
+            '1.1.0', // Version: File modification time.
             true // Enqueue the script in the footer.
         );
 
 		wp_enqueue_script(
-			'gutentor-block-js', // Handle.
-			plugins_url('/assets/js/gutentor.js', dirname(__FILE__)), // Block.build.js: We register the block here. Built with Webpack.
+			'gutentor-block', // Handle.
+			GUTENTOR_URL . '/assets/js/gutentor' . GUTENTOR_SCRIPT_PREFIX . '.js',
 			array('jquery'), // Dependencies, defined above.
-			'', // Version: File modification time.
+			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
 
@@ -429,9 +431,9 @@ class Gutentor_Hooks {
 		// Scripts.
 		wp_enqueue_script(
 			'gutentor-js', // Handle.
-			plugins_url('/dist/blocks.build.js', dirname(__FILE__)), // Block.build.js: We register the block here. Built with Webpack.
+			GUTENTOR_URL . '/dist/blocks.build.js',//Block.build.js: We register the block here. Built with Webpack.
 			array('lodash', 'wp-api', 'wp-i18n', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-keycodes', 'wp-plugins', 'wp-rich-text' ,'wp-viewport', ), // Dependencies, defined above.
-			filemtime(plugin_dir_path(__DIR__) . 'dist/blocks.build.js'), // Version: File modification time.
+			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
 		wp_set_script_translations( 'gutentor-js', 'textdomain' );
@@ -447,18 +449,18 @@ class Gutentor_Hooks {
 		// Scripts.
 		wp_enqueue_script(
 			'gutentor-editor-block-js', // Handle.
-			plugins_url('/assets/js/block-editor.js', dirname(__FILE__)), // Block.build.js: We register the block here. Built with Webpack.
-			array('jquery','magnific-popup-js'), // Dependencies, defined above.
-			'', // Version: File modification time.
+			GUTENTOR_URL . '/assets/js/block-editor' . GUTENTOR_SCRIPT_PREFIX . '.js',
+			array('jquery','magnific-popup'), // Dependencies, defined above.
+			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
 
 		// Styles.
 		wp_enqueue_style(
 			'gutentor-editor-css', // Handle.
-			plugins_url('dist/blocks.editor.build.css', dirname(__FILE__)), // Block editor CSS.
+			GUTENTOR_URL . '/dist/blocks.editor.build.css',
 			array('wp-edit-blocks'), // Dependency to include the CSS after it.
-			filemtime(plugin_dir_path(__DIR__) . 'dist/blocks.editor.build.css') // Version: File modification time.
+			GUTENTOR_VERSION // Version: File modification time.
 		);
 	}
 
@@ -642,6 +644,8 @@ class Gutentor_Hooks {
         $section_title_align           = '';
         $section_title_animation       = '';
         $section_title_animation_class = '';
+	    $block_enable_design_title     = '';
+	    $block_design_title            = '';
         if ( isset( $attributes['blockComponentTitleAlign'] ) ) {
             $section_title_align =  ($attributes['blockComponentTitleAlign']) ? $attributes['blockComponentTitleAlign'] : '';
         }
@@ -655,10 +659,16 @@ class Gutentor_Hooks {
         if ( isset( $attributes['blockComponentTitle'] ) ) {
             $block_title =  ($attributes['blockComponentTitle']) ? $attributes['blockComponentTitle'] : '';
         }
+	    if ( isset( $attributes['blockComponentTitleDesignEnable'] )) {
+		    $block_enable_design_title =  ($attributes['blockComponentTitleDesignEnable']) ? 'enable-title-design' : '';
+	    }
+	    if ( isset( $attributes['blockComponentTitleDesignEnable'] ) && isset( $attributes['blockComponentTitleSeperatorPosition'] )) {
+		    $block_design_title =  ($attributes['blockComponentTitleDesignEnable'] && $attributes['blockComponentTitleSeperatorPosition']) ? $attributes['blockComponentTitleSeperatorPosition'] : 'seperator-bottom';
+	    }
 
         $blockComponentTitleEnable = isset($attributes['blockComponentTitleEnable']) ? $attributes['blockComponentTitleEnable'] : false;
        if( $blockComponentTitleEnable ) {
-        $output .= '<div class="gutentor-section-title '.gutentor_concat_space($section_title_align,$section_title_animation_class). ' "  '.GutentorAnimationOptionsDataAttr($section_title_animation).'>' . "\n";
+        $output .= '<div class="gutentor-section-title '.gutentor_concat_space($block_enable_design_title,$block_design_title).' '.gutentor_concat_space($section_title_align,$section_title_animation_class). ' "  '.GutentorAnimationOptionsDataAttr($section_title_animation).'>' . "\n";
         $output .= '<'.$block_title_tag.' class="gutentor-title">' . "\n";
         $output .=  $block_title;
         $output .= '</'.$block_title_tag.'>' . "\n";
@@ -1067,5 +1077,4 @@ class Gutentor_Hooks {
 		}
 
 	}
-
 }

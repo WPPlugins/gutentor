@@ -4,9 +4,9 @@ Contributors: gutentor
 Donate link: https://www.gutentor.com/
 Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design
 Requires at least: 5.0
-Tested up to: 5.2.2
-Requires PHP: 5.2.4
-Stable tag: 1.0.2
+Tested up to: 5.2.3
+Requires PHP: 5.6.20
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,9 +158,20 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.3 - 2019-09-06 =
+* Fixed : Gallery Design
+* Fixed : Advanced Column on Editor
+* Fixed : Button Icon
+* Fixed : Blog Title Design
+* Fixed : Slider Design
+* Added : Getting Started Page
+* Added : `do_action( 'wp_body_open' )` on Gutentor Canvas Page Template
+* Update : Tested upto 5.2.3
+* Update : Minor change and fixes
+
 = 1.0.2 - 2019-08-31 =
 * Fixed : Template library popup modal design
-* Fixed : icon picker design
+* Fixed : Icon picker design
 * Fixed : Advanced Column Custom Width
 * Added : Content Box Block
 

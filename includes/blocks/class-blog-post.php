@@ -218,10 +218,66 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 					'normal' => '',
 					'hover'  => '',
 				],
-				'entryMetaColor'      => [
+				'entryMetaColor' => [
 					'enable' => false,
 					'normal' => '',
 					'hover'  => '',
+				],
+				'blockEntryMetaTypography'   => [
+
+					'fontType'       => '',
+					'systemFont'     => '',
+					'googleFont'     => '',
+					'customFont'     => '',
+					'fontSize'       => [
+						'desktop' => '',
+						'tablet'  => '',
+						'mobile'  => '',
+					],
+					'fontWeight'     => '',
+					'textTransform'  => '',
+					'fontStyle'      => '',
+					'textDecoration' => '',
+					'lineHeight'     => [
+						'desktop' => '',
+						'tablet'  => '',
+						'mobile'  => '',
+					],
+					'letterSpacing'  => [
+						'desktop' => '',
+						'tablet'  => '',
+						'mobile'  => '',
+					],
+				],
+				'blockEntryMetaMargin' => [
+					'type'          => 'px',
+					'desktopTop'    => '',
+					'desktopRight'  => '',
+					'desktopBottom' => '',
+					'desktopLeft'   => '',
+					'tabletTop'     => '',
+					'tabletRight'   => '',
+					'tabletBottom'  => '',
+					'tabletLeft'    => '',
+					'mobileTop'     => '',
+					'mobileRight'   => '',
+					'mobileBottom'  => '',
+					'mobileLeft'    => '',
+				],
+				'blockEntryMetaPadding' => [
+					'type'          => 'px',
+					'desktopTop'    => '',
+					'desktopRight'  => '',
+					'desktopBottom' => '',
+					'desktopLeft'   => '',
+					'tabletTop'     => '',
+					'tabletRight'   => '',
+					'tabletBottom'  => '',
+					'tabletLeft'    => '',
+					'mobileTop'     => '',
+					'mobileRight'   => '',
+					'mobileBottom'  => '',
+					'mobileLeft'    => '',
 				],
 				'contentTypography'   => [
 
@@ -616,6 +672,76 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 						'hover'  => '',
 					)
 				),
+				'blockEntryMetaTypography'  => array(
+					'type'    => 'object',
+					'default' => array(
+						'fontType'       => '',
+						'systemFont'     => '',
+						'googleFont'     => '',
+						'customFont'     => '',
+						'fontSize'       => array(
+							'desktop' => '',
+							'tablet'  => '',
+							'mobile'  => '',
+						),
+						'fontWeight'     => '',
+						'textTransform'  => '',
+						'fontStyle'      => '',
+						'textDecoration' => '',
+						'lineHeight'     => array(
+							'desktop' => '',
+							'tablet'  => '',
+							'mobile'  => '',
+						),
+						'letterSpacing'  => array(
+							'desktop' => '',
+							'tablet'  => '',
+							'mobile'  => '',
+						),
+					)
+				),
+				'blockEntryMetaMargin' => array(
+					'type' => 'object',
+					'default' => array(
+						'type'          => 'px',
+						'desktopTop'    => '',
+						'desktopRight'  => '',
+						'desktopBottom' => '',
+						'desktopLeft'   => '',
+
+						'tabletTop'    => '',
+						'tabletRight'  => '',
+						'tabletBottom' => '',
+						'tabletLeft'   => '',
+
+						'mobileTop'    => '',
+						'mobileRight'  => '',
+						'mobileBottom' => '',
+						'mobileLeft'   => '',
+
+					)
+				),
+				'blockEntryMetaPadding' => array(
+					'type' => 'object',
+					'default' => array(
+						'type'          => 'px',
+						'desktopTop'    => '',
+						'desktopRight'  => '',
+						'desktopBottom' => '',
+						'desktopLeft'   => '',
+
+						'tabletTop'    => '',
+						'tabletRight'  => '',
+						'tabletBottom' => '',
+						'tabletLeft'   => '',
+
+						'mobileTop'    => '',
+						'mobileRight'  => '',
+						'mobileBottom' => '',
+						'mobileLeft'   => '',
+
+					)
+				),
 				'contentTypography'         => array(
 					'type'    => 'object',
 					'default' => array(
@@ -783,16 +909,33 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 			$local_dynamic_css['tablet']  = '';
 			$local_dynamic_css['desktop'] = '';
 
-			$meta_color_enable        = isset($attributes['entryMetaColor']) && $attributes['entryMetaColor']['enable'] ? $attributes['entryMetaColor']['enable'] : '';
+			/*Entry Meta Css*/
+			$meta_color_enable     = isset($attributes['entryMetaColor']) && $attributes['entryMetaColor']['enable'] ? $attributes['entryMetaColor']['enable'] : '';
+			$entry_meta_typography     = (isset($attributes['blockEntryMetaTypography']) && $attributes['blockEntryMetaTypography']) ? $attributes['blockEntryMetaTypography']  : false;
+			$entry_meta_margin     = (isset($attributes['blockEntryMetaMargin']) && $attributes['blockEntryMetaMargin']) ? $attributes['blockEntryMetaMargin']  : false;
+			$entry_meta_padding    = (isset($attributes['blockEntryMetaPadding']) && $attributes['blockEntryMetaPadding']) ? $attributes['blockEntryMetaPadding']  : false;
 			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div,
-        #section-' . $attributes['blockID'] . ' .entry-meta div a{
+            #section-' . $attributes['blockID'] . ' .entry-meta div a{
              ' . gutentor_generate_css('color', ($meta_color_enable && $attributes['entryMetaColor']['normal']) ? $attributes['entryMetaColor']['normal']['hex'] : null) . '
-             ' . gutentor_generate_css('font-size', ($attributes['entryMetaFontSize']) ? $attributes['entryMetaFontSize'].'px'  : null) . '
+             '.gutentor_typography_options_css($entry_meta_typography).'
 
         }';
 			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div:hover,
         #section-' . $attributes['blockID'] . ' .entry-meta div a:hover{
            ' . gutentor_generate_css('color', ($meta_color_enable && $attributes['entryMetaColor']['hover']) ? $attributes['entryMetaColor']['hover']['hex'] : null) . '
+        }';
+
+			$local_dynamic_css['tablet']  .= '#section-' . $attributes['blockID'] . ' .entry-meta div,
+            #section-' . $attributes['blockID'] . ' .entry-meta div a{
+            ' . gutentor_typography_options_responsive_css($entry_meta_typography,'tablet') . '
+             '.gutentor_box_four_device_options_css('margin',$entry_meta_margin,'tablet').'
+            '.gutentor_box_four_device_options_css('padding',$entry_meta_padding,'tablet').'
+        }';
+			$local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div,
+            #section-' . $attributes['blockID'] . ' .entry-meta div a{
+            ' . gutentor_typography_options_responsive_css($entry_meta_typography,'desktop') . '
+             '.gutentor_box_four_device_options_css('margin',$entry_meta_margin,'desktop').'
+          '.gutentor_box_four_device_options_css('padding',$entry_meta_padding,'desktop').'
         }';
 
 			/*Image overlay css*/

@@ -18,7 +18,8 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
     	    add_action( 'admin_menu', array( __CLASS__, 'admin_pages') );
     	    add_action( 'admin_init', array( __CLASS__, 'redirect') );
 
-            if( isset( $_REQUEST['page'] ) && self::$page_slug == $_REQUEST['page'] ){
+    	    $admin_scripts_access = array('gutentor','gutentor-getting-started','gutentor-blocks');
+            if( isset( $_REQUEST['page'] ) && in_array($_REQUEST['page'], $admin_scripts_access) ){
                 add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
             }
             add_action( 'enqueue_block_editor_assets', array( $this, 'admin_editor_scripts' ),'99' );
@@ -42,7 +43,7 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
     	}
 
     	/**
-    	 * Menu
+    	 * Admin Page Menu and submenu page
     	 *
     	 * @since 1.0.0
     	 */
@@ -57,7 +58,7 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
     	        esc_html__( 'Gutentor', 'gutentor' ),
     	        'manage_options', 
     	        self::$page_slug, 
-    	        array( __CLASS__, 'template' ),
+    	        array( __CLASS__, 'getting_started_template' ),
     	        'data:image/svg+xml;base64,' . base64_encode('<svg version="1.1" id="gray-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 width="44px" height="47.042px" viewBox="0 0 44 47.042" enable-background="new 0 0 44 47.042" xml:space="preserve">
 <path fill="#9FA4A9" d="M42.397,13.536l-16.293-9.45c-0.732-0.424-1.935-0.427-2.667-0.006l-0.44,0.252
@@ -84,6 +85,24 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 </svg>'),
     	        110
     	    );
+
+		    add_submenu_page(
+			    'gutentor',
+			    esc_html__( 'Getting Started Page', 'gutentor' ),
+			    esc_html__( 'Getting Started', 'gutentor' ),
+			    'manage_options',
+			    self::$page_slug,
+			    array(__CLASS__, 'getting_started_template')
+		    );
+
+		    add_submenu_page(
+			    'gutentor',
+			    esc_html__( 'Blocks', 'gutentor' ),
+			    esc_html__( 'Blocks', 'gutentor' ),
+			    'manage_options',
+			    'gutentor-blocks',
+			    array(__CLASS__, 'gutentor_blocks_template')
+		    );
     	}
 
         /**
@@ -100,15 +119,25 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
             * Register Style for Admin Page               *
             *---------------------------------------------*/
             $scripts = array(
+	            array(
+		            'handler' => 'magnific-popup',
+		            'absolute' => true,
+		            'style'   =>  GUTENTOR_URL . '/assets/library/magnific-popup/magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.css',
+	            ),
                 array(
                     'handler' => 'gutentor-admin-css',
                     'absolute' => true,
                     'style'   => GUTENTOR_URL . '/dist/blocks.admin.build.css',
                 ),
+	            array(
+		            'handler' => 'magnific-popup',
+		            'absolute' => true,
+		            'script'  => GUTENTOR_URL . '/assets/library/magnific-popup/jquery.magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.js',
+	            ),
                 array(
                     'handler' => 'gutentor-admin-js',
                     'absolute' => true,
-                    'script'  => GUTENTOR_URL . 'assets/js/admin-script.js',
+                    'script'  => GUTENTOR_URL . 'assets/js/admin-script' . GUTENTOR_SCRIPT_PREFIX . '.js',
                 ),
             );
 
@@ -138,7 +167,7 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
                 array(
                     'handler' => 'gutentor-block-deactivate-js',
                     'absolute' => true,
-                    'script'  => GUTENTOR_URL . 'assets/js/blocks-deactivate.js',
+                    'script'  => GUTENTOR_URL . 'assets/js/blocks-deactivate' . GUTENTOR_SCRIPT_PREFIX . '.js',
                     'dependency' => array( 'wp-blocks' )
                 ),
             );
@@ -152,14 +181,22 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 
         }
 
-        /**
-         * Admin Page Template
-         *
-         * @since 1.0.0
-         */
-        public static function template(){
-            require_once GUTENTOR_PATH . 'includes/admin/templates/admin-page.php';
-        }
+	    /**
+	     * Render Getting Started Template
+	     * @return void
+	     */
+	    public static function getting_started_template(){
+		    require_once GUTENTOR_PATH . 'includes/admin/templates/getting-started-page.php';
+	    }
+
+	    /**
+	     * Render Blocks Template
+	     *
+	     * @since 1.0.0
+	     */
+	    public static function gutentor_blocks_template(){
+		    require_once GUTENTOR_PATH . 'includes/admin/templates/admin-page.php';
+	    }
 
         /**
          * Initialize Ajax
