@@ -281,7 +281,7 @@ class Gutentor_Hooks {
 				'countUp', // Handle.
 				GUTENTOR_URL . '/assets/library/countUp/countUp' . GUTENTOR_SCRIPT_PREFIX . '.js',
 				array('jquery'), // Dependencies, defined above.
-				'2.0.4', // Version: File modification time.
+				'1.9.3', // Version: File modification time.
 				true // Enqueue the script in the footer.
 			);
 

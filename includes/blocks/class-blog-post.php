@@ -914,28 +914,26 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 			$entry_meta_typography     = (isset($attributes['blockEntryMetaTypography']) && $attributes['blockEntryMetaTypography']) ? $attributes['blockEntryMetaTypography']  : false;
 			$entry_meta_margin     = (isset($attributes['blockEntryMetaMargin']) && $attributes['blockEntryMetaMargin']) ? $attributes['blockEntryMetaMargin']  : false;
 			$entry_meta_padding    = (isset($attributes['blockEntryMetaPadding']) && $attributes['blockEntryMetaPadding']) ? $attributes['blockEntryMetaPadding']  : false;
-			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div,
-            #section-' . $attributes['blockID'] . ' .entry-meta div a{
-             ' . gutentor_generate_css('color', ($meta_color_enable && $attributes['entryMetaColor']['normal']) ? $attributes['entryMetaColor']['normal']['hex'] : null) . '
+			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div {
+             '. gutentor_generate_css('color', ($meta_color_enable && $attributes['entryMetaColor']['normal']) ? $attributes['entryMetaColor']['normal']['hex'] : null) . '
              '.gutentor_typography_options_css($entry_meta_typography).'
-
+             '.gutentor_box_four_device_options_css('margin',$entry_meta_margin).'
+             '.gutentor_box_four_device_options_css('padding',$entry_meta_padding).'
         }';
 			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div:hover,
         #section-' . $attributes['blockID'] . ' .entry-meta div a:hover{
            ' . gutentor_generate_css('color', ($meta_color_enable && $attributes['entryMetaColor']['hover']) ? $attributes['entryMetaColor']['hover']['hex'] : null) . '
         }';
 
-			$local_dynamic_css['tablet']  .= '#section-' . $attributes['blockID'] . ' .entry-meta div,
-            #section-' . $attributes['blockID'] . ' .entry-meta div a{
-            ' . gutentor_typography_options_responsive_css($entry_meta_typography,'tablet') . '
+			$local_dynamic_css['tablet']  .= '#section-' . $attributes['blockID'] . ' .entry-meta div{
+            '. gutentor_typography_options_responsive_css($entry_meta_typography,'tablet') . '
              '.gutentor_box_four_device_options_css('margin',$entry_meta_margin,'tablet').'
-            '.gutentor_box_four_device_options_css('padding',$entry_meta_padding,'tablet').'
+             '.gutentor_box_four_device_options_css('padding',$entry_meta_padding,'tablet').'
         }';
-			$local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div,
-            #section-' . $attributes['blockID'] . ' .entry-meta div a{
-            ' . gutentor_typography_options_responsive_css($entry_meta_typography,'desktop') . '
-             '.gutentor_box_four_device_options_css('margin',$entry_meta_margin,'desktop').'
-          '.gutentor_box_four_device_options_css('padding',$entry_meta_padding,'desktop').'
+			$local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div{
+            '. gutentor_typography_options_responsive_css($entry_meta_typography,'desktop') . '
+            '.gutentor_box_four_device_options_css('margin',$entry_meta_margin,'desktop').'
+            '.gutentor_box_four_device_options_css('padding',$entry_meta_padding,'desktop').'
         }';
 
 			/*Image overlay css*/
