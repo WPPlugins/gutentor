@@ -581,6 +581,16 @@ if ( ! class_exists( 'Gutentor_Advanced_Import_Server' ) ) {
 					'screenshot_url'    => 'https://raw.githubusercontent.com/gutentor/template-library/master/templates/agency/agency-1/agency-template.jpg',
 					'demo_url'    => 'https://www.demo.gutentor.com/templates/agency-1/',
 				),
+				array(
+					'title'				=> __( 'Travel', 'gutentor' ),
+					'type'				=> 'template',
+					'author'			=> __( 'Gutentor', 'gutentor' ),
+					'keywords'			=> array( 'travel', 'travel 1' ),
+					'categories'		=> array( 'travel' ),
+					'template_url'		=> 'https://raw.githubusercontent.com/gutentor/template-library/master/templates/travel/travel-1/template.json',
+					'screenshot_url'    => 'https://raw.githubusercontent.com/gutentor/template-library/master/templates/travel/travel-1/travel-template.jpg',
+					'demo_url'    => 'https://www.demo.gutentor.com/templates/travel-1/',
+				),
 			);
 
 			$templates = apply_filters( 'gutentor_advanced_import_templates', $templates_list );
