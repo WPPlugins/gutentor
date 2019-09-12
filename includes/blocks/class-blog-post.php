@@ -471,7 +471,7 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 					'default' => 'date',
 				),
 				'categories'                => array(
-					'type'    => 'number',
+					'type'    => 'string',
 					'default' => '',
 				),
 				'gutentorBlogPostImageLink'=> array(
@@ -984,6 +984,7 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 				'posts_per_page'      => $attributes['postsToShow'],
 				'orderby'             => $attributes['orderBy'],
 				'order'               => $attributes['order'],
+				'cat'                 => $attributes['categories'],
 				'ignore_sticky_posts' => 1
 			);
 

@@ -70,8 +70,10 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 				}
 				$args['attributes'] = $attributes;
 			}
+			if(function_exists('register_block_type')){
+				register_block_type( 'gutentor/'.$this->block_name, $args );
+			}
 
-			register_block_type( 'gutentor/'.$this->block_name, $args );
 		}
 
 		/**

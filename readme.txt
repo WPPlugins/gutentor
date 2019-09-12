@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.2.3
 Requires PHP: 5.6.20
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,13 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.6 - 2019-09-11 =
+* Fixed : Blog post category setAttributes
+* Fixed : Advanced Columns
+* Added : Check function `register_block_type` exist
+* Added : Fitness templates
+* Update : Minor change and fixes
 
 = 1.0.5 - 2019-09-10 =
 * Fixed : Video block
