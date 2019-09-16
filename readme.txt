@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.2.3
 Requires PHP: 5.6.20
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,17 +146,23 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Screenshots ==
 
-1. Gutentor Admin Page : Block Short Description, Enable and Disable
-2. Gutentor Template Library : Blocks Import
-3. Gutentor Template Library : Template Import
-4. Gutentor Block : Slider Options, Editor and Front End
-5. Gutentor Block : Image Block Options, Editor and Front End
-6. Gutentor Designing Template
-7. Gutentor Demo Export Import Available
-8. Gutentor Available Blocks
+1. Gutentor : Adding a new block
+2. Gutentor Template Module : Multiple template modules for each block, select best match block template for your design
+3. Gutentor Blocks : Showcase of our beautiful ready made blocks to import
+4. Gutentor Blocks Library : Choose one of our beautiful pre design block and customize it according to your requirements
+5. Gutentor Template Library : Showcase of our beautiful ready made templates, ready to import
+6. Gutentor Template Import : Import pre design beautiful ready made templates and customize It.
+7. Visual Editor Experience : No need to view from front end to view how your block looks, change in realtime
+8. Gutentor Export Import : Export your blocks or templates in JSON files and import using inbuild file import
+9. Gutentor Blocks : Gutentor provide complete site building blocks and elements
 
 
 == Changelog ==
+
+= 1.0.7 - 2019-09-12 =
+* Fixed : WP less than 5.0 error
+* Added : Construction templates
+* Added : GIFs assets
 
 = 1.0.6 - 2019-09-11 =
 * Fixed : Blog post category setAttributes

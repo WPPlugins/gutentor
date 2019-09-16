@@ -601,6 +601,16 @@ if ( ! class_exists( 'Gutentor_Advanced_Import_Server' ) ) {
 					'screenshot_url'    => 'https://raw.githubusercontent.com/gutentor/template-library/master/templates/fitness/fitness-1/fitness-template.jpg',
 					'demo_url'    => 'https://www.demo.gutentor.com/templates/fitness-1/',
 				),
+				array(
+					'title'				=> __( 'Construction', 'gutentor' ),
+					'type'				=> 'template',
+					'author'			=> __( 'Gutentor', 'gutentor' ),
+					'keywords'			=> array( 'construction', 'construction 1' ),
+					'categories'		=> array( 'construction' ),
+					'template_url'		=> 'https://raw.githubusercontent.com/gutentor/template-library/master/templates/construction/construction-1/template.json',
+					'screenshot_url'    => 'https://raw.githubusercontent.com/gutentor/template-library/master/templates/construction/construction-1/construction-template.jpg',
+					'demo_url'    => 'https://www.demo.gutentor.com/templates/construction-1/',
+				),
 			);
 
 			$templates = apply_filters( 'gutentor_advanced_import_templates', $templates_list );

@@ -107,10 +107,12 @@ class Gutentor {
 		$this->plugin_name = 'gutentor';
 		$this->plugin_full_name = esc_html__('Gutentor','gutentor');
 
-		$this->load_dependencies();
-		$this->set_locale();
+
 
 		if(function_exists('register_block_type')){
+			$this->load_dependencies();
+			$this->set_locale();
+
 			$this->define_hooks();
 			$this->load_hooks();
 		}
