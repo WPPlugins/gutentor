@@ -6,13 +6,15 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.2.3
 Requires PHP: 5.6.20
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Advanced yet easy drag & drop WordPress block page builder. Create masterpiece, pixel perfect websites using modern WordPress way. Work with any theme, create any design.
 
 == Description ==
+
+https://www.youtube.com/watch?v=bGMi7L78hVk
 
 Gutentor is a WordPress Page Building Blocks with unlimited possibilities to design a webpage. Building professional elegant websites using new WordPress editor Gutenberg with very ease and with no absolute codes is what Gutentor is designed for. A page builder experience that brings advanced capabilities and graceful design never seen before on any Page Builder.
 
@@ -158,6 +160,10 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.8 - 2019-09-16 =
+* Added : Introductory Video
+* Update : Minor change and fixes
 
 = 1.0.7 - 2019-09-12 =
 * Fixed : WP less than 5.0 error
