@@ -1,4 +1,3 @@
-
 <main class="gutentor-get-started-landing-page">
     <section class="gutentor-plugin-banner gutentor-get-started-header">
         <div class="container">
@@ -9,9 +8,13 @@
                 <h4>
     	            <?php esc_html_e('WordPress Page Building Blocks','gutentor') ?>
                 </h4>
-                <a href="https://www.youtube.com/watch?v=FSul7a7bmgQ" class="btn btn-primary gutentor-getting-started-watch-video">
+                <a href="https://www.youtube.com/watch?v=bGMi7L78hVk" class="btn btn-primary gutentor-getting-started-watch-video">
+	                <?php esc_html_e('Intro Video','gutentor'); ?>
                     <span class="dashicons dashicons-controls-play"></span>
-	                <?php esc_html_e('Watch Video','gutentor'); ?>
+                </a>
+                <a href="https://www.youtube.com/channel/UCkPtdikwcTsBhJknaa6r10w" class="btn btn-primary" target="_blank">
+		            <?php esc_html_e('Video Tutorials','gutentor'); ?>
+                    <span class="dashicons dashicons-controls-play"></span>
                 </a>
             </div>
         </div>
@@ -115,6 +118,4 @@
             <span class="dashicons dashicons-visibility"></span><?php esc_html_e('Gutentor Demo','gutentor'); ?>
         </a>
     </footer>
-    
-
 </main>

@@ -257,13 +257,13 @@ class Gutentor_Hooks {
 				'slick',
 				GUTENTOR_URL . '/assets/library/slick/slick' . GUTENTOR_SCRIPT_PREFIX . '.css',
 				array(),
-				'1.8.0'
+				'1.7.1'
 			);
 			wp_enqueue_style(
 				'slick-theme',
 				GUTENTOR_URL . '/assets/library/slick/slick-theme' . GUTENTOR_SCRIPT_PREFIX . '.css',
 				array(),
-				'1.8.0'
+				'1.7.1'
 			);
 
 
@@ -317,7 +317,7 @@ class Gutentor_Hooks {
 				'slick', // Handle.
 				GUTENTOR_URL . '/assets/library/slick/slick' . GUTENTOR_SCRIPT_PREFIX . '.js',
 				array('jquery'), // Dependencies, defined above.
-				'1.8.1', // Version: File modification time.
+				'1.7.1', // Version: File modification time.
 				true // Enqueue the script in the footer.
 			);
 

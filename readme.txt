@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.2.3
 Requires PHP: 5.6.20
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -160,6 +160,10 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.9 - 2019-09-17 =
+* Added : Video Tutorial on Admin
+* Update : Slick JS library to 1.7.1
 
 = 1.0.8 - 2019-09-16 =
 * Added : Introductory Video
