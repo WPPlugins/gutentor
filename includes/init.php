@@ -83,6 +83,8 @@ class Gutentor {
 		// Only run these methods if they haven't been ran previously
 		if ( null === $instance ) {
 			$instance = new Gutentor;
+
+			do_action( 'gutentor_loaded' );
 		}
 
 		// Always return the instance
@@ -104,10 +106,8 @@ class Gutentor {
 		} else {
 			$this->version = '1.0.0';
 		}
-		$this->plugin_name = 'gutentor';
+		$this->plugin_name = GUTENTOR_PLUGIN_NAME;
 		$this->plugin_full_name = esc_html__('Gutentor','gutentor');
-
-
 
 		if(function_exists('register_block_type')){
 			$this->load_dependencies();
@@ -116,8 +116,6 @@ class Gutentor {
 			$this->define_hooks();
 			$this->load_hooks();
 		}
-
-
 	}
 
 
@@ -228,7 +226,7 @@ class Gutentor {
 	 */
 	private function define_hooks() {
 
-		$plugin_hooks = new Gutentor_Hooks( $this->get_plugin_name(), $this->get_version() );
+		$plugin_hooks = gutentor_hooks();
 
 		/*Hook: some options for Gutentor.*/
 		$this->loader->add_action( 'customize_register', $plugin_hooks, 'customize_register' );

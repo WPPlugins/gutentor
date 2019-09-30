@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.2.3
 Requires PHP: 5.6.20
-Stable tag: 1.0.9
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -160,6 +160,14 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.1.0 - 2019-09-29 =
+* Added : Two hooks on Gutentor Full Width - gutentor_template_before_loop and gutentor_template_after_loop
+* Added : Hook on PHP Class Gutentor - gutentor_loaded
+* Added : Instance initialization on PHP Class Gutentor_Hooks
+* Added : Advanced Options Container and Row space, Useful on some advanced cases
+* Fixed : Button for themes compatibility
+* Fixed : Removed gutentor-active class CSS for theme compatibility
 
 = 1.0.9 - 2019-09-17 =
 * Added : Video Tutorial on Admin

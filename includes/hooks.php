@@ -41,14 +41,30 @@ class Gutentor_Hooks {
 	 * Initialize the class and set its properties.
 	 *
 	 * @since    1.0.0
-	 * @param      string    $plugin_name       The name of this plugin.
-	 * @param      string    $version    The version of this plugin.
 	 */
-	public function __construct( $plugin_name, $version ) {
+	public function __construct( ) {}
 
-		$this->plugin_name = $plugin_name;
-		$this->version = $version;
+	/**
+	 * Main Gutentor_Hooks Instance
+	 * Initialize the class and set its properties.
+	 *
+	 * @since    1.0.0
+	 * @return object $instance Gutentor_Hooks Instance
+	 */
+	public static function instance() {
 
+		// Store the instance locally to avoid private static replication
+		static $instance = null;
+
+		// Only run these methods if they haven't been ran previously
+		if ( null === $instance ) {
+			$instance = new Gutentor_Hooks;
+			$instance->plugin_name = GUTENTOR_PLUGIN_NAME;
+			$instance->version = GUTENTOR_VERSION;
+		}
+
+		// Always return the instance
+		return $instance;
 	}
 
 	/**
@@ -1050,7 +1066,7 @@ class Gutentor_Hooks {
 	/**
 	 * Footer Template
 	 * @param {string} $templates
-	 * @return string $templates
+	 * @return mixed
 	 */
 	function gutentor_footer () {
 		if( !gutentor_get_theme_support()){
@@ -1075,6 +1091,14 @@ class Gutentor_Hooks {
 			}
 			wp_reset_postdata();
 		}
-
 	}
+}
+
+/**
+ * Begins execution of the hooks.
+ *
+ * @since    1.0.0
+ */
+function gutentor_hooks( ) {
+	return Gutentor_Hooks::instance();
 }
