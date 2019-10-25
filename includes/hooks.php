@@ -122,6 +122,25 @@ class Gutentor_Hooks {
 			'type'	  	    => 'select'
 		) );
 
+		/*gutentor_font_awesome_version*/
+		$wp_customize->add_setting( 'gutentor_font_awesome_version', array(
+			'type'             => 'option',
+			'default'			=> $defaults['gutentor_font_awesome_version'],
+			'sanitize_callback' => 'sanitize_text_field'
+		) );
+
+
+		$wp_customize->add_control( 'gutentor_font_awesome_version', array(
+			'choices'  	    => array(
+				'5'   => esc_html__( 'Font Awesome 5', 'gutentor' ),
+				'4'      => esc_html__( 'Font Awesome 4' , 'gutentor' ),
+			),
+			'label'		    => esc_html__( 'Font Awesome Version', 'gutentor' ),
+			'section'       => 'gutentor-theme-options',
+			'settings'      => 'gutentor_font_awesome_version',
+			'type'	  	    => 'select'
+		) );
+
 		if( gutentor_get_theme_support()){
 			$args = array(
 				'numberposts' => 200,
@@ -228,6 +247,17 @@ class Gutentor_Hooks {
 				'sanitize_callback' => 'sanitize_text_field',
 				'show_in_rest'      => true,
 				'default'           => ''
+			)
+		);
+		register_setting(
+			'gutentor_font_awesome_version',
+			'gutentor_font_awesome_version',
+			array(
+				'type'              => 'string',
+				'description'       => __( 'Font Awesome Version', 'gutentor' ),
+				'sanitize_callback' => 'sanitize_text_field',
+				'show_in_rest'      => true,
+				'default'           => '5'
 			)
 		);
 		register_setting(
@@ -399,12 +429,23 @@ class Gutentor_Hooks {
 		);
 
 		// Styles.
-		wp_enqueue_style(
-			'fontawesome', // Handle.
-			GUTENTOR_URL . '/assets/library/fontawesome/css/all' . GUTENTOR_SCRIPT_PREFIX . '.css',
-			array(),
-			'5'
-		);
+		if( 4 == gutentor_get_options('gutentor_font_awesome_version')){
+			wp_enqueue_style(
+				'fontawesome', // Handle.
+				GUTENTOR_URL . '/assets/library/font-awesome-4.7.0/css/font-awesome' . GUTENTOR_SCRIPT_PREFIX . '.css',
+				array(),
+				'4'
+			);
+		}
+		else{
+			wp_enqueue_style(
+				'fontawesome', // Handle.
+				GUTENTOR_URL . '/assets/library/fontawesome/css/all' . GUTENTOR_SCRIPT_PREFIX . '.css',
+				array(),
+				'5'
+			);
+		}
+
 
 		wp_enqueue_style(
 			'gutentor-css', // Handle.
@@ -452,7 +493,7 @@ class Gutentor_Hooks {
 			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
-		wp_set_script_translations( 'gutentor-js', 'textdomain' );
+		wp_set_script_translations( 'gutentor-js', 'gutentor' );
 
 		wp_localize_script( 'gutentor-js', 'gutentor', array(
 			'mapsAPI' => '',
@@ -460,6 +501,7 @@ class Gutentor_Hooks {
 			'defaultImage' => GUTENTOR_URL.'assets/img/default-image.jpg',
 			'gutentorSvg' => GUTENTOR_URL.'assets/img/gutentor.svg',
 			'gutentorWhiteSvg' => GUTENTOR_URL.'assets/img/gutentor-white-logo.svg',
+			'fontAwesomeVersion' => gutentor_get_options('gutentor_font_awesome_version'),
 		) );
 
 		// Scripts.

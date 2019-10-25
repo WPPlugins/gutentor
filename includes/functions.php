@@ -1120,6 +1120,7 @@ if (!function_exists('gutentor_get_default_options')) :
             'gutentor_dynamic_style_location' => 'head',
             'gutentor_header_template' => 0,
             'gutentor_footer_template' => 0,
+            'gutentor_font_awesome_version' => 5,
         );
 
         return apply_filters('gutentor_default_options', $default_theme_options);
