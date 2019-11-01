@@ -1,12 +1,12 @@
-=== Gutentor : WordPress Page Building Blocks with Unlimited Possibilities to Design ===
+=== Gutentor : WordPress Page Builder with Unlimited Possibilities to Design ===
 
 Contributors: gutentor
 Donate link: https://www.gutentor.com/
-Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design
+Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts
 Requires at least: 5.0
-Tested up to: 5.2.3
+Tested up to: 5.3
 Requires PHP: 5.6.20
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,7 @@ Gutentor is a lightweight WordPress plugin, it is optimized for performance. Inl
 * About
 * Accordion
 * Advanced Columns
+* Advanced List
 * Author Profile
 * Blog Post
 * Call to Action
@@ -56,11 +57,13 @@ Gutentor is a lightweight WordPress plugin, it is optimized for performance. Inl
 * Icon Box
 * Image Box
 * Image Slider
+* Notification
 * Opening Hours
 * Pricing
 * Progress Bar
 * Restaurant Menu
 * Social
+* Show More
 * Tabs
 * Team
 * Testimonial
@@ -76,6 +79,8 @@ Here are the details of the Gutentor blocks:
 - **Accordion:** It is designed to have collapsible rows to hide or open any content on the page. Generally, it is used for FAQs and other informative messages.
 
 - **Advanced Columns:** The Advanced block has several advanced features of a column where it facilitates user to choose the layout of the row in term of column.e.g 1 column, 2 column layout and many more.
+
+- **Advanced List:** The Advanced List Block helps to represent list item with default default html list, icon, or image with column and other advanced options.
 
 - **Author Profile:** This block has been built especially for displaying the details description of certain authors.
 
@@ -103,6 +108,8 @@ Here are the details of the Gutentor blocks:
 
 - **Image Slider:** The Image Slider Block display adorable slider with image, title, description, and a button which can be modified by available features and functionalities.
 
+- **Notification:** The Notification Block display different types of notification like Success, Error, Warning or Information notification with various options.
+
 - **Opening Hours:** The Opening Hours Block describes the information related to the opening schedule of any organization or any place.
 
 - **Pricing:** The Pricing Box block represents the pricing details of any item on your website. It can be anything whether products or services.
@@ -112,6 +119,8 @@ Here are the details of the Gutentor blocks:
 - **Restaurant Menu:** The Restaurant Menu block has been designed particularly for users building website on restaurants or cafes. It is used for preparing online menus.
 
 - **Social:** The Social block displays the social networks page on a website with different templates and several features.
+
+- **Show More:** The Show More helps user to display certain excerpt or less text of the content and after clicking show more button then it will display full content.
 
 - **Tabs:** The Tab block facilitates user to display content in a fully tabbed UX which contains title, description and buttons with many templates.
 
@@ -164,6 +173,15 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Changelog ==
 
+= 1.1.2 - 2019-10-25 =
+* Added : Advanced List Block
+* Added : Show More Block
+* Added : Notification Block
+* Added : Image link options in featured, author and about block
+* Updated : Icon size control
+* Fixed : Typography font weight
+* Fixed : Minor Changes
+
 = 1.1.1 - 2019-09-30 =
 * Added : Option to choose Fontawesome 5 or Fontawesome 4
 * Fixed : Minor Changes
@@ -178,11 +196,11 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 = 1.0.9 - 2019-09-17 =
 * Added : Video Tutorial on Admin
-* Update : Slick JS library to 1.7.1
+* Updated : Slick JS library to 1.7.1
 
 = 1.0.8 - 2019-09-16 =
 * Added : Introductory Video
-* Update : Minor change and fixes
+* Updated : Minor change and fixes
 
 = 1.0.7 - 2019-09-12 =
 * Fixed : WP less than 5.0 error
@@ -194,20 +212,20 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 * Fixed : Advanced Columns
 * Added : Check function `register_block_type` exist
 * Added : Fitness templates
-* Update : Minor change and fixes
+* Updated : Minor change and fixes
 
 = 1.0.5 - 2019-09-10 =
 * Fixed : Video block
 * Added : Shape Divider on advanced column bottom
 * Added : Travel templates
-* Update : Minor change and fixes
+* Updated : Minor change and fixes
 
 = 1.0.4 - 2019-09-09 =
 * Fixed : Countup JS
 * Fixed : Blog Mobile Issue
 * Fixed : Advanced Column
 * Added : Agency templates
-* Update : Minor change and fixes
+* Updated : Minor change and fixes
 
 = 1.0.3 - 2019-09-06 =
 * Fixed : Gallery Design
@@ -217,8 +235,8 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 * Fixed : Slider Design
 * Added : Getting Started Page
 * Added : `do_action( 'wp_body_open' )` on Gutentor Canvas Page Template
-* Update : Tested upto 5.2.3
-* Update : Minor change and fixes
+* Updated : Tested upto 5.2.3
+* Updated : Minor change and fixes
 
 = 1.0.2 - 2019-08-31 =
 * Fixed : Template library popup modal design

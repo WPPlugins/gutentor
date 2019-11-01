@@ -159,6 +159,7 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 			/*font family wp_enqueue_style*/
 			$all_google_fonts = apply_filters('gutentor_enqueue_google_fonts', $this->all_google_fonts );
 
+
 			if ( empty( $all_google_fonts ) ) {
 				return false;
 			}

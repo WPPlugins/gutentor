@@ -381,6 +381,24 @@
     }
     gutentorTabs();
 
+    //show more block
+    function gutentorShowMoreBlock(className) {
+        gutentorDocument.on('click',className,function(e){
+            e.preventDefault();
+            let thisShowMore  = $(this);
+            let showMoreParent = thisShowMore.parent();
+            if(className === '.gutentor-show-more-button') {
+                showMoreParent.closest('.gutentor-single-item-content').addClass('show-more-content');
+            }
+            else{
+                showMoreParent.closest('.gutentor-single-item-content').removeClass('show-more-content');
+            }
+        });
+    }
+    gutentorShowMoreBlock('.gutentor-show-more-button');
+    gutentorShowMoreBlock('.gutentor-show-less-action-button');
+    
+
     $(window).load(function(){
         //Gutentor filter Box
         let buttonFilters = {},
@@ -474,5 +492,6 @@
                 container.isotope({ layoutMode: 'masonry' })
             }
         });
+
     });
 })( jQuery );

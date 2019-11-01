@@ -217,35 +217,38 @@
 
     /*google font load on head*/
     gutentorDocument.on('change','.gutentor-font-type select, .gutentor-google-font select, .gutentor-font-weight select',function(){
-        let thisTypography = $(this).closest('.gutentor-typography-main-wrap'),
-            gutentorFontTypeWrap = thisTypography.find('.gutentor-font-type'),
-            gutentorFontType = gutentorFontTypeWrap.find('select').val();
+        let thisTypography = $(this).closest('.gutentor-typography-main-wrap');
+        /*give small time to change font weight*/
+        setTimeout(function(){
+                let gutentorFontTypeWrap = thisTypography.find('.gutentor-font-type'),
+                gutentorFontType = gutentorFontTypeWrap.find('select').val();
 
-        if( !thisTypography.attr('id')){
-            thisTypography.uniqueId();
-        }
-        let uniqueID = thisTypography.attr('id');
-
-
-        if( 'google' === gutentorFontType ){
-            let gutentorFontFamilyWrap = thisTypography.find('.gutentor-google-font'),
-                gutentorFontFamilyVal = gutentorFontFamilyWrap.find('select').val()?gutentorFontFamilyWrap.find('select').val():'Acme',
-                gutentorFontFamily = gutentorFontFamilyVal.replace(' ', '+'),
-                gutentorFontWeightWrap = thisTypography.find('.gutentor-font-weight'),
-                gutentorFontWeight = gutentorFontWeightWrap.find('select').val();
-
-            gutentorFontFamily = gutentorFontFamily+':'+gutentorFontWeight;
-            gutentorFontFamily = gutentorFontFamily.replace("italic", "i");
-            gutentorFontFamily = gutentorFontFamily.replace("default", "regular");
-
-            let url = '//fonts.googleapis.com/css';
-            url += '?family='+gutentorFontFamily;
-            if( gutentorHead.children('#gutentor-google-'+uniqueID).length){
-                gutentorHead.children('#gutentor-google-'+uniqueID).attr('href',url);
+            if( !thisTypography.attr('id')){
+                thisTypography.uniqueId();
             }
-            else{
-                gutentorHead.append($("<link/>", { rel: "stylesheet", href: url, type: "text/css", id: 'gutentor-google-'+uniqueID } ));
+            let uniqueID = thisTypography.attr('id');
+
+
+            if( 'google' === gutentorFontType ){
+                let gutentorFontFamilyWrap = thisTypography.find('.gutentor-google-font'),
+                    gutentorFontFamilyVal = gutentorFontFamilyWrap.find('select').val()?gutentorFontFamilyWrap.find('select').val():'Acme',
+                    gutentorFontFamily = gutentorFontFamilyVal.replace(' ', '+'),
+                    gutentorFontWeightWrap = thisTypography.find('.gutentor-font-weight'),
+                    gutentorFontWeight = gutentorFontWeightWrap.find('select').val();
+
+                gutentorFontFamily = gutentorFontFamily+':'+gutentorFontWeight;
+                gutentorFontFamily = gutentorFontFamily.replace("italic", "i");
+                gutentorFontFamily = gutentorFontFamily.replace("default", "regular");
+
+                let url = '//fonts.googleapis.com/css';
+                url += '?family='+gutentorFontFamily;
+                if( gutentorHead.children('#gutentor-google-'+uniqueID).length){
+                    gutentorHead.children('#gutentor-google-'+uniqueID).attr('href',url);
+                }
+                else{
+                    gutentorHead.append($("<link/>", { rel: "stylesheet", href: url, type: "text/css", id: 'gutentor-google-'+uniqueID } ));
+                }
             }
-        }
+            }, 300);
     });
 })( jQuery );
