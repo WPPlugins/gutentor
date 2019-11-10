@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.3
 Requires PHP: 5.6.20
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,8 @@ Gutentor is a lightweight WordPress plugin, it is optimized for performance. Inl
 * Advanced Typography Options which includes all available google fonts and systems fonts
 * Video background Options
 * Inline, Internal or External CSS files for dynamic CSS
+
+While you use Template Library features of Gutentor, Gutentor fetches screenshots, images and templates(demo) JSON files from [Gutentor Demo Library](https://www.demo.gutentor.com/). This helps you to import templates with a single click. You must accept [terms](https://www.gutentor.com/terms/) and [privacy](https://www.gutentor.com/privacy/) to use Gutentor Template Library Features.
 
 === ADVANCED PAGE BUILDING BLOCKS INSIDE GUTENTOR ===
 
@@ -172,6 +174,11 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 1.1.3 - 2019-11-01 =
+* Updated : Template library url changed to gutentor
+* Updated : use of wp_safe_remote_get instead of file_get_contents
+* Updated : Readme file
 
 = 1.1.2 - 2019-10-25 =
 * Added : Advanced List Block
