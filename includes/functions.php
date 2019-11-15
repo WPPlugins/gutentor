@@ -470,6 +470,26 @@ if (!function_exists('gutentor_background_responsive_height')) {
 }
 
 /*
+ * Get Correct Font weight
+ * GetCorrectFontWeight
+ *
+ * @param  [string] $fontWeight
+ */
+if (!function_exists('GetCorrectFontWeight')) {
+
+	function GetCorrectFontWeight( $fontWeight ) {
+		if ( strpos( $fontWeight, 'italic' ) !== false ) {
+			$fontWeight = str_replace( "italic", "", $fontWeight );
+		}
+		if ( 'regular' == $fontWeight ) {
+			return $fontWeight = '400';
+		}
+
+		return $fontWeight;
+	}
+}
+
+/*
  * Gutentor Typography
  * gutentor_typography_options_css
  *
@@ -493,7 +513,7 @@ if (!function_exists('gutentor_typography_options_css')) {
 
         $typography_data = gutentor_generate_css('font-family', 'default' !== $font_type ? gutentor_font_family($typography, $font_type) : null);
         $typography_data .= gutentor_generate_css('font-size', ('default' !== $font_type && $font_size) ? $font_size . 'px' : null);
-        $typography_data .= gutentor_generate_css('font-weight', ('default' !== $font_type && $font_weight && 'default' !== $font_weight) ? $font_weight : null);
+	    $typography_data .= gutentor_generate_css('font-weight', ('default' !== $font_type && $font_weight && 'default' !== $font_weight) ? GetCorrectFontWeight($font_weight) : null);
         $typography_data .= gutentor_generate_css('text-transform', ('default' !== $font_type && $text_transform) ? $text_transform : null);
         $typography_data .= gutentor_generate_css('font-style', ('default' !== $font_type && $font_style && 'default' !== $font_style) ? $font_style : null);
         $typography_data .= gutentor_generate_css('text-decoration', ('default' !== $font_type && $text_decoration && 'default' !== $text_decoration) ? $text_decoration : null);

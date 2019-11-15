@@ -44,11 +44,11 @@ if(!function_exists('gutentor_blog_post_template1')){
         $output .= '<div class="gutentor-post-content">';
             if ($attributes['blockSingleItemTitleEnable']) {
                 $title_tag = $attributes['blockSingleItemTitleTag'];
-                $output .= '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">';
-                $output .= '<'.$title_tag.' class="gutentor-single-item-title">';
-                $output .= get_the_title();
-                $output .= '</'.$title_tag.'>';
-                $output .= '</a>';
+	            $output .= '<'.$title_tag.' class="gutentor-single-item-title">';
+	            $output .= '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">';
+	            $output .= get_the_title();
+	            $output .= '</a>';
+	            $output .= '</'.$title_tag.'>';
             }
             $output .= '<div class="entry-meta">';
                 if ($attributes['enablePostDate']) {

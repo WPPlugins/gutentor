@@ -884,7 +884,6 @@ class Gutentor_Hooks {
 
 		$block_list = array('gutentor/blog-post');
 		$block_list = apply_filters('gutentor_image_option_css_access_block',$block_list);
-
 		if(!in_array($attributes['gutentorBlockName'] , $block_list)){
 			return $data;
 		}
@@ -905,28 +904,42 @@ class Gutentor_Hooks {
                     '.gutentor_generate_css('background',($img_overlay_color_enable && $img_overlay_color_hover) ? $img_overlay_color_hover : null ) . '
             }';
 		$blockFullImageEnable      = (isset($attributes['blockFullImageEnable']) && $attributes['blockFullImageEnable']) ? $attributes['blockFullImageEnable'] : '';
-		if ($blockFullImageEnable) {
+		$blockSingleItemBoxPadding = (isset($attributes['blockSingleItemBoxPadding']) && $attributes['blockSingleItemBoxPadding']) ? $attributes['blockSingleItemBoxPadding'] : '';
+		$blockImageBoxMargin       = isset($attributes['blockImageBoxMargin']) ? $attributes['blockImageBoxMargin'] : '';
+		$blockImageBoxPadding      = isset($attributes['blockImageBoxPadding']) ? $attributes['blockImageBoxPadding'] : '';
+		if($blockFullImageEnable){
+				$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box{
+	                '.GutentorBoxSingleDeviceNegativeSpacing( 'margin-top', $blockSingleItemBoxPadding, 'mobileTop' ). '
+	                '.GutentorBoxSingleDeviceNegativeSpacing( 'margin-right', $blockSingleItemBoxPadding, 'mobileRight' ). '
+	                '.GutentorBoxSingleDeviceNegativeSpacing( 'margin-left', $blockSingleItemBoxPadding, 'mobileLeft' ). '
+	            }';
 
-			$blockSingleItemBoxPadding = (isset($attributes['blockSingleItemBoxPadding']) && $attributes['blockSingleItemBoxPadding']) ? $attributes['blockSingleItemBoxPadding'] : '';
-			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box{
-                    '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-top', $blockSingleItemBoxPadding, 'mobileTop' ). '
-                    '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-right', $blockSingleItemBoxPadding, 'mobileRight' ). '
-                    '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-left', $blockSingleItemBoxPadding, 'mobileLeft' ). '
-            }';
+				$local_dynamic_css['tablet'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box{
+	                '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-top', $blockSingleItemBoxPadding, 'tabletTop' ). '
+	                '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-right', $blockSingleItemBoxPadding, 'tabletRight' ). '
+	                '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-left', $blockSingleItemBoxPadding, 'tabletLeft' ). '
+	            }';
 
-			$local_dynamic_css['tablet'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box{
-                    '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-top', $blockSingleItemBoxPadding, 'tabletTop' ). '
-                    '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-right', $blockSingleItemBoxPadding, 'tabletRight' ). '
-                    '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-left', $blockSingleItemBoxPadding, 'tabletLeft' ). ' 
-            }';
-
-			$local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box{
-                    '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-top', $blockSingleItemBoxPadding, 'desktopTop' ). '
-                    '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-right', $blockSingleItemBoxPadding, 'desktopRight' ). '
-                    '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-left', $blockSingleItemBoxPadding, 'desktopLeft' ). '
-            }';
-
+				$local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box{
+	                '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-top', $blockSingleItemBoxPadding, 'desktopTop' ). '
+	                '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-right', $blockSingleItemBoxPadding, 'desktopRight' ). '
+	                '. GutentorBoxSingleDeviceNegativeSpacing( 'margin-left', $blockSingleItemBoxPadding, 'desktopLeft' ). '
+	            }';
 		}
+		$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box{
+                ' . gutentor_box_four_device_options_css('margin', $blockImageBoxMargin) . '
+                ' . gutentor_box_four_device_options_css('padding', $blockImageBoxPadding) . '
+        }';
+
+		$local_dynamic_css['tablet'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box{
+                ' . gutentor_box_four_device_options_css('margin', $blockImageBoxMargin, 'tablet') . '
+                ' . gutentor_box_four_device_options_css('padding', $blockImageBoxPadding, 'tablet') . ' 
+        }';
+
+		$local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box{
+                ' . gutentor_box_four_device_options_css('margin', $blockImageBoxMargin, 'desktop') . '
+                ' . gutentor_box_four_device_options_css('padding', $blockImageBoxPadding, 'desktop') . '
+        }';
 		$output = array_merge_recursive($data, $local_dynamic_css);
 		return $output;
 	}
@@ -947,6 +960,9 @@ class Gutentor_Hooks {
 		$block_list = array('gutentor/blog-post');
 		$block_list = apply_filters('gutentor_repeater_style_access_block',$block_list);
 
+		$attr_default_val       = gutentor_block_base()->repeater_common_default_val();
+		$attributes             = wp_parse_args($attributes, $attr_default_val);
+
 		if(!in_array($attributes['gutentorBlockName'] , $block_list)){
 			return $data;
 		}
@@ -961,7 +977,6 @@ class Gutentor_Hooks {
 			$title_margin       = isset($attributes['blockSingleItemTitleMargin']) ? $attributes['blockSingleItemTitleMargin'] : '';
 			$title_padding      = isset($attributes['blockSingleItemTitlePadding']) ? $attributes['blockSingleItemTitlePadding'] : '';
 			$title_typography   = isset($attributes['blockSingleItemTitleTypography']) ? $attributes['blockSingleItemTitleTypography'] : '';
-
 			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-title,
              #section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-title a{
                      ' . gutentor_generate_css('color', ($title_color_enable && $attributes['blockSingleItemTitleColor']['normal']) ? $attributes['blockSingleItemTitleColor']['normal']['hex'] : null) . '
