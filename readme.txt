@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.3
 Requires PHP: 5.6.20
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,16 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 1.1.5 - 2019-11-15 =
+* Added : Button Block
+* Added : Remove Column Space Option
+* Added : Basic Template Library
+* Added : Twenty Twenty CSS
+* Added : Twenty Ninteen CSS
+* Fixed : Blog Block on WordPress 5.3
+* Fixed : Margin Padding CSS Options
+* Update : Depreciated editor function
 
 = 1.1.4 - 2019-11-10 =
 * Fixed : Dynamic CSS

@@ -471,6 +471,18 @@ class Gutentor_Hooks {
 			true // Enqueue the script in the footer.
 		);
 
+		/*CSS for default/popular themes*/
+		$templates = array('twentynineteen', "twentytwenty", "oceanwp", "astra");
+		$current_template =  get_template();
+		if (in_array($current_template, $templates)){
+		  	wp_enqueue_style(
+				'gutentor-theme-'.esc_attr($current_template), // Handle.
+				GUTENTOR_URL . '/dist/gutentor-'.esc_attr($current_template).'.css',
+				array(), // Dependency to include the CSS after it.
+				GUTENTOR_VERSION // Version: File modification time.
+			);
+		}
+
 	}
 
 	/**
@@ -489,7 +501,7 @@ class Gutentor_Hooks {
 		wp_enqueue_script(
 			'gutentor-js', // Handle.
 			GUTENTOR_URL . '/dist/blocks.build.js',//Block.build.js: We register the block here. Built with Webpack.
-			array('lodash', 'wp-api', 'wp-i18n', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-keycodes', 'wp-plugins', 'wp-rich-text' ,'wp-viewport', ), // Dependencies, defined above.
+			array('jquery','lodash', 'wp-api', 'wp-i18n', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-keycodes', 'wp-plugins', 'wp-rich-text' ,'wp-viewport', ), // Dependencies, defined above.
 			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
@@ -502,6 +514,8 @@ class Gutentor_Hooks {
 			'gutentorSvg' => GUTENTOR_URL.'assets/img/gutentor.svg',
 			'gutentorWhiteSvg' => GUTENTOR_URL.'assets/img/gutentor-white-logo.svg',
 			'fontAwesomeVersion' => gutentor_get_options('gutentor_font_awesome_version'),
+			'isGutentorTemplateLibraryActive' => is_plugin_active( GUTENTOR_RECOMMENDED_TEMPLATE_LIBRARY_PLUGIN ),
+            'nonce' => wp_create_nonce( 'gutentorNonce' )
 		) );
 
 		// Scripts.
@@ -981,7 +995,7 @@ class Gutentor_Hooks {
              #section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-title a{
                      ' . gutentor_generate_css('color', ($title_color_enable && $attributes['blockSingleItemTitleColor']['normal']) ? $attributes['blockSingleItemTitleColor']['normal']['hex'] : null) . '
                      ' . gutentor_typography_options_css($title_typography) . '
-                     ' . gutentor_box_four_device_options_css('margin', $title_margin) . '
+                     ' . gutentor_box_four_device_options_css('margin', $title_margin). '
                      ' . gutentor_box_four_device_options_css('padding', $title_padding) . '
             }';
 
