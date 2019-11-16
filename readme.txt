@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.3
 Requires PHP: 5.6.20
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -175,6 +175,10 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Changelog ==
 
+= 1.1.6 - 2019-11-16 =
+* Updated : Image Slider Block on 5.3, since RichText does not work on Inspector
+* Updated : Advanced List on 5.3, since RichText does not work on Inspector
+
 = 1.1.5 - 2019-11-15 =
 * Added : Button Block
 * Added : Remove Column Space Option
@@ -183,7 +187,7 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 * Added : Twenty Ninteen CSS
 * Fixed : Blog Block on WordPress 5.3
 * Fixed : Margin Padding CSS Options
-* Update : Depreciated editor function
+* Updated : Depreciated editor function
 
 = 1.1.4 - 2019-11-10 =
 * Fixed : Dynamic CSS
@@ -191,7 +195,7 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 * Fixed : Blog Block Dynamic CSS on default
 * Fixed : Google Map Block Dynamic CSS on default
 * Fixed : Blog Block list style
-* Update : Other minor changes
+* Updated : Other minor changes
 
 = 1.1.3 - 2019-11-01 =
 * Updated : Template library url changed to gutentor
