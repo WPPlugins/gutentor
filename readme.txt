@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.3
 Requires PHP: 5.6.20
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -175,9 +175,12 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Changelog ==
 
+= 1.1.7 - 2019-11-16 =
+* Fixed : Image Slider Block Background Image
+
 = 1.1.6 - 2019-11-16 =
-* Updated : Image Slider Block on 5.3, since RichText does not work on Inspector
-* Updated : Advanced List on 5.3, since RichText does not work on Inspector
+* Updated : Image Slider Block on 5.3
+* Updated : Advanced List on 5.3
 
 = 1.1.5 - 2019-11-15 =
 * Added : Button Block
