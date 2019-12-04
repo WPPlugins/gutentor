@@ -251,4 +251,6 @@
             }
             }, 300);
     });
+
+    /*Dynamic Column*/
 })( jQuery );

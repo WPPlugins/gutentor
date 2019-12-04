@@ -161,8 +161,10 @@ class Gutentor {
 
         /*Blocks*/
 		/*block-base*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-block-base.php';
+		require_once GUTENTOR_PATH . 'includes/block-base/class-block-base.php';
+		require_once GUTENTOR_PATH . 'includes/block-base/class-block-hooks.php';
 
+		/*Blocks*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-about-block.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-accordion.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-advanced-columns.php';
@@ -252,33 +254,12 @@ class Gutentor {
 		/*Adding Admin Body Class*/
 		$this->loader->add_filter( 'admin_body_class', $plugin_hooks, 'add_admin_body_class' );
 
-		/*Adding Block Title*/
-        $this->loader->add_filter( 'gutentor_edit_section_class', $plugin_hooks, 'add_section_classes',10,2);
-        $this->loader->add_filter( 'gutentor_edit_section_class', $plugin_hooks, 'add_animation_class',15,2);
-        $this->loader->add_filter( 'gutentor_save_before_block_items', $plugin_hooks, 'addAdvancedBlockShapeTop',15,2);
-        $this->loader->add_filter( 'gutentor_save_after_block_items', $plugin_hooks, 'addAdvancedBlockShapeBottom',15,2);
-        $this->loader->add_filter( 'gutentor_save_grid_row_class', $plugin_hooks, 'add_Item_wrap_animation_class',15,2);
-        $this->loader->add_filter( 'gutentor_save_item_image_display_data', $plugin_hooks, 'add_link_to_post_thumbnails',15,3);
-        $this->loader->add_filter( 'gutentor_save_grid_column_class', $plugin_hooks, 'add_column_class',10,2);
-        $this->loader->add_filter( 'gutentor_save_before_block_items', $plugin_hooks, 'add_block_save_header',10,2);
-        $this->loader->add_filter( 'gutentor_save_link_attr', $plugin_hooks, 'addButtonLinkAttr',10,3);
-        $this->loader->add_filter( 'gutentor_save_block_header_data', $plugin_hooks, 'gutentor_heading_title',10,2);
-        $this->loader->add_filter( 'gutentor_save_grid_column_class', $plugin_hooks, 'addingBlogStyleOptionsClass',15,2);
-        $this->loader->add_filter( 'gutentor_edit_enable_column', $plugin_hooks, 'remove_column_class_blog_post',8,2);
+		/*Adding page templates*/
         $this->loader->add_filter( 'theme_page_templates', $plugin_hooks, 'gutentor_add_page_template');
         $this->loader->add_filter( 'page_template', $plugin_hooks, 'gutentor_redirect_page_template');
 
-        /*Get dynamic CSS location*/
-		$this->loader->add_filter( 'gutentor_dynamic_style_location', $plugin_hooks, 'get_dynamic_style_location' );
-
-		/*Block dynamic CSS*/
-		$this->loader->add_filter( 'gutentor_dynamic_css', $plugin_hooks, 'image_option_css', 20, 2 );
-		$this->loader->add_filter( 'gutentor_dynamic_css', $plugin_hooks, 'repeater_item_css', 20, 2 );
-
-		/*Header and Footer Template*/
-		$this->loader->add_action( 'gutentor_header', $plugin_hooks, 'gutentor_header' );
-		$this->loader->add_action( 'gutentor_footer', $plugin_hooks, 'gutentor_footer' );
-
+        /*Adding style*/
+		$this->loader->add_filter( 'wp_kses_allowed_html', $plugin_hooks, 'allow_style_tags');
 
 	}
 	/**

@@ -55,7 +55,7 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 		 * @author     Gutentor <info@gutentor.com>
 		 */
 
-		public function get_default_vals() {
+		public function get_default_values() {
 			$google_map_attr = [
 				'id'                                       => '',
 				'location'                                 => 'La Sagrada Familia, Barcelona, Spain',
@@ -77,7 +77,7 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 				'streetViewControl'                        => true,
 				'markers'                                  => [],
 			];
-			$google_map_attr = apply_filters( 'gutentor_google_map_get_default_vals', $google_map_attr );
+			$google_map_attr = apply_filters( 'gutentor_google_map_get_default_values', $google_map_attr );
 			return $google_map_attr;
 		}
 
@@ -177,7 +177,7 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 				return $data;
 			}
 
-			$google_map_default_val       = $this->get_default_vals();
+			$google_map_default_val       = $this->get_default_values();
 			$attributes                   = wp_parse_args($attributes, $google_map_default_val);
 			$local_dynamic_css            = array();
 			$local_dynamic_css['all']     = '';
@@ -214,7 +214,7 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 			if(gutentor_get_options('gutentor_dynamic_style_location')){
 				$gutentor_dynamic_style_location =  gutentor_get_options('gutentor_dynamic_style_location');
 				if('default' == $gutentor_dynamic_style_location){
-					$google_style .= gutentor_dynamic_css()->get_block_common_css($attributes);
+					$google_style .= $this->get_common_css($attributes);
 				}
 
 			}
@@ -232,7 +232,7 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 			$blockComponentAnimation = isset($attributes['blockComponentAnimation']) ? $attributes['blockComponentAnimation'] : '';
 			$blockItemsWrapAnimation = isset($attributes['blockItemsWrapAnimation']) ? $attributes['blockItemsWrapAnimation'] : '';
 
-			$output         = '<'.$tag.' class="'.apply_filters('gutentor_edit_section_class', 'gutentor-section gutentor-google-map '.$align, $attributes).'" id="section-' . esc_attr($blockID) . '"   '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
+			$output         = '<'.$tag.' class="'.apply_filters('gutentor_save_section_class', 'gutentor-section gutentor-google-map '.$align, $attributes).'" id="section-' . esc_attr($blockID) . '"   '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
 			$output         .= '<style>'.$google_style.'</style>';
 			$output         .= apply_filters( 'gutentor_save_before_container', '', $attributes );
 			$output         .= '<div class="grid-container">' . "\n";

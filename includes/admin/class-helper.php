@@ -18,7 +18,7 @@ if ( ! class_exists( 'Gutentor_Helper' ) ) {
 			'blog-post'         => 'gutentor/blog-post',
 			'callback-to-action'          => 'gutentor/callback-to-action',
 			'count-down'         => 'gutentor/count-down',
-			'counter'     => 'gutentor/counter',
+			'counter-box'     => 'gutentor/counter-box',
 			'divider'      => 'gutentor/divider',
 			'featured-block'      => 'gutentor/featured-block',
 			'gallery'          => 'gutentor/gallery',

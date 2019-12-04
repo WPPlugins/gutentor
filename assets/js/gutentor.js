@@ -32,7 +32,7 @@
         accordion_item = $this.closest('.gutentor-single-item'),
         accordion_details = accordion_item.find('.gutentor-accordion-body'),
         accordion_all_items = accordion_content.siblings('.gutentor-accordion-wrap'),
-        accordion_icon = accordion_content.find('.accordion-icon');
+        accordion_icon = accordion_content.find('.gutentor-accordion-icon');
 
         accordion_all_items.each(function () {
             $(this).find('.gutentor-accordion-body').slideUp();
@@ -40,12 +40,12 @@
         });
 
         if( accordion_details.is(":visible")){
-            accordion_details.slideUp().removeClass('active-body');
+            accordion_details.slideUp().removeClass('gutentor-active-body');
             $this.removeClass('active');
 
         }
         else{
-            accordion_details.slideDown().addClass('active-body');
+            accordion_details.slideDown().addClass('gutentor-active-body');
             $this.addClass('active');
 
         }
@@ -93,7 +93,7 @@
 
     }
 
-    $('.progressbar').css("width",
+    $('.gutentor-porgress-bar-item .progressbar').css("width",
         function() {
             return $(this).attr("data-width") + "%";
         });
@@ -223,7 +223,7 @@
     gutentorDocument.ready(function() {
      if(typeof $.fn.slick !== 'undefined'){
 
-         let thisSlider = $('.slider-wrapper'),
+         let thisSlider = $('.gutentor-slider-wrapper'),
          sliderDots         = thisSlider.data('dots'),
          sliderDotsTablet   = thisSlider.data('dots-tablet'),
          sliderDotsMobile   = thisSlider.data('dots-mobile'),
@@ -267,10 +267,10 @@
           }}]
          });
 
-         $('.carousel-row').each(function() {
+         $('.gutentor-carousel-row').each(function() {
             carouselRun($(this))
         });
-         $('.image-carousel-row').each(function() {
+         $('.gutentor-image-carousel-row').each(function() {
             carouselRun($(this))
         });
      }
