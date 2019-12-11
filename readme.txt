@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.3
 Requires PHP: 5.6.20
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,12 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 1.2.1 - 2019-12-05 =
+* Fixed : Blog Block and Map Block
+* Update : Removed unnecessary files/folders
+* Update : Block Icons
+* Update : Minor changes
 
 = 1.2.0 - 2019-12-04 =
 * Fixed : Advanced column import

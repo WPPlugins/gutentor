@@ -1690,6 +1690,8 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'mobile'    => 'grid-xs-12',
                 ],
                 'blockSectionHtmlTag' => 'section',
+                'gutentorBlockName' => '',
+                'blockID' => '',
 
                 /*Advanced attr*/
                 'blockComponentAnimation' => [

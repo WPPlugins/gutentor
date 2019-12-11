@@ -166,7 +166,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
                 return $output;
             }
             $shape_data = '<div class="gutentor-block-shape-top"><span>' . $blockShapeTopSelect . '</span></div>';
-            return gutentor_concat_space($output, $shape_data);
+            return $output.$shape_data;
         }
 
         /**
@@ -181,7 +181,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
                 return $output;
             }
             $shape_data = '<div class="gutentor-block-shape-bottom"><span>' . $blockShapeBottomSelect . '</span></div>';
-            return gutentor_concat_space($output, $shape_data);
+            return $output.$shape_data;
         }
 
         /**
@@ -259,7 +259,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
                 return $output;
             }
             $blockHeader  = '';
-            $blockHeader = '<div classs="'.apply_filters('gutentor_save_block_header_class', 'gutentor-block-header', $attributes).'">';
+            $blockHeader = '<div class="'.apply_filters('gutentor_save_block_header_class', 'gutentor-block-header', $attributes).'">';
             $blockHeader .= apply_filters( 'gutentor_save_block_header_data','', $attributes  );
             $blockHeader .= '</div>';
             return $output.$blockHeader;
@@ -675,6 +675,8 @@ if( !function_exists( 'gutentor_block_hooks')){
 
 	function gutentor_block_hooks() {
 
-		return Gutentor_Block_Hooks::get_instance();
+		//return Gutentor_Block_Hooks::get_instance();
+		return Gutentor_Block_Hooks::get_instance()->run();
 	}
 }
+gutentor_block_hooks();

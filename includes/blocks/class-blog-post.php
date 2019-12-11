@@ -296,6 +296,7 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 		public function get_default_values() {
 			$blog_attr = [
 				'blockID'             => '',
+				'gutentorBlockName'             => '',
 				'timestamp'           => 0,
 				'blockBlogStyle'      => 'blog-grid',
 				'blockBlogTemplate'   => 'blog-template1',
@@ -551,8 +552,7 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
                     ' ".apply_filters( 'gutentor_save_grid_row_attr','', $attributes  ).">";
 				while ($the_query->have_posts()) : $the_query->the_post();
 					$thumb_class = has_post_thumbnail() ? 'gutentor-post-has-thumb' : 'gutentor-post-no-thumb';
-					$output      .= "<article class='"
-					                . apply_filters('gutentor_save_grid_column_class', $thumb_class , $attributes) . " 
+					$output      .= "<article class='".apply_filters('gutentor_save_grid_column_class', $thumb_class , $attributes) . " 
                     '>";
 					$output .= '<div class="gutentor-single-item">';
 					$output .= apply_filters('gutentor_save_blog_post_block_template_data', '',get_post(), $attributes);
