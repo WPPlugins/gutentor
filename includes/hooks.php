@@ -210,7 +210,11 @@ class Gutentor_Hooks {
 				array(
 					'slug'  => 'gutentor',
 					'title' => __('Gutentor', 'gutentor'),
-				)
+				),
+                array(
+                    'slug'  => 'gutentor-elements',
+                    'title' => __('Basic Elements', 'gutentor'),
+                )
 			)
 		);
 	}
@@ -621,6 +625,25 @@ class Gutentor_Hooks {
 		);
 		return $allowedposttags;
 	}
+
+    /**
+     * By default gutentor use fontawesome 5
+     * Changing default fontawesome to 4
+     * Quick fix for acmethemes
+     *
+     * @param  array  $defaults, All default options of gutentor
+     * @return array $defaults, modified version of default
+     */
+    function acmethemes_alter_default_options( $defaults ) {
+        $current_theme = wp_get_theme();
+        $current_theme_author = $current_theme->get('Author');
+        if( $current_theme_author != 'acmethemes' ){
+            return  $defaults;
+        }
+
+        $defaults['gutentor_font_awesome_version'] = 4; /*default is fontawesome 5, we change here 4*/
+        return $defaults;
+    }
 }
 
 /**

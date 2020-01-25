@@ -261,6 +261,9 @@ class Gutentor {
         /*Adding style*/
 		$this->loader->add_filter( 'wp_kses_allowed_html', $plugin_hooks, 'allow_style_tags');
 
+		/*Quick fix for acmethemes fontawesome*/
+		$this->loader->add_filter( 'gutentor_default_options', $plugin_hooks, 'acmethemes_alter_default_options');
+
 	}
 	/**
 	 * Run the loader to execute all of the hooks with WordPress.

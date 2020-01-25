@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.3
 Requires PHP: 5.6.20
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -175,18 +175,28 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Changelog ==
 
+= 1.2.2 - 2019-12-11 =
+* Added : Auto fix block
+* Added : Introduction to Elements
+* Fixed : Some undefined attributes
+* Fixed : Single Column Overlay
+* Fixed : Blog Title Typography
+* Fixed : Display Mode
+* Fixed : Z-index
+* Fixed : Minor design
+
 = 1.2.1 - 2019-12-05 =
 * Fixed : Blog Block and Map Block
-* Update : Removed unnecessary files/folders
-* Update : Block Icons
-* Update : Minor changes
+* Updated : Removed unnecessary files/folders
+* Updated : Block Icons
+* Updated : Minor changes
 
 = 1.2.0 - 2019-12-04 =
 * Fixed : Advanced column import
 * Fixed : Slick Slider Conflict on Theme
 * Fixed : Enable Title/Description on other RichText issue
-* Update : Button Element
-* Update :  wpness grid css
+* Updated : Button Element
+* Updated :  WPNess grid CSS
 * Added : Style tag on allowedposttags
 
 = 1.1.9 - 2019-11-20 =
@@ -277,7 +287,7 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 * Updated : Minor change and fixes
 
 = 1.0.4 - 2019-09-09 =
-* Fixed : Countup JS
+* Fixed : CountUp JS
 * Fixed : Blog Mobile Issue
 * Fixed : Advanced Column
 * Added : Agency templates

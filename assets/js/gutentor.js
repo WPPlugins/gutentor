@@ -1,8 +1,10 @@
 (function( $ ) {
     const gutentorDocument = $(document),
-    progressBar= $('.gutentor-single-item'),
-    counter = $('.gutentor-counter'),
-    gutentorWindow = $(window);
+    progressBar            = $('.gutentor-single-item'),
+    progressBar_element    = $('.gutentor-element-progressbar'),
+    counter                = $('.gutentor-counter'),
+    counter_element        = $('.gutentor-counter-element'),
+    gutentorWindow         = $(window);
 
 
     gutentorDocument.ready(function() {
@@ -99,7 +101,43 @@
         });
 
 
-    function gutentor_countup(){
+    //Circlar Progress Bar
+    if ( progressBar_element.length ) {
+        progressBar_element.waypoint(function() {
+            $('.gutentor-element-progressbar-circular').each(function() {
+                let thisProgressBar = $(this),
+                    barColor = thisProgressBar.data('barcolor'),
+                    trackColor = thisProgressBar.data('trackcolor'),
+                    scaleColor = thisProgressBar.data('scalecolor'),
+                    size = thisProgressBar.data('size'),
+                    lineCap = thisProgressBar.data('linecap'),
+                    animate = thisProgressBar.data('animate'),
+                    lineWidth = thisProgressBar.data('linewidth');
+
+
+                console.log(lineWidth);
+                thisProgressBar.easyPieChart({
+                    barColor: barColor,
+                    trackColor:trackColor,
+                    scaleColor: scaleColor,
+                    size: size,
+                    lineCap: lineCap,
+                    animate: animate,
+                    lineWidth:lineWidth,
+                });
+            });
+        }, {
+            offset: '100%'
+        });
+    }
+
+    $('.gutentor-element-progressbar-box .gutentor-element-progressbar-horizontal').css("width",
+        function() {
+            return $(this).attr("data-width") + "%";
+        });
+
+
+    function gutentor_counter_box(){
         $('.gutentor-counter').find('.gutentor-single-item-number').each(function () {
 
             let countup_this = $(this),
@@ -111,21 +149,45 @@
             queueCountAnimation.start();
         });
     }
+    function gutentor_counter_element(){
+        $('.gutentor-counter-element').find('.gutentor-counter-number').each(function () {
+
+            let countup_this = $(this),
+                startValue = parseInt( countup_this.data('start') ),
+                endValue = parseInt ( countup_this.data('end') ),
+                duration = parseInt(countup_this.data('duration') ),
+                queueCountAnimation = new CountUp(this, startValue, endValue, 0, duration);
+            queueCountAnimation.start();
+        });
+    }
+
 
     // https://github.com/imakewebthings/waypoints
     if ( counter.length ){
        let waypoint = new Waypoint({
-        element: $('.gutentor-counter'),
-        handler: function(direction) {
-          if (direction === 'down') {
-            gutentor_countup();
-            this.destroy()
-        }
-    },
-    offset: '50%',
+            element: $('.gutentor-counter'),
+            handler: function(direction) {
+              if (direction === 'down') {
+                gutentor_counter_box();
+                this.destroy()
+              }
+            },
+            offset: '50%',
+       });
+    }
 
-});
-   }
+    if ( counter_element.length ){
+        let waypoint = new Waypoint({
+            element: $('.gutentor-counter-element'),
+            handler: function(direction) {
+                if (direction === 'down') {
+                    gutentor_counter_element();
+                    this.destroy()
+                }
+            },
+            offset: '50%',
+        });
+    }
 
     // initialize date picker in count down block
     $.fn.trigger2 = function(eventName) {
