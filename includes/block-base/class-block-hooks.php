@@ -79,6 +79,9 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
             /*Block Specific PHP hooks*/
             $this->add_filter( 'gutentor_save_section_class', $this, 'add_section_classes',10,2);
             $this->add_filter( 'gutentor_save_section_class', $this, 'add_animation_class',15,2);
+            $this->add_filter( 'gutentor_save_container_class', $this, 'add_container_remove_space_classes',15,2);
+            $this->add_filter( 'gutentor_save_grid_row_class', $this, 'add_row_remove_space_classes',15,2);
+            $this->add_filter( 'gutentor_save_grid_column_class', $this, 'add_column_remove_space_classes',15,2);
             $this->add_filter( 'gutentor_save_before_block_items', $this, 'addAdvancedBlockShapeTop',15,2);
             $this->add_filter( 'gutentor_save_after_block_items', $this, 'addAdvancedBlockShapeBottom',15,2);
             $this->add_filter( 'gutentor_save_grid_row_class', $this, 'add_Item_wrap_animation_class',15,2);
@@ -134,12 +137,149 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
             $blockShapeBottomSelectClass = $blockShapeBottomSelect ? 'has-gutentor-block-shape-bottom' : '';
             $local_data                  = gutentor_concat_space($local_data, $blockShapeBottomSelectClass);
 
+             /*Section Desktop Display*/
+            $section_desktop      = ($attributes['blockComponentDesktopDisplayMode']) ? $attributes['blockComponentDesktopDisplayMode'] : false;
+            $section_desktop      = $section_desktop ? 'd-lg-none' : '';
+            $local_data                  = gutentor_concat_space($local_data, $section_desktop);
+
+             /*Section Tablet Display*/
+            $section_tablet     = ($attributes['blockComponentTabletDisplayMode']) ? $attributes['blockComponentTabletDisplayMode'] : false;
+            $section_tablet      = $section_tablet ? 'd-md-none d-lg-block' : '';
+            $local_data          = gutentor_concat_space($local_data, $section_tablet);
+
+            /*Section Mobile Display*/
+            $section_mobile     = ($attributes['blockComponentMobileDisplayMode']) ? $attributes['blockComponentMobileDisplayMode'] : false;
+            $section_mobile      = $section_mobile ? 'd-none d-sm-block' : '';
+            $local_data          = gutentor_concat_space($local_data, $section_mobile);
+
+	        /*Section Enable Position*/
+            $enable_position     = ($attributes['blockComponentEnablePosition']) ? $attributes['blockComponentEnablePosition'] : false;
+
+            /*Section Desktop Position*/
+            $position_desktop      = ($enable_position && $attributes['blockComponentPositionTypeDesktop']) ? $attributes['blockComponentPositionTypeDesktop'].'-desktop' : false;
+            $local_data          = gutentor_concat_space($local_data, $position_desktop);
+
+            /*Section Tablet Position*/
+	        $position_tablet      = ($enable_position && $attributes['blockComponentPositionTypeTablet']) ? $attributes['blockComponentPositionTypeTablet'].'-tablet' : false;
+	        $local_data          = gutentor_concat_space($local_data, $position_tablet);
+
+            /*Section Mobile Position*/
+	        $position_mobile      = ($enable_position && $attributes['blockComponentPositionTypeMobile']) ? $attributes['blockComponentPositionTypeMobile'].'-mobile' : false;
+            $local_data           = gutentor_concat_space($local_data, $position_mobile);
+
+	        /*Concat Output with local data*/
             $local_data = gutentor_concat_space($output, $local_data);
 
             return $local_data;
 
         }
 
+
+		/**
+		 * Adding Container Remove Classes
+		 *
+		 * @param {array} output
+		 * @param {object} props
+		 * @return string
+		 */
+		public function add_container_remove_space_classes( $output, $attributes ){
+
+			$gutentorBlockName      = (isset($attributes['gutentorBlockName'])) ? $attributes['gutentorBlockName'] : '';
+			$block_list             = array('gutentor/blog-post','gutentor/google-map');
+			$block_list             = apply_filters('gutentor_block_access_container_remove_space',$block_list);
+			if(!in_array($gutentorBlockName , $block_list)){
+				return $output;
+			}
+
+			$local_data            = '';
+			$container_object      = (isset($attributes['blockComponentRemoveContainerSpace'])) ? $attributes['blockComponentRemoveContainerSpace'] : false;
+			$container_desktop     = ($container_object && isset($attributes['blockComponentRemoveContainerSpace']['desktop'])) ? $attributes['blockComponentRemoveContainerSpace']['desktop'] : false;
+			$container_desktop     = ($container_desktop) ? 'gutentor-rm-ct-space-d' : '';
+			$container_tablet      = ($container_object && isset($attributes['blockComponentRemoveContainerSpace']['tablet'])) ? $attributes['blockComponentRemoveContainerSpace']['tablet'] : false;
+			$container_tablet      = ($container_tablet) ? 'gutentor-rm-ct-space-t' : '';
+			$container_mobile      = ($container_object && isset($attributes['blockComponentRemoveContainerSpace']['mobile'])) ? $attributes['blockComponentRemoveContainerSpace']['mobile'] : false;
+			$container_mobile      = ($container_mobile) ? 'gutentor-rm-ct-space' : '';
+
+			/* Remove Desktop Container Class*/
+			$local_data = gutentor_concat_space($local_data, $container_desktop);
+			$local_data = gutentor_concat_space($local_data, $container_tablet);
+			$local_data = gutentor_concat_space($local_data, $container_mobile);
+
+			$local_data = gutentor_concat_space($output, $local_data);
+			return $local_data;
+
+		}
+
+
+		/**
+		 * Adding Row Remove Classes
+		 *
+		 * @param {array} output
+		 * @param {object} props
+		 * @return string
+		 */
+		public function add_row_remove_space_classes( $output, $attributes ){
+
+			$gutentorBlockName      = (isset($attributes['gutentorBlockName'])) ? $attributes['gutentorBlockName'] : '';
+			$block_list             = array('gutentor/blog-post');
+			$block_list             = apply_filters('gutentor_block_access_row_remove_space',$block_list);
+			if(!in_array($gutentorBlockName , $block_list)){
+				return $output;
+			}
+
+			$local_data            = '';
+			$row_object      = (isset($attributes['blockComponentRemoveRowSpace'])) ? $attributes['blockComponentRemoveRowSpace'] : false;
+			$row_desktop     = ($row_object && isset($attributes['blockComponentRemoveRowSpace']['desktop'])) ? $attributes['blockComponentRemoveRowSpace']['desktop'] : false;
+			$row_desktop     = ($row_desktop) ? 'gutentor-rm-row-space-d' : '';
+			$row_tablet      = ($row_object && isset($attributes['blockComponentRemoveRowSpace']['tablet'])) ? $attributes['blockComponentRemoveRowSpace']['tablet'] : false;
+			$row_tablet      = ($row_tablet) ? 'gutentor-rm-row-space-t' : '';
+			$row_mobile      = ($row_object && isset($attributes['blockComponentRemoveRowSpace']['mobile'])) ? $attributes['blockComponentRemoveRowSpace']['mobile'] : false;
+			$row_mobile      = ($row_mobile) ? 'gutentor-rm-row-space' : '';
+
+			/* Remove Row Class*/
+			$local_data = gutentor_concat_space($local_data, $row_desktop);
+			$local_data = gutentor_concat_space($local_data, $row_tablet);
+			$local_data = gutentor_concat_space($local_data, $row_mobile);
+
+			$local_data = gutentor_concat_space($output, $local_data);
+			return $local_data;
+
+		}
+
+		/**
+		 * Adding Column Remove Classes
+		 *
+		 * @param {array} output
+		 * @param {object} props
+		 * @return string
+		 */
+		public function add_column_remove_space_classes( $output, $attributes ){
+
+			$gutentorBlockName      = (isset($attributes['gutentorBlockName'])) ? $attributes['gutentorBlockName'] : '';
+			$block_list             = array('gutentor/blog-post');
+			$block_list             = apply_filters('gutentor_block_access_column_remove_space',$block_list);
+			if(!in_array($gutentorBlockName , $block_list)){
+				return $output;
+			}
+
+			$local_data            = '';
+			$column_object      = (isset($attributes['blockComponentRemoveColumnSpace'])) ? $attributes['blockComponentRemoveColumnSpace'] : false;
+			$column_desktop     = ($column_object && isset($attributes['blockComponentRemoveColumnSpace']['desktop'])) ? $attributes['blockComponentRemoveColumnSpace']['desktop'] : false;
+			$column_desktop     = ($column_desktop) ? 'gutentor-rm-col-space-d' : '';
+			$column_tablet      = ($column_object && isset($attributes['blockComponentRemoveColumnSpace']['tablet'])) ? $attributes['blockComponentRemoveColumnSpace']['tablet'] : false;
+			$column_tablet      = ($column_tablet) ? 'gutentor-rm-col-space-t' : '';
+			$column_mobile      = ($column_object && isset($attributes['blockComponentRemoveColumnSpace']['mobile'])) ? $attributes['blockComponentRemoveColumnSpace']['mobile'] : false;
+			$column_mobile      = ($column_mobile) ? 'gutentor-rm-col-space' : '';
+
+			/* Remove Column Class*/
+			$local_data = gutentor_concat_space($local_data, $column_desktop);
+			$local_data = gutentor_concat_space($local_data, $column_tablet);
+			$local_data = gutentor_concat_space($local_data, $column_mobile);
+
+			$local_data = gutentor_concat_space($output, $local_data);
+			return $local_data;
+
+		}
         /**
          * Adding Section Animation Class
          *
@@ -149,7 +289,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
          */
         public function add_animation_class($output, $attributes) {
 
-            $blockComponentAnimation =  $attributes['blockComponentAnimation'] ? $attributes['blockComponentAnimation'] : '';
+            $blockComponentAnimation =  isset($attributes['blockComponentAnimation']) ? $attributes['blockComponentAnimation'] : '';
             $animation_class = ($blockComponentAnimation && $attributes['blockComponentAnimation']['Animation'] && 'none' != $attributes['blockComponentAnimation']['Animation']) ? gutentor_concat_space('wow animated ', $attributes['blockComponentAnimation']['Animation']): '';
             return gutentor_concat_space($output, $animation_class);
         }

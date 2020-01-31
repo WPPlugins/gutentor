@@ -235,7 +235,7 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 			$output         = '<'.$tag.' class="'.apply_filters('gutentor_save_section_class', 'gutentor-section gutentor-google-map '.$align, $attributes).'" id="section-' . esc_attr($blockID) . '"   '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
 			$output         .= '<style>'.$google_style.'</style>';
 			$output         .= apply_filters( 'gutentor_save_before_container', '', $attributes );
-			$output         .= '<div class="grid-container">' . "\n";
+			$output         .= "<div class='".apply_filters( 'gutentor_save_container_class','grid-container', $attributes  )."'>";
 			$output         .= apply_filters('gutentor_save_before_block_items', '', $attributes);
 			$output         .= '<div class="' . apply_filters('gutentor_save_grid_row_class', gutentor_concat_space(esc_attr($class),'gutentor-grid-item-wrap' ), $attributes). '" id="' . esc_attr($id) . '" '.GutentorAnimationOptionsDataAttr($blockItemsWrapAnimation).'></div>' . "\n";
 			$output         .= apply_filters('gutentor_save_after_block_items', '', $attributes);

@@ -42,7 +42,8 @@
     });
 
     //Image Slider single item options show/hide
-    gutentorDocument.on('click','.gutentor-sidebar-inspectors .gutentor-single-item-action-button',function(){
+    gutentorDocument.on('click','.gutentor-single-item-action-button',function(){
+
         var this_button = $(this),
             this_column = this_button.closest('.gutentor-column-inside'),
             this_edit_actions = this_column.children('.gutentor-single-item-edit-actions');
@@ -52,7 +53,7 @@
         this_column.addClass('single-item-active');
         this_column.closest('.gutentor-section').addClass('hide-gutentor-controls-actions');
         $('.edit-post-sidebar').css({
-            'z-index':'1',
+            'z-index':'-1',
         });
         $('.edit-post-sidebar-header').css({
             'z-index':'-2',
@@ -122,7 +123,6 @@
      */
     let setCountdownInterval = null;
     function count_down( sectionID) {
-        console.log('Here')
         if( setCountdownInterval ){
             clearInterval(setCountdownInterval);
         }
@@ -220,7 +220,7 @@
         let thisTypography = $(this).closest('.gutentor-typography-main-wrap');
         /*give small time to change font weight*/
         setTimeout(function(){
-                let gutentorFontTypeWrap = thisTypography.find('.gutentor-font-type'),
+            let gutentorFontTypeWrap = thisTypography.find('.gutentor-font-type'),
                 gutentorFontType = gutentorFontTypeWrap.find('select').val();
 
             if( !thisTypography.attr('id')){
@@ -251,6 +251,4 @@
             }
             }, 300);
     });
-
-    /*Dynamic Column*/
 })( jQuery );

@@ -1,9 +1,10 @@
 (function( $ ) {
     const gutentorDocument = $(document),
     progressBar            = $('.gutentor-single-item'),
+    button_element         = $('.gutentor-element-button-link-popup'),
     progressBar_element    = $('.gutentor-element-progressbar'),
     counter                = $('.gutentor-counter'),
-    counter_element        = $('.gutentor-counter-element'),
+    counter_element        = $('.gutentor-element-counter'),
     gutentorWindow         = $(window);
 
 
@@ -22,6 +23,18 @@
         preloader: false,
         fixedContentPos: false,
     });
+
+    /* video popup */
+    if ( button_element.length ) {
+        button_element.magnificPopup({
+            disableOn: 700,
+            type: 'iframe',
+            mainClass: 'mfp-fade',
+            removalDelay: 160,
+            preloader: false,
+            fixedContentPos: false,
+        });
+    }
 
     //Accordion
     gutentorDocument.on('click','.gutentor-accordion-heading',function(e) {
@@ -113,9 +126,6 @@
                     lineCap = thisProgressBar.data('linecap'),
                     animate = thisProgressBar.data('animate'),
                     lineWidth = thisProgressBar.data('linewidth');
-
-
-                console.log(lineWidth);
                 thisProgressBar.easyPieChart({
                     barColor: barColor,
                     trackColor:trackColor,
@@ -126,15 +136,14 @@
                     lineWidth:lineWidth,
                 });
             });
+            $('.gutentor-element-progressbar-box .gutentor-element-progressbar-horizontal').css("width",
+                function() {
+                    return $(this).attr("data-width") + "%";
+                });
         }, {
             offset: '100%'
         });
     }
-
-    $('.gutentor-element-progressbar-box .gutentor-element-progressbar-horizontal').css("width",
-        function() {
-            return $(this).attr("data-width") + "%";
-        });
 
 
     function gutentor_counter_box(){
@@ -150,7 +159,7 @@
         });
     }
     function gutentor_counter_element(){
-        $('.gutentor-counter-element').find('.gutentor-counter-number').each(function () {
+        $('.gutentor-element-counter').find('.gutentor-counter-number').each(function () {
 
             let countup_this = $(this),
                 startValue = parseInt( countup_this.data('start') ),
@@ -178,7 +187,7 @@
 
     if ( counter_element.length ){
         let waypoint = new Waypoint({
-            element: $('.gutentor-counter-element'),
+            element: $('.gutentor-element-counter'),
             handler: function(direction) {
                 if (direction === 'down') {
                     gutentor_counter_element();
@@ -283,6 +292,9 @@
 
     //  Gutentor Image Slider
     gutentorDocument.ready(function() {
+
+
+
      if(typeof $.fn.slick !== 'undefined'){
 
          let thisSlider = $('.gutentor-slider-wrapper'),
@@ -335,9 +347,55 @@
          $('.gutentor-image-carousel-row').each(function() {
             carouselRun($(this))
         });
+         $('.gutentor-module-carousel-row').each(function() {
+             module_carousel($(this))
+         });
      }
 
-     //Gutentor Gallery Box
+    if(typeof $.fn.slick !== 'undefined'){
+
+        let thisSlider = $('.gutentor-module-slider-row'),
+            sliderDots         = thisSlider.data('dots'),
+            sliderArrows       = thisSlider.data('arrows'),
+            sliderInfinite     = thisSlider.data('infinite'),
+            autoPlay           = thisSlider.data('autoplay');
+
+        thisSlider.slick({
+            dots          : sliderDots,
+            arrows        : sliderArrows,
+            infinite      : sliderInfinite,
+            slidesToShow  : 1,
+            nextArrow      : '<span class="slick-next"><i class="fas fa-angle-right"></i></span>',
+            prevArrow      : '<span class="slick-prev"><i class="fas fa-angle-left"></i></span>',
+            autoplay      : autoPlay,
+            responsive: [{
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow   : 1,
+                }
+            },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        slidesToShow   : 1,
+                    }}]
+        });
+
+        $('.gutentor-carousel-row').each(function() {
+            carouselRun($(this))
+        });
+        $('.gutentor-image-carousel-row').each(function() {
+            carouselRun($(this))
+        });
+        $('.gutentor-module-carousel-row').each(function() {
+            module_carousel($(this))
+        });
+    }
+
+
+
+
+        //Gutentor Gallery Box
         let galleryWrapper = $('.gutentor-gallery-wrapper');
         galleryWrapper.each(function () {
                 let masonryBoxes = $(this);
@@ -423,6 +481,51 @@
     }
     ]
 });
+    }
+
+    function module_carousel(thisCarousel) {
+            carouselDots          = thisCarousel.data('dots'),
+            carouselArrows        = thisCarousel.data('arrows'),
+            carouselInfinite      = thisCarousel.data('infinite'),
+            carouselAutoPlay      = thisCarousel.data('autoplay'),
+            carouselAutoPlaySpeed = thisCarousel.data('autoplayspeed'),
+            slideToShowDesktop    = thisCarousel.data('slideitemdesktop'),
+            slideToShowTablet     = thisCarousel.data('slideitemtablet'),
+            slideToShowMobile     = thisCarousel.data('slideitemmobile'),
+            slideToScrollDesktop  = thisCarousel.data('slidescroll-desktop'),
+            slideToScrollTablet   = thisCarousel.data('slidescroll-tablet'),
+            slideToScrollMobile   = thisCarousel.data('slidescroll-mobile'),
+            slideSpeed            = thisCarousel.data('speed');
+
+        thisCarousel.slick({
+            dots           : carouselDots,
+            arrows         : carouselArrows,
+            infinite       : carouselInfinite,
+            speed          : slideSpeed,
+            slidesToShow   : slideToShowDesktop,
+            slidesToScroll : slideToScrollDesktop,
+            nextArrow      : '<span class="slick-next"><i class="fas fa-angle-right"></i></span>',
+            prevArrow      : '<span class="slick-prev"><i class="fas fa-angle-left"></i></span>',
+            autoplay       : carouselAutoPlay,
+            autoplaySpeed  : carouselAutoPlaySpeed,
+            responsive: [
+
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow   : slideToShowTablet,
+                        slidesToScroll : slideToScrollTablet,
+                    }
+                },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        slidesToShow   : slideToShowMobile,
+                        slidesToScroll : slideToScrollMobile,
+                    }
+                }
+            ]
+        });
     }
 
     /*Tabs*/

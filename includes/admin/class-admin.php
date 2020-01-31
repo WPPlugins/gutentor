@@ -340,6 +340,98 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
             die();
         }
 
+	    public static function elements(){
+
+		    $gutentor_elements = array(
+			    'e1'          => array(
+				    'title'       => esc_html__( 'Advanced Text', 'gutentor' ),
+				    'description' => esc_html__( 'Insert text with advanced options ', 'gutentor' ),
+			    ),
+			    'e2'   => array(
+				    'title'       => esc_html__( 'Button', 'gutentor' ),
+				    'description' => esc_html__( 'Prompt visitors to take action with attractive buttons.', 'gutentor' ),
+			    ),
+			    'e3'     => array(
+				    'title'       => esc_html__( 'Counter', 'gutentor' ),
+				    'description' => esc_html__( ' Insert an animated number to display the counter number.', 'gutentor' ),
+			    ),
+			    'e4'          => array(
+				    'title'       => esc_html__( 'Google Map', 'gutentor' ),
+				    'description' => esc_html__( 'Display a Google Map on your website with Google Map API.', 'gutentor' ),
+			    ),
+			    'e5' => array(
+				    'title'       => esc_html__( 'Icon', 'gutentor' ),
+				    'description' => esc_html__( 'Insert an icon to symbolize the text', 'gutentor' ),
+			    ),
+			    'e6' => array(
+				    'title'       => esc_html__( 'Image', 'gutentor' ),
+				    'description' => esc_html__( 'Insert an image to create extra value on the content.', 'gutentor' ),
+			    ),
+			    'e7'         => array(
+				    'title'       => esc_html__( 'List', 'gutentor' ),
+				    'description' => esc_html__( 'Represent the paragraphs in tabbed styles', 'gutentor' ),
+			    ),
+			    'e8'            => array(
+				    'title'       => esc_html__( 'Pricing', 'gutentor' ),
+				    'description' => esc_html__( 'Insert the pricing to showcase the price of the product.', 'gutentor' ),
+			    ),
+			    'e9'            => array(
+				    'title'       => esc_html__( 'Progress Bar', 'gutentor' ),
+				    'description' => esc_html__( 'Showcase the progress of the work in an animated form.', 'gutentor' ),
+			    ),
+			    'e10'     => array(
+				    'title'       => esc_html__( 'Rating', 'gutentor' ),
+				    'description' => esc_html__( 'Insert the rating element to represent the rating from 1-5 star.', 'gutentor' ),
+			    ),
+			    'e0'        => array(
+				    'title'       => esc_html__( 'Simple Text', 'gutentor' ),
+				    'description' => esc_html__( 'Insert text with minimal options ', 'gutentor' ),
+			    ),
+			    'e11'            => array(
+				    'title'       => esc_html__( 'Video Popup', 'gutentor' ),
+				    'description' => esc_html__( 'Insert video in your website.', 'gutentor' ),
+			    ),
+
+		    );
+
+		    return apply_filters( 'gutentor_elements_in_admin_page', $gutentor_elements);
+	    }
+
+
+	    public static function modules(){
+
+	        $gutentor_modules = array(
+
+		        'm4'          => array(
+			        'title'       => esc_html__( 'Advanced Columns', 'gutentor' ),
+			        'description' => esc_html__( 'Insert advanced columns to create customizable columns within the page. ', 'gutentor' ),
+		        ),
+		        'm1'          => array(
+			        'title'       => esc_html__( 'Button Group', 'gutentor' ),
+			        'description' => esc_html__( ' Insert button group and add unlimited buttons.', 'gutentor' ),
+		        ),
+		        'm0'        => array(
+			        'title'       => esc_html__( 'Carousel', 'gutentor' ),
+			        'description' => esc_html__( 'Insert carousel column and add element inside the columns. ', 'gutentor' ),
+		        ),
+		        'm3'     => array(
+			        'title'       => esc_html__( 'Container/Cover Block', 'gutentor' ),
+			        'description' => esc_html__( 'Insert whole block of single container on the page', 'gutentor' ),
+		        ),
+		        'm2'   => array(
+			        'title'       => esc_html__( 'Dynamic Columns', 'gutentor' ),
+			        'description' => esc_html__( 'Insert dynamic columns to insert unlimited predefined columns ', 'gutentor' ),
+		        ),
+		        'm5' => array(
+			        'title'       => esc_html__( 'Slider ', 'gutentor' ),
+			        'description' => esc_html__( 'Insert slider container and add elements within the container.', 'gutentor' ),
+		        ),
+
+	        );
+
+	        return apply_filters( 'gutentor_modules_in_admin_page', $gutentor_modules);
+        }
+
 
         public static function content(){
 

@@ -178,6 +178,7 @@ class Gutentor {
 		require_once GUTENTOR_PATH . 'includes/blocks/class-featured-block.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-gallery.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-google-map.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-element-google-map.php';/* ***Do not remove required for PHP BLOCK*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-icon-box.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-image-box.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-image-slider.php';
@@ -246,7 +247,7 @@ class Gutentor {
 		$this->loader->add_action( 'init', $plugin_hooks, 'register_gmap_settings' );
 
 		/*Hook Adding Block Categories*/
-		$this->loader->add_filter( 'block_categories', $plugin_hooks, 'add_block_categories' );
+		$this->loader->add_filter( 'block_categories', $plugin_hooks, 'add_block_categories',99999 );
 
 		/*Adding Body Class*/
 		$this->loader->add_filter( 'body_class', $plugin_hooks, 'add_body_class' );

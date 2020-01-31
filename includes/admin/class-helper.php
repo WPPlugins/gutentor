@@ -13,7 +13,7 @@ if ( ! class_exists( 'Gutentor_Helper' ) ) {
 		public static $block_list = array(
 			'about-block'        => 'gutentor/about-block',
 			'accordion'        => 'gutentor/accordion',
-			'advanced-columns'        => 'gutentor/advanced-columns',
+			'advanced-columns'        => 'gutentor/m4',
 			'author-profile'          => 'gutentor/author-profile',
 			'blog-post'         => 'gutentor/blog-post',
 			'callback-to-action'          => 'gutentor/callback-to-action',
@@ -23,6 +23,7 @@ if ( ! class_exists( 'Gutentor_Helper' ) ) {
 			'featured-block'      => 'gutentor/featured-block',
 			'gallery'          => 'gutentor/gallery',
 			'google-map'           => 'gutentor/google-map',
+			'google-map-element'           => 'gutentor/e4',
 			'icon-box'           => 'gutentor/icon-box',
 			'image-box'           => 'gutentor/image-box',
 			'image-slider'           => 'gutentor/image-slider',

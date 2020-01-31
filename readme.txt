@@ -4,9 +4,9 @@ Contributors: gutentor
 Donate link: https://www.gutentor.com/
 Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts
 Requires at least: 5.0
-Tested up to: 5.3
+Tested up to: 5.3.2
 Requires PHP: 5.6.20
-Stable tag: 1.2.2
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,49 @@ Gutentor is a lightweight WordPress plugin, it is optimized for performance. Inl
 
 While you use Template Library features of Gutentor, Gutentor fetches screenshots, images and templates(demo) JSON files from [Gutentor Demo Library](https://www.demo.gutentor.com/) and after your insert template library images link are from the external site. You have to change the images after you import templates and blocks. This helps you to import templates with a single click. You must accept [terms](https://www.gutentor.com/terms/) and [privacy](https://www.gutentor.com/privacy/) to use Gutentor Template Library Features.
 
-=== ADVANCED PAGE BUILDING BLOCKS INSIDE GUTENTOR ===
+=== What Makes Gutentor Different? ===
+
+* Dynamic Column
+* Advanced Column
+* Gutentor Elements
+* Gutentor Module
+* Gutentor Widget
+* Templates
+* Impressive slider and carousel
+* Highly Responsive and SEO friendly
+* Quality support service
+
+== ADVANCED PAGE BUILDING BLOCKS INSIDE GUTENTOR ==
+
+Gutentor Blocks are categorized on 3 different types:
+
+=== 1. GUTENTOR ELEMENT ===
+
+* Advanced Text
+* Button
+* Counter
+* Divider
+* Google Map
+* Icon
+* Image
+* Advanced List
+* Pricing
+* Progress Bar
+* Rating
+* Simple Text
+* Video Popup
+
+=== 2. GUTENTOR MODULE ===
+
+* Advanced Columns
+* Button Group
+* Carousel
+* Container/Cover Block
+* Dynamic Columns
+* Slider
+* Many more coming soon...
+
+=== 3. GUTENTOR WIDGET ===
 
 * About
 * Accordion
@@ -76,13 +118,45 @@ Gutentor provides awesome and innovative blocks for enhancing your website at an
 
 Here are the details of the Gutentor blocks:
 
+=== 1. GUTENTOR ELEMENT ===
+
+Gutentor elements are conceptualized to use inside the Gutentor Module but of course, you can use it anywhere on your editor.
+
+- **Advanced Text:** Insert text with advanced options.
+- **Button:** Prompt visitors to take action with attractive buttons.
+- **Counter:** Insert an animated number to display the counter number.
+- **Google Map:** Display a Google Map on your website with Google Map API.
+- **Icon:** Insert an icon to symbolize the text.
+- **Image:** Insert an image to create extra value on the content.
+- **List:** Represent the paragraphs in tabbed styles.
+- **List:** Insert the pricing to showcase the price of the product.
+- **Progress Bar:** Showcase the progress of the work in an animated form.
+- **Rating:** Insert the rating element to represent the rating from 1-5 star.
+- **Simple Text:** Insert text with minimal but sufficient options.
+- **Video Popup:** Insert video on your website.
+
+=== 2. GUTENTOR MODULE ===
+
+Gutentor modules are designed and developed in such a way that you can construct a more complex structure on your web in a simple way. Technically most of the gutentor modules are composed of gutentor elements or used as a container of gutentor elements.
+
+- **Advanced Columns:** Insert advanced columns to create customizable columns within the page.
+- **Button Group:** Insert button group and add unlimited buttons.
+- **Carousel:** Insert carousel column and add element inside the columns.
+- **Container/Cover Block:** Insert the whole block of a single container on the page.
+- **Dynamic Columns:** Creating column on the editor is never been easier before, insert dynamic columns to insert unlimited columns with advanced options.
+- **Slider:** We present you the most advanced and awesome Slider. Insert slider with advanced options and add any elements within the slide like text, image, button, video and all gutentor elements.
+
+We have the plan to develop more gutentor elements and gutentor module on the coming version.
+
+=== 3. GUTENTOR WIDGET ===
+
+Gutentor widgets are independent blocks, a very simple way to create your site section and blocks.
+
 - **About:** Gutentor’s About block lets you add titles, photo, description and buttons to design the about section of your web page. You can choose the About Block design from 3 preset Template. Each individuals elements has its options for colour, margin-padding, typography, border and other necessary options.
 
 - **Accordion:** It is designed to have collapsible rows to hide or open any content on the page. Generally, it is used for FAQs and other informative messages.
 
-- **Advanced Columns:** The Advanced block has several advanced features of a column where it facilitates user to choose the layout of the row in term of column.e.g 1 column, 2 column layout and many more.
-
-- **Advanced List:** The Advanced List Block helps to represent list item with default default html list, icon, or image with column and other advanced options.
+- **Advanced List:** The Advanced List Block helps to represent list item with default HTML list, icon, or image with column and other advanced options.
 
 - **Author Profile:** This block has been built especially for displaying the details description of certain authors.
 
@@ -95,8 +169,6 @@ Here are the details of the Gutentor blocks:
 - **Countdown:** This block is useful for setting a countdown feature on your website. It is extremely helpful for any event show related website.
 
 - **Counter:** Counter Block represents the facts and figures related to any product, item or any product with cool animation, features and many more fascinated templates.
-
-- **Divider:** The Divider block is a simple block which helps the user to differentiate between sections or other site elements with awesome shape and also allow to upload custom shape.
 
 - **Featured Block:** The Featured block displays large section with a photo, title, description, and button. Mainly, it is used in the header part of the site.
 
@@ -122,7 +194,7 @@ Here are the details of the Gutentor blocks:
 
 - **Social:** The Social block displays the social networks page on a website with different templates and several features.
 
-- **Show More:** The Show More helps user to display certain excerpt or less text of the content and after clicking show more button then it will display full content.
+- **Show More:** The Show More helps the user to display certain excerpt or less text of the content and after clicking show more button then it will display the full content.
 
 - **Tabs:** The Tab block facilitates user to display content in a fully tabbed UX which contains title, description and buttons with many templates.
 
@@ -132,7 +204,7 @@ Here are the details of the Gutentor blocks:
 
 - **Timeline:** The Timeline block is one of the most significant blocks builds for your website. It is used to represent the user information or events in chronological order with different styles.
 
-- **Video Popup:** The Video Popup block display video from YouTube, Vimeo link or custom uploaded video in popup mode with several styles. Advanced video control options are available.
+- **Video Popup:** The Video Popup block display video from YouTube, Vimeo link or custom uploaded a video in popup mode with several styles. Advanced video control options are available.
 
 == Frequently Asked Questions ==
 
@@ -174,6 +246,34 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 2.0.0 - 2020-01-25 =
+
+MAJOR UPDATE
+
+* Added : 12+ Gutentor Elements
+* Added : Advanced Text
+* Added : Button
+* Added : Counter
+* Added : Google Map
+* Added : Icon
+* Added : Image
+* Added : List
+* Added : Pricing
+* Added : Progress Bar
+* Added : Rating
+* Added : Simple Text
+* Added : Video Popup
+* Added : 6+ Gutentor Module
+* Added : Advanced Columns
+* Added : Button Group
+* Added : Button Group
+* Added : Carousel
+* Added : Container/Cover Block
+* Fixed : Typography
+* Update : Faster Dynamic CSS
+* Update : Optimized Blocks
+* Update : Some Design Issue
 
 = 1.2.2 - 2019-12-11 =
 * Added : Auto fix block

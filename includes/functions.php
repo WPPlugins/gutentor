@@ -242,6 +242,75 @@ if (!function_exists('gutentor_responsive_height_width')) {
     }
 }
 
+/**
+ * Gutentor Responsive WithEnable
+ *
+ * @param  [string] $cssAttr
+ * @param  [string] $enable
+ * @param  [string] $cssAttrVal
+ * @param  [string] $deviceName
+ * @return [string] mix
+ */
+if (!function_exists('GutentorResponsiveCSSWithEnable')) {
+	function GutentorResponsiveCSSWithEnable( $cssAttr, $enable, $cssAttrVal, $deviceName = 'mobile' ) {
+		if ( !$cssAttr || !$enable || !$cssAttrVal ) {
+			return '';
+		}
+		$type       = (isset($cssAttrVal['type']) && $cssAttrVal['type']) ? $cssAttrVal['type'] : false;
+		$desktop    = $cssAttrVal['desktop'] ? $cssAttrVal['desktop'] :false;
+		$tablet     = $cssAttrVal['tablet'] ? $cssAttrVal['tablet'] : false;
+		$mobile     = $cssAttrVal['mobile'] ? $cssAttrVal['mobile'] : false;
+        $responsiveBoxCss = '';
+	    if ( 'desktop' === $deviceName ) {
+
+		    $responsiveBoxCss = gutentor_generate_css( $cssAttr, $desktop ? $desktop.$type : '' );
+
+	    } else if ( 'tablet' === $deviceName ) {
+		    $responsiveBoxCss = gutentor_generate_css( $cssAttr, $tablet ? $tablet.$type : '' );
+
+	    } else {
+		    $responsiveBoxCss = gutentor_generate_css( $cssAttr, $mobile ? $mobile.$type : '' );
+
+	    }
+	    return $responsiveBoxCss;
+	}
+}
+
+
+/**
+ * Gutentor Responsive WithEnable Without Unit
+ *
+ * @param  [string] $cssAttr
+ * @param  [string] $enable
+ * @param  [string] $cssAttrVal
+ * @param  [string] $deviceName
+ * @return [string] mix
+ */
+if (!function_exists('GutentorResponsiveCSSWithEnableWithoutUnit')) {
+
+	function GutentorResponsiveCSSWithEnableWithoutUnit( $cssAttr, $enable, $cssAttrVal, $deviceName = 'mobile' ) {
+		if ( !$cssAttr || !$enable || !$cssAttrVal ) {
+			return '';
+		}
+		$desktop    = $cssAttrVal['desktop'] ? $cssAttrVal['desktop'] :false;
+		$tablet     = $cssAttrVal['tablet'] ? $cssAttrVal['tablet'] : false;
+		$mobile     = $cssAttrVal['mobile'] ? $cssAttrVal['mobile'] : false;
+		$responsiveBoxCss = '';
+		if ( 'desktop' === $deviceName ) {
+
+			$responsiveBoxCss = gutentor_generate_css( $cssAttr, $desktop ? strval($desktop) : '' );
+
+		} else if ( 'tablet' === $deviceName ) {
+			$responsiveBoxCss = gutentor_generate_css( $cssAttr, $tablet ? strval($tablet): '' );
+
+		} else {
+			$responsiveBoxCss = gutentor_generate_css( $cssAttr, $mobile ? strval($mobile): '' );
+
+		}
+		return $responsiveBoxCss;
+	}
+}
+
 
 /**
  * Gutentor Box Four Option Css
@@ -1193,3 +1262,70 @@ if (!function_exists('gutentor_get_theme_support')) :
 		return $theme_support;
 	}
 endif;
+
+
+
+/**
+ * Adv Options
+ * GutentorBoxFourDevicePositionOptionsCss
+ *
+ * @since    1.2.2
+ * @access   public
+ *
+ * @param  [string] $enable
+ * @param  [string] $BoxFourDevices
+ * @param  [string] $device
+ * @return [string]
+ */
+if(!function_exists('GutentorBoxFourDevicePositionOptionsCss')) {
+
+	function GutentorBoxFourDevicePositionOptionsCss( $enable,$positionType, $BoxFourDevices) {
+
+		if ( ! $enable || ! $BoxFourDevices || 'gutentor-position-default' == $positionType) {
+			return '';
+		}
+
+		$css  = $type = $top = $right = $bottom = $left = '';
+		$type    = $BoxFourDevices && $BoxFourDevices['type'] ? $BoxFourDevices['type'] : 'px';
+
+		$top    = $BoxFourDevices && $BoxFourDevices['top'] ? $BoxFourDevices['top'] : 0;
+		$right  = $BoxFourDevices && $BoxFourDevices['right'] ? $BoxFourDevices['right'] : 0;
+		$bottom = $BoxFourDevices && $BoxFourDevices['bottom'] ? $BoxFourDevices['bottom'] : 0;
+		$left   = $BoxFourDevices && $BoxFourDevices['left'] ? $BoxFourDevices['left'] : 0;
+
+		$top    = $top ? gutentor_generate_css( 'top', $top . $type ) : '';
+		$right  = $right ? gutentor_generate_css( 'right', $right . $type ) : '';
+		$bottom = $bottom ? gutentor_generate_css( 'bottom', $bottom . $type ) : '';
+		$left   = $left ? gutentor_generate_css( 'left', $left . $type ) : '';
+		$css    = $top . $right . $bottom . $left;
+
+		return $css;
+	}
+
+}
+
+
+/**
+ * GutentorRangeControlCss
+ *
+ * @since    1.2.2
+ * @access   public
+ *
+ * @param  [string] $attr
+ * @param  [string] $rangeControl
+ * @return [string]
+ */
+if(!function_exists('GutentorRangeControlCss')) {
+
+	function GutentorRangeControlCss( $attr, $rangeControl,$enable,$positionType ) {
+
+		if ( $enable || ! $attr || ! $rangeControl ||  'gutentor-position-default' == $positionType) {
+			return '';
+		}
+		$type  = $rangeControl['type'] ?  $rangeControl['type'] : 'px';
+		$width = $rangeControl && $rangeControl['width'] ? $rangeControl['width'] : '';
+		$css   = $width ? gutentor_generate_css( $attr, $width . $type ) : '';
+		return $css;
+	}
+
+}

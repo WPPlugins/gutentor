@@ -205,17 +205,21 @@ class Gutentor_Hooks {
 	public function add_block_categories( $categories ) {
 
 		return array_merge(
-			$categories,
 			array(
-				array(
-					'slug'  => 'gutentor',
-					'title' => __('Gutentor', 'gutentor'),
-				),
                 array(
                     'slug'  => 'gutentor-elements',
-                    'title' => __('Basic Elements', 'gutentor'),
+                    'title' => __('Gutentor Elements', 'gutentor'),
+                ),
+                array(
+                    'slug'  => 'gutentor-modules',
+                    'title' => __('Gutentor Module', 'gutentor'),
+                ),
+                array(
+                    'slug'  => 'gutentor',
+                    'title' => __('Gutentor Widget', 'gutentor'),
                 )
-			)
+			),
+            $categories
 		);
 	}
 
@@ -366,7 +370,8 @@ class Gutentor_Hooks {
 
 			wp_enqueue_script('masonry');
 
-			if ( has_block( 'gutentor/google-map' ) ) {
+			if ( has_block( 'gutentor/google-map' ) || has_block( 'gutentor/e4' )) {
+
 
 				// Get the API key
 				if ( gutentor_get_options( 'gutentor_map_api' ) ) {
@@ -395,6 +400,7 @@ class Gutentor_Hooks {
 					'1.0.0',
 					true
 				);
+
 			}
 		}
 
@@ -437,7 +443,7 @@ class Gutentor_Hooks {
 				'fontawesome', // Handle.
 				GUTENTOR_URL . '/assets/library/fontawesome/css/all' . GUTENTOR_SCRIPT_PREFIX . '.css',
 				array(),
-				'5'
+				'5.12.0'
 			);
 		}
 
@@ -503,6 +509,23 @@ class Gutentor_Hooks {
 		wp_localize_script( 'gutentor-js', 'gutentor', array(
 			'mapsAPI' => '',
 			'dirUrl' => GUTENTOR_URL,
+			'iconSvg' => GUTENTOR_URL.'assets/img/block-icons/icon.svg',
+			'singleColSvg' => GUTENTOR_URL.'assets/img/block-icons/single-column.svg',
+			'pricingSvg' => GUTENTOR_URL.'assets/img/block-icons/pricing.svg',
+			'simpleTextSvg' => GUTENTOR_URL.'assets/img/block-icons/simple-text.svg',
+			'coverSvg' => GUTENTOR_URL.'assets/img/block-icons/cover.svg',
+			'carouselSvg' => GUTENTOR_URL.'assets/img/block-icons/carousel.svg',
+			'sliderSvg' => GUTENTOR_URL.'assets/img/block-icons/slider.svg',
+			'openHoursSvg' => GUTENTOR_URL.'assets/img/block-icons/opening-hours.svg',
+			'notificationSvg' => GUTENTOR_URL.'assets/img/block-icons/notification.svg',
+			'advancedTextSvg' => GUTENTOR_URL.'assets/img/block-icons/advance-text.svg',
+			'featuredSvg' => GUTENTOR_URL.'assets/img/block-icons/featured-block.svg',
+			'tabSvg' => GUTENTOR_URL.'assets/img/block-icons/tabs.svg',
+			'counterSvg' => GUTENTOR_URL.'assets/img/block-icons/counter.svg',
+			'contentBoxSvg' => GUTENTOR_URL.'assets/img/block-icons/content-box.svg',
+			'buttonSvg' => GUTENTOR_URL.'assets/img/block-icons/button.svg',
+			'buttonGroupSvg' => GUTENTOR_URL.'assets/img/block-icons/button-group.svg',
+			'dynamicColSvg' => GUTENTOR_URL.'assets/img/block-icons/dynamic-col.svg',
 			'defaultImage' => GUTENTOR_URL.'assets/img/default-image.jpg',
 			'gutentorSvg' => GUTENTOR_URL.'assets/img/gutentor.svg',
 			'gutentorWhiteSvg' => GUTENTOR_URL.'assets/img/gutentor-white-logo.svg',

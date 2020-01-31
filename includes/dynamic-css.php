@@ -13,6 +13,20 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 	 */
 	class Gutentor_Dynamic_CSS {
 
+        /**
+         * Rest route namespace.
+         *
+         * @var $namespace
+         */
+        public $namespace = 'gutentor-dynamic-css/';
+
+        /**
+         * Rest route version.
+         *
+         * @var $version
+         */
+        public $version = 'v1';
+
 		/**
 		 * $all_google_fonts
 		 *
@@ -57,15 +71,174 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 		 * @return void
 		 */
 		public function run() {
+            /*Rest Api to save*/
+            add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+
 			add_action( 'render_block', array( $this, 'remove_block_css' ), 9999,2 );
 			add_filter( 'wp_head', 	array( $this, 'dynamic_css' ),99 );
-			add_action( 'save_post', array( $this, 'add_edit_dynamic_css_file' ), 9999,3 );
 			add_action( 'wp_enqueue_scripts', array( $this, 'dynamic_css_enqueue' ), 9999 );
 
 			add_filter( 'wp_head', 	array( $this, 'enqueue_google_fonts' ),100 );
 			add_filter( 'admin_head', 	array( $this, 'admin_enqueue_google_fonts' ) ,100);
 
-		}
+        }
+
+        /**
+         * Get google font url
+         *
+         * @since    1.0.0
+         * @access   public
+         *
+         * @return string
+         */
+        public function isGutentorMetaExists(){
+            return get_post_meta( get_the_ID(), 'gutentor_dynamic_css', true );
+        }
+
+        /**
+         * Get google font url
+         *
+         * @since    1.0.0
+         * @access   public
+         *
+         * @return string
+         */
+
+        public function get_google_font_url( $gfonts ){
+            $fonts_url = '';
+            $unique_google_fonts = array();
+
+            if( !empty( $gfonts )){
+                foreach( $gfonts as $single_google_font ){
+                    $font_family = str_replace( ' ', '+', $single_google_font['family'] );
+                    if( isset( $single_google_font['font-weight']) ){
+                        $unique_google_fonts[$font_family]['font-weight'][] = $single_google_font['font-weight'];
+                    }
+                }
+            }
+            $google_font_family = '';
+            if( !empty( $unique_google_fonts )){
+                foreach( $unique_google_fonts as $font_family => $unique_google_font ){
+                    if( !empty( $font_family )){
+                        if ( $google_font_family ) {
+                            $google_font_family .= '|';
+                        }
+                        $google_font_family .= $font_family;
+                        if( isset( $unique_google_font['font-weight']) ){
+                            $unique_font_weights = array_unique( $unique_google_font['font-weight'] );
+                            if( !empty( $unique_font_weights )){
+                                $google_font_family .= ':' . join( ',', $unique_font_weights );
+                            }
+                            else{
+                                $google_font_family .= ':' . 'regular';
+                            }
+
+                        }
+                    }
+                }
+            }
+
+            if ($google_font_family) {
+                $google_font_family = str_replace( 'italic', 'i', $google_font_family );
+                $fonts_url = add_query_arg(array(
+                    'family' => $google_font_family
+                ), '//fonts.googleapis.com/css');
+            }
+            return $fonts_url;
+        }
+
+        /**
+         * Register REST API route
+         */
+        public function register_routes() {
+            $namespace = $this->namespace . $this->version;
+
+            register_rest_route(
+                $namespace,
+                '/save_dynamic_css',
+                array(
+                    array(
+                        'methods'  => 'POST',
+                        'callback' => array($this, 'save_dynamic_css'),
+                        'permission_callback' => function () {
+                            return current_user_can('edit_posts');
+                        },
+                        'args' => array()
+                    ),
+
+                )
+            );
+        }
+
+        /**
+         * Function to fetch template JSON.
+         *
+         * @return string
+         */
+        public function save_dynamic_css( $request ) {
+
+            $message = [];
+            $params = $request->get_params();
+            $post_id = absint($params['post_id']);
+            if ( $post_id ) {
+                $message[] = __( 'Have Post ID ', 'gutentor' );
+                $dynamic_css = $params['dynamic_css'];
+                $css = $dynamic_css['css'] ;
+                $gfonts = $dynamic_css['gfonts'] ;
+                if( !empty( $gfonts )){
+                    $message[] = __( 'Google fonts is not empty', 'gutentor' );
+                    $google_font_url = $this->get_google_font_url($gfonts);
+                    if( $google_font_url ){
+                        $message[] = __( 'Successfully get google fonts url', 'gutentor' );
+                        update_post_meta($post_id, 'gutentor_gfont_url', esc_url_raw($google_font_url));
+                        $message[] = __( 'Successfully saved google fonts url', 'gutentor' );
+                    }
+                    else{
+                        $message[] = __( 'Fail to get google fonts url', 'gutentor' );
+                    }
+                }
+                // We will probably need to load this file
+                if( $css ){
+                    $message[] = __( 'CSS is not empty', 'gutentor' );
+
+                    $minified_css = gutentor_dynamic_css()->minify_css( $css);
+                    update_post_meta( $post_id, 'gutentor_dynamic_css', $minified_css );
+                    $message[] = __( 'Successfully saved gutentor dynamic css', 'gutentor' );
+
+                    global $wp_filesystem;
+                    if (!$wp_filesystem) {
+                        require_once( ABSPATH . 'wp-admin' . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'file.php' );
+                    }
+                    $upload_dir = wp_upload_dir();
+                    $dir = trailingslashit( $upload_dir['basedir'] ) . 'gutentor'. DIRECTORY_SEPARATOR;
+
+                    WP_Filesystem();
+                    if (!$wp_filesystem->is_dir($dir)) {
+                        $message[] = $dir.__( ' not exists', 'gutentor' );
+                        if( $wp_filesystem->mkdir( $dir ) ){
+                            $message[] = $dir.__( ' created', 'gutentor' );
+                        }
+                        else{
+                            $message[] = $dir.__( ' create permission issue', 'gutentor' );
+                        }
+                    }
+                    else{
+                        $message[] = $dir.__( ' exists', 'gutentor' );
+
+                    }
+                    if( $wp_filesystem->put_contents( $dir . 'p-'.$post_id.'.css', $minified_css, 0644 )){
+                        $message[] = __( 'Successfully created css file ', 'gutentor' ).'p-'.$post_id.'.css';
+                    }
+                    else{
+                        $message[] = __( 'Permission denied to create css file ', 'gutentor' ).'p-'.$post_id.'.css';
+                    }
+                }
+            }
+            else{
+                $message[] = __( 'No Post ID ', 'gutentor' );
+            }
+            wp_send_json_success( $message );
+        }
 
 		/**
 		 * Set all_google_fonts
@@ -76,22 +249,23 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 		 * @return void
 		 */
 		public function google_block_typography_prep( $block ){
-			/*<<<<<<<<<=Google Typography Preparation*/
-			if ( is_array( $block ) && isset( $block['attrs'] ) ){
-				$typography_data = array_filter( $block['attrs'], function ($key) {
-					return strpos($key, 'Typography');
-				}, ARRAY_FILTER_USE_KEY );
+		    if( !$this->isGutentorMetaExists()){
+                if ( is_array( $block ) && isset( $block['attrs'] ) ){
+                    $typography_data = array_filter( $block['attrs'], function ($key) {
+                        return strpos($key, 'Typography');
+                    }, ARRAY_FILTER_USE_KEY );
 
-				foreach ( $typography_data as $key => $typography ){
-					if( is_array( $typography) && isset( $typography['fontType']) && 'google' == $typography['fontType'] ){
-						$this->all_google_fonts[] = array(
-							'family' => $typography['googleFont'],
-							'font-weight' => $typography['fontWeight']
-						);;
-					}
-				}
-			}
-			/*Google Typography Preparation=>>>>>>>>*/
+                    foreach ( $typography_data as $key => $typography ){
+                        if( is_array( $typography) && isset( $typography['fontType']) && 'google' == $typography['fontType'] ){
+                            $this->all_google_fonts[] = array(
+                                'family' => $typography['googleFont'],
+                                'font-weight' => $typography['fontWeight']
+                            );;
+                        }
+                    }
+                }
+            }
+
 		}
 
 		/**
@@ -133,14 +307,16 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 			}
 
 			if(  in_array( $pagenow, array( 'post.php', 'post-new.php' ) )) {
-				global $post;
-				$blocks = parse_blocks( $post->post_content );
-				if ( ! is_array( $blocks ) || empty( $blocks ) ) {
-					return false;
-				}
-				foreach ( $blocks as $i => $block ) {
-					$this->google_block_typography_prep( $block );
-				}
+                if( !$this->isGutentorMetaExists()){
+                    global $post;
+                    $blocks = parse_blocks( $post->post_content );
+                    if ( ! is_array( $blocks ) || empty( $blocks ) ) {
+                        return false;
+                    }
+                    foreach ( $blocks as $i => $block ) {
+                        $this->google_block_typography_prep( $block );
+                    }
+                }
 				$this->enqueue_google_fonts();
 			}
 		}
@@ -154,12 +330,13 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 		 * @param string $block_content
 		 * @param array $block
 		 * @return mixed
+         *
+         * Depreciated will be removed on version 2.0.3
 		 */
 		public function remove_block_css( $block_content, $block ){
-
-			if ( 'default' == apply_filters( 'gutentor_dynamic_style_location', 'head' ) ) {
-				return $block_content;
-			}
+		    if( $this->isGutentorMetaExists()){
+                return $block_content;
+            }
 
 			if( !is_admin() && is_array($block) && isset( $block['blockName']) && strpos($block['blockName'], 'gutentor') !== false ){
 				$block_content = preg_replace('~<style(.*?)</style>~Usi', "", $block_content);
@@ -180,51 +357,22 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 		public function enqueue_google_fonts() {
 
 			/*font family wp_enqueue_style*/
-			$all_google_fonts = apply_filters('gutentor_enqueue_google_fonts', $this->all_google_fonts );
+            if( get_post_meta( get_the_ID(), 'gutentor_gfont_url', true )){
+                $fonts_url =  get_post_meta( get_the_ID(), 'gutentor_gfont_url', true );
+            }
+            else{
+                $all_google_fonts = apply_filters('gutentor_enqueue_google_fonts', $this->all_google_fonts );
 
-			if ( empty( $all_google_fonts ) ) {
-				return false;
-			}
+                if ( empty( $all_google_fonts ) ) {
+                    return false;
+                }
+                $fonts_url = $this->get_google_font_url($all_google_fonts);
+            }
 
-			$unique_google_fonts = array();
-			if( !empty( $all_google_fonts )){
-				foreach( $all_google_fonts as $single_google_font ){
-					$font_family = str_replace( ' ', '+', $single_google_font['family'] );
-					if( isset( $single_google_font['font-weight']) ){
-						$unique_google_fonts[$font_family]['font-weight'][] = $single_google_font['font-weight'];
-					}
-				}
-			}
-			$google_font_family = '';
-			if( !empty( $unique_google_fonts )){
-				foreach( $unique_google_fonts as $font_family => $unique_google_font ){
-					if( !empty( $font_family )){
-						if ( $google_font_family ) {
-							$google_font_family .= '|';
-						}
-						$google_font_family .= $font_family;
-						if( isset( $unique_google_font['font-weight']) ){
-							$unique_font_weights = array_unique( $unique_google_font['font-weight'] );
-							if( !empty( $unique_font_weights )){
-								$google_font_family .= ':' . join( ',', $unique_font_weights );
-							}
-							else{
-								$google_font_family .= ':' . 'regular';
-							}
-
-						}
-					}
-				}
-			}
-
-			if ($google_font_family) {
-				$google_font_family = str_replace( 'italic', 'i', $google_font_family );
-				$fonts_url = add_query_arg(array(
-					'family' => $google_font_family
-				), '//fonts.googleapis.com/css');
-				echo '<link id="gutentor-google-fonts" href="'.esc_url( $fonts_url ).'" rel="stylesheet" data-current-fonts="'.esc_attr(json_encode( $unique_google_fonts )).'" >';
-			}
-		}
+			if( $fonts_url ){
+                echo '<link id="gutentor-google-fonts" href="'.esc_url( $fonts_url ).'" rel="stylesheet" />';
+            }
+        }
 
 		/**
 		 * Minify CSS
@@ -317,6 +465,9 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 					elseif('gutentor/google-map' == $block['blockName']){
 						$get_style .= gutentor_block_base()->get_common_css($block['attrs']);
 					}
+					elseif('gutentor/e4' == $block['blockName']){
+						$get_style .= gutentor_block_base()->get_common_css($block['attrs']);
+					}
 					else{
 						preg_match("'<style>(.*?)</style>'si", $block['innerHTML'], $match );
 						if( isset( $match[1])){
@@ -343,7 +494,11 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 			$get_style = '';
 			if( isset($this_post->ID) ) {
 				if ( has_blocks( $this_post->ID ) ) {
-					if ( isset( $this_post->post_content ) ) {
+                    if( $this->isGutentorMetaExists()){
+                        $get_style = $this->isGutentorMetaExists();
+                    }
+
+					elseif ( isset( $this_post->post_content ) ) {
 
 						$blocks = parse_blocks( $this_post->post_content );
 						if ( ! is_array( $blocks ) || empty( $blocks ) ) {
@@ -376,57 +531,12 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 		}
 
 		/**
-		 * get_global_dynamic_css
-		 *
-		 * @since      1.0.0
-		 * @package    Gutentor
-		 * @author     Gutentor <info@gutentor.com>
-		 *
-		 * @return mixed
-		 */
-		public function get_global_dynamic_css() {
-			$getCSS = '';
-			if( gutentor_get_theme_support()){
-				$include = array();
-				if ( gutentor_get_options( 'gutentor_header_template' ) ) {
-					$header_template = gutentor_get_options( 'gutentor_header_template' );
-					$include[] = $header_template;
-
-				}
-				if ( gutentor_get_options( 'gutentor_footer_template' ) ) {
-					$footer_template = gutentor_get_options( 'gutentor_footer_template' );
-					$include[] = $footer_template;
-				}
-				if( !empty( $include ) ){
-					$lastposts = get_posts( array(
-						'include'   => $include,
-						'post_type' => 'wp_block',
-					) );
-
-					if ( $lastposts ) {
-						foreach ( $lastposts as $post ) :
-							setup_postdata( $post );
-							$getCSS .= $this->single_stylesheet( $post );
-						endforeach;
-						wp_reset_postdata();
-					}
-				}
-			}
-			$output = gutentor_dynamic_css()->minify_css( $getCSS );
-			return $output;
-		}
-
-		/**
 		 * Get dynamic CSS
 		 *
 		 * @since    1.0.0
 		 * @access   public
 		 *
-		 * @param array $dynamic_css
-		 * 	$dynamic_css = array(
-			'all'=>'css',
-			'768'=>'css',
-			);
+		 * @param object $post
 		 * @return mixed
 		 */
 		public function get_singular_dynamic_css( $post = false ){
@@ -463,35 +573,12 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 		 */
 		public static function dynamic_css( ) {
 
-			if ( 'default' == apply_filters( 'gutentor_dynamic_style_location', 'head' ) ) {
-				/*Default typography set for font url*/
-				if ( is_singular() ) {
-					global  $post;
-					gutentor_dynamic_css()->post_google_typography_prep($post);
-				}
-				elseif ( is_archive() || is_home() || is_search() ) {
-					global $wp_query;
-					if( isset( $wp_query->posts)){
-						foreach ( $wp_query->posts as $post ) {
-							gutentor_dynamic_css()->post_google_typography_prep($post);
-						}
-					}
-				}
-				/*always return*/
-				/*since we will not call anything from below codes*/
-				return;
-			}
-
-            $globalCSS = gutentor_dynamic_css()->get_global_dynamic_css();
             $singularCSS = $combineCSS = '';
 
 			if ( 'file' == apply_filters( 'gutentor_dynamic_style_location', 'head' ) ) {
 
                 global $wp_customize;
                 $upload_dir = wp_upload_dir();
-				if ( isset( $wp_customize ) || ! file_exists( $upload_dir['basedir'] .'/gutentor/global.css' ) ) {
-					$combineCSS .= $globalCSS;
-				}
                 if ( is_singular() ) {
                     global  $post;
                     $cssPrefix = gutentor_dynamic_css()->css_prefix( $post );
@@ -532,7 +619,7 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
                         }
                     }
                 }
-				$combineCSS = $globalCSS.$singularCSS;
+				$combineCSS = $singularCSS;
 				// Render CSS in the head
 				if ( ! empty( $combineCSS ) ) {
 					echo "<!-- Gutentor Dynamic CSS -->\n<style type=\"text/css\" id='gutentor-dynamic-css'>\n" . wp_strip_all_tags( wp_kses_post( $combineCSS ) ) . "\n</style>";
@@ -540,42 +627,6 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 			}
 		}
 
-		/**
-		 * Callback function for admin_bar_init
-		 *
-		 * @since    1.0.0
-		 * @access   public
-		 *
-		 * @return void
-		 */
-		public static function add_edit_dynamic_css_file( $post_id, $post, $update ) {
-            if (
-                ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || /*Dealing with autosaves*/
-                ! current_user_can( 'edit_post', $post_id )/*Verifying access rights*/
-            ){
-                return;
-            }
-
-			$globalCSS = gutentor_dynamic_css()->get_global_dynamic_css();
-			$singularCSS = gutentor_dynamic_css()->get_singular_dynamic_css( $post );
-
-			$cssPrefix = gutentor_dynamic_css()->css_prefix( $post );
-
-			// We will probably need to load this file
-			require_once( ABSPATH . 'wp-admin' . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'file.php' );
-
-			global $wp_filesystem;
-			$upload_dir = wp_upload_dir();
-			$dir = trailingslashit( $upload_dir['basedir'] ) . 'gutentor'. DIRECTORY_SEPARATOR;
-
-			WP_Filesystem();
-			$wp_filesystem->mkdir( $dir );
-			$wp_filesystem->put_contents( $dir . 'global.css', $globalCSS, 0644 );
-			if($cssPrefix ){
-				$wp_filesystem->put_contents( $dir . 'p-'.$cssPrefix.'.css', $singularCSS, 0644 );
-			}
-
-		}
 
 		/**
 		 * Callback function for wp_enqueue_scripts
@@ -595,20 +646,16 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 			global $wp_customize;
 			$upload_dir = wp_upload_dir();
 
-			$globalCSS = gutentor_dynamic_css()->get_global_dynamic_css();
 
 			// Render CSS from the custom file
 			if ( ! isset( $wp_customize ) ) {
 
-				if ( !empty( $globalCSS ) && file_exists( $upload_dir['basedir'] .'/gutentor/global.css' ) ) {
-					wp_enqueue_style( 'gutentor-dynamic-common', trailingslashit( $upload_dir['baseurl'] ) . 'gutentor/global.css', false, null );
-				}
 				if( is_singular()){
                     global  $post;
                     $cssPrefix = gutentor_dynamic_css()->css_prefix( $post );
                     $singularCSS = gutentor_dynamic_css()->get_singular_dynamic_css( $post );
                     if ( !empty( $singularCSS ) && file_exists( $upload_dir['basedir'] .'/gutentor/p-'.$cssPrefix.'.css'  ) ) {
-                        wp_enqueue_style( 'gutentor-dynamic', trailingslashit( $upload_dir['baseurl'] ) . 'gutentor/p-'.$cssPrefix.'.css', false, null );
+                        wp_enqueue_style( 'gutentor-dynamic-'.$cssPrefix, trailingslashit( $upload_dir['baseurl'] ) . 'gutentor/p-'.$cssPrefix.'.css', false, null );
                     }
                 }
 
@@ -619,7 +666,7 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
                             $cssPrefix = gutentor_dynamic_css()->css_prefix( $post );
                             $singularCSS = gutentor_dynamic_css()->get_singular_dynamic_css( $post );
                             if ( !empty( $singularCSS ) && file_exists( $upload_dir['basedir'] .'/gutentor/p-'.$cssPrefix.'.css'  ) ) {
-                                wp_enqueue_style( 'gutentor-dynamic', trailingslashit( $upload_dir['baseurl'] ) . 'gutentor/p-'.$cssPrefix.'.css', false, null );
+                                wp_enqueue_style( 'gutentor-dynamic-'.$cssPrefix, trailingslashit( $upload_dir['baseurl'] ) . 'gutentor/p-'.$cssPrefix.'.css', false, null );
                             }
                         }
                     }

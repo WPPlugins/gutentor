@@ -25,6 +25,19 @@
 	};
 
 	$( document ).ready( function(){
+        $("#gutentor-admin-element-tab").click(function () {
+            $(this).addClass("tablist-item-active").siblings().removeClass("tablist-item-active");
+            $(".gutentor-admin-element-content").addClass("gutentor-active").siblings().removeClass("gutentor-active");
+        });
+        $("#gutentor-admin-module-tab").click(function () {
+            $(this).addClass("tablist-item-active").siblings().removeClass("tablist-item-active");
+            $(".gutentor-admin-module-content").addClass("gutentor-active").siblings().removeClass("gutentor-active");
+        });
+        $("#gutentor-admin-widget-tab").click(function () {
+            $(this).addClass("tablist-item-active").siblings().removeClass("tablist-item-active");
+            $(".gutentor-admin-widget-content").addClass("gutentor-active").siblings().removeClass("gutentor-active");
+        });
+
         $( document ).on( 'click', '.onoffswitch', function( e ){
             e.preventDefault();
 

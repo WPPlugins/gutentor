@@ -308,6 +308,136 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'type' => 'boolean',
                     'default' => '',
                 ),
+                'blockComponentEnableHeight' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'blockComponentHeight' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'type'    => 'px',
+		                'desktop' => '',
+		                'tablet'  => '',
+		                'mobile'  => '',
+	                )
+                ),
+                'blockComponentEnablePosition' => array(
+	                'type' => 'boolean',
+	                'default' => false,
+                ),
+                'blockComponentPositionTypeDesktop' => array(
+	                'type' => 'string',
+	                'default' => 'gutentor-position-default-desktop',
+                ),
+                'blockComponentPositionTypeTablet' => array(
+	                'type' => 'string',
+	                'default' => 'gutentor-position-default-tablet',
+                ),
+                'blockComponentPositionTypeMobile' => array(
+	                'type' => 'string',
+	                'default' => 'gutentor-position-default-mobile',
+                ),
+                'blockComponentPositionDesktop' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'type'    => 'px',
+		                'top' => '',
+		                'right' => '',
+		                'bottom'  => '',
+		                'left'  => '',
+	                )
+                ),
+                'blockComponentPositionDesktopWidth' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'type'    => 'px',
+		                'width' => '',
+	                )
+                ),
+                'blockComponentPositionTablet' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'type'    => 'px',
+		                'top' => '',
+		                'right' => '',
+		                'bottom'  => '',
+		                'left'  => '',
+	                )
+                ),
+                'blockComponentPositionTabletWidth' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'type'    => 'px',
+		                'width' => '',
+	                )
+                ),
+                'blockComponentPositionMobile' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'type'    => 'px',
+		                'top' => '',
+		                'right' => '',
+		                'bottom'  => '',
+		                'left'  => '',
+	                )
+                ),
+                'blockComponentPositionMobileWidth' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'type'    => 'px',
+		                'width' => '',
+	                )
+                ),
+                'blockComponentEnableZIndex' => array(
+	                'type' => 'boolean',
+	                'default' => false,
+                ),
+                'blockComponentZIndex' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'desktop' => '',
+		                'tablet'  => '',
+		                'mobile'  => '',
+	                )
+                ),
+                'blockComponentDesktopDisplayMode' => array(
+	                'type' => 'boolean',
+	                'default' => false,
+                ),
+                'blockComponentTabletDisplayMode' => array(
+	                'type' => 'boolean',
+	                'default' => false,
+                ),
+                'blockComponentMobileDisplayMode' => array(
+	                'type' => 'boolean',
+	                'default' => false,
+                ),
+                'blockComponentRemoveContainerSpace' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'desktop' => '',
+		                'tablet'  => '',
+		                'mobile'  => '',
+	                )
+                ),
+                'blockComponentRemoveRowSpace' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'desktop' => '',
+		                'tablet'  => '',
+		                'mobile'  => '',
+	                )
+                ),
+                'blockComponentRemoveColumnSpace' => array(
+	                'type' => 'object',
+	                'default' => array(
+		                'desktop' => '',
+		                'tablet'  => '',
+		                'mobile'  => '',
+	                )
+                ),
+
+
 
                 /* block component title*/
                 'blockComponentTitleEnable'			=> array(
@@ -1800,6 +1930,74 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'mobile'  => '',
                 ],
                 'blockShapeBottomPosition' => '',
+                'blockComponentEnableHeight' =>false,
+                'blockComponentHeight' => [
+	                'type'    => 'px',
+	                'desktop' => '',
+	                'tablet'  => '',
+	                'mobile'  => '',
+                ],
+                'blockComponentEnablePosition' => false,
+                'blockComponentPositionTypeDesktop' => 'gutentor-position-default-desktop',
+                'blockComponentPositionTypeTablet' => 'gutentor-position-default-tablet',
+                'blockComponentPositionTypeMobile' => 'gutentor-position-default-mobile',
+                'blockComponentPositionDesktop' => [
+	                'type'    => 'px',
+	                'top'   => '',
+	                'right'   => '',
+	                'bottom'  => '',
+	                'left'  => '',
+                ],
+                'blockComponentPositionDesktopWidth' =>  [
+	                'type'    => 'px',
+	                'width' => '',
+                ],
+                'blockComponentPositionTablet' => [
+	                'type'    => 'px',
+	                'top'   => '',
+	                'right'   => '',
+	                'bottom'  => '',
+	                'left'  => '',
+                ],
+                'blockComponentPositionTabletWidth' =>  [
+	                'type'    => 'px',
+	                'width' => '',
+                ],
+                'blockComponentPositionMobile' => [
+	                'type'    => 'px',
+	                'top'   => '',
+	                'right'   => '',
+	                'bottom'  => '',
+	                'left'  => '',
+                ],
+                'blockComponentPositionMobileWidth' =>  [
+	                'type'    => 'px',
+	                'width' => '',
+                ],
+                'blockComponentEnableZIndex' => false,
+                'blockComponentZIndex' => [
+	                'desktop' => '',
+	                'tablet'  => '',
+	                'mobile'  => '',
+                ],
+                'blockComponentDesktopDisplayMode' =>false,
+                'blockComponentTabletDisplayMode' =>false,
+                'blockComponentMobileDisplayMode' =>false,
+                'blockComponentRemoveContainerSpace' =>  [
+	                'desktop' => '',
+	                'tablet'  => '',
+	                'mobile'  => '',
+                ],
+                'blockComponentRemoveRowSpace' =>  [
+	                'desktop' => '',
+	                'tablet'  => '',
+	                'mobile'  => '',
+                ],
+                'blockComponentRemoveColumnSpace' =>  [
+	                'desktop' => '',
+	                'tablet'  => '',
+	                'mobile'  => '',
+                ],
 
                 /*Block Title*/
                 'blockComponentTitleEnable'          => true,
@@ -2872,6 +3070,11 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
             $advBoxShadow   = $attributes['blockComponentBoxShadowOptions'] ? $attributes['blockComponentBoxShadowOptions']  : false;
             $adv_Margin     = $attributes['blockComponentMargin'] ? $attributes['blockComponentMargin']  : false;
             $adv_Padding    = $attributes['blockComponentPadding'] ? $attributes['blockComponentPadding']  : false;
+            $enable_height  = $attributes['blockComponentEnableHeight'] ? $attributes['blockComponentEnableHeight']  : false;
+            $section_height = $attributes['blockComponentHeight'] ? $attributes['blockComponentHeight']  : false;
+
+	        $enable_z_index = ($attributes['blockComponentEnableZIndex']) ? $attributes['blockComponentEnableZIndex'] : false;
+	        $z_index = $attributes['blockComponentZIndex'] ? $attributes['blockComponentZIndex']  : false;
 
             /* global css*/
             if($attributes['blockComponentEnableOverlay']){
@@ -2888,15 +3091,54 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
             '.gutentor_box_four_device_options_css('padding',$adv_Padding).'
             '.gutentor_border_css($advBorder).'
             '.gutentor_border_shadow_css($advBoxShadow).'
+            '.GutentorResponsiveCSSWithEnable('height',$enable_height,$section_height).'
+            '.GutentorResponsiveCSSWithEnableWithoutUnit('z-index',$enable_z_index,$z_index ).'
         }';
             $local_dynamic_css['tablet']  .= '#section-' . $attributes['blockID'] . '{
             '.gutentor_box_four_device_options_css('margin',$adv_Margin,'tablet').'
             '.gutentor_box_four_device_options_css('padding',$adv_Padding,'tablet').'
+            '.GutentorResponsiveCSSWithEnable('height',$enable_height,$section_height,'tablet').'
+            '.GutentorResponsiveCSSWithEnableWithoutUnit('z-index',$enable_z_index,$z_index,'tablet').'
         }';
             $local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . '{
           '.gutentor_box_four_device_options_css('margin',$adv_Margin,'desktop').'
           '.gutentor_box_four_device_options_css('padding',$adv_Padding,'desktop').'
+          '.GutentorResponsiveCSSWithEnable('height',$enable_height,$section_height,'desktop').'
+          '.GutentorResponsiveCSSWithEnableWithoutUnit('z-index',$enable_z_index,$z_index,'desktop').'          
         }';
+
+            /* Adv Option position*/
+	        $enable_position     = ($attributes['blockComponentEnablePosition']) ? $attributes['blockComponentEnablePosition'] : false;
+	        $positionTypeDesktop = $attributes['blockComponentPositionTypeDesktop'] ? $attributes['blockComponentPositionTypeDesktop']  : false;
+	        $positionTypeDesktopClass = $positionTypeDesktop ? $attributes['blockComponentPositionTypeDesktop'].'-desktop'  : false;
+	        $positionDesktop = $attributes['blockComponentPositionDesktop'] ? $attributes['blockComponentPositionDesktop']  : false;
+	        $desktopWidth = $attributes['blockComponentPositionDesktopWidth'] ? $attributes['blockComponentPositionDesktopWidth']  : false;
+
+	        $positionTypeTablet = $attributes['blockComponentPositionTypeTablet'] ? $attributes['blockComponentPositionTypeTablet']  : false;
+	        $positionTypeTabletClass = $attributes['blockComponentPositionTypeTablet'] ? $attributes['blockComponentPositionTypeTablet'].'-tablet'  : false;
+	        $positionTablet = $attributes['blockComponentPositionTablet'] ? $attributes['blockComponentPositionTablet']  : false;
+	        $tabletWidth = $attributes['blockComponentPositionTabletWidth'] ? $attributes['blockComponentPositionTabletWidth']  : false;
+
+	        $positionTypeMobile = $attributes['blockComponentPositionTypeMobile'] ? $attributes['blockComponentPositionTypeMobile'] : false;
+	        $positionTypeMobileClass = $attributes['blockComponentPositionTypeMobile'] ? $attributes['blockComponentPositionTypeMobile'].'-mobile'  : false;
+	        $positionMobile = $attributes['blockComponentPositionMobile'] ? $attributes['blockComponentPositionMobile']  : false;
+	        $mobileWidth = $attributes['blockComponentPositionMobileWidth'] ? $attributes['blockComponentPositionMobileWidth']  : false;
+
+	        $local_dynamic_css['all']     .= '#section-' . $attributes['blockID'] . '.'.$positionTypeMobileClass.'{
+            '.GutentorBoxFourDevicePositionOptionsCss($enable_position,$positionTypeMobile,$positionMobile ).'
+            '.GutentorRangeControlCss('width',$mobileWidth,$enable_position,$positionTypeMobile).'
+            }';
+
+	        $local_dynamic_css['tablet']     .= '#section-' . $attributes['blockID'] . '.'.$positionTypeTabletClass.'{
+            '.GutentorBoxFourDevicePositionOptionsCss($enable_position,$positionTypeTablet,$positionTablet ).'
+            '.GutentorRangeControlCss('width',$tabletWidth,$enable_position,$positionTypeTablet).'
+            }';
+
+	        $local_dynamic_css['desktop']     .= '#section-' . $attributes['blockID'] . '.'.$positionTypeDesktopClass.'{
+            '.GutentorBoxFourDevicePositionOptionsCss($enable_position,$positionTypeDesktop,$positionDesktop ).'
+            '.GutentorRangeControlCss('width',$desktopWidth,$enable_position,$positionTypeDesktop).'
+            }';
+
 
             /*adv Top shape*/
             $blockShapeTopSelect            = $attributes['blockShapeTopSelect'] ? $attributes['blockShapeTopSelect'] : false;
