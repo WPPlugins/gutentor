@@ -58,6 +58,8 @@ if ( ! class_exists( 'Gutentor_Element_Google_Map' ) ) {
 		public function get_default_values() {
 			$google_map_attr = [
 				'id'                                       => '',
+				'blockID'                                       => '',
+				'gID'                                       => '',
 				'e4Loc'                                 => 'La Sagrada Familia, Barcelona, Spain',
 				'e4Lat'                                 => '41.4036299',
 				'e4Lon'                                => '2.1743558000000576',
@@ -94,6 +96,9 @@ if ( ! class_exists( 'Gutentor_Element_Google_Map' ) ) {
 					'type'    => 'string',
 				),
 				'blockID'				=> array(
+					'type'    => 'string',
+				),
+				'gID'				=> array(
 					'type'    => 'string',
 				),
 				'gutentorBlockName' => array(
@@ -153,7 +158,7 @@ if ( ! class_exists( 'Gutentor_Element_Google_Map' ) ) {
 					'default' => array(),
 				)
 			);
-			return $google_map_attr;
+			return array_merge_recursive( $google_map_attr, $this->get_element_common_attrs() );
 		}
 
 		/**
@@ -214,7 +219,7 @@ if ( ! class_exists( 'Gutentor_Element_Google_Map' ) ) {
 
 			}
 			$id      = isset($attributes['id']) ? $attributes['id'] : 'gutentor-google-map-' . rand(10, 100);
-			$blockID = isset($attributes['blockID']) ? $attributes['blockID'] : '';
+			$blockID = isset($attributes['gID']) ? $attributes['gID'] : '';
 			$class   = 'gutentor-google-map';
 
 			if (isset($attributes['className'])) {
@@ -225,7 +230,7 @@ if ( ! class_exists( 'Gutentor_Element_Google_Map' ) ) {
 			$tag = 'div';
 
 			$local_attr = array();
-			$local_attr['id'] = $attributes['e4Lat'];
+			$local_attr['id'] = $attributes['id'];
 			$local_attr['location'] = $attributes['e4Loc'];
 			$local_attr['latitude'] = $attributes['e4Lat'];
 			$local_attr['longitude'] = $attributes['e4Lon'];
@@ -241,8 +246,8 @@ if ( ! class_exists( 'Gutentor_Element_Google_Map' ) ) {
 			$blockComponentAnimation = isset($attributes['blockComponentAnimation']) ? $attributes['blockComponentAnimation'] : '';
 			$blockItemsWrapAnimation = isset($attributes['blockItemsWrapAnimation']) ? $attributes['blockItemsWrapAnimation'] : '';
 
-			$output         = '<'.$tag.' class="'.apply_filters('gutentor_save_element_class', 'gutentor-section gutentor-google-map '.$align, $attributes).'" id="section-' . esc_attr($blockID) . '"   '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
-			$output         .= '<style>'.$google_style.'</style>';
+			$output         = '<'.$tag.' class="'.apply_filters('gutentor_save_element_class', 'gutentor-element gutentor-element-google-map '.$align, $attributes).'" id="section-' . esc_attr($blockID) . '"   '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
+			//$output         .= '<style>'.$google_style.'</style>';
 			$output         .= '<div class="' . apply_filters('gutentor_save_grid_row_class', gutentor_concat_space(esc_attr($class),'gutentor-grid-item-wrap' ), $attributes). '" id="' . esc_attr($id) . '" '.GutentorAnimationOptionsDataAttr($blockItemsWrapAnimation).'></div>' . "\n";
 			$output         .= '</'.$tag.'>' . "\n";
 			$output         .= '<script type="text/javascript">' . "\n";

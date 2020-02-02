@@ -1803,6 +1803,78 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
             );
         }
 
+
+		/**
+		 * Element Common attributes
+		 * eg Title, Description, Button etc
+		 *
+		 * @access public
+		 * @since 1.0.1
+		 * @return array
+		 */
+		public function get_element_common_attrs(){
+
+			return array(
+
+				/*single item title*/
+				'eAnimation' => array(
+					'type'    => 'object',
+				),
+				'eOnPos' => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'ePosTypeD' => array(
+					'type' => 'string',
+					'default' => 'g-pos-d'
+				),
+				'ePosTypeM' => array(
+					'type' => 'string',
+					'default' => 'g-pos-d'
+				),
+				'ePosTypeT'           => array(
+					'type' => 'string',
+					'default' => 'g-pos-d'
+				),
+				'ePosD'           => array(
+				'type' => 'object',
+				),
+				'ePosDWidth'           => array(
+					'type' => 'object',
+					'default' => array(
+						'type'   => 'px',
+						'width'   => '',
+					)
+				),
+				'ePosT' => array(
+					'type' => 'object',
+				),
+				'ePosTWidth'  => array(
+					'type' => 'object',
+					'default' => array(
+						'type'   => 'px',
+						'width'   => '',
+					)
+				),
+				'ePosM' => array(
+					'type' => 'object',
+				),
+				'ePosMWidth'  => array(
+					'type' => 'object',
+					'default' => array(
+						'type'   => 'px',
+						'width'   => '',
+					)
+				),
+				'eZIndex' => array(
+					'type' => 'object',
+				),
+				'eHideMode' => array(
+					'type' => 'object',
+				)
+			);
+		}
+
         /**
          * Gutentor Common Attr Default Value
          * Default Values

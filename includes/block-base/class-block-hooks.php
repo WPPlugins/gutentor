@@ -77,6 +77,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 		 */
 		public function run(){
             /*Block Specific PHP hooks*/
+            $this->add_filter( 'gutentor_save_element_class', $this, 'add_element_google_map_section_classes',10,2);
             $this->add_filter( 'gutentor_save_section_class', $this, 'add_section_classes',10,2);
             $this->add_filter( 'gutentor_save_section_class', $this, 'add_animation_class',15,2);
             $this->add_filter( 'gutentor_save_container_class', $this, 'add_container_remove_space_classes',15,2);
@@ -104,6 +105,63 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
             /*Header and Footer Template*/
             $this->add_action( 'gutentor_header', $this, 'gutentor_header' );
             $this->add_action( 'gutentor_footer', $this, 'gutentor_footer' );
+		}
+
+		/**
+		 * Adding Google Map Section Classes
+		 *
+		 * @param {array} output
+		 * @param {object} props
+		 * @return {array}
+		 */
+		public function add_element_google_map_section_classes( $output, $attributes ){
+
+			if($attributes['gName'] != 'gutentor/e4'){
+				return $output;
+			}
+
+			$local_data                  = '';
+			$elementAnimation =  isset($attributes['eAnimation']) ? $attributes['eAnimation'] : '';
+			$animation_class = ($elementAnimation && array_key_exists('Animation',$attributes['eAnimation']['Animation']) && $attributes['eAnimation']['Animation'] && 'none' != $attributes['eAnimation']['Animation']) ? gutentor_concat_space('wow animated ', $attributes['eAnimation']['Animation']): '';
+			$local_data =  gutentor_concat_space($local_data, $animation_class);
+
+			/*Section Enable Position*/
+			$enable_position     = ($attributes['eOnPos']) ? $attributes['eOnPos'] : false;
+			if($enable_position){
+				/*Section Desktop Position*/
+				$position_desktop      = ($attributes['ePosTypeD']) ? $attributes['ePosTypeD'].'-desktop' : false;
+				$local_data          = gutentor_concat_space($local_data, $position_desktop);
+
+				/*Section Tablet Position*/
+				$position_tablet      = ($attributes['ePosTypeT']) ? $attributes['ePosTypeT'].'-tablet' : false;
+				$local_data          = gutentor_concat_space($local_data, $position_tablet);
+
+				/*Section Mobile Position*/
+				$position_mobile      = ($attributes['ePosTypeM']) ? $attributes['ePosTypeM'].'-mobile' : false;
+				$local_data           = gutentor_concat_space($local_data, $position_mobile);
+
+			}
+
+			/*Section Desktop Display*/
+			if(isset($attributes['eHideMode'])){
+				$section_desktop      = array_key_exists('desktop',$attributes['eHideMode']) && $attributes['eHideMode']['desktop'] ? 'd-lg-none' : '';
+				$local_data           = gutentor_concat_space($local_data, $section_desktop);
+
+				/*Section Tablet Display*/
+				$section_tablet      = array_key_exists('tablet',$attributes['eHideMode']) && $attributes['eHideMode']['tablet'] ? 'd-md-none d-lg-block' : '';
+				$local_data          = gutentor_concat_space($local_data, $section_tablet);
+
+				/*Section Mobile Display*/
+				$section_mobile      = array_key_exists('mobile',$attributes['eHideMode']) && $attributes['eHideMode']['mobile'] ? 'd-none d-sm-block' : '';
+				$local_data          = gutentor_concat_space($local_data, $section_mobile);
+			}
+
+			/*Concat Output with local data*/
+			$local_data = gutentor_concat_space($output, $local_data);
+
+			return $local_data;
+
+
 		}
 
         /**
