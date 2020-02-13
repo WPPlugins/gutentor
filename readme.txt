@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.3.2
 Requires PHP: 5.6.20
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -246,6 +246,20 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 2.0.3 - 2020-02-06 =
+
+* Added : Team designation color
+* Added : Addons Gutentor Block Widget
+* Added : Missing columns on Advanced Column
+* Fixed : Slider Issue
+* Fixed : Editor advanced column design
+* Fixed : Google map issue
+* Fixed : Link Options on various blocks
+* Fixed : Pricing duration color issue
+* Fixed : Video Popup overlay color
+* Fixed : Prefix/Postfix on Counter element
+* Fixed : Pricing element margin padding
 
 = 2.0.2 - 2020-02-02 =
 

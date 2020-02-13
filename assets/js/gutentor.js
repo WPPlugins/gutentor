@@ -7,7 +7,6 @@
     counter_element        = $('.gutentor-element-counter'),
     gutentorWindow         = $(window);
 
-
     gutentorDocument.ready(function() {
         if ( typeof WOW !== 'undefined') {
             new WOW().init();
@@ -72,6 +71,7 @@
         $(this).addClass('gutentor-countup-open');
 
     });
+
     gutentorDocument.on('click','.gutentor-countup-box-close',function() {
         $('.gutentor-countup-box').addClass('hide-input');
         $(this).hide();
@@ -113,7 +113,6 @@
             return $(this).attr("data-width") + "%";
         });
 
-
     //Circlar Progress Bar
     if ( progressBar_element.length ) {
         progressBar_element.waypoint(function() {
@@ -145,7 +144,6 @@
         });
     }
 
-
     function gutentor_counter_box(){
         $('.gutentor-counter').find('.gutentor-single-item-number').each(function () {
 
@@ -158,8 +156,9 @@
             queueCountAnimation.start();
         });
     }
+
     function gutentor_counter_element(){
-        $('.gutentor-element-counter').find('.gutentor-counter-number').each(function () {
+        $('.gutentor-element-counter').find('.gutentor-counter-number-main').each(function () {
 
             let countup_this = $(this),
                 startValue = parseInt( countup_this.data('start') ),
@@ -169,7 +168,6 @@
             queueCountAnimation.start();
         });
     }
-
 
     // https://github.com/imakewebthings/waypoints
     if ( counter.length ){
@@ -379,16 +377,6 @@
                     settings: {
                         slidesToShow   : 1,
                     }}]
-        });
-
-        $('.gutentor-carousel-row').each(function() {
-            carouselRun($(this))
-        });
-        $('.gutentor-image-carousel-row').each(function() {
-            carouselRun($(this))
-        });
-        $('.gutentor-module-carousel-row').each(function() {
-            module_carousel($(this))
         });
     }
 

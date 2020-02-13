@@ -196,6 +196,7 @@ class Gutentor {
 		require_once GUTENTOR_PATH . 'includes/blocks/class-testimonial.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-timeline.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-video-popup.php';
+		require_once GUTENTOR_PATH . 'includes/sidebar-widget/class-reusable-block-widget.php';
 
 		/*Advanced Import*/
 		require_once GUTENTOR_PATH . 'includes/tools/class-advanced-import.php';
@@ -264,6 +265,8 @@ class Gutentor {
 
 		/*Quick fix for acmethemes fontawesome*/
 		$this->loader->add_filter( 'gutentor_default_options', $plugin_hooks, 'acmethemes_alter_default_options');
+
+		$this->loader->add_action( 'widgets_init', $plugin_hooks, 'register_gutentor_reusable_block_selector_widget');
 
 	}
 	/**

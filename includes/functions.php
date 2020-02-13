@@ -1329,3 +1329,4 @@ if(!function_exists('GutentorRangeControlCss')) {
 	}
 
 }
+

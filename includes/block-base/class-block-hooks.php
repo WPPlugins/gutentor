@@ -404,18 +404,27 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
          * @return {array}
          */
         public function add_link_to_post_thumbnails($output,$url, $attributes) {
-            $output_wrap = '';
-            $target = '';
-            if(empty($output) || $output == null){
-                return $output;
-            }
-            if(!$attributes['gutentorBlogPostImageLink']){
-                return $output;
-            }
-            if($attributes['gutentorBlogPostImageLinkNewTab']){
-                $target = 'target="_blank"';
-            }
-            $output_wrap .= '<a class="gutentor-single-item-image-link" href="'.$url.'" '.$target.'>';
+	        $output_wrap = '';
+	        $target      = '';
+	        $rel      = '';
+	        if ( empty( $output ) || $output == null ) {
+		        return $output;
+	        }
+	        if ( !array_key_exists( 'blockImageBoxLinkOptionsEnable', $attributes ) ) {
+		        return $output;
+	        }
+	        if ( ! $attributes['blockImageBoxLinkOptionsEnable'] ) {
+		        return $output;
+	        }
+	        if (array_key_exists( 'blockImageBoxLinkOpenNewTab', $attributes ) ) {
+		        $target = $attributes['blockImageBoxLinkOpenNewTab'] ?  'target="_blank"' : '';
+	        }
+	        if (array_key_exists( 'blockImageBoxLinkRel', $attributes ) ) {
+		        $rel = ($attributes['blockImageBoxLinkRel']) ? 'rel="'.$attributes['blockImageBoxLinkRel'].'"' : '';
+
+	        }
+
+            $output_wrap .= '<a class="gutentor-single-item-image-link" href="'.$url.'" '.$target.' '.$rel.'>';
             $output_wrap .= $output;
             $output_wrap .= '</a>';
             return $output_wrap;

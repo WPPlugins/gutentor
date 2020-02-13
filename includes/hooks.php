@@ -507,6 +507,7 @@ class Gutentor_Hooks {
 		wp_set_script_translations( 'gutentor-js', 'gutentor' );
 
 		wp_localize_script( 'gutentor-js', 'gutentor', array(
+			'isProActive' => function_exists( 'gutentor_pro'),
 			'mapsAPI' => '',
 			'dirUrl' => GUTENTOR_URL,
 			'iconSvg' => GUTENTOR_URL.'assets/img/block-icons/icon.svg',
@@ -667,6 +668,14 @@ class Gutentor_Hooks {
         $defaults['gutentor_font_awesome_version'] = 4; /*default is fontawesome 5, we change here 4*/
         return $defaults;
     }
+
+	/**
+	 * Register Gutentor_Reusable_Block_Widget
+	 *
+	 */
+	function register_gutentor_reusable_block_selector_widget() {
+		register_widget( 'Gutentor_WP_Block_Widget' );
+	}
 }
 
 /**
