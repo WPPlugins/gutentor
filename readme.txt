@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.3.2
 Requires PHP: 5.6.20
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -247,6 +247,18 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Changelog ==
 
+= 2.0.4 - 2020-02-13 =
+
+* Added : Block ID on some Module
+* Added : Link Options on Element Advanced Text
+* Updated : Element Pricing
+* Updated : Module Button Group
+* Fixed : Box shadow issue on Module Slider
+* Fixed : Element Icon style
+* Fixed : Element Position
+* Fixed : Module Advanced Column
+* Fixed : Widget Blog full image options
+
 = 2.0.3 - 2020-02-06 =
 
 * Added : Team designation color
@@ -273,7 +285,7 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 * Fixed : List Element
 * Fixed : Google Map Element
 * Fixed : Dynamic Column Space
-* Update : Some Design Issue
+* Updated : Some Design Issue
 
 = 2.0.0 - 2020-01-25 =
 
@@ -299,9 +311,9 @@ MAJOR UPDATE
 * Added : Carousel
 * Added : Container/Cover Block
 * Fixed : Typography
-* Update : Faster Dynamic CSS
-* Update : Optimized Blocks
-* Update : Some Design Issue
+* Updated : Faster Dynamic CSS
+* Updated : Optimized Blocks
+* Updated : Some Design Issue
 
 = 1.2.2 - 2019-12-11 =
 * Added : Auto fix block

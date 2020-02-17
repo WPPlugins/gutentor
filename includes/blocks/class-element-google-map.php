@@ -101,8 +101,9 @@ if ( ! class_exists( 'Gutentor_Element_Google_Map' ) ) {
 				'gID'				=> array(
 					'type'    => 'string',
 				),
-				'gutentorBlockName' => array(
+				'gName' => array(
 					'type'    => 'string',
+					'default' => 'gutentor/e4',
 				),
 				'e4Loc'			=> array(
 					'type'    => 'string',

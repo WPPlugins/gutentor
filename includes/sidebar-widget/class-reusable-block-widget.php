@@ -42,7 +42,7 @@ if ( ! class_exists( 'Gutentor_WP_Block_Widget' ) ) {
             );
             ?>
             <p>
-                <label for="<?php echo $this->get_field_id( 'title' ); ?>"><?php esc_html_e( 'Title', 'gutentor' ); ?>:</label>
+                <label for="<?php echo $this->get_field_id( 'title' ); ?>"><?php esc_html_e( 'Title (Optional)', 'gutentor' ); ?>:</label>
                 <input class="widefat" id="<?php echo $this->get_field_id( 'title' ); ?>" name="<?php echo $this->get_field_name( 'title' ); ?>" type="text" value="<?php echo $title; ?>" />
             </p>
             <?php
