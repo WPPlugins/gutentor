@@ -152,6 +152,9 @@ class Gutentor {
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
+		require_once GUTENTOR_PATH . 'includes/customizer/sanitize.php';
+
+
 		require_once GUTENTOR_PATH . 'includes/functions.php';
 		require_once GUTENTOR_PATH . 'includes/hooks.php';
 
@@ -159,10 +162,12 @@ class Gutentor {
         require_once GUTENTOR_PATH . 'includes/admin/class-helper.php';
         require_once GUTENTOR_PATH . 'includes/admin/class-admin.php';
 
-        /*Blocks*/
+		/*Blocks*/
 		/*block-base*/
 		require_once GUTENTOR_PATH . 'includes/block-base/class-block-base.php';
+		require_once GUTENTOR_PATH . 'includes/block-base/class-post-query-elements.php';
 		require_once GUTENTOR_PATH . 'includes/block-base/class-block-hooks.php';
+		require_once GUTENTOR_PATH . 'includes/block-base/class-post-module-hooks.php';
 
 		/*Blocks*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-about-block.php';
@@ -197,6 +202,9 @@ class Gutentor {
 		require_once GUTENTOR_PATH . 'includes/blocks/class-timeline.php';
 		require_once GUTENTOR_PATH . 'includes/blocks/class-video-popup.php';
 		require_once GUTENTOR_PATH . 'includes/sidebar-widget/class-reusable-block-widget.php';
+
+         /*Post Module*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-p1-blog.php';/* ***Do not remove required for PHP BLOCK*/
 
 		/*Advanced Import*/
 		require_once GUTENTOR_PATH . 'includes/tools/class-advanced-import.php';
@@ -237,6 +245,7 @@ class Gutentor {
 
 		/*Hook: some options for Gutentor.*/
 		$this->loader->add_action( 'customize_register', $plugin_hooks, 'customize_register' );
+		$this->loader->add_action( 'customize_controls_enqueue_scripts', $plugin_hooks, 'customize_controls_enqueue_scripts' );
 
 		/*Hook: Both Frontend and Backend assets.*/
 		$this->loader->add_action( 'enqueue_block_assets', $plugin_hooks, 'block_assets' );

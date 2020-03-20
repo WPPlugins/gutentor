@@ -77,17 +77,49 @@ class Gutentor_Hooks {
 	 * @param object $wp_customize
 	 * @return void
 	 */
-	function customize_register( $wp_customize ) {
+	function customize_controls_enqueue_scripts(){
+        wp_enqueue_style( 'gutentor-custom-control', GUTENTOR_URL . '/includes/customizer/custom-controls/assets/custom-controls.css' );
 
+        wp_enqueue_script( 'gutentor-custom-control', GUTENTOR_URL . '/includes/customizer/custom-controls/assets/custom-controls.js', array( 'jquery','wp-color-picker','customize-base','jquery-ui-core','jquery-ui-slider','jquery-ui-sortable','jquery-ui-draggable'), false, true );
+
+        wp_localize_script( 'gutentor-custom-control', 'cwp_general', array(
+            'ajaxurl'          => admin_url( 'admin-ajax.php' ),
+            'wpnonce'          => wp_create_nonce( 'cwp_general_nonce' ),
+        ) );
+        wp_localize_script( 'gutentor-custom-control', 'gutentorLocalize', array(
+                'colorPalettes' => gutentor_default_color_palettes() )
+        );
+    }
+
+    /**
+     * Callback functions for customize_register,
+     * Add Panel Section control
+     *
+     * @since    1.0.0
+     * @access   public
+     *
+     * @param object $wp_customize
+     * @return void
+     */
+	function customize_register( $wp_customize ) {
+        require_once GUTENTOR_PATH . 'includes/customizer/custom-controls/group/class-control-group.php';
 		$defaults = gutentor_get_default_options();
 
+        /**
+         * Gutentor Theme options Panel
+         */
+        $wp_customize->add_panel( 'gutentor-general-theme-options-panel', array(
+            'title' 			=> esc_html__( 'Gutentor Options', 'gutentor'),
+            'priority'          => 100,
+        ) );
 
-		/*adding sections for google map api*/
-		$wp_customize->add_section( 'gutentor-theme-options', array(
-			'priority'          => 100,
-			'capability'        => 'edit_theme_options',
-			'title'             => esc_html__( 'Gutentor Options', 'gutentor' ),
-		) );
+        /*adding sections for general options*/
+        $wp_customize->add_section( 'gutentor-general-theme-options', array(
+            'priority'          => 10,
+            'capability'        => 'edit_theme_options',
+            'title'             => esc_html__( 'General Options', 'gutentor' ),
+            'panel'             => 'gutentor-general-theme-options-panel'
+        ) );
 
 		/*Google map api*/
 		$wp_customize->add_setting( 'gutentor_map_api', array(
@@ -97,7 +129,7 @@ class Gutentor_Hooks {
 		) );
 		$wp_customize->add_control( 'gutentor_map_api', array(
 			'label'		        => esc_html__( 'Google Map API Key', 'gutentor' ),
-			'section'           => 'gutentor-theme-options',
+			'section'           => 'gutentor-general-theme-options',
 			'settings'          => 'gutentor_map_api',
 			'type'	  	        => 'text'
 		) );
@@ -117,7 +149,7 @@ class Gutentor_Hooks {
 				'file'      => esc_html__( 'File' , 'gutentor' ),
 			),
 			'label'		    => esc_html__( 'Dynamic CSS Options', 'gutentor' ),
-			'section'       => 'gutentor-theme-options',
+			'section'       => 'gutentor-general-theme-options',
 			'settings'      => 'gutentor_dynamic_style_location',
 			'type'	  	    => 'select'
 		) );
@@ -136,7 +168,7 @@ class Gutentor_Hooks {
 				'4'      => esc_html__( 'Font Awesome 4' , 'gutentor' ),
 			),
 			'label'		    => esc_html__( 'Font Awesome Version', 'gutentor' ),
-			'section'       => 'gutentor-theme-options',
+			'section'       => 'gutentor-general-theme-options',
 			'settings'      => 'gutentor_font_awesome_version',
 			'type'	  	    => 'select'
 		) );
@@ -168,7 +200,7 @@ class Gutentor_Hooks {
 			$wp_customize->add_control( 'gutentor_header_template', array(
 				'choices'  	    => $choices,
 				'label'		    => esc_html__( 'Header Template', 'gutentor' ),
-				'section'       => 'gutentor-theme-options',
+				'section'       => 'gutentor-general-theme-options',
 				'settings'      => 'gutentor_header_template',
 				'type'	  	    => 'select'
 			) );
@@ -184,13 +216,99 @@ class Gutentor_Hooks {
 			$wp_customize->add_control( 'gutentor_footer_template', array(
 				'choices'  	    => $choices,
 				'label'		    => esc_html__( 'Header Template', 'gutentor' ),
-				'section'       => 'gutentor-theme-options',
+				'section'       => 'gutentor-general-theme-options',
 				'settings'      => 'gutentor_footer_template',
 				'type'	  	    => 'select'
 			) );
 		}
 
+        /*adding sections for Category Color*/
+        $wp_customize->add_section( 'gutentor-theme-categories-options', array(
+            'priority'          => 20,
+            'capability'        => 'edit_theme_options',
+            'title' => esc_html__('Category Color', 'gutentor'),
+            'panel' => 'gutentor-general-theme-options-panel'
+        ) );
+
+        /*categories*/
+        $i                = 10;
+        $args             = array(
+            'orderby'    => 'id',
+            'hide_empty' => 0
+        );
+        $categories       = get_categories($args);
+        $wp_category_list = array();
+        foreach ($categories as $category_list) {
+            $wp_category_list[$category_list->cat_ID] = $category_list->cat_name;
+
+            $wp_customize->add_setting('gutentor-cat-' . get_cat_id($wp_category_list[$category_list->cat_ID]) . '', array(
+                'type'             => 'option',
+                'sanitize_callback' => 'gutentor_sanitize_field_background',
+                'default'           =>'',
+            ));
+            $wp_customize->add_control(
+                new Gutentor_Custom_Control_Group(
+                    $wp_customize,
+                    'gutentor-cat-' . get_cat_id($wp_category_list[$category_list->cat_ID]) . '',
+                    array(
+                        'label'    => sprintf(__('"%s" Color', 'gutentor'), $wp_category_list[$category_list->cat_ID]),
+                        'section'  => 'gutentor-theme-categories-options',
+                        'settings' => 'gutentor-cat-' . get_cat_id($wp_category_list[$category_list->cat_ID]) . '',
+                        'priority' =>  $i
+                    ),
+                    array(
+                        'background-color'         => array(
+                            'type'  => 'color',
+                            'label' => esc_html__('Background Color', 'gutentor'),
+                        ),
+                        'background-hover-color'   => array(
+                            'type'  => 'color',
+                            'label' => esc_html__('Background Hover Color', 'gutentor'),
+                        ),
+                        'text-color'        => array(
+                            'type'  => 'color',
+                            'label' => esc_html__('Text Color', 'gutentor'),
+                        ),
+                        'text-hover-color'  => array(
+                            'type'  => 'color',
+                            'label' => esc_html__('Text Hover Color', 'gutentor'),
+                        ),
+                    )
+                )
+            );
+            $i++;
+        }
+
 	}
+
+    /**
+     * Get Thumbnail all sizes.
+     *
+     * @since 2.0.0
+     */
+    public static function get_thumbnail_all_sizes()
+    {
+
+        global $_wp_additional_image_sizes;
+
+        $sizes       = get_intermediate_image_sizes();
+        $image_sizes = array();
+
+        $image_sizes[] = array(
+            'value' => 'full',
+            'label' => esc_html__('Full', 'gutentor'),
+        );
+
+        foreach ($sizes as $size) {
+            if (in_array($size, array('thumbnail', 'medium', 'medium_large', 'large'), true)) {
+                $image_sizes[] = array(
+                    'value' => $size,
+                    'label' => ucwords(trim(str_replace(array('-', '_'), array(' ', ' '), $size))),
+                );
+            }
+        }
+        return $image_sizes;
+    }
 
 	/**
 	 * Callback functions for block_categories,
@@ -211,13 +329,17 @@ class Gutentor_Hooks {
                     'title' => __('Gutentor Elements', 'gutentor'),
                 ),
                 array(
+	                'slug'  => 'gutentor-posts',
+	                'title' => __('Gutentor Posts', 'gutentor'),
+                ),
+                array(
                     'slug'  => 'gutentor-modules',
                     'title' => __('Gutentor Module', 'gutentor'),
                 ),
                 array(
-                    'slug'  => 'gutentor',
-                    'title' => __('Gutentor Widget', 'gutentor'),
-                )
+	                'slug'  => 'gutentor',
+	                'title' => __('Gutentor Widget', 'gutentor'),
+                ),
 			),
             $categories
 		);
@@ -472,7 +594,7 @@ class Gutentor_Hooks {
 		);
 
 		/*CSS for default/popular themes*/
-		$templates = array('twentynineteen', "twentytwenty", "oceanwp", "astra");
+		$templates = array('twentynineteen', "twentytwenty", "oceanwp", "astra", "generatepress");
 		$current_template =  get_template();
 		if (in_array($current_template, $templates)){
 		  	wp_enqueue_style(
@@ -507,7 +629,10 @@ class Gutentor_Hooks {
 		wp_set_script_translations( 'gutentor-js', 'gutentor' );
 
 		wp_localize_script( 'gutentor-js', 'gutentor', array(
+			'currentTheme' => get_template(),
+			'p1TemplateCategoriesColor' => p1_template_categories_color(),
 			'isProActive' => function_exists( 'gutentor_pro'),
+			'thumbnailAllSizes' => self::get_thumbnail_all_sizes(),
 			'mapsAPI' => '',
 			'dirUrl' => GUTENTOR_URL,
 			'iconSvg' => GUTENTOR_URL.'assets/img/block-icons/icon.svg',

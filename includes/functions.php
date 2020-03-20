@@ -66,15 +66,41 @@ if (!function_exists('gutentor_rgb_string')) {
  * @return boolean | string
  */
 if (!function_exists('gutentor_concat_space')) {
-    function gutentor_concat_space($data1,$data2 ) {
-        if($data2 === null || empty($data2)){
-            return $data1;
-        }
-        else{
-            return $data1.' '.$data2;
-        }
-    }
+	function gutentor_concat_space($class1,$class2 = '', $class3 = '', $class4 = '', $class5 = '' , $class6 = '' ,$class7= '',$class8= '',$class9= '',$class10= '' ) {
+		$output = $class1;
+		if($class2){
+			$output =  $output.' '.$class2;
+		}
+		if($class3){
+			$output =  $output.' '.$class3;
+		}
+		if($class4){
+			$output =  $output.' '.$class4;
+		}
+		if($class5){
+			$output =  $output.' '.$class5;
+		}
+		if($class6){
+			$output =  $output.' '.$class6;
+		}
+		if($class7){
+			$output =  $output.' '.$class7;
+		}
+		if($class8){
+			$output =  $output.' '.$class8;
+		}
+		if($class9){
+			$output = $output.' '.$class9;
+		}
+		if($class10){
+			$output =  $output.' '.$class10;
+		}
+		return $output;
+
+	}
 }
+
+
 
 /**
  * Check Empty
@@ -1328,5 +1354,101 @@ if(!function_exists('GutentorRangeControlCss')) {
 		return $css;
 	}
 
+}
+
+/**
+ * Default color palettes
+ *
+ * @since CosmosWP 1.0.0
+ *
+ * @param null
+ * @return array $cosmoswp_header_bi_display_options
+ *
+ */
+if ( ! function_exists( 'gutentor_default_color_palettes' ) ) {
+
+    function gutentor_default_color_palettes() {
+
+        $palettes = array(
+            '#000000',
+            '#ffffff',
+            '#dd3333',
+            '#dd9933',
+            '#eeee22',
+            '#81d742',
+            '#1e73be',
+            '#8224e3',
+        );
+        return apply_filters( 'gutentor_default_color_palettes', $palettes );
+    }
+}
+
+/**
+ * Add Dynamic Css
+ *
+ * @since    1.0.0
+ * @access   public
+ *
+ * @param array $data
+ * @param array $attributes
+ * @return array | boolean
+ */
+if ( ! function_exists( 'p1_template_categories_color' ) ) {
+    function p1_template_categories_color() {
+        /* device type */
+        $local_dynamic_css = '';
+        /*category color options*/
+        $args             = array(
+            'orderby'    => 'id',
+            'hide_empty' => 0
+        );
+        $categories       = get_categories($args);
+        $wp_category_list = array();
+        $i                = 1;
+        foreach ($categories as $category_list) {
+            $cat_color_css   = '';
+            $wp_category_list[$category_list->slug] = $category_list->slug;
+            /*get customize id*/
+            $cat_color = 'gutentor-cat-' . esc_attr(get_cat_id($wp_category_list[$category_list->slug]));
+            /* get category Color options */
+            $cat_color = get_option($cat_color);
+            $cat_color = json_decode($cat_color, true);
+            /* cat text color */
+            $cat_text_color = isset($cat_color['text-color']) ? $cat_color['text-color'] : false;
+            if ($cat_text_color) {
+                $cat_color_css .= 'color:' . $cat_text_color . ' !important;';
+            } 
+            /* cat bg color */
+            $cat_bg_color = isset($cat_color['background-color']) ? $cat_color['background-color'] : false;
+            if ($cat_bg_color) {
+                $cat_color_css .= 'background:' . $cat_bg_color . ' !important;';
+            }
+            /* add cat color css */
+            if (!empty($cat_color_css)) {
+                $local_dynamic_css .= ".gutentor-categories .gutentor-cat-{$category_list->slug}{
+                       " . $cat_color_css . "
+                    }";
+            }
+            /* cat hover text color */
+            $cat_color_hover_css  = '';
+            $cat_text_hover_color = isset($cat_color['text-hover-color']) ? $cat_color['text-hover-color'] : false;
+            if ($cat_text_hover_color) {
+                $cat_color_hover_css .= 'color:' . $cat_text_hover_color . ' !important;';
+            }
+            /* cat hover  bg color */
+            $cat_bg_hover_color = isset($cat_color['background-hover-color']) ? $cat_color['background-hover-color'] : false;
+            if ($cat_bg_hover_color) {
+                $cat_color_hover_css .= 'background:' . $cat_bg_hover_color . ' !important;';
+            }
+            /*add hover css*/
+            if (!empty($cat_color_hover_css)) {
+                $local_dynamic_css .= ".gutentor-categories .gutentor-cat-{$category_list->slug}:hover{
+                        " . $cat_color_hover_css . "
+                    }";
+            }
+            $i++;
+        }
+        return $local_dynamic_css;
+    }
 }
 

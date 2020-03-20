@@ -86,12 +86,18 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 				$args = array(
 					'render_callback' => array( $this, 'render_callback' ),
 				);
-				if( method_exists( $this, 'get_attrs' ) ){
-					$attributes = array_merge_recursive( $this->get_attrs(), $this->get_common_attrs() );
-				}
+				if($this->block_name === 'p1'){
+                    $attributes = $this->get_attrs();
+                }
 				else{
-					$attributes = $this->get_common_attrs();
-				}
+                    if( method_exists( $this, 'get_attrs' ) ){
+                        $attributes = array_merge_recursive( $this->get_attrs(), $this->get_common_attrs() );
+                    }
+                    else{
+                        $attributes = $this->get_common_attrs();
+                    }
+                }
+
 				$args['attributes'] = $attributes;
 			}
 
@@ -1872,6 +1878,312 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 				'eHideMode' => array(
 					'type' => 'object',
 				)
+			);
+		}
+
+
+		/**
+		 * Module Common attributes
+		 * eg Title, Description, Button etc
+		 *
+		 * @access public
+		 * @since 1.0.1
+		 * @return array
+		 */
+		public function get_module_common_attrs(){
+
+			return array(
+                'mTag' => array(
+                    'type' => 'string',
+                    'default' => 'div'
+                ),
+				/*single item title*/
+				'mAnimation' => array(
+					'type'    => 'object',
+				),
+				'mTShape' => array(
+					'type'    => 'string',
+				),
+				'mBShape' => array(
+					'type'    => 'string',
+				),
+				'pID' => array(
+					'type'    => 'string',
+				),
+				'mOnPos' => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'mPosTypeD' => array(
+					'type' => 'string',
+					'default' => 'g-pos-d'
+				),
+				'mPosTypeM' => array(
+					'type' => 'string',
+					'default' => 'g-pos-d'
+				),
+				'mPosTypeT'           => array(
+					'type' => 'string',
+					'default' => 'g-pos-d'
+				),
+				'mPosD'           => array(
+					'type' => 'object',
+				),
+				'mPosDWidth'           => array(
+					'type' => 'object',
+					'default' => array(
+						'type'   => 'px',
+						'width'   => '',
+					)
+				),
+				'mPosT' => array(
+					'type' => 'object',
+				),
+				'mPosTWidth'  => array(
+					'type' => 'object',
+					'default' => array(
+						'type'   => 'px',
+						'width'   => '',
+					)
+				),
+				'mPosM' => array(
+					'type' => 'object',
+				),
+				'mPosMWidth'  => array(
+					'type' => 'object',
+					'default' => array(
+						'type'   => 'px',
+						'width'   => '',
+					)
+				),
+				'mZIndex' => array(
+					'type' => 'object',
+				),
+				'mHideMode' => array(
+					'type' => 'object',
+				),
+                'mOnOverlay'            => array(
+                    'type'    => 'boolean',
+                    'default' =>false,
+                ),
+                'mOverlayColor'            => array(
+                    'type'    => 'string',
+                    'default' =>'normal-image'
+                ),
+			);
+		}
+
+		/**
+		 * Module Common attributes
+		 * eg Title, Description, Button etc
+		 *
+		 * @access public
+		 * @since 1.0.1
+		 * @return array
+		 */
+		public function get_module_query_elements_common_attrs(){
+			return array(
+                'blockSortableItems'            => array(
+                    'type'    => "object",
+                    'default' => array(
+                        array(
+                            'itemValue'      => 'featured-image',
+                            'itemLabel'      =>__('Featured Image'),
+                        ),
+                        array(
+                            'itemValue'      => 'title',
+                            'itemLabel'      => __('Title'),
+                        ),
+                        array(
+                            'itemValue'      =>'primary-entry-meta',
+                            'itemLabel'      => __('Primary Entry Meta'),
+                        ),
+                        array(
+                            'itemValue'      =>'description',
+                            'itemLabel'      => __('Description/Excerpt'),
+                        ),
+                        array(
+                            'itemValue'      =>'button',
+                            'itemLabel'      => __('Button'),
+                        ),
+                        array(
+                            'itemValue'      =>'secondary-entry-meta',
+                            'itemLabel'      => __('Secondary Entry Meta'),
+                        ),
+                    )
+
+                ),
+                'pMeta1Sorting'            => array(
+                    'type'    => "object",
+                    'default' => array(
+                        array(
+                            'itemValue'      => 'meta-author',
+                            'itemLabel'      => __('Author'),
+                        ),
+                        array(
+                            'itemValue'      => 'meta-date',
+                            'itemLabel'      => __('Date'),
+                        ),
+                        array(
+                            'itemValue'      =>'meta-category',
+                            'itemLabel'      => __('Category'),
+                        ),
+                        array(
+                            'itemValue'      =>'meta-comment',
+                            'itemLabel'      => __('Comments'),
+                        ),
+                    )
+
+                ),
+                'pMeta2Sorting'            => array(
+                    'type'    => "object",
+                    'default' => array(
+                        array(
+                            'itemValue'      => 'meta-author',
+                            'itemLabel'      => __('Author'),
+                        ),
+                        array(
+                            'itemValue'      => 'meta-date',
+                            'itemLabel'      => __('Date'),
+                        ),
+                        array(
+                            'itemValue'      =>'meta-category',
+                            'itemLabel'      => __('Category'),
+                        ),
+                        array(
+                            'itemValue'      =>'meta-comment',
+                            'itemLabel'      => __('Comments'),
+                        ),
+                    )
+                ),
+				'pOnTitle' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'pTitleTag' => array(
+					'type' => 'string',
+					'default' => 'h3'
+				),
+				'pOnDesc' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'PExcerptLen'         => array(
+					'type'    => 'number',
+					'default' => 100
+				),
+				'pOnMeta1' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+                'pOnMeta2' => array(
+                    'type'    => 'boolean',
+                    'default' => false,
+                ),
+                'pOnAuthorMeta1' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+                'pOnAuthorMeta2' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+				'pOnDateMeta1' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+                'pOnDateMeta2' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+				'pOnCatMeta1' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+                'pOnCatMeta2' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+                'pOnCommentMeta1' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+                'pOnCommentMeta2' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+				'categories' => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'pOnFImg' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'pOnBtn' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'pBtnIconOpt'            => array(
+					'type'    => "object",
+					'default' => array(
+						'position'      => '',
+						'size'       => '',
+					)
+				),
+				'pBtnIcon'            => array(
+					'type'    => "object",
+					'default' => array(
+						'label'      => 'fa-book',
+						'value'       => '',
+						'code'       => '',
+					)
+				),
+				'pBtnLink'            => array(
+					'type'    => "object",
+					'default' => array(
+						'openInNewTab'      => '',
+						'rel'       => '',
+					)
+				),
+				'pBtnText' => array(
+					'type'    => 'string',
+					'default' => __( 'Read More' )
+				),
+				'pImgOnLink' => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'pFImgOColor'            => array(
+					'type'    => "object",
+					'default' => array(
+						'enable'      =>false,
+						'normal'       => '',
+						'hover'       => '',
+					)
+				),
+				'pImgBgOpt'            => array(
+					'type'    => "object",
+					'default' => array(
+						'backgroundImage'      =>'',
+						'desktopHeight'       => '',
+						'tabletHeight'       => '',
+						'mobileHeight'       => '',
+						'type'       => 'px',
+						'backgroundSize'       => '',
+						'backgroundPosition'       => '',
+						'backgroundRepeat'       => '',
+						'backgroundAttachment'       => '',
+					)
+				),
+				'pOnImgDisplayOpt'            => array(
+					'type'    => 'boolean',
+					'default' =>false,
+				),
+				'pImgDisplayOpt'            => array(
+					'type'    => 'string',
+					'default' =>'normal-image'
+				),
 			);
 		}
 

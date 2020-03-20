@@ -1,12 +1,12 @@
-=== Gutenberg Editor Blocks - Gutentor Page Builder - Unlimited Possibilities to Design ===
+=== Gutenberg Blocks - Gutentor Page Builder for Gutenberg ===
 
 Contributors: gutentor
 Donate link: https://www.gutentor.com/
 Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts
 Requires at least: 5.0
-Tested up to: 5.3.2
+Tested up to: 5.4
 Requires PHP: 5.6.20
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,7 @@ While you use Template Library features of Gutentor, Gutentor fetches screenshot
 * Advanced Column
 * Gutentor Elements
 * Gutentor Module
+* Gutentor Posts
 * Gutentor Widget
 * Templates
 * Impressive slider and carousel
@@ -80,9 +81,12 @@ Gutentor Blocks are categorized on 3 different types:
 * Container/Cover Block
 * Dynamic Columns
 * Slider
-* Many more coming soon...
 
-=== 3. GUTENTOR WIDGET ===
+=== 3. GUTENTOR POSTS ===
+
+* Post Module
+
+=== 4. GUTENTOR WIDGET ===
 
 * About
 * Accordion
@@ -148,7 +152,13 @@ Gutentor modules are designed and developed in such a way that you can construct
 
 We have the plan to develop more gutentor elements and gutentor module on the coming version. Gutenberg Blocks in Gutentor elements and Gutentor modules are designed and developed on the concept of Atomic Design with better UX and speedy design.
 
-=== 3. GUTENTOR WIDGET ===
+=== 3. GUTENTOR POSTS ===
+
+Gutentor posts category are collections of blocks related to WordPress posts.
+
+- **Post Module:** Display Blog Post with list and grid view with different template. Control each small unit of blog-post like feature image, title, excerpt, meta elements with advanced options, sort elements and so on.
+
+=== 4. GUTENTOR WIDGET ===
 
 Gutentor widgets are independent blocks, a very simple way to create your site section and blocks.
 
@@ -246,6 +256,23 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 2.0.6 - 2020-03-20 =
+
+* Added : Post Module Block
+* Added : Category Color Options on Customizer
+* Fixed : Editor icon color issues
+* Fixed : Advanced text content alignment
+* Fixed : Old button border issue
+* Fixed : Global image thumb height issue
+* Fixed : Slick slider loading issue css in widgets
+* Fixed : Shape issue
+* Fixed : Button group reload issue
+* Fixed : Carousel with advanced columns
+* Fixed : z-index in css of element
+* Fixed : Pricing element with alignment and position issue
+* Fixed : Block manager icon design issue
+* Fixed : GeneratePress theme compatibility
 
 = 2.0.5 - 2020-02-17 =
 

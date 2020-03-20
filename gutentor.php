@@ -1,8 +1,8 @@
 <?php
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
-	echo 'Hi there!  I\'m just a plugin, not much I can do when called directly.';
-	exit;
+    echo 'Hi there!  I\'m just a plugin, not much I can do when called directly.';
+    exit;
 }
 
 /**
@@ -12,9 +12,9 @@ if ( ! defined( 'WPINC' ) ) {
  * @package           Gutentor
  *
  * @wordpress-plugin
- * Plugin Name:       Gutentor: WordPress Page Builder with Unlimited Possibilities to Design
+ * Plugin Name:       Gutenberg Blocks - Gutentor Page Builder for Gutenberg
  * Description:       The most advanced yet easy drag & drop block page builder. Create masterpiece, pixel perfect websites using modern WordPress way. Work with any theme, create any design.
- * Version:           2.0.5
+ * Version:           2.0.6
  * Author:            Gutentor
  * Author URI:        https://www.gutentor.com/
  * License:           GPL-2.0+
@@ -24,7 +24,7 @@ if ( ! defined( 'WPINC' ) ) {
  */
 
 /*Define Constants for this plugin*/
-define( 'GUTENTOR_VERSION', '2.0.5' );
+define( 'GUTENTOR_VERSION', '2.0.6' );
 define( 'GUTENTOR_PLUGIN_NAME', 'gutentor' );
 define( 'GUTENTOR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GUTENTOR_URL', plugin_dir_url( __FILE__ ) );
@@ -39,8 +39,8 @@ define( 'GUTENTOR_RECOMMENDED_TEMPLATE_LIBRARY_PLUGIN', GUTENTOR_RECOMMENDED_TEM
  * This action is documented in includes/class-gutentor-activator.php
  */
 function activate_gutentor() {
-	require_once GUTENTOR_PATH . 'includes/activator.php';
-	Gutentor_Activator::activate();
+    require_once GUTENTOR_PATH . 'includes/activator.php';
+    Gutentor_Activator::activate();
 }
 
 /**
@@ -54,12 +54,38 @@ require GUTENTOR_PATH . 'includes/init.php';
  * This action is documented in includes/class-gutentor-deactivator.php
  */
 function deactivate_gutentor() {
-	require_once GUTENTOR_PATH . 'includes/deactivator.php';
-	Gutentor_Deactivator::deactivate();
+    require_once GUTENTOR_PATH . 'includes/deactivator.php';
+    Gutentor_Deactivator::deactivate();
 }
 
 register_activation_hook( __FILE__, 'activate_gutentor' );
 register_deactivation_hook( __FILE__, 'deactivate_gutentor' );
+
+//comment on post added
+function gutentor_count_comments($object){
+    $comments_count = wp_count_comments($object['id']);
+    return $comments_count->total_comments;
+}
+
+/**
+ * Create API fields for additional info
+ *
+ * @since 1.0.9
+ */
+function gutentor_register_rest_fields(){
+    // Add comment info.
+    register_rest_field(
+        'post',
+        'gutentor_comment',
+        array(
+            'get_callback'    => 'gutentor_count_comments',
+            'update_callback' => null,
+            'schema'          => null,
+        )
+    );
+}
+
+add_action('rest_api_init', 'gutentor_register_rest_fields');
 
 /**
  * Begins execution of the plugin.
@@ -72,9 +98,9 @@ register_deactivation_hook( __FILE__, 'deactivate_gutentor' );
  */
 if( !function_exists( 'run_gutentor')){
 
-	function run_gutentor() {
+    function run_gutentor() {
 
-		return Gutentor::instance();
-	}
-	run_gutentor()->run();
+        return Gutentor::instance();
+    }
+    run_gutentor()->run();
 }

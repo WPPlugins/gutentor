@@ -412,7 +412,8 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 			$css = preg_replace( '/(:| )(\.?)0(%|em|ex|px|in|cm|mm|pt|pc)/i', '${1}0', $css );
 
 			/*Removing empty CSS Selector with PHP preg_replace*/
-//			$css = preg_replace('/(?:[^\r\n,{}]+)(?:,(?=[^}]*{)|\s*{[\s]*})/', '', $css);
+			//$css = preg_replace('/(?:[^\r\n,{}]+)(?:,(?=[^}]*{)|\s*{[\s]*})/', '', $css);
+			// preg_replace is commented bcoz it cause issue in image slider bg image and also some media query css.
 
 			// Trim
 			$css = trim( $css );
