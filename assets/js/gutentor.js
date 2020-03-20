@@ -348,6 +348,9 @@
          $('.gutentor-module-carousel-row').each(function() {
              module_carousel($(this))
          });
+         $('.gutentor-m7-carousel-row').each(function() {
+             adv_carouselRun($(this))
+         });
      }
 
     if(typeof $.fn.slick !== 'undefined'){
@@ -510,6 +513,68 @@
                     settings: {
                         slidesToShow   : slideToShowMobile,
                         slidesToScroll : slideToScrollMobile,
+                    }
+                }
+            ]
+        });
+    }
+
+    function adv_carouselRun(thisCarousel) {
+            carouselDots          = thisCarousel.data('dots'),
+            carouselDotsTablet    = thisCarousel.data('dots-tablet'),
+            carouselDotsMobile    = thisCarousel.data('dots-mobile'),
+            carouselArrows        = thisCarousel.data('arrows'),
+            carouselArrowsTablet  = thisCarousel.data('arrows-tablet'),
+            carouselArrowsMobile  = thisCarousel.data('arrows-mobile'),
+            carouselInfinite      = thisCarousel.data('infinite'),
+            carouselNextArrow     = thisCarousel.data('nextarrow'),
+            carouselPrevArrow     = thisCarousel.data('prevarrow'),
+            carouselAutoPlay      = thisCarousel.data('autoplay'),
+            carouselAutoPlaySpeed = thisCarousel.data('autoplayspeed'),
+            carouselFade          = thisCarousel.data('fade'),
+            carouselCenterMode    = thisCarousel.data('mode-center'),
+            carouselModePadding   = thisCarousel.data('mode-center-padding'),
+            slideToShow           = thisCarousel.data('slidetoshow'),
+            slideToShowDesktop    = thisCarousel.data('slideitemdesktop'),
+            slideToShowTablet     = thisCarousel.data('slideitemtablet'),
+            slideToShowMobile     = thisCarousel.data('slideitemmobile'),
+            slideToScrollDesktop  = thisCarousel.data('slidescroll-desktop'),
+            slideToScrollTablet   = thisCarousel.data('slidescroll-tablet'),
+            slideToScrollMobile   = thisCarousel.data('slidescroll-mobile'),
+            slideSpeed            = thisCarousel.data('speed'),
+            slideToScroll         = thisCarousel.data('slidetoscroll');
+
+        thisCarousel.slick({
+            dots           : carouselDots,
+            arrows         : carouselArrows,
+            infinite       : carouselInfinite,
+            speed          : slideSpeed,
+            slidesToShow   : slideToShowDesktop,
+            slidesToScroll : slideToScrollDesktop,
+            nextArrow      : '<span class="slick-next"><i class="'+carouselNextArrow+'"></i></span>',
+            prevArrow      : '<span class="slick-prev"><i class="'+carouselPrevArrow+'"></i></span>',
+            autoplay       : carouselAutoPlay,
+            autoplaySpeed  : carouselAutoPlaySpeed,
+            centerMode     : carouselCenterMode,
+            centerPadding  : carouselModePadding+'px',
+            responsive: [
+
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow   : slideToShowTablet,
+                        slidesToScroll : slideToScrollTablet,
+                        dots           : carouselDotsTablet,
+                        arrows         : carouselArrowsTablet,
+                    }
+                },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        slidesToShow   : slideToShowMobile,
+                        slidesToScroll : slideToScrollMobile,
+                        dots           : carouselDotsMobile,
+                        arrows         : carouselArrowsMobile,
                     }
                 }
             ]

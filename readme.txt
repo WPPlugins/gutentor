@@ -1,4 +1,4 @@
-=== Gutentor : WordPress Page Builder with Unlimited Possibilities to Design ===
+=== Gutenberg Editor Blocks - Gutentor Page Builder - Unlimited Possibilities to Design ===
 
 Contributors: gutentor
 Donate link: https://www.gutentor.com/
@@ -6,21 +6,21 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.3.2
 Requires PHP: 5.6.20
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Advanced yet easy drag & drop WordPress block page builder. Create masterpiece, pixel perfect websites using modern WordPress way. Work with any theme, create any design.
+Advanced yet easy drag & drop WordPress Gutenberg Blocks page builder. Create masterpiece, pixel perfect websites using modern WordPress way. Work with any theme, create any design.
 
 == Description ==
 
 https://www.youtube.com/watch?v=bGMi7L78hVk
 
-Gutentor is a WordPress Page Building Blocks with unlimited possibilities to design a webpage. Building professional elegant websites using new WordPress editor Gutenberg with very ease and with no absolute codes is what Gutentor is designed for. A page builder experience that brings advanced capabilities and graceful design never seen before on any Page Builder.
+Gutentor is a WordPress Page Building Gutenberg Blocks collections with unlimited possibilities to design a webpage. Building professional elegant websites using new WordPress editor Gutenberg with very ease and with no absolute codes is what Gutentor is designed for. A page builder experience that brings advanced capabilities and graceful design never seen before on any Page Builder.
 
 Gutentor extends Gutenberg editor with a large variety of beautiful blocks which can be later switched to build and design your best web pages with some clicks. This makes creating and designing content even more flexible. It minimizes limitations of any page builders and adds unlimited possibilities so that a user can build any simple to complex WordPress website using the Gutenberg editor. It has been developed with all necessary customization features for blocks to achieve any possible layout and design of web-page content with Gutenberg block editor. Gutentor makes designing any type of web pages just as simple as a matter of a few clicks and drag and drop.
 
-Gutentor is a lightweight WordPress plugin, it is optimized for performance. Inline, Internal or External CSS files for dynamic CSS is introduced.
+Gutentor is a lightweight WordPress plugin, it is optimized for performance. Internal or External CSS files for dynamic CSS is introduced for more optimization.
 
 === What's new on Gutentor ===
 
@@ -30,8 +30,8 @@ Gutentor is a lightweight WordPress plugin, it is optimized for performance. Inl
 * Extremely simple, without adding row/columns, just adding block is sufficient to make a beautiful website
 * Repeater field to create items inside blocks with drag and drop reorder, edit, delete options
 * Highly customizable row/columns options available for creative designers
-* Advanced options on each block including HTML Tag, Background, Border, Box-shadow, Margin-Padding, Svg shape divider and built-in animations.
-* Block Template module on each block, Single block multiple design Template,
+* Advanced options on each block including HTML Tag, Background, Border, Box-shadow, Margin-Padding, Svg shape divider and built-in animations
+* Block Template module on each block, Single block multiple design Template
 * Individual elements full styling options
 * Device specific responsive controls
 * Advanced Typography Options which includes all available google fonts and systems fonts
@@ -52,7 +52,7 @@ While you use Template Library features of Gutentor, Gutentor fetches screenshot
 * Highly Responsive and SEO friendly
 * Quality support service
 
-== ADVANCED PAGE BUILDING BLOCKS INSIDE GUTENTOR ==
+== ADVANCED PAGE BUILDING GUTENBERG BLOCKS INSIDE GUTENTOR ==
 
 Gutentor Blocks are categorized on 3 different types:
 
@@ -114,13 +114,13 @@ Gutentor Blocks are categorized on 3 different types:
 * Timeline
 * Video Popup
 
-Gutentor provides awesome and innovative blocks for enhancing your website at an advanced level.
+Gutentor provides awesome and innovative gutenberg blocks for enhancing your website at an advanced level.
 
 Here are the details of the Gutentor blocks:
 
 === 1. GUTENTOR ELEMENT ===
 
-Gutentor elements are conceptualized to use inside the Gutentor Module but of course, you can use it anywhere on your editor.
+Gutentor elements are conceptualized to use inside the Gutentor Module but of course, you can use it anywhere on your editor. Gutentor elements are small unit of Gutenberg blocks with all set of designing options, combining gutentor elements you can move up to the elegant blocks, sections and full page.
 
 - **Advanced Text:** Insert text with advanced options.
 - **Button:** Prompt visitors to take action with attractive buttons.
@@ -146,7 +146,7 @@ Gutentor modules are designed and developed in such a way that you can construct
 - **Dynamic Columns:** Creating column on the editor is never been easier before, insert dynamic columns to insert unlimited columns with advanced options.
 - **Slider:** We present you the most advanced and awesome Slider. Insert slider with advanced options and add any elements within the slide like text, image, button, video and all gutentor elements.
 
-We have the plan to develop more gutentor elements and gutentor module on the coming version.
+We have the plan to develop more gutentor elements and gutentor module on the coming version. Gutenberg Blocks in Gutentor elements and Gutentor modules are designed and developed on the concept of Atomic Design with better UX and speedy design.
 
 === 3. GUTENTOR WIDGET ===
 
@@ -246,6 +246,14 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 2.0.5 - 2020-02-17 =
+
+* Updated : CSS optimization
+* Updated : Module Slider
+* Updated : Module Carousel
+* Updated : Advanced Options
+* Updated : Readme text
 
 = 2.0.4 - 2020-02-13 =
 
