@@ -145,7 +145,6 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 		 * @return string
 		 */
 		public function render_callback( $attributes, $content ) {
-		    return 'a';
 
 		    $gutentor_dynamic_style_location = '';
 			if(gutentor_get_options('gutentor_dynamic_style_location')){
@@ -179,7 +178,7 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 				$output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
 				$output .= "<div class='".apply_filters( 'gutentor_post_module_container_class','grid-container', $attributes  )."'>";
 				$output .= apply_filters('gutentor_post_module_before_block_items', '', $attributes);
-				$output .= "<div class='". apply_filters('gutentor_post_module_grid_row_class', 'grid-row' , $attributes) . " ' ".apply_filters( 'gutentor_save_grid_row_attr','', $attributes  ).">";
+				$output .= "<div class='". apply_filters('gutentor_post_module_grid_row_class', 'grid-row' , $attributes)."'>";
 				while ($the_query->have_posts()) : $the_query->the_post();
 					$thumb_class = has_post_thumbnail() ? '' : 'gutentor-post-no-thumb';
 					$output .= "<article class='".apply_filters('gutentor_post_module_grid_column_class', gutentor_concat_space('gutentor-post',$thumb_class) , $attributes) . "'>";

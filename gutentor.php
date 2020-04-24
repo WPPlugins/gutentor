@@ -14,7 +14,7 @@ if ( ! defined( 'WPINC' ) ) {
  * @wordpress-plugin
  * Plugin Name:       Gutenberg Blocks - Gutentor Page Builder for Gutenberg
  * Description:       Advanced yet easy, Gutenberg editor page builder blocks. Create a masterpiece, pixel perfect websites using modern WordPress Gutenberg blocks.
- * Version:           2.0.8
+ * Version:           2.0.9
  * Author:            Gutentor
  * Author URI:        https://www.gutentor.com/
  * License:           GPL-2.0+
@@ -24,15 +24,11 @@ if ( ! defined( 'WPINC' ) ) {
  */
 
 /*Define Constants for this plugin*/
-define( 'GUTENTOR_VERSION', '2.0.8' );
+define( 'GUTENTOR_VERSION', '2.0.9' );
 define( 'GUTENTOR_PLUGIN_NAME', 'gutentor' );
 define( 'GUTENTOR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GUTENTOR_URL', plugin_dir_url( __FILE__ ) );
 define( 'GUTENTOR_SCRIPT_PREFIX', ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min' );
-
-/*Gutentor Template Library is IMPORTANT*/
-define( 'GUTENTOR_RECOMMENDED_TEMPLATE_LIBRARY_SLUG', 'gutentor-template-library' );
-define( 'GUTENTOR_RECOMMENDED_TEMPLATE_LIBRARY_PLUGIN', GUTENTOR_RECOMMENDED_TEMPLATE_LIBRARY_SLUG.'/'.GUTENTOR_RECOMMENDED_TEMPLATE_LIBRARY_SLUG.'.php' );
 
 /**
  * The code that runs during plugin activation.

@@ -176,7 +176,7 @@ if (!function_exists('gutentor_get_excerpt_by_id')) {
 	    $the_excerpt = preg_replace('~<style(.*?)</style>~Usi', "", $the_excerpt);
         $the_excerpt = preg_replace('`\[[^\]]*\]`', '', $the_excerpt);
         $the_excerpt = strip_tags(strip_shortcodes($the_excerpt));
-        $the_excerpt = substr($the_excerpt, 0, $excerpt_length) . '…';
+        $the_excerpt = $the_excerpt ? substr($the_excerpt, 0, $excerpt_length) . '…' : '';
         return $the_excerpt;
     }
 }

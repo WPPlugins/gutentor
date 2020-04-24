@@ -1895,7 +1895,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 			return array(
                 'mTag' => array(
                     'type' => 'string',
-                    'default' => 'div'
+                    'default' => 'section'
                 ),
 				/*single item title*/
 				'mAnimation' => array(
@@ -2152,8 +2152,16 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 				),
 				'pImgOnLink' => array(
 					'type'    => 'boolean',
-					'default' => true,
+					'default' => false,
 				),
+                'pImgOpenNewTab' => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+                'pImgLinkRel' => array(
+                    'type'    => 'string',
+                    'default' => 'noopener noreferrer',
+                ),
 				'pFImgOColor'            => array(
 					'type'    => "object",
 					'default' => array(

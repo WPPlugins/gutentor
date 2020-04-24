@@ -205,6 +205,8 @@ class Gutentor {
 
          /*Post Module*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p1-blog.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-post1.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-post2.php';/* ***Do not remove required for PHP BLOCK*/
 
 		/*Advanced Import*/
 		require_once GUTENTOR_PATH . 'includes/tools/class-advanced-import.php';

@@ -330,12 +330,12 @@ class Gutentor_Hooks {
                     'title' => __('Gutentor Elements', 'gutentor'),
                 ),
                 array(
-	                'slug'  => 'gutentor-posts',
-	                'title' => __('Gutentor Posts', 'gutentor'),
-                ),
-                array(
                     'slug'  => 'gutentor-modules',
                     'title' => __('Gutentor Module', 'gutentor'),
+                ),
+                array(
+                    'slug'  => 'gutentor-posts',
+                    'title' => __('Gutentor Posts', 'gutentor'),
                 ),
                 array(
 	                'slug'  => 'gutentor',
@@ -664,7 +664,6 @@ class Gutentor_Hooks {
 			'gutentorSvg' => GUTENTOR_URL.'assets/img/gutentor.svg',
 			'gutentorWhiteSvg' => GUTENTOR_URL.'assets/img/gutentor-white-logo.svg',
 			'fontAwesomeVersion' => gutentor_get_options('gutentor_font_awesome_version'),
-			'isGutentorTemplateLibraryActive' => is_plugin_active( GUTENTOR_RECOMMENDED_TEMPLATE_LIBRARY_PLUGIN ),
             'nonce' => wp_create_nonce( 'gutentorNonce' )
 		) );
 

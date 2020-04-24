@@ -1,12 +1,12 @@
 === Gutenberg Blocks - Gutentor Page Builder for Gutenberg Editor ===
 
-Contributors: gutentor
+Contributors: gutentor, acmeit, codersantosh
 Donate link: https://www.gutentor.com/
 Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts
 Requires at least: 5.0
 Tested up to: 5.4
 Requires PHP: 5.6.20
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -256,6 +256,13 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 2.0.9 - 2020-04-01 =
+
+* Added : Transient on template library
+* Fixed : GeneratePress theme CSS
+* Fixed : WordPress 5.4 Post Feature Image
+* Fixed : WordPress 5.4 Editor css
 
 = 2.0.8 - 2020-03-27 =
 

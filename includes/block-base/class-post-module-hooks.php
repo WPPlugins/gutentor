@@ -136,7 +136,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_main_wrap_classes( $output, $attributes ){
 
 			$gutentorBlockName      = (isset($attributes['gName'])) ? $attributes['gName'] : '';
-			$block_list             = array('gutentor/p1');
+			$block_list             = array('gutentor/p1','gutentor/post1');
 			$block_list             = apply_filters('gutentor_post_module_main_wrap_class_accessor_block',$block_list);
 			if(!in_array($gutentorBlockName , $block_list)){
 				return $output;
@@ -241,7 +241,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_container_remove_space_classes( $output, $attributes ){
 
 			$gutentorBlockName      = (isset($attributes['gName'])) ? $attributes['gName'] : '';
-			$block_list             = array('gutentor/p1');
+			$block_list             = array('gutentor/p1','gutentor/post1');
 			$block_list             = apply_filters('gutentor_post_module_container_remove_space_accessor_block',$block_list);
 			if(!in_array($gutentorBlockName , $block_list)){
 				return $output;

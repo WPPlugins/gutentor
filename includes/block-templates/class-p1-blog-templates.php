@@ -67,7 +67,9 @@ if ( ! class_exists( 'Gutentor_P1_Blog_Templates' ) ) {
                     }
                     switch ( $element['itemValue'] ) {
                         case 'featured-image':
-                            $output .= '<div class="gutentor-post-image-box">'.$this->get_featured_image($post,$attributes).'</div>';
+                            if (has_post_thumbnail( $post->ID ) ){
+                                $output .= '<div class="gutentor-post-image-box">'.$this->get_featured_image($post,$attributes).'</div>';
+                            }
                             break;
                         case 'title':
                             $output .= $this->get_title($post,$attributes);
@@ -105,7 +107,9 @@ if ( ! class_exists( 'Gutentor_P1_Blog_Templates' ) ) {
 
             $query_sorting      = array_key_exists('blockSortableItems',$attributes) ?$attributes['blockSortableItems'] : false;
             $output = '';
-            $output .= '<div class="gutentor-post-image-box">'.$this->get_featured_image($post,$attributes).'</div>';
+            if (has_post_thumbnail( $post->ID ) ){
+                $output .= '<div class="gutentor-post-image-box">'.$this->get_featured_image($post,$attributes).'</div>';
+            }
             $output .= '<div class="gutentor-post-content">';
             if($query_sorting):
                 foreach( $query_sorting as $element ):
@@ -171,10 +175,12 @@ if ( ! class_exists( 'Gutentor_P1_Blog_Templates' ) ) {
         public function gutentor_p1_template2( $data, $post, $attributes ){
 
             $output = '';
-            $output .= '<div class="gutentor-post-image-box">';
-            $output .= $this->get_featured_image($post,$attributes);
-            $output .= $this->get_primary_meta($post,$attributes);
-            $output .= '</div>';/*.gutentor-post-image-box*/
+            if (has_post_thumbnail( $post->ID ) ){
+                $output .= '<div class="gutentor-post-image-box">';
+                $output .= $this->get_featured_image($post,$attributes);
+                $output .= $this->get_primary_meta($post,$attributes);
+                $output .= '</div>';/*.gutentor-post-image-box*/
+            }
             $output .= '<div class="gutentor-post-content">';
             $output .= $this->get_title($post,$attributes);
             $output .= $this->get_description($post,$attributes);
@@ -217,13 +223,15 @@ if ( ! class_exists( 'Gutentor_P1_Blog_Templates' ) ) {
          */
         public function gutentor_p1_template3( $data, $post, $attributes ){
             $output = '';
-            $output .= '<div class="gutentor-post-image-box">';
-            $output .= $this->get_featured_image($post,$attributes);
-            $categories_list = get_the_category_list(esc_html__(' ', 'gutentor'));
-            if ($categories_list) {
-                $output .= '<div class="gutentor-categories">' . $this->get_categories_template3($post->ID) . '</div>';
+            if (has_post_thumbnail( $post->ID ) ){
+                $output .= '<div class="gutentor-post-image-box">';
+                $output .= $this->get_featured_image($post,$attributes);
+                $categories_list = get_the_category_list(esc_html__(' ', 'gutentor'));
+                if ($categories_list) {
+                    $output .= '<div class="gutentor-categories">' . $this->get_categories_template3($post->ID) . '</div>';
+                }
+                $output .= '</div>';/*.gutentor-post-image-box*/
             }
-            $output .= '</div>';/*.gutentor-post-image-box*/
             $output .= '<div class="gutentor-post-content">';
             $output .= $this->get_title($post,$attributes);
             $output .= $this->get_primary_meta($post,$attributes);
