@@ -116,6 +116,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
             $this->add_filter( 'gutentor_post_module_container_class', $this, 'add_container_remove_space_classes',15,2);
             $this->add_filter( 'gutentor_post_module_grid_row_class', $this, 'add_row_remove_space_classes',15,2);
             $this->add_filter( 'gutentor_post_module_grid_column_class', $this, 'add_column_remove_space_classes',15,2);
+            $this->add_filter( 'gutentor_post_module_p2_grid_class', $this, 'add_column_remove_space_classes',15,2);
             $this->add_filter( 'gutentor_post_module_before_block_items', $this, 'addAdvancedBlockShapeTop',15,2);
             $this->add_filter( 'gutentor_post_module_after_block_items', $this, 'addAdvancedBlockShapeBottom',15,2);
             $this->add_filter( 'gutentor_save_item_image_display_data', $this, 'add_link_to_post_thumbnails',15,3);
@@ -136,7 +137,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_main_wrap_classes( $output, $attributes ){
 
 			$gutentorBlockName      = (isset($attributes['gName'])) ? $attributes['gName'] : '';
-			$block_list             = array('gutentor/p1','gutentor/post1');
+			$block_list             = array('gutentor/p1','gutentor/p2');
 			$block_list             = apply_filters('gutentor_post_module_main_wrap_class_accessor_block',$block_list);
 			if(!in_array($gutentorBlockName , $block_list)){
 				return $output;
@@ -223,7 +224,20 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
                 $local_data           = gutentor_concat_space($local_data,$align_d_class);
 
             }
-			/*Concat Output with local data*/
+
+            /*add categories position class name*/
+            if(isset($attributes['pPostCatPos']) && $attributes['pPostCatPos'] ){
+                $cat_position_class     = ($attributes['pPostCatPos']) ? $attributes['pPostCatPos'] : '';
+                $local_data           = gutentor_concat_space($local_data,$cat_position_class);
+            }
+
+            /*add post format Position class name*/
+            if(isset($attributes['pPostFormatPos']) && $attributes['pPostFormatPos'] ){
+                $post_format_position_class     = ($attributes['pPostFormatPos']) ? $attributes['pPostFormatPos'] : '';
+                $local_data           = gutentor_concat_space($local_data,$post_format_position_class);
+            }
+
+            /*Concat Output with local data*/
 			$local_data = gutentor_concat_space($output, $local_data);
 
 			return $local_data;
@@ -241,7 +255,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_container_remove_space_classes( $output, $attributes ){
 
 			$gutentorBlockName      = (isset($attributes['gName'])) ? $attributes['gName'] : '';
-			$block_list             = array('gutentor/p1','gutentor/post1');
+			$block_list             = array('gutentor/p1','gutentor/p2');
 			$block_list             = apply_filters('gutentor_post_module_container_remove_space_accessor_block',$block_list);
 			if(!in_array($gutentorBlockName , $block_list)){
 				return $output;
@@ -279,7 +293,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_row_remove_space_classes( $output, $attributes ){
 
 			$gutentorBlockName      = (isset($attributes['gName'])) ? $attributes['gName'] : '';
-			$block_list             = array('gutentor/p1');
+			$block_list             = array('gutentor/p1','gutentor/p2');
 			$block_list             = apply_filters('gutentor_post_module_row_remove_space_accessor_block',$block_list);
 			if(!in_array($gutentorBlockName , $block_list)){
 				return $output;
@@ -316,7 +330,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_column_remove_space_classes( $output, $attributes ){
 
 			$gutentorBlockName      = (isset($attributes['gName'])) ? $attributes['gName'] : '';
-			$block_list             = array('gutentor/p1');
+			$block_list             = array('gutentor/p1','gutentor/p2');
 			$block_list             = apply_filters('gutentor_post_module_col_remove_space_accessor_block',$block_list);
 			if(!in_array($gutentorBlockName , $block_list)){
 				return $output;

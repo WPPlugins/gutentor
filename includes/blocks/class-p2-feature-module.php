@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'Gutentor_Post1' ) ) {
+if ( ! class_exists( 'Gutentor_P2_Feature_Module' ) ) {
 
 	/**
 	 * Functions related to Blog Post
@@ -12,7 +12,7 @@ if ( ! class_exists( 'Gutentor_Post1' ) ) {
 	 *
 	 */
 
-	class Gutentor_Post1 extends Gutentor_Block_Base{
+	class Gutentor_P2_Feature_Module extends Gutentor_Block_Base{
 
 		/**
 		 * Name of the block.
@@ -21,7 +21,7 @@ if ( ! class_exists( 'Gutentor_Post1' ) ) {
 		 * @since 1.0.1
 		 * @var string
 		 */
-		protected $block_name = 'post1';
+		protected $block_name = 'p2';
 
 		/**
 		 * Gets an instance of this object.
@@ -56,8 +56,50 @@ if ( ! class_exists( 'Gutentor_Post1' ) ) {
 		 * @author     Gutentor <info@gutentor.com>
 		 */
 		public function load_dependencies(){
-
-			require_once GUTENTOR_PATH . 'includes/block-templates/class-post1-templates.php';
+             /*Template 1*/
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post1/template1.php';
+			/*Template 2*/
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post2/template1.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post2/template2.php';
+			/*Template 3*/
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post3/template1.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post3/template2.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post3/template3.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post3/template4.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post3/template5.php';
+			/*Template 4*/
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template1.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template2.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template3.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template4.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template5.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template6.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template7.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template8.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template9.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post4/template10.php';
+            /*Template 5*/
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template1.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template2.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template3.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template4.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template5.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template6.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template7.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template8.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template9.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template10.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template11.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post5/template12.php';
+            /*Template 6*/
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post6/template1.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post6/template2.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post6/template3.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post6/template4.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post6/template5.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post6/template6.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post6/template7.php';
+            require_once GUTENTOR_PATH . 'includes/block-templates/p2-feature-module/post6/template8.php';
 		}
 
         /**
@@ -76,11 +118,11 @@ if ( ! class_exists( 'Gutentor_Post1' ) ) {
                 ),
                 'gName' => array(
                     'type'    => 'string',
-                    'default' => 'gutentor/post1',
+                    'default' => 'gutentor/p2',
                 ),
-                'post1Temp'                  => array(
-                    'type'    => "string",
-                    'default' => "gutentor_template1"
+                'p2Temp'                  => array(
+                    'type'    => "number",
+                    'default' => 1
                 ),
                 'postsToShow'               => array(
                     'type'    => 'number',
@@ -127,10 +169,6 @@ if ( ! class_exists( 'Gutentor_Post1' ) ) {
                      'type'    => 'boolean',
                      'default'    => false,
                ),
-                'pContentOnImage'=> array(
-                     'type'    => 'boolean',
-                     'default'    => true,
-               ),
             );
 	        $blog_partial_attrs =  array_merge_recursive( $blog_post_attr, $this->get_module_common_attrs() );
 	        $blog_partial_attrs =  array_merge_recursive( $blog_partial_attrs, $this->get_module_query_elements_common_attrs() );
@@ -149,7 +187,6 @@ if ( ! class_exists( 'Gutentor_Post1' ) ) {
 		 * @return string
 		 */
 		public function render_callback( $attributes, $content ) {
-
 		    $gutentor_dynamic_style_location = '';
 			if(gutentor_get_options('gutentor_dynamic_style_location')){
 				$gutentor_dynamic_style_location =  gutentor_get_options('gutentor_dynamic_style_location');
@@ -167,44 +204,38 @@ if ( ! class_exists( 'Gutentor_Post1' ) ) {
 			);
 
 			$tag = $attributes['mTag'] ? $attributes['mTag'] : 'section';
-			$template = $attributes['post1Temp'] ? $attributes['post1Temp'] : '';
-			$align = isset($attributes['align']) ? 'align'.$attributes['align'] : '';
+			$template = $attributes['p2Temp'] ? $attributes['p2Temp'] : '';
+			$post_number = $attributes['postsToShow'] ? $attributes['postsToShow'] : '';
 			$blockComponentAnimation = isset($attributes['mAnimation']) ? $attributes['mAnimation'] : '';
 
-			$the_query = new WP_Query( $args );
-            $loop = 0;
-			if ($the_query->have_posts()) :
-				$output  .= '<'.$tag.' class="'.apply_filters('gutentor_post_module_main_wrap_class',gutentor_concat_space('gutentor-post-module','gutentor-post-module-post1', 'section-'.$gID,$template,$align), $attributes).'" id="'. esc_attr($blockID) . '" '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
+            $gutentor_p2_news_the_query = new WP_Query( $args );
+
+			if ($gutentor_p2_news_the_query->have_posts()) :
+				$output  .= '<'.$tag.' class="'.apply_filters('gutentor_post_module_main_wrap_class',gutentor_concat_space('section-'.$gID,'gutentor-post-module','gutentor-post-module-p2','gutentor-post-'.$post_number,'gutentor-template-'.$template), $attributes).'" id="'. esc_attr($blockID) . '" '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
 				if('default' == $gutentor_dynamic_style_location){
 					$blog_style = $this->get_common_css($attributes);
 					$output .= '<style>'.$blog_style.'</style>';
 				}
 				$output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
 				$output .= "<div class='".apply_filters( 'gutentor_post_module_container_class','grid-container', $attributes  )."'>";
+				$output .= "<div class='".apply_filters( 'gutentor_post_module_grid_row_class','grid-row', $attributes  )."'>";
 				$output .= apply_filters('gutentor_post_module_before_block_items', '', $attributes);
-				while ($the_query->have_posts()) : $the_query->the_post();
-						if($loop == 1 ){
-                        break;
-						}
-					$thumb_class = has_post_thumbnail() ? '' : 'gutentor-post-no-thumb';
-					$output .= "<article class='".apply_filters('gutentor_post_module_grid_column_class', gutentor_concat_space('gutentor-post',$thumb_class,'gutentor-post-item-'.$loop) , $attributes) . "'>";
-					$output .= '<div class="gutentor-post-item">';
-					$output .= apply_filters('gutentor_post_module_post1_template_data', '',get_post(), $attributes);
-					$output .= "</div>";/*.gutentor-post-item*/
-					$output .= "</article>";/*.article*/
-					$loop++;
 
-				endwhile;
+				/*post query*/
+                $output .= apply_filters('gutentor_post_module_p2_query_data', '', $gutentor_p2_news_the_query, $attributes);
+
 				$output .= apply_filters('gutentor_post_module_after_block_items', '', $attributes);
 				$output .= "</div>";/*.grid-container*/
+				$output .= "</div>";/*.grid-row*/
 				$output .= apply_filters( 'gutentor_post_module_after_container', '', $attributes );
 				$output .= '</'.$tag.'>';/*.gutentor-blog-post-wrapper*/
 			endif;
 
 			// Restore original Post Data
 			wp_reset_postdata();
-			return $output;
+			wp_reset_query();
+            return $output;
 		}
 	}
 }
-Gutentor_Post1::get_instance()->run();
+Gutentor_P2_Feature_Module::get_instance()->run();

@@ -109,9 +109,15 @@ if (!function_exists('gutentor_sanitize_field_background')) :
             }
             return json_encode($output);
         }
-
         return $input;
-
     }
+endif;
 
+if (!function_exists('gutentor_sanitize_checkbox')) :
+    /* Boolean check.
+     * @since 2.1.0
+     */
+    function gutentor_sanitize_checkbox($checked ) {
+        return ( ( isset( $checked ) && true == $checked ) ? true : false );
+    }
 endif;

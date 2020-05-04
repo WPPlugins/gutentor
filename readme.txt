@@ -1,12 +1,12 @@
 === Gutenberg Blocks - Gutentor Page Builder for Gutenberg Editor ===
 
-Contributors: gutentor, acmeit, codersantosh
+Contributors: gutentor
 Donate link: https://www.gutentor.com/
 Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts
 Requires at least: 5.0
 Tested up to: 5.4
 Requires PHP: 5.6.20
-Stable tag: 2.0.9
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,7 @@ Gutentor Blocks are categorized on 3 different types:
 === 3. GUTENTOR POSTS ===
 
 * Post Module
+* Post Feature Module
 
 === 4. GUTENTOR WIDGET ===
 
@@ -157,6 +158,8 @@ We have the plan to develop more gutentor elements and gutentor module on the co
 Gutentor posts category are collections of blocks related to WordPress posts.
 
 - **Post Module:** Display Blog Post with list and grid view with different template. Control each small unit of blog-post like feature image, title, excerpt, meta elements with advanced options, sort elements and so on.
+
+- **Post Feature Module:** - Showcase your Blog Article Post with an attractive design template. Currently, we have 38 unique and lovely templates available with advanced design options. You can create an unlimited number of stunning blog section designs for your site and customize them as per your need. This block module is developed especially for blog, news or magazine sites.
 
 === 4. GUTENTOR WIDGET ===
 
@@ -256,6 +259,20 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 2.1.0 - 2020-04-25 =
+
+* Added : Post Feature Module - Block
+* Added : Slider module grid class
+* Updated : Optimization resource load
+* Fixed : Editor single item setting click on 5.4
+* Fixed : Slider module design
+* Fixed : Editor design issue
+* Fixed : Editor sidebar inspector design issue
+* Fixed : Post module CSS
+* Fixed : Media query dynamic CSS
+* Fixed : WordPress 5.4 Editor CSS
+* Fixed : Prefix class-name of various blocks
 
 = 2.0.9 - 2020-04-01 =
 

@@ -137,9 +137,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
             $this->add_filter( 'gutentor_dynamic_css', $this, 'image_option_css', 20, 2 );
             $this->add_filter( 'gutentor_dynamic_css', $this, 'repeater_item_css', 20, 2 );
 
-            /*Header and Footer Template*/
-            $this->add_action( 'gutentor_header', $this, 'gutentor_header' );
-            $this->add_action( 'gutentor_footer', $this, 'gutentor_footer' );
+            /*Header and Footer Template TODO*/
 		}
 
 		/**
@@ -856,68 +854,6 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
             $output = array_merge_recursive($output, $button_css);
             return $output;
         }
-
-        /**
-         * Header Template
-         * @param {string} $templates
-         * @return mixed
-         */
-        public function gutentor_header () {
-            if( !gutentor_get_theme_support()){
-                return false;
-            }
-            if ( !gutentor_get_options( 'gutentor_header_template' ) ) {
-                return false;
-
-            }
-
-            $args = array(
-                'p' => absint(gutentor_get_options( 'gutentor_header_template' )),
-                'post_type'      => 'wp_block',
-            );
-            $query = new WP_Query( $args );
-
-            if ( $query->have_posts() ) {
-                echo "<div id='gutentor-site-header'>";
-                while ( $query->have_posts() ) {
-                    $query->the_post();
-                    the_content();
-                }
-
-                wp_reset_postdata();
-            }
-        }
-
-        /**
-         * Footer Template
-         * @param {string} $templates
-         * @return mixed
-         */
-        public function gutentor_footer () {
-            if( !gutentor_get_theme_support()){
-                return false;
-            }
-            if ( !gutentor_get_options( 'gutentor_footer_template' ) ) {
-                return false;
-
-            }
-
-            $args = array(
-                'p' => absint(gutentor_get_options( 'gutentor_footer_template' )),
-                'post_type'      => 'wp_block',
-            );
-            $query = new WP_Query( $args );
-
-            if ( $query->have_posts() ) {
-                echo "<div id='gutentor-site-footer'>";
-                while ( $query->have_posts() ) {
-                    $query->the_post();
-                    the_content();
-                }
-                wp_reset_postdata();
-            }
-        }
-		
 	}
 }
 

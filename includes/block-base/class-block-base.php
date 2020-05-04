@@ -2192,6 +2192,22 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'string',
 					'default' =>'normal-image'
 				),
+                'pOnFeaturedCat'            => array(
+                    'type'    => 'boolean',
+                    'default' =>false,
+                ),
+                'pPostCatPos'            => array(
+                    'type'    => 'string',
+                    'default' =>'gutentor-cat-pos-img-top-left'
+                ),
+                'pOnPostFormatOpt'            => array(
+                    'type'    => 'boolean',
+                    'default' =>false,
+                ),
+                'pPostFormatPos'            => array(
+                    'type'    => 'string',
+                    'default' =>'gutentor-pf-pos-img-top-right'
+                )
 			);
 		}
 

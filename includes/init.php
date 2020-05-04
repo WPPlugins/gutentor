@@ -205,8 +205,7 @@ class Gutentor {
 
          /*Post Module*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p1-blog.php';/* ***Do not remove required for PHP BLOCK*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-post1.php';/* ***Do not remove required for PHP BLOCK*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-post2.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-p2-feature-module.php';/* ***Do not remove required for PHP BLOCK*/
 
 		/*Advanced Import*/
 		require_once GUTENTOR_PATH . 'includes/tools/class-advanced-import.php';
@@ -278,6 +277,9 @@ class Gutentor {
 		$this->loader->add_filter( 'gutentor_default_options', $plugin_hooks, 'acmethemes_alter_default_options');
 
 		$this->loader->add_action( 'widgets_init', $plugin_hooks, 'register_gutentor_reusable_block_selector_widget');
+
+		/*gutentor_force_load_block_assets*/
+		$this->loader->add_action( 'gutentor_force_load_block_assets', $plugin_hooks, 'force_load_block_assets');
 
 	}
 	/**

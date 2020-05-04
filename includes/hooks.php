@@ -135,14 +135,25 @@ class Gutentor_Hooks {
 			'type'	  	        => 'text'
 		) );
 
+        /*Force Load Dynamic CSS*/
+        $wp_customize->add_setting( 'gutentor_force_load_block_assets', array(
+            'type'             => 'option',
+            'default'			=> $defaults['gutentor_force_load_block_assets'],
+            'sanitize_callback' => 'gutentor_sanitize_checkbox'
+        ) );
+        $wp_customize->add_control( 'gutentor_force_load_block_assets', array(
+            'label'		    => esc_html__( 'By default Gutentor Assets Only load on single page and post. By checking this box Gutentor Assets will load on all pages.', 'gutentor' ),
+            'section'       => 'gutentor-general-theme-options',
+            'settings'      => 'gutentor_force_load_block_assets',
+            'type'	  	    => 'checkbox'
+        ) );
+
 		/*gutentor_dynamic_style_location*/
 		$wp_customize->add_setting( 'gutentor_dynamic_style_location', array(
 			'type'             => 'option',
 			'default'			=> $defaults['gutentor_dynamic_style_location'],
 			'sanitize_callback' => 'sanitize_text_field'
 		) );
-
-
 		$wp_customize->add_control( 'gutentor_dynamic_style_location', array(
 			'choices'  	    => array(
 				'default'   => esc_html__( 'Default', 'gutentor' ),
@@ -173,55 +184,6 @@ class Gutentor_Hooks {
 			'settings'      => 'gutentor_font_awesome_version',
 			'type'	  	    => 'select'
 		) );
-
-		if( gutentor_get_theme_support()){
-			$args = array(
-				'numberposts' => 200,
-				'post_type'   => 'wp_block'
-			);
-
-			$choices = array();
-			$choices[0]= esc_html__( 'None', 'gutentor' );
-			$lastposts = get_posts( $args );
-			if ( $lastposts ) {
-				foreach ( $lastposts as $post ) :
-					$choices[absint($post->ID)] = esc_attr( $post->post_title );
-				endforeach;
-				wp_reset_postdata();
-			}
-
-			/*gutentor_header_template*/
-			$wp_customize->add_setting( 'gutentor_header_template', array(
-				'type'             => 'option',
-				'default'			=> $defaults['gutentor_header_template'],
-				'sanitize_callback' => 'sanitize_text_field'
-			) );
-
-
-			$wp_customize->add_control( 'gutentor_header_template', array(
-				'choices'  	    => $choices,
-				'label'		    => esc_html__( 'Header Template', 'gutentor' ),
-				'section'       => 'gutentor-general-theme-options',
-				'settings'      => 'gutentor_header_template',
-				'type'	  	    => 'select'
-			) );
-
-			/*gutentor_footer_template*/
-			$wp_customize->add_setting( 'gutentor_footer_template', array(
-				'type'             => 'option',
-				'default'			=> $defaults['gutentor_footer_template'],
-				'sanitize_callback' => 'sanitize_text_field'
-			) );
-
-
-			$wp_customize->add_control( 'gutentor_footer_template', array(
-				'choices'  	    => $choices,
-				'label'		    => esc_html__( 'Header Template', 'gutentor' ),
-				'section'       => 'gutentor-general-theme-options',
-				'settings'      => 'gutentor_footer_template',
-				'type'	  	    => 'select'
-			) );
-		}
 
         /*adding sections for Category Color*/
         $wp_customize->add_section( 'gutentor-theme-categories-options', array(
@@ -280,6 +242,58 @@ class Gutentor_Hooks {
             $i++;
         }
 
+        /*post format*/
+        $post_formats = get_theme_support( 'post-formats' );
+        if ( is_array( $post_formats[0] ) ) {
+            $post_formats = $post_formats[0];
+            /*adding sections for post format*/
+            $wp_customize->add_section( 'gutentor-theme-post-format-options', array(
+                'priority'          => 30,
+                'capability'        => 'edit_theme_options',
+                'title' => esc_html__('Post Format Icon', 'gutentor'),
+                'panel' => 'gutentor-general-theme-options-panel'
+            ) );
+            array_unshift($post_formats, "standard");
+            foreach ($post_formats as $post_format) {
+                $default = gutentor_get_post_format_default_icon($post_format);
+                $wp_customize->add_setting('gutentor-pf-' . esc_attr($post_format) . '', array(
+                    'type'             => 'option',
+                    'sanitize_callback' => 'gutentor_sanitize_field_background',
+                    'default'           =>'',
+                ));
+                $wp_customize->add_control(
+                    new Gutentor_Custom_Control_Group(
+                        $wp_customize,
+                        'gutentor-pf-' . esc_attr($post_format). '',
+                        array(
+                            'label'    => sprintf(__('%s Icon', 'gutentor'), ucfirst(esc_attr($post_format))),
+                            'section'  => 'gutentor-theme-post-format-options',
+                            'settings' => 'gutentor-pf-' . esc_attr($post_format). '',
+                            'priority' =>  $i
+                        ),
+                        array(
+                            'icon'         => array(
+                                'type'  => 'text',
+                                'default'  => $default,
+                                'label' => esc_html__('Icon Class Name', 'gutentor'),
+                                'description' => esc_html__('Eg: fas fa-tags', 'gutentor'),
+                            ),
+                            'bg_color' => array(
+                                'type'  => 'color',
+                                'default'  => '',
+                                'label' => esc_html__('Background Color', 'gutentor'),
+                            ),
+                            'icon_color' => array(
+                                'type'  => 'color',
+                                'default'  => '',
+                                'label' => esc_html__('Icon Color', 'gutentor'),
+                            ),
+                        )
+                    )
+                );
+            }
+        }
+
 	}
 
     /**
@@ -287,10 +301,7 @@ class Gutentor_Hooks {
      *
      * @since 2.0.0
      */
-    public static function get_thumbnail_all_sizes()
-    {
-
-        global $_wp_additional_image_sizes;
+    public static function get_thumbnail_all_sizes(){
 
         $sizes       = get_intermediate_image_sizes();
         $image_sizes = array();
@@ -369,6 +380,17 @@ class Gutentor_Hooks {
 				'default'           => ''
 			)
 		);
+        register_setting(
+            'gutentor_force_load_block_assets',
+            'gutentor_force_load_block_assets',
+            array(
+                'type'              => 'boolean',
+                'description'       => __( 'Force Load Gutentor Assets on All Pages', 'gutentor' ),
+                'sanitize_callback' => 'gutentor_sanitize_checkbox',
+                'show_in_rest'      => true,
+                'default'           => ''
+            )
+        );
 		register_setting(
 			'gutentor_dynamic_style_location',
 			'gutentor_dynamic_style_location',
@@ -391,28 +413,6 @@ class Gutentor_Hooks {
 				'default'           => '5'
 			)
 		);
-		register_setting(
-			'gutentor_header_template',
-			'gutentor_header_template',
-			array(
-				'type'              => 'string',
-				'description'       => __( 'Header Template.', 'gutentor' ),
-				'sanitize_callback' => 'sanitize_text_field',
-				'show_in_rest'      => true,
-				'default'           => ''
-			)
-		);
-		register_setting(
-			'gutentor_footer_template',
-			'gutentor_footer_template',
-			array(
-				'type'              => 'string',
-				'description'       => __( 'Footer Template.', 'gutentor' ),
-				'sanitize_callback' => 'sanitize_text_field',
-				'show_in_rest'      => true,
-				'default'           => ''
-			)
-		);
 	}
 
 	/**
@@ -427,74 +427,238 @@ class Gutentor_Hooks {
 	 */
 	function block_assets() { // phpcs:ignore
 
+	    if( !( is_singular() || gutentor_is_edit_page() || apply_filters('gutentor_force_load_block_assets',false ))){
+	       return;
+        }
+        /*Animate CSS*/
+        wp_register_style(
+            'animate',
+            GUTENTOR_URL . '/assets/library/animatecss/animate' . GUTENTOR_SCRIPT_PREFIX . '.css',
+            array(),
+            '3.7.2'
+        );
+
+        /*CountUP JS*/
+        wp_register_script(
+            'countUp', // Handle.
+            GUTENTOR_URL . '/assets/library/countUp/countUp' . GUTENTOR_SCRIPT_PREFIX . '.js',
+            array('jquery'), // Dependencies.
+            '1.9.3', // Version.
+            true // Enqueue the script in the footer.
+        );
+
+        /*FontAwesome CSS*/
+        if( 4 == gutentor_get_options('gutentor_font_awesome_version')){
+            wp_register_style(
+                'fontawesome', // Handle.
+                GUTENTOR_URL . '/assets/library/font-awesome-4.7.0/css/font-awesome' . GUTENTOR_SCRIPT_PREFIX . '.css',
+                array(),
+                '4'
+            );
+        }
+        else{
+            wp_register_style(
+                'fontawesome', // Handle.
+                GUTENTOR_URL . '/assets/library/fontawesome/css/all' . GUTENTOR_SCRIPT_PREFIX . '.css',
+                array(),
+                '5.12.0'
+            );
+        }
+
+        /*Isotope Js*/
+        wp_register_script(
+            'isotope', // Handle.
+            GUTENTOR_URL . '/assets/library/isotope/isotope.pkgd' . GUTENTOR_SCRIPT_PREFIX . '.js',
+            array('jquery'), // Dependencies, defined above.
+            '3.0.6', // Version: File modification time.
+            true // Enqueue the script in the footer.
+        );
+
+        /*jquery-easypiechart Js*/
+        wp_register_script(
+            'jquery-easypiechart', // Handle.
+            GUTENTOR_URL . '/assets/library/jquery-easypiechart/jquery.easypiechart' . GUTENTOR_SCRIPT_PREFIX . '.js',
+            array('jquery'), // Dependencies, defined above.
+            '2.1.7', // Version: File modification time.
+            true // Enqueue the script in the footer.
+        );
+
+        /*Magnific Popup CSS*/
+        wp_register_style(
+            'magnific-popup',
+            GUTENTOR_URL . '/assets/library/magnific-popup/magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.css',
+            array(),
+            '1.8.0'
+        );
+        /*Magnific Popup JS*/
+        wp_register_script(
+            'magnific-popup', // Handle.
+            GUTENTOR_URL . '/assets/library/magnific-popup/jquery.magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.js',
+            array('jquery'), // Dependencies, defined above.
+            '1.1.0', // Version: File modification time.
+            true // Enqueue the script in the footer.
+        );
+
+        /*Slick CSS*/
+        wp_register_style(
+            'slick',
+            GUTENTOR_URL . '/assets/library/slick/slick' . GUTENTOR_SCRIPT_PREFIX . '.css',
+            array(),
+            '1.7.1'
+        );
+
+        /*Slick JS*/
+        wp_register_script(
+            'slick', // Handle.
+            GUTENTOR_URL . '/assets/library/slick/slick' . GUTENTOR_SCRIPT_PREFIX . '.js',
+            array('jquery'), // Dependencies, defined above.
+            '1.7.1', // Version: File modification time.
+            true // Enqueue the script in the footer.
+        );
+
+        /*Waypoints JS*/
+        wp_register_script(
+            'waypoints', // Handle.
+            GUTENTOR_URL . '/assets/library/waypoints/jquery.waypoints' . GUTENTOR_SCRIPT_PREFIX . '.js',
+            array('jquery'), // Dependencies
+            '4.0.1', // Version
+            true // Enqueue the script in the footer.
+        );
+
+        /*Wow js*/
+        wp_register_script(
+            'wow', // Handle.
+            GUTENTOR_URL . '/assets/library/wow/wow' . GUTENTOR_SCRIPT_PREFIX . '.js',
+            array('jquery'), // Dependencies
+            '1.2.1', // Version: File modification time.
+            true // Enqueue the script in the footer.
+        );
+
+        /* Wpness Grid Styles*/
+        wp_register_style(
+            'wpness-grid',
+            GUTENTOR_URL . '/assets/library/wpness-grid/wpness-grid' . GUTENTOR_SCRIPT_PREFIX . '.css',
+            array(),
+            '1.0.0'
+        );
+        wp_style_add_data( 'wpness-grid', 'rtl', 'replace' );
+
+        /*fontawesome CSS
+        load front end and backend
+        Reason: Common for many blocks
+        */
+        wp_enqueue_style('fontawesome');
+        wp_style_add_data( 'fontawesome', 'rtl', 'replace' );
+
 		if( !is_admin()){
 
-			/*Slick Slider Styles*/
-			wp_enqueue_style(
-				'slick',
-				GUTENTOR_URL . '/assets/library/slick/slick' . GUTENTOR_SCRIPT_PREFIX . '.css',
-				array(),
-				'1.7.1'
-			);
-            /*Animate CSS*/
-			wp_enqueue_style(
-				'animate',
-				GUTENTOR_URL . '/assets/library/animatecss/animate' . GUTENTOR_SCRIPT_PREFIX . '.css',
-				array(),
-				'3.7.2'
-			);
+            /*Animate CSS
+          load front
+          Reason: needed on all blocks since animate option is everywhere
+          */
+            wp_enqueue_style('animate');
             wp_style_add_data( 'animate', 'rtl', 'replace' );
 
-            // Scripts.
-			wp_enqueue_script(
-				'countUp', // Handle.
-				GUTENTOR_URL . '/assets/library/countUp/countUp' . GUTENTOR_SCRIPT_PREFIX . '.js',
-				array('jquery'), // Dependencies, defined above.
-				'1.9.3', // Version: File modification time.
-				true // Enqueue the script in the footer.
-			);
+            /*Wow is needed for Animate CSS*/
+            wp_enqueue_script('wow');
 
-			// Wow.
-			wp_enqueue_script(
-				'wow', // Handle.
-				GUTENTOR_URL . '/assets/library/wow/wow' . GUTENTOR_SCRIPT_PREFIX . '.js',
-				array('jquery'), // Dependencies, defined above.
-				'1.2.1', // Version: File modification time.
-				true // Enqueue the script in the footer.
-			);
+            /*For CountUP JS
+            Load Frontend only
+            Used By: gutentor/counter-box and gutentor/e3
+            */
+            if ( has_block( 'gutentor/counter-box' ) || has_block( 'gutentor/e3' )){
+                wp_enqueue_script('countUp');
+            }
 
-			//Waypoint js
-			wp_enqueue_script(
-				'waypoints', // Handle.
-				GUTENTOR_URL . '/assets/library/waypoints/jquery.waypoints' . GUTENTOR_SCRIPT_PREFIX . '.js',
-				array('jquery'), // Dependencies, defined above.
-				'4.0.1', // Version: File modification time.
-				true // Enqueue the script in the footer.
-			);
+            /*For isotope JS
+           Load Frontend only
+           Used by: gutentor/filter
+           */
+            if ( has_block( 'gutentor/filter' )){
+                /*isotope JS*/
+                wp_enqueue_script('isotope');
+            }
 
-			//Easy Pie Chart Js
-			wp_enqueue_script(
-				'jquery-easypiechart', // Handle.
-				GUTENTOR_URL . '/assets/library/jquery-easypiechart/jquery.easypiechart' . GUTENTOR_SCRIPT_PREFIX . '.js',
-				array('jquery'), // Dependencies, defined above.
-				'2.1.7', // Version: File modification time.
-				true // Enqueue the script in the footer.
-			);
+            /*jquery-easypiechart
+          Load Frontend only
+          Used By: gutentor/progress-bar and gutentor/e9
+          */
+            if ( has_block( 'gutentor/progress-bar' ) || has_block( 'gutentor/e9' )){
+                /*Easy Pie Chart Js*/
+                wp_enqueue_script('jquery-easypiechart');
+            }
 
-			//Slick Slider Js
-			wp_enqueue_script(
-				'slick', // Handle.
-				GUTENTOR_URL . '/assets/library/slick/slick' . GUTENTOR_SCRIPT_PREFIX . '.js',
-				array('jquery'), // Dependencies, defined above.
-				'1.7.1', // Version: File modification time.
-				true // Enqueue the script in the footer.
-			);
+            /*Maginific popup
+            Load Frontend only
+            Used By:
+            gutentor/video-popup,
+            gutentor/e11,
+            gutentor/e2,
+            gutentor/gallery and
+            gutentor/filter
+        */
+            if ( has_block( 'gutentor/video-popup' )
+                || has_block( 'gutentor/e11' )
+                || has_block( 'gutentor/e2' )
+                || has_block( 'gutentor/gallery' )
+                || has_block( 'gutentor/filter' )
+            ){
+                /*Maginific popup*/
+                wp_enqueue_style('magnific-popup');
+                wp_style_add_data( 'magnific-popup', 'rtl', 'replace' );
+                //magnify popup  Js
+                wp_enqueue_script('magnific-popup');
+            }
 
+            /*Slick Slider
+            Load Frontend only
+             Used By:
+            gutentor/image-slider
+            gutentor/m5
+            gutentor/m0
+            gutentor/m7
+            if pro installed
+            */
+            if ( has_block( 'gutentor/image-slider' )
+                || has_block( 'gutentor/m5' )
+                || has_block( 'gutentor/m0' )
+                || has_block( 'gutentor/m7' )
+                || function_exists( 'gutentor_pro')
+            ){
+                /*Slick*/
+                wp_enqueue_style('slick');
+                wp_enqueue_script('slick');
+            }
 
-			wp_enqueue_script('masonry');
+            /*waypoints js
+           Load Frontend only
+            Used By:
+            gutentor/progress-bar
+            gutentor/e9
+            gutentor/counter-box
+            gutentor/e3
+           */
+            if ( has_block( 'gutentor/counter-box' ) || has_block( 'gutentor/e3' ) ||
+                has_block( 'gutentor/progress-bar' ) ||has_block( 'gutentor/e9' )){
+                wp_enqueue_script('waypoints');
+            }
 
+            /*masonry js
+            Load Frontend only
+            Used By:
+            gutentor/gallery
+            */
+            if ( has_block( 'gutentor/gallery' )){
+                wp_enqueue_script('masonry');
+            }
+
+            /*Google Map JS
+            Load Frontend only
+            Used By:
+            gutentor/google-map
+            gutentor/e4
+            */
 			if ( has_block( 'gutentor/google-map' ) || has_block( 'gutentor/e4' )) {
-
 
 				// Get the API key
 				if ( gutentor_get_options( 'gutentor_map_api' ) ) {
@@ -527,54 +691,11 @@ class Gutentor_Hooks {
 			}
 		}
 
-        //Isotope Js
-        wp_enqueue_script(
-            'isotope', // Handle.
-	        GUTENTOR_URL . '/assets/library/isotope/isotope.pkgd' . GUTENTOR_SCRIPT_PREFIX . '.js',
-            array('jquery'), // Dependencies, defined above.
-            '3.0.6', // Version: File modification time.
-            true // Enqueue the script in the footer.
-        );
-
-        /*Magnific Popup Styles*/
-        wp_enqueue_style(
-            'magnific-popup',
-            GUTENTOR_URL . '/assets/library/magnific-popup/magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.css',
-            array(),
-            '1.8.0'
-        );
-        wp_style_add_data( 'magnific-popup', 'rtl', 'replace' );
-
-
-        /* Wpness Grid Styles*/
-		wp_enqueue_style(
-			'wpness-grid',
-			GUTENTOR_URL . '/assets/library/wpness-grid/wpness-grid' . GUTENTOR_SCRIPT_PREFIX . '.css',
-			array(),
-			'1.0.0'
-		);
+        /*wpness grid Needed for Admin and Frontend*/
+        wp_enqueue_style('wpness-grid');
         wp_style_add_data( 'wpness-grid', 'rtl', 'replace' );
 
-        // Styles.
-		if( 4 == gutentor_get_options('gutentor_font_awesome_version')){
-			wp_enqueue_style(
-				'fontawesome', // Handle.
-				GUTENTOR_URL . '/assets/library/font-awesome-4.7.0/css/font-awesome' . GUTENTOR_SCRIPT_PREFIX . '.css',
-				array(),
-				'4'
-			);
-		}
-		else{
-			wp_enqueue_style(
-				'fontawesome', // Handle.
-				GUTENTOR_URL . '/assets/library/fontawesome/css/all' . GUTENTOR_SCRIPT_PREFIX . '.css',
-				array(),
-				'5.12.0'
-			);
-		}
-        wp_style_add_data( 'fontawesome', 'rtl', 'replace' );
-
-
+        /*Gutentor Specific CSS/JS*/
         wp_enqueue_style(
 			'gutentor-css', // Handle.
 			GUTENTOR_URL . '/dist/blocks.style.build.css',
@@ -582,15 +703,6 @@ class Gutentor_Hooks {
 			GUTENTOR_VERSION // Version: File modification time.
 		);
         wp_style_add_data( 'gutentor-css', 'rtl', 'replace' );
-
-        //magnify popup  Js
-        wp_enqueue_script(
-            'magnific-popup', // Handle.
-	        GUTENTOR_URL . '/assets/library/magnific-popup/jquery.magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.js',
-            array('jquery'), // Dependencies, defined above.
-            '1.1.0', // Version: File modification time.
-            true // Enqueue the script in the footer.
-        );
 
 		wp_enqueue_script(
 			'gutentor-block', // Handle.
@@ -601,7 +713,7 @@ class Gutentor_Hooks {
 		);
 
 		/*CSS for default/popular themes*/
-		$templates = array('twentynineteen', "twentytwenty", "oceanwp", "astra", "generatepress");
+		$templates = array('twentynineteen', "twentytwenty", "generatepress");
 		$current_template =  get_template();
 		if (in_array($current_template, $templates)){
 		  	wp_enqueue_style(
@@ -638,7 +750,7 @@ class Gutentor_Hooks {
 
 		wp_localize_script( 'gutentor-js', 'gutentor', array(
 			'currentTheme' => get_template(),
-			'p1TemplateCategoriesColor' => p1_template_categories_color(),
+			'postModuleGlobalCategoriesColor' => gutentor_pm_post_categories_color(),
 			'isProActive' => function_exists( 'gutentor_pro'),
 			'thumbnailAllSizes' => self::get_thumbnail_all_sizes(),
 			'mapsAPI' => '',
@@ -664,6 +776,9 @@ class Gutentor_Hooks {
 			'gutentorSvg' => GUTENTOR_URL.'assets/img/gutentor.svg',
 			'gutentorWhiteSvg' => GUTENTOR_URL.'assets/img/gutentor-white-logo.svg',
 			'fontAwesomeVersion' => gutentor_get_options('gutentor_font_awesome_version'),
+            'checkPostFormatSupport' => gutentor_check_post_format_support_enable(),
+            'postFormatsIcons' => gutentor_get_all_post_format_icons(),
+			'postFormatsColors' => gutentor_post_format_colors(),
             'nonce' => wp_create_nonce( 'gutentorNonce' )
 		) );
 
@@ -671,7 +786,7 @@ class Gutentor_Hooks {
 		wp_enqueue_script(
 			'gutentor-editor-block-js', // Handle.
 			GUTENTOR_URL . '/assets/js/block-editor' . GUTENTOR_SCRIPT_PREFIX . '.js',
-			array('jquery','magnific-popup'), // Dependencies, defined above.
+			array('jquery'), // Dependencies, defined above.
 			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
@@ -801,6 +916,14 @@ class Gutentor_Hooks {
 
         $defaults['gutentor_font_awesome_version'] = 4; /*default is fontawesome 5, we change here 4*/
         return $defaults;
+    }
+
+    /**
+     * Force Load Gutentor Assets on All Pages
+     * By default Gutentor Assets Only load on single page and post. By checking this box Gutentor Assets will load on all pages.
+     */
+    function force_load_block_assets(){
+        return gutentor_get_options( 'gutentor_force_load_block_assets' );
     }
 
 	/**

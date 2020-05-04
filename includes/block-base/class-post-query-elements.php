@@ -289,7 +289,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$categories_list = get_the_category_list(esc_html__(', ', 'gutentor'));
 				if ($categories_list) {
                     $catFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-tags':'fas fa-tags';
-					$output .= '<div class="gutentor-categories"><i class="'.$catFontAwesomeClass.'"></i>' . $categories_list . '</div>';
+					$output .= '<div class="gutentor-meta-categories"><i class="'.$catFontAwesomeClass.'"></i>' . $categories_list . '</div>';
 				}
 			}
 			return $output;
@@ -312,7 +312,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
                 $categories_list = get_the_category_list(esc_html__(', ', 'gutentor'));
                 if ($categories_list) {
                     $catFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-tags':'fas fa-tags';
-                    $output .= '<div class="gutentor-categories"><i class="'.$catFontAwesomeClass.'"></i>' . $categories_list . '</div>';
+                    $output .= '<div class="gutentor-meta-categories"><i class="'.$catFontAwesomeClass.'"></i>' . $categories_list . '</div>';
                 }
             }
             return $output;
@@ -466,7 +466,232 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 
 		}
 
+
+        /**
+         * Get Single block
+         *
+         *
+         * @param {string} $data
+         * @param {array} $post
+         * @param {array} $attributes
+         * @return {mix}
+         */
+        public function p2_single_article( $post, $attributes,$index ) {
+            $output = '';
+            $enable_post_format     = (isset($attributes['pOnPostFormatOpt'])) ? $attributes['pOnPostFormatOpt'] : false;
+            $post_format_pos        = (isset($attributes['pPostFormatPos'])) ? $attributes['pPostFormatPos'] : false;
+            $cat_pos                = (isset($attributes['pPostCatPos'])) ? $attributes['pPostCatPos'] : false;
+            $enable_featured_cat    = (isset($attributes['pOnFeaturedCat'])) ? $attributes['pOnFeaturedCat'] : false;
+            $thumb_class = has_post_thumbnail() ? '' : 'gutentor-post-no-thumb';
+            $output .= "<article class='".apply_filters('gutentor_post_module_article_class', gutentor_concat_space('gutentor-post',$thumb_class,'gutentor-post-item-'.$index) , $attributes) . "'>";
+            $output .= '<div class="gutentor-post-item">';
+            if (has_post_thumbnail( $post->ID ) ){
+                $enable_overlayImage = false;
+                $overlayImage        = (isset($attributes['pFImgOColor'])) ? $attributes['pFImgOColor'] : false;
+                if ($overlayImage) {
+                    $enable_overlayImage = (isset($attributes['pFImgOColor']['enable'])) ? $attributes['pFImgOColor']['enable'] : false;
+                }
+                $url = wp_get_attachment_url( get_post_thumbnail_id( $post->ID ) );
+                $overlay= $enable_overlayImage?'gutentor-overlay':'';
+                $output .= '<div class="'.gutentor_concat_space('gutentor-bg-image','gutentor-post-height',$overlay).'" style="background-image:url(' . $url . ')">';
+                if($enable_post_format && $this->post_format_on_image_condition($post_format_pos)){
+                    $output .= $this->get_post_format_data($post,$attributes);
+                }
+                if($enable_featured_cat && $this->categories_on_image_condition($cat_pos)){
+                    $output .= $this->get_post_module_categories_collection($post,$attributes);
+                }
+                $output .= '<div class="gutentor-post-content">';
+                $output .= $this->get_primary_meta($post,$attributes);
+                if($enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title'){
+
+                    $output .= $this->get_post_format_data($post,$attributes);
+                }
+                if($enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-title'){
+
+                    $output .= $this->get_post_module_categories_collection($post,$attributes);
+                }
+                $output .= $this->get_title($post,$attributes);
+                if($enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-ct-box'){
+
+                    $output .= $this->get_post_format_data($post,$attributes);
+                }
+                if($enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-ct-box'){
+
+                    $output .= $this->get_post_module_categories_collection($post,$attributes);
+                }
+                $output .= $this->get_description($post,$attributes);
+                $output .= $this->get_secondary_meta($post,$attributes);
+                if($enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-button'){
+
+                    $output .= $this->get_post_format_data($post,$attributes);
+                }
+                if($enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-button'){
+
+                    $output .= $this->get_post_module_categories_collection($post,$attributes);
+                }
+                $output .= $this->get_button($post,$attributes);
+                $output .= '</div>';/*.gutentor-post-content*/
+                $output .= '</div>';/*.gutentor-bg-image*/
+            }
+            else{
+                $output .= '<div class="gutentor-post-height">';
+                if($enable_post_format && $this->post_format_on_image_condition($post_format_pos)){
+                    $output .= $this->get_post_format_data($post,$attributes);
+                }
+                if($enable_featured_cat && $this->categories_on_image_condition($cat_pos)){
+                    $output .= $this->get_post_module_categories_collection($post,$attributes);
+                }
+                $output .= '<div class="gutentor-post-content">';
+                $output .= $this->get_primary_meta($post,$attributes);
+                if($enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title'){
+
+                    $output .= $this->get_post_format_data($post,$attributes);
+                }
+                if($enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-title'){
+
+                    $output .= $this->get_post_module_categories_collection($post,$attributes);
+                }
+                $output .= $this->get_title($post,$attributes);
+                if($enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-ct-box'){
+
+                    $output .= $this->get_post_format_data($post,$attributes);
+                }
+                if($enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-ct-box'){
+
+                    $output .= $this->get_post_module_categories_collection($post,$attributes);
+                }
+                $output .= $this->get_description($post,$attributes);
+                $output .= $this->get_secondary_meta($post,$attributes);
+                if($enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-button'){
+
+                    $output .= $this->get_post_format_data($post,$attributes);
+                }
+                if($enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-button'){
+
+                    $output .= $this->get_post_module_categories_collection($post,$attributes);
+                }
+                $output .= $this->get_button($post,$attributes);
+                $output .= '</div>';/*.gutentor-post-content*/
+                $output .= '</div>';/*.gutentor-post-height*/
+            }
+            $output .= "</div>";/*.gutentor-post-item*/
+            $output .= "</article>";/*.article*/
+            return $output;
+
+        }
+
+
+
+        /**
+         * Get Categories Data
+         *
+         * @param {mix} $post_id
+         * @return string
+         */
+        function get_post_module_categories_data( $post_id = false ) {
+
+            global $wp_rewrite;
+            $categories = get_the_category( $post_id );
+            $rel = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
+            $i = 0;
+            $cat_list = '';
+
+            foreach ( $categories as $category ) {
+                if ( 0 <= $i )
+                    $cat_list .= '<a href="' . get_category_link( $category->term_id ) . ' " class="post-category gutentor-cat-'.$category->slug. '" ' . $rel . '>' . $category->name.'</a>';
+                $cat_list .= ' ';
+                ++$i;
+            }
+            return  $cat_list;
+        }
+
+        /**
+         * Get Category Meta
+         *
+         * @param {mix} $post_id
+         * @return string
+         */
+        function get_post_module_categories_collection( $post,$attributes ) {
+            $output = '';
+            $categories_list = get_the_category_list(esc_html__(' ', 'gutentor'));
+            if ($categories_list) {
+                $output = '<div class="gutentor-categories">' . $this->get_post_module_categories_data($post->ID) . '</div>';
+            }
+            return $output;
+        }
+
+        /**
+         * Get post Format Data
+         *
+         * @param {mix} $post_id
+         * @return string
+         */
+        function get_post_format_data( $post,$attributes ) {
+            $enable_post_format = false;
+            $output = '';
+            if(!gutentor_check_post_format_support_enable()){
+                return $output;
+            }
+            if (isset($attributes['pOnPostFormatOpt']) && $attributes['pOnPostFormatOpt']) {
+                $enable_post_format = $attributes['pOnPostFormatOpt'];
+            }
+            if(!$enable_post_format){
+                return $output;
+            }
+            $post_format = get_post_format() ? : 'standard';
+            $string_icon = gutentor_get_post_format_icon( $post_format );
+            $decoded_icon = json_decode($string_icon);
+            $icon = is_null($decoded_icon) ? $string_icon : $decoded_icon;
+            $icon = (gettype($icon) === 'object') ? $decoded_icon->icon : $string_icon;
+            $icon = $icon ? $icon : 'fas fa-file-alt';
+            $post_format_class = 'gutentor-post-format-'.$post_format;
+            $output .= '<span class="'.gutentor_concat_space('gutentor-post-format',$post_format_class).'"><i class="'.$icon.'"></i></span>';
+            return $output;
+        }
+
+        /**
+         * Categories On Image
+         *
+         * @param {string} condition
+         * @return {boolean}
+         */
+        function categories_on_image_condition( $condition ) {
+            if(!$condition){
+                return false;
+            }
+            $match_condition = array(
+                'gutentor-cat-pos-img-top-left',
+                'gutentor-cat-pos-img-top-right',
+                'gutentor-cat-pos-img-bottom-left',
+                'gutentor-cat-pos-img-bottom-right'
+            );
+            if(in_array($condition , $match_condition)){
+                return true;
+            }
+            return false;
+        }
+
+        /**
+         * Post Format On Image
+         *
+         * @param {string} condition
+         * @return {boolean}
+         */
+        function post_format_on_image_condition( $condition ) {
+            if(!$condition){
+                return false;
+            }
+            $match_condition = array(
+                'gutentor-pf-pos-img-top-left',
+                'gutentor-pf-pos-img-top-right',
+                'gutentor-pf-pos-img-bottom-left',
+                'gutentor-pf-pos-img-bottom-right'
+            );
+            if(in_array($condition , $match_condition)){
+                return true;
+            }
+            return false;
+        }
 	}
 }
-
 

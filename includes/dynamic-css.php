@@ -374,14 +374,61 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
             }
         }
 
-		/**
+        /**
+         * Get CSS without empty selector
+         * Call after minification of CSS
+         *
+         * @since    2.1.0
+         * @access   public
+         *
+         * @param string $minified_css
+         * @return string
+         */
+        function get_css_without_empty_selector_after_minify($minified_css){
+            $css_explode = explode("}",$minified_css);
+            $result = "";
+            $double_braces_open = false;
+            foreach ($css_explode as $index=>$item) {
+                /*check if double braces*/
+                $is_double_braces = substr_count($item,"{")>1;
+                if( $is_double_braces || ( $item != "" && substr($item, -1) != '{')) {
+                    if( $is_double_braces ){
+                        $inner_explode = explode("{",$item);/*max 0,1,2 array,2optional if css property present*/
+                        $inner_item = $inner_explode[0].'{';
+                        if( isset( $inner_explode[2]) && $inner_explode[2] != ""){
+                            $inner_item .= $inner_explode[1].'{'.$inner_explode[2]. "}";
+                        }
+                        $result .=$inner_item;
+                    }
+                    else{
+                        $result .= $item . "}";
+                    }
+
+                    /*check if double braces*/
+                    if( $is_double_braces ){
+                        $double_braces_open = true;
+                    }
+                }
+                /*close double braces*/
+                if( $double_braces_open && $item == ""){
+                    $result .= "}";
+                    $double_braces_open = false;
+                }
+                /*How about more than double braces
+                Not needed for now*/
+            }
+            return $result;
+        }
+
+
+        /**
 		 * Minify CSS
 		 *
 		 * @since    1.0.0
 		 * @access   public
 		 *
 		 * @param string $css
-		 * @return mixed
+		 * @return string
 		 */
 		public function minify_css( $css = '' ) {
 
@@ -411,12 +458,14 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 			// Strips units if value is 0 (converts 0px to 0)
 			$css = preg_replace( '/(:| )(\.?)0(%|em|ex|px|in|cm|mm|pt|pc)/i', '${1}0', $css );
 
-			/*Removing empty CSS Selector with PHP preg_replace*/
-			//$css = preg_replace('/(?:[^\r\n,{}]+)(?:,(?=[^}]*{)|\s*{[\s]*})/', '', $css);
-			// preg_replace is commented bcoz it cause issue in image slider bg image and also some media query css.
-
 			// Trim
 			$css = trim( $css );
+
+			/*get_css_without_empty_selector since 2.1.0
+			Double call it to fix media query issue
+			*/
+			$css = $this->get_css_without_empty_selector_after_minify($css);
+			$css = $this->get_css_without_empty_selector_after_minify($css);
 
 			// Return minified CSS
 			return $css;
@@ -573,6 +622,13 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 		 * @return void
 		 */
 		public static function dynamic_css( ) {
+            if ( is_customize_preview() ) {
+                ?>
+                <style type="text/css">
+                    <?php echo gutentor_post_format_colors(true);?>
+                </style>
+                <?php
+            }
 
             $singularCSS = $combineCSS = '';
 

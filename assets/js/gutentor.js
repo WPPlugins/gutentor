@@ -1,10 +1,11 @@
 (function( $ ) {
     const gutentorDocument = $(document),
-    progressBar            = $('.gutentor-single-item'),
+    progressBar            = $('.gutentor-porgress-bar-item'),
     button_element         = $('.gutentor-element-button-link-popup'),
     progressBar_element    = $('.gutentor-element-progressbar'),
     counter                = $('.gutentor-counter'),
     counter_element        = $('.gutentor-element-counter'),
+    video_popup_holder     = $('.gutentor-video-popup-holder'),
     gutentorWindow         = $(window);
 
     gutentorDocument.ready(function() {
@@ -14,14 +15,16 @@
     });
 
     /* video popup */
-    $('.gutentor-video-popup-holder').magnificPopup({
-        disableOn: 700,
-        type: 'iframe',
-        mainClass: 'mfp-fade',
-        removalDelay: 160,
-        preloader: false,
-        fixedContentPos: false,
-    });
+    if ( video_popup_holder.length ) {
+        video_popup_holder.magnificPopup({
+            disableOn: 700,
+            type: 'iframe',
+            mainClass: 'mfp-fade',
+            removalDelay: 160,
+            preloader: false,
+            fixedContentPos: false,
+        });
+    }
 
     /* video popup */
     if ( button_element.length ) {
@@ -288,110 +291,104 @@
         count_down( $(this));
     });
 
-    //  Gutentor Image Slider
+    /*Document ready function*/
     gutentorDocument.ready(function() {
+        if(typeof $.fn.slick !== 'undefined'){
+
+            let thisSlider = $('.gutentor-slider-wrapper'),
+                sliderDots         = thisSlider.data('dots'),
+                sliderDotsTablet   = thisSlider.data('dots-tablet'),
+                sliderDotsMobile   = thisSlider.data('dots-mobile'),
+                sliderArrows       = thisSlider.data('arrows'),
+                sliderArrowsTablet = thisSlider.data('arrows-tablet'),
+                sliderArrowsMobile = thisSlider.data('arrows-mobile'),
+                sliderInfinite     = thisSlider.data('infinite'),
+                nextArrow          = thisSlider.data('nextarrow'),
+                prevArrow          = thisSlider.data('prevarrow'),
+                autoPlay           = thisSlider.data('autoplay'),
+                autoPlaySpeed      = thisSlider.data('autoplayspeed'),
+                fade               = thisSlider.data('fade'),
+                slideSpeed         = thisSlider.data('speed');
 
 
-
-     if(typeof $.fn.slick !== 'undefined'){
-
-         let thisSlider = $('.gutentor-slider-wrapper'),
-         sliderDots         = thisSlider.data('dots'),
-         sliderDotsTablet   = thisSlider.data('dots-tablet'),
-         sliderDotsMobile   = thisSlider.data('dots-mobile'),
-         sliderArrows       = thisSlider.data('arrows'),
-         sliderArrowsTablet = thisSlider.data('arrows-tablet'),
-         sliderArrowsMobile = thisSlider.data('arrows-mobile'),
-         sliderInfinite     = thisSlider.data('infinite'),
-         nextArrow          = thisSlider.data('nextarrow'),
-         prevArrow          = thisSlider.data('prevarrow'),
-         autoPlay           = thisSlider.data('autoplay'),
-         autoPlaySpeed      = thisSlider.data('autoplayspeed'),
-         fade               = thisSlider.data('fade'),
-         slideSpeed         = thisSlider.data('speed');
-
-
-         thisSlider.slick({
-             dots          : sliderDots,
-             arrows        : sliderArrows,
-             infinite      : sliderInfinite,
-             speed         : slideSpeed,
-             slidesToShow  : 1,
-             nextArrow     : '<span class="slick-next"><i class="'+nextArrow+'"></i></span>',
-             prevArrow     : '<span class="slick-prev"><i class="'+prevArrow+'"></i></span>',
-             autoplay      : autoPlay,
-             autoplaySpeed : autoPlaySpeed,
-             fade          : fade,
-             responsive: [{
-              breakpoint: 1024,
-              settings: {
-                slidesToShow   : 1,
-                dots           : sliderDotsTablet,
-                arrows         : sliderArrowsTablet,
-            }
-        },
-        {
-          breakpoint: 480,
-          settings: {
-            slidesToShow   : 1,
-            dots           : sliderDotsMobile,
-            arrows         : sliderArrowsMobile,
-          }}]
-         });
-
-         $('.gutentor-carousel-row').each(function() {
-            carouselRun($(this))
-        });
-         $('.gutentor-image-carousel-row').each(function() {
-            carouselRun($(this))
-        });
-         $('.gutentor-module-carousel-row').each(function() {
-             module_carousel($(this))
-         });
-         $('.gutentor-m7-carousel-row').each(function() {
-             adv_carouselRun($(this))
-         });
-     }
-
-    if(typeof $.fn.slick !== 'undefined'){
-
-        let thisSlider = $('.gutentor-module-slider-row'),
-            sliderDots         = thisSlider.data('dots'),
-            sliderArrows       = thisSlider.data('arrows'),
-            sliderInfinite     = thisSlider.data('infinite'),
-            autoPlay           = thisSlider.data('autoplay');
-
-        thisSlider.slick({
-            dots          : sliderDots,
-            arrows        : sliderArrows,
-            infinite      : sliderInfinite,
-            slidesToShow  : 1,
-            nextArrow      : '<span class="slick-next"><i class="fas fa-angle-right"></i></span>',
-            prevArrow      : '<span class="slick-prev"><i class="fas fa-angle-left"></i></span>',
-            autoplay      : autoPlay,
-            responsive: [{
-                breakpoint: 1024,
-                settings: {
-                    slidesToShow   : 1,
-                }
-            },
-                {
-                    breakpoint: 480,
+            thisSlider.slick({
+                dots          : sliderDots,
+                arrows        : sliderArrows,
+                infinite      : sliderInfinite,
+                speed         : slideSpeed,
+                slidesToShow  : 1,
+                nextArrow     : '<span class="slick-next"><i class="'+nextArrow+'"></i></span>',
+                prevArrow     : '<span class="slick-prev"><i class="'+prevArrow+'"></i></span>',
+                autoplay      : autoPlay,
+                autoplaySpeed : autoPlaySpeed,
+                fade          : fade,
+                responsive: [{
+                    breakpoint: 1024,
                     settings: {
                         slidesToShow   : 1,
-                    }}]
-        });
-    }
+                        dots           : sliderDotsTablet,
+                        arrows         : sliderArrowsTablet,
+                    }
+                },
+                    {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow   : 1,
+                            dots           : sliderDotsMobile,
+                            arrows         : sliderArrowsMobile,
+                        }}]
+            });
 
+            $('.gutentor-carousel-row').each(function() {
+                carouselRun($(this))
+            });
+            $('.gutentor-image-carousel-row').each(function() {
+                carouselRun($(this))
+            });
+            $('.gutentor-module-carousel-row').each(function() {
+                module_carousel($(this))
+            });
+            $('.gutentor-m7-carousel-row').each(function() {
+                adv_carouselRun($(this))
+            });
+        }
 
+        if(typeof $.fn.slick !== 'undefined'){
 
+            let thisSlider = $('.gutentor-module-slider-row'),
+                sliderDots         = thisSlider.data('dots'),
+                sliderArrows       = thisSlider.data('arrows'),
+                sliderInfinite     = thisSlider.data('infinite'),
+                autoPlay           = thisSlider.data('autoplay');
+
+            thisSlider.slick({
+                dots          : sliderDots,
+                arrows        : sliderArrows,
+                infinite      : sliderInfinite,
+                slidesToShow  : 1,
+                nextArrow      : '<span class="slick-next"><i class="fas fa-angle-right"></i></span>',
+                prevArrow      : '<span class="slick-prev"><i class="fas fa-angle-left"></i></span>',
+                autoplay      : autoPlay,
+                responsive: [{
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow   : 1,
+                    }
+                },
+                    {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow   : 1,
+                        }}]
+            });
+        }
 
         //Gutentor Gallery Box
         let galleryWrapper = $('.gutentor-gallery-wrapper');
         galleryWrapper.each(function () {
-                let masonryBoxes = $(this);
+            let masonryBoxes = $(this);
             if (masonryBoxes.hasClass('enable-masonry')) {
-                container = masonryBoxes.find('.full-width-row');
+                let container = masonryBoxes.find('.full-width-row');
 
                 container.imagesLoaded(function () {
                     masonryBoxes.fadeIn('slow');
@@ -603,13 +600,11 @@
     function gutentorShowMoreBlock(className) {
         gutentorDocument.on('click',className,function(e){
             e.preventDefault();
-            let thisShowMore  = $(this);
-            let showMoreParent = thisShowMore.parent();
             if(className === '.gutentor-show-more-button') {
-                showMoreParent.closest('.gutentor-single-item-content').addClass('show-more-content');
+                $(this).closest('.gutentor-single-item-content').addClass('show-more-content');
             }
             else{
-                showMoreParent.closest('.gutentor-single-item-content').removeClass('show-more-content');
+                $(this).closest('.gutentor-single-item-content').removeClass('show-more-content');
             }
         });
     }
@@ -622,18 +617,20 @@
         let buttonFilters = {},
             buttonFilter = {},
             qsRegex = {},
+            filter_wrap = $('.gutentor-filter-item-wrap'),
             currentFilter;
-
-        $('.gutentor-filter-item-wrap').isotope({
-            itemSelector: '.gutentor-gallery-item',
-            layoutMode: 'fitRows',
-            filter: function() {
-                let $this = $(this);
-                let searchResult = currentFilter && qsRegex[currentFilter] ? $this.text().match( qsRegex[currentFilter] ) : true;
-                let buttonResult = currentFilter && buttonFilter[currentFilter] ? $this.is( buttonFilter[currentFilter] ) : true;
-                return searchResult && buttonResult;
-            },
-        });
+            if(filter_wrap.length) {
+                filter_wrap.isotope({
+                    itemSelector: '.gutentor-gallery-item',
+                    layoutMode: 'fitRows',
+                    filter: function () {
+                        let $this = $(this);
+                        let searchResult = currentFilter && qsRegex[currentFilter] ? $this.text().match(qsRegex[currentFilter]) : true;
+                        let buttonResult = currentFilter && buttonFilter[currentFilter] ? $this.is(buttonFilter[currentFilter]) : true;
+                        return searchResult && buttonResult;
+                    },
+                });
+            }
         $('.gutentor-filter-group').on( 'click', '.gutentor-filter-btn', function() {
             $(this).siblings().removeClass('gutentor-filter-btn-active');
             $( this ).addClass('gutentor-filter-btn-active');
