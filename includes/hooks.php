@@ -200,46 +200,47 @@ class Gutentor_Hooks {
             'hide_empty' => 0
         );
         $categories       = get_categories($args);
-        $wp_category_list = array();
-        foreach ($categories as $category_list) {
-            $wp_category_list[$category_list->cat_ID] = $category_list->cat_name;
+        if( $categories ){
+            foreach ($categories as $category_list) {
 
-            $wp_customize->add_setting('gutentor-cat-' . get_cat_id($wp_category_list[$category_list->cat_ID]) . '', array(
-                'type'             => 'option',
-                'sanitize_callback' => 'gutentor_sanitize_field_background',
-                'default'           =>'',
-            ));
-            $wp_customize->add_control(
-                new Gutentor_Custom_Control_Group(
-                    $wp_customize,
-                    'gutentor-cat-' . get_cat_id($wp_category_list[$category_list->cat_ID]) . '',
-                    array(
-                        'label'    => sprintf(__('"%s" Color', 'gutentor'), $wp_category_list[$category_list->cat_ID]),
-                        'section'  => 'gutentor-theme-categories-options',
-                        'settings' => 'gutentor-cat-' . get_cat_id($wp_category_list[$category_list->cat_ID]) . '',
-                        'priority' =>  $i
-                    ),
-                    array(
-                        'background-color'         => array(
-                            'type'  => 'color',
-                            'label' => esc_html__('Background Color', 'gutentor'),
+                $wp_customize->add_setting('gutentor-cat-' . $category_list->term_id . '', array(
+                    'type'             => 'option',
+                    'sanitize_callback' => 'gutentor_sanitize_field_background',
+                    'default'           =>'',
+                ));
+                $wp_customize->add_control(
+                    new Gutentor_Custom_Control_Group(
+                        $wp_customize,
+                        'gutentor-cat-' . $category_list->term_id. '',
+                        array(
+                            'label'    => sprintf(__('"%s" Color', 'gutentor'), $category_list->cat_name),
+                            'section'  => 'gutentor-theme-categories-options',
+                            'settings' => 'gutentor-cat-' . $category_list->term_id. '',
+                            'priority' =>  $i
                         ),
-                        'background-hover-color'   => array(
-                            'type'  => 'color',
-                            'label' => esc_html__('Background Hover Color', 'gutentor'),
-                        ),
-                        'text-color'        => array(
-                            'type'  => 'color',
-                            'label' => esc_html__('Text Color', 'gutentor'),
-                        ),
-                        'text-hover-color'  => array(
-                            'type'  => 'color',
-                            'label' => esc_html__('Text Hover Color', 'gutentor'),
-                        ),
+                        array(
+                            'background-color'         => array(
+                                'type'  => 'color',
+                                'label' => esc_html__('Background Color', 'gutentor'),
+                            ),
+                            'background-hover-color'   => array(
+                                'type'  => 'color',
+                                'label' => esc_html__('Background Hover Color', 'gutentor'),
+                            ),
+                            'text-color'        => array(
+                                'type'  => 'color',
+                                'label' => esc_html__('Text Color', 'gutentor'),
+                            ),
+                            'text-hover-color'  => array(
+                                'type'  => 'color',
+                                'label' => esc_html__('Text Hover Color', 'gutentor'),
+                            ),
+                        )
                     )
-                )
-            );
-            $i++;
+                );
+                $i++;
+            }
+
         }
 
         /*post format*/
@@ -750,7 +751,7 @@ class Gutentor_Hooks {
 
 		wp_localize_script( 'gutentor-js', 'gutentor', array(
 			'currentTheme' => get_template(),
-			'postModuleGlobalCategoriesColor' => gutentor_pm_post_categories_color(),
+			'postModuleGlobalCategoriesColor' => gutentor_pm_post_categories_color(true),
 			'isProActive' => function_exists( 'gutentor_pro'),
 			'thumbnailAllSizes' => self::get_thumbnail_all_sizes(),
 			'mapsAPI' => '',

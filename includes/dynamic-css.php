@@ -625,7 +625,10 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
             if ( is_customize_preview() ) {
                 ?>
                 <style type="text/css">
-                    <?php echo gutentor_post_format_colors(true);?>
+                    <?php
+                    echo gutentor_post_format_colors(true);
+                    echo gutentor_pm_post_categories_color(true);
+                    ?>
                 </style>
                 <?php
             }

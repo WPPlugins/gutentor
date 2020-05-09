@@ -828,7 +828,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockComponentPrimaryButtonTypography'    => array(
                     'type' => 'object',
                     'default' => array(
-                        'fontType'             => 'system',
+                        'fontType'             => 'default',
                         'systemFont'           => '',
                         'googleFont'           => '',
                         'customFont'           => '',
@@ -1021,7 +1021,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockComponentSecondaryButtonTypography'    => array(
                     'type' => 'object',
                     'default' => array(
-                        'fontType'             => 'system',
+                        'fontType'             => 'default',
                         'systemFont'           => '',
                         'googleFont'           => '',
                         'customFont'           => '',

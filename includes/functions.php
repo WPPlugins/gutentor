@@ -1392,7 +1392,9 @@ if ( ! function_exists( 'gutentor_default_color_palettes' ) ) {
  * @return array | boolean
  */
 if ( ! function_exists( 'gutentor_pm_post_categories_color' ) ) {
-    function gutentor_pm_post_categories_color() {
+    function gutentor_pm_post_categories_color( $imp = false) {
+        $important = $imp?' !important;':';';
+
         /* device type */
         $local_dynamic_css = '';
         /*category color options*/
@@ -1401,50 +1403,54 @@ if ( ! function_exists( 'gutentor_pm_post_categories_color' ) ) {
             'hide_empty' => 0
         );
         $categories       = get_categories($args);
-        $wp_category_list = array();
-        $i                = 1;
-        foreach ($categories as $category_list) {
-            $cat_color_css   = '';
-            $wp_category_list[$category_list->slug] = $category_list->slug;
-            /*get customize id*/
-            $cat_color = 'gutentor-cat-' . esc_attr(get_cat_id($wp_category_list[$category_list->slug]));
-            /* get category Color options */
-            $cat_color = get_option($cat_color);
-            $cat_color = json_decode($cat_color, true);
-            /* cat text color */
-            $cat_text_color = isset($cat_color['text-color']) ? $cat_color['text-color'] : false;
-            if ($cat_text_color) {
-                $cat_color_css .= 'color:' . $cat_text_color . ' !important;';
-            } 
-            /* cat bg color */
-            $cat_bg_color = isset($cat_color['background-color']) ? $cat_color['background-color'] : false;
-            if ($cat_bg_color) {
-                $cat_color_css .= 'background:' . $cat_bg_color . ' !important;';
-            }
-            /* add cat color css */
-            if (!empty($cat_color_css)) {
-                $local_dynamic_css .= ".gutentor-categories .gutentor-cat-{$category_list->slug}{
+        if( $categories ){
+            foreach ($categories as $category_list) {
+                $cat_color_css   = '';
+                /*get customize id*/
+                $cat_color = 'gutentor-cat-' . esc_attr($category_list->term_id);
+                /* get category Color options */
+                $cat_color = get_option($cat_color);
+                $cat_color = json_decode($cat_color, true);
+                /* cat text color */
+                $cat_text_color = (!is_null($cat_color) && isset($cat_color['text-color']) && !empty($cat_color['text-color'])) ? $cat_color['text-color'] : '#1974d2';
+
+                if ($cat_text_color) {
+                    $cat_color_css .= 'color:' . $cat_text_color . $important;
+
+                }
+                /* cat bg color */
+                $cat_bg_color = (!is_null($cat_color) && isset($cat_color['background-color']) && !empty($cat_color['background-color'])) ? $cat_color['background-color'] : '#ffffff';
+                if ($cat_bg_color) {
+                    $cat_color_css .= 'background:' . $cat_bg_color . $important;
+                }
+                /* add cat color css */
+                if (!empty($cat_color_css)) {
+                    $local_dynamic_css .= ".gutentor-categories .gutentor-cat-{$category_list->slug}{
                        " . $cat_color_css . "
                     }";
-            }
-            /* cat hover text color */
-            $cat_color_hover_css  = '';
-            $cat_text_hover_color = isset($cat_color['text-hover-color']) ? $cat_color['text-hover-color'] : false;
-            if ($cat_text_hover_color) {
-                $cat_color_hover_css .= 'color:' . $cat_text_hover_color . ' !important;';
-            }
-            /* cat hover  bg color */
-            $cat_bg_hover_color = isset($cat_color['background-hover-color']) ? $cat_color['background-hover-color'] : false;
-            if ($cat_bg_hover_color) {
-                $cat_color_hover_css .= 'background:' . $cat_bg_hover_color . ' !important;';
-            }
-            /*add hover css*/
-            if (!empty($cat_color_hover_css)) {
-                $local_dynamic_css .= ".gutentor-categories .gutentor-cat-{$category_list->slug}:hover{
+                }
+                /* cat hover text color */
+                $cat_color_hover_css  = '';
+                $cat_text_hover_color = (!is_null($cat_color) && isset($cat_color['text-hover-color']) && !empty($cat_color['text-hover-color'])) ? $cat_color['text-hover-color'] : '#ffffff';
+
+                if ($cat_text_hover_color) {
+                    $cat_color_hover_css .= 'color:' . $cat_text_hover_color . $important;
+                }
+                /* cat hover  bg color */
+                $cat_bg_hover_color = (!is_null($cat_color) && isset($cat_color['background-hover-color']) && !empty($cat_color['background-hover-color'])) ? $cat_color['background-hover-color'] : '#1974d2';
+
+                if ($cat_bg_hover_color) {
+                    $cat_color_hover_css .= 'background:' . $cat_bg_hover_color . $important;
+
+                }
+                /*add hover css*/
+                if (!empty($cat_color_hover_css)) {
+                    $local_dynamic_css .= ".gutentor-categories .gutentor-cat-{$category_list->slug}:hover{
                         " . $cat_color_hover_css . "
                     }";
+                }
             }
-            $i++;
+
         }
         return $local_dynamic_css;
     }

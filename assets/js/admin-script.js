@@ -33,6 +33,10 @@
             $(this).addClass("tablist-item-active").siblings().removeClass("tablist-item-active");
             $(".gutentor-admin-module-content").addClass("gutentor-active").siblings().removeClass("gutentor-active");
         });
+		$("#gutentor-admin-post-tab").click(function () {
+			$(this).addClass("tablist-item-active").siblings().removeClass("tablist-item-active");
+			$(".gutentor-admin-post-content").addClass("gutentor-active").siblings().removeClass("gutentor-active");
+		});
         $("#gutentor-admin-widget-tab").click(function () {
             $(this).addClass("tablist-item-active").siblings().removeClass("tablist-item-active");
             $(".gutentor-admin-widget-content").addClass("gutentor-active").siblings().removeClass("gutentor-active");

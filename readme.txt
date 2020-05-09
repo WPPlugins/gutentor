@@ -4,9 +4,9 @@ Contributors: gutentor
 Donate link: https://www.gutentor.com/
 Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts
 Requires at least: 5.0
-Tested up to: 5.4
+Tested up to: 5.4.1
 Requires PHP: 5.6.20
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -259,6 +259,17 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 2.1.1 - 2020-05-04 =
+* Fixed : Editor Design
+* Fixed : Inspector Design
+* Fixed : Position on element, module, post and widget blocks
+* Fixed : Post module template 3
+* Fixed : Google map button design
+* Fixed : Default Google fonts on primary and secondary button
+* Fixed : Slick Slider reset
+* Fixed : Block Shape
+* Fixed : Post Category Color
 
 = 2.1.0 - 2020-04-25 =
 

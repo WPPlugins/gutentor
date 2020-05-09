@@ -355,6 +355,10 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 				    'title'       => esc_html__( 'Counter', 'gutentor' ),
 				    'description' => esc_html__( ' Insert an animated number to display the counter number.', 'gutentor' ),
 			    ),
+                'divider'            => array(
+                    'title'       => esc_html__( 'Divider', 'gutentor' ),
+                    'description' => esc_html__( 'Divider differentiate sections and elements with shape.', 'gutentor' ),
+                ),
 			    'e4'          => array(
 				    'title'       => esc_html__( 'Google Map', 'gutentor' ),
 				    'description' => esc_html__( 'Display a Google Map on your website with Google Map API.', 'gutentor' ),
@@ -432,6 +436,21 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 	        return apply_filters( 'gutentor_modules_in_admin_page', $gutentor_modules);
         }
 
+        public static function posts(){
+
+            $gutentor_posts = array(
+
+                'p1'          => array(
+                    'title'       => esc_html__( 'Post Module', 'gutentor' ),
+                    'description' => esc_html__( 'Display Blog post with list and grid view from post module.', 'gutentor' ),
+                ),
+                'p2'          => array(
+                    'title'       => esc_html__( 'Post Feature Module', 'gutentor' ),
+                    'description' => esc_html__( 'Display post with news and magazine style', 'gutentor' ),
+                ),
+            );
+            return apply_filters( 'gutentor_posts_in_admin_page', $gutentor_posts);
+        }
 
         public static function content(){
 
@@ -471,10 +490,6 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 		        'counter-box'            => array(
 			        'title'       => esc_html__( 'Counter', 'gutentor' ),
 			        'description' => esc_html__( 'Counter Block represents the facts and figure related to any product, item or any product with cool animation , features and many more fascinated templates.', 'gutentor' ),
-		        ),
-		        'divider'            => array(
-			        'title'       => esc_html__( 'Divider', 'gutentor' ),
-			        'description' => esc_html__( 'The Divider block is a simple block which helps user to differentiate between sections or other site elements with awesome shape and also allow to upload custom shape.', 'gutentor' ),
 		        ),
 		        'featured-block'     => array(
 			        'title'       => esc_html__( 'Featured Block', 'gutentor' ),
