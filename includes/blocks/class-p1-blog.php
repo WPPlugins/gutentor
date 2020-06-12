@@ -145,6 +145,7 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 		 * @return string
 		 */
 		public function render_callback( $attributes, $content ) {
+		    return 'a';
 
 		    $gutentor_dynamic_style_location = '';
 			if(gutentor_get_options('gutentor_dynamic_style_location')){

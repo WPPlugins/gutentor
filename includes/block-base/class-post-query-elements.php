@@ -141,13 +141,38 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		public function get_primary_meta_date_data($post,$attributes) {
 			$output = '';
 			if (isset($attributes['pOnDateMeta1']) && $attributes['pOnDateMeta1'] ) {
-				$output .= '<div class="posted-on"><i class="far fa-calendar-alt"></i>';
+                $dateFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
+                $output .= '<div class="posted-on"><i class="'.$dateFontAwesomeClass.'"></i>';
 				$output .= '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">' . get_the_date() . '</a>';
 				$output .= '</div>';
 
 			}
 			return $output;
 		}
+
+        /**
+         * Secondary Meta Date
+         *
+         * @static
+         * @access public
+         * @since 2.0.5
+         * @param {array} $post
+         * @param {array} $attributes
+         * @return string
+         */
+        public function get_secondary_meta_date_data($post,$attributes) {
+            $output = '';
+            if (isset($attributes['pOnDateMeta2']) && $attributes['pOnDateMeta2'] ) {
+
+                $dateFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
+                $output .= '<div class="posted-on"><i class="'.$dateFontAwesomeClass.'"></i>';
+                $output .= '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">' . get_the_date() . '</a>';
+                $output .= '</div>';
+
+            }
+            return $output;
+
+        }
 
         /**
          * Primary Meta Comment
@@ -165,8 +190,12 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
                 return $output;
             }
             $comment_data = wp_count_comments($post->ID);;
+            if(!$comment_data->total_comments){
+                return $output;
+            }
             if (isset($attributes['pOnCommentMeta1']) && $attributes['pOnCommentMeta1'] ) {
-                $output .= '<div class="comments-link"><i class="fas fa-comment"></i>';
+                $commentFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-comment':'fas fa-comment';
+                $output .= '<div class="comments-link"><i class="'.$commentFontAwesomeClass.'"></i>';
                 $output .= $comment_data->total_comments;
                 $output .= '</div>';
 
@@ -187,35 +216,17 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
         public function get_secondary_meta_comment_data($post,$attributes) {
             $output = '';
             $comment_data = wp_count_comments($post->ID);;
+            if(!$comment_data->total_comments){
+                return $output;
+            }
             if (isset($attributes['pOnCommentMeta2']) && $attributes['pOnCommentMeta2'] ) {
-                $output .= '<div class="comments-link"><i class="fas fa-comment"></i>';
+                $commentFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-comment':'fas fa-comment';
+                $output .= '<div class="comments-link"><i class="'.$commentFontAwesomeClass.'"></i>';
                 $output .= $comment_data->total_comments;
                 $output .= '</div>';
 
             }
             return $output;
-        }
-
-        /**
-         * Secondary Meta Date
-         *
-         * @static
-         * @access public
-         * @since 2.0.5
-         * @param {array} $post
-         * @param {array} $attributes
-         * @return string
-         */
-        public function get_secondary_meta_date_data($post,$attributes) {
-            $output = '';
-            if (isset($attributes['pOnDateMeta2']) && $attributes['pOnDateMeta2'] ) {
-                $output .= '<div class="posted-on"><i class="far fa-calendar-alt"></i>';
-                $output .= '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">' . get_the_date() . '</a>';
-                $output .= '</div>';
-
-            }
-            return $output;
-
         }
 
 		/**
@@ -231,7 +242,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		public function get_primary_meta_author_data($post,$attributes) {
 			$output = '';
 			if (isset($attributes['pOnAuthorMeta1']) && $attributes['pOnAuthorMeta1']) {
-				$output .= '<div class="author vcard"><i class="far fa-user"></i>';
+                $authorFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ?'fa fa-user':'far fa-user';
+				$output .= '<div class="author vcard"><i class="'.$authorFontAwesomeClass.'"></i>';
 				$output .= '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">' . get_the_author() . '</a>';
 				$output .= '</div>';
 			}
@@ -252,7 +264,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
         public function get_secondary_meta_author_data($post,$attributes) {
             $output = '';
             if (isset($attributes['pOnAuthorMeta2']) && $attributes['pOnAuthorMeta2']) {
-                $output .= '<div class="author vcard"><i class="far fa-user"></i>';
+                $authorFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ?'fa fa-user':'far fa-user';
+                $output .= '<div class="author vcard"><i class="'.$authorFontAwesomeClass.'"></i>';
                 $output .= '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">' . get_the_author() . '</a>';
                 $output .= '</div>';
             }
@@ -275,7 +288,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			if (isset($attributes['pOnCatMeta1']) && $attributes['pOnCatMeta1']) {
 				$categories_list = get_the_category_list(esc_html__(', ', 'gutentor'));
 				if ($categories_list) {
-					$output .= '<div class="gutentor-categories"><i class="fas fa-tags"></i>' . $categories_list . '</div>';
+                    $catFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-tags':'fas fa-tags';
+					$output .= '<div class="gutentor-categories"><i class="'.$catFontAwesomeClass.'"></i>' . $categories_list . '</div>';
 				}
 			}
 			return $output;
@@ -297,7 +311,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
             if (isset($attributes['pOnCatMeta2']) && $attributes['pOnCatMeta2']) {
                 $categories_list = get_the_category_list(esc_html__(', ', 'gutentor'));
                 if ($categories_list) {
-                    $output .= '<div class="gutentor-categories"><i class="fas fa-tags"></i>' . $categories_list . '</div>';
+                    $catFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-tags':'fas fa-tags';
+                    $output .= '<div class="gutentor-categories"><i class="'.$catFontAwesomeClass.'"></i>' . $categories_list . '</div>';
                 }
             }
             return $output;

@@ -79,6 +79,7 @@ class Gutentor_Hooks {
 	 */
 	function customize_controls_enqueue_scripts(){
         wp_enqueue_style( 'gutentor-custom-control', GUTENTOR_URL . '/includes/customizer/custom-controls/assets/custom-controls.css' );
+        wp_style_add_data( 'gutentor-custom-control', 'rtl', 'replace' );
 
         wp_enqueue_script( 'gutentor-custom-control', GUTENTOR_URL . '/includes/customizer/custom-controls/assets/custom-controls.js', array( 'jquery','wp-color-picker','customize-base','jquery-ui-core','jquery-ui-slider','jquery-ui-sortable','jquery-ui-draggable'), false, true );
 
@@ -435,16 +436,16 @@ class Gutentor_Hooks {
 				array(),
 				'1.7.1'
 			);
-
-			/*Animate CSS*/
+            /*Animate CSS*/
 			wp_enqueue_style(
 				'animate',
 				GUTENTOR_URL . '/assets/library/animatecss/animate' . GUTENTOR_SCRIPT_PREFIX . '.css',
 				array(),
 				'3.7.2'
 			);
+            wp_style_add_data( 'animate', 'rtl', 'replace' );
 
-			// Scripts.
+            // Scripts.
 			wp_enqueue_script(
 				'countUp', // Handle.
 				GUTENTOR_URL . '/assets/library/countUp/countUp' . GUTENTOR_SCRIPT_PREFIX . '.js',
@@ -542,16 +543,19 @@ class Gutentor_Hooks {
             array(),
             '1.8.0'
         );
+        wp_style_add_data( 'magnific-popup', 'rtl', 'replace' );
 
-		/* Wpness Grid Styles*/
+
+        /* Wpness Grid Styles*/
 		wp_enqueue_style(
 			'wpness-grid',
 			GUTENTOR_URL . '/assets/library/wpness-grid/wpness-grid' . GUTENTOR_SCRIPT_PREFIX . '.css',
 			array(),
 			'1.0.0'
 		);
+        wp_style_add_data( 'wpness-grid', 'rtl', 'replace' );
 
-		// Styles.
+        // Styles.
 		if( 4 == gutentor_get_options('gutentor_font_awesome_version')){
 			wp_enqueue_style(
 				'fontawesome', // Handle.
@@ -568,13 +572,16 @@ class Gutentor_Hooks {
 				'5.12.0'
 			);
 		}
+        wp_style_add_data( 'fontawesome', 'rtl', 'replace' );
 
-		wp_enqueue_style(
+
+        wp_enqueue_style(
 			'gutentor-css', // Handle.
 			GUTENTOR_URL . '/dist/blocks.style.build.css',
 			array('wp-editor'), // Dependency to include the CSS after it.
 			GUTENTOR_VERSION // Version: File modification time.
 		);
+        wp_style_add_data( 'gutentor-css', 'rtl', 'replace' );
 
         //magnify popup  Js
         wp_enqueue_script(
@@ -603,7 +610,8 @@ class Gutentor_Hooks {
 				array(), // Dependency to include the CSS after it.
 				GUTENTOR_VERSION // Version: File modification time.
 			);
-		}
+            wp_style_add_data( 'gutentor-theme-'.esc_attr($current_template), 'rtl', 'replace' );
+        }
 	}
 
 	/**
@@ -676,7 +684,9 @@ class Gutentor_Hooks {
 			array('wp-edit-blocks'), // Dependency to include the CSS after it.
 			GUTENTOR_VERSION // Version: File modification time.
 		);
-		/*if woo is active and woocomkmerce plugin is activated*/
+        wp_style_add_data( 'gutentor-editor-css', 'rtl', 'replace' );
+
+        /*if woo is active and woocomkmerce plugin is activated*/
 		// Scripts.
 		/*wp_enqueue_script(
 			'gutentor-woo-js', // Handle.

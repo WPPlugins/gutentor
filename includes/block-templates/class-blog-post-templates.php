@@ -95,20 +95,23 @@ if ( ! class_exists( 'Gutentor_Blog_Post_Templates' ) ) {
             }
             $output .= '<div class="entry-meta">';
             if ($attributes['enablePostDate']) {
-                $output .= '<div class="posted-on"><i class="far fa-calendar-alt"></i>';
+                $dateFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
+                $output .= '<div class="posted-on"><i class="'.$dateFontAwesomeClass.'"></i>';
                 $output .= '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">' . get_the_date() . '</a>';
                 $output .= '</div>';
 
             }
             if ($attributes['enablePostAuthor']) {
-                $output .= '<div class="author vcard"><i class="far fa-user"></i>';
+                $authorFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ?'fa fa-user':'far fa-user';
+                $output .= '<div class="author vcard"><i class="'.$authorFontAwesomeClass.'"></i>';
                 $output .= '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">' . get_the_author() . '</a>';
                 $output .= '</div>';
             }
             if ($attributes['enablePostCategory']) {
                 $categories_list = get_the_category_list(esc_html__(', ', 'gutentor'));
                 if ($categories_list) {
-                    $output .= '<div class="cat-links"><i class="fas fa-tags"></i>' . $categories_list . '</div>';
+                    $catFontAwesomeClass = (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-tags':'fas fa-tags';
+                    $output .= '<div class="cat-links"><i class="'.$catFontAwesomeClass.'"></i>' . $categories_list . '</div>';
                 }
             }
             $output         .= '</div>';/*.entry-meta*/
