@@ -187,10 +187,7 @@ if ( ! class_exists( 'Gutentor_P2_Feature_Module' ) ) {
 		 * @return string
 		 */
 		public function render_callback( $attributes, $content ) {
-		    $gutentor_dynamic_style_location = '';
-			if(gutentor_get_options('gutentor_dynamic_style_location')){
-				$gutentor_dynamic_style_location =  gutentor_get_options('gutentor_dynamic_style_location');
-			}
+
 			$blockID = isset($attributes['pID']) ? $attributes['pID'] : $attributes['gID'];
 			$gID = isset($attributes['gID']) ? $attributes['gID'] : '';
 			$output = '';
@@ -212,10 +209,6 @@ if ( ! class_exists( 'Gutentor_P2_Feature_Module' ) ) {
 
 			if ($gutentor_p2_news_the_query->have_posts()) :
 				$output  .= '<'.$tag.' class="'.apply_filters('gutentor_post_module_main_wrap_class',gutentor_concat_space('section-'.$gID,'gutentor-post-module','gutentor-post-module-p2','gutentor-post-'.$post_number,'gutentor-template-'.$template), $attributes).'" id="'. esc_attr($blockID) . '" '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
-				if('default' == $gutentor_dynamic_style_location){
-					$blog_style = $this->get_common_css($attributes);
-					$output .= '<style>'.$blog_style.'</style>';
-				}
 				$output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
 				$output .= "<div class='".apply_filters( 'gutentor_post_module_container_class','grid-container', $attributes  )."'>";
 				$output .= "<div class='".apply_filters( 'gutentor_post_module_grid_row_class','grid-row', $attributes  )."'>";
@@ -225,8 +218,8 @@ if ( ! class_exists( 'Gutentor_P2_Feature_Module' ) ) {
                 $output .= apply_filters('gutentor_post_module_p2_query_data', '', $gutentor_p2_news_the_query, $attributes);
 
 				$output .= apply_filters('gutentor_post_module_after_block_items', '', $attributes);
-				$output .= "</div>";/*.grid-container*/
 				$output .= "</div>";/*.grid-row*/
+				$output .= "</div>";/*.grid-container*/
 				$output .= apply_filters( 'gutentor_post_module_after_container', '', $attributes );
 				$output .= '</'.$tag.'>';/*.gutentor-blog-post-wrapper*/
 			endif;

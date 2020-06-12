@@ -248,14 +248,20 @@ class Gutentor {
 		$this->loader->add_action( 'customize_register', $plugin_hooks, 'customize_register' );
 		$this->loader->add_action( 'customize_controls_enqueue_scripts', $plugin_hooks, 'customize_controls_enqueue_scripts' );
 
+        /*Hook: Register Scripts*/
+        $this->loader->add_action( 'init', $plugin_hooks, 'register_script_style' );
+
 		/*Hook: Both Frontend and Backend assets.*/
 		$this->loader->add_action( 'enqueue_block_assets', $plugin_hooks, 'block_assets' );
+
+		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_hooks, 'load_last_scripts',99 );
 
 		/*Hook: Editor assets.*/
 		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_hooks, 'block_editor_assets' );
 
 		/*Hook: Google Map Setting.*/
 		$this->loader->add_action( 'init', $plugin_hooks, 'register_gmap_settings' );
+
 
 		/*Hook Adding Block Categories*/
 		$this->loader->add_filter( 'block_categories', $plugin_hooks, 'add_block_categories',99999 );

@@ -37,6 +37,15 @@ class Gutentor_Hooks {
 	 */
 	private $version;
 
+    /**
+     * library loaded
+     * Check it Library Loaded
+     * @since    2.1.2
+     * @access   public
+     * @var      string    $library_loaded
+     */
+    public $library_loaded = false;
+
 	/**
 	 * Initialize the class and set its properties.
 	 *
@@ -156,7 +165,6 @@ class Gutentor_Hooks {
 		) );
 		$wp_customize->add_control( 'gutentor_dynamic_style_location', array(
 			'choices'  	    => array(
-				'default'   => esc_html__( 'Default', 'gutentor' ),
 				'head'      => esc_html__( 'Head' , 'gutentor' ),
 				'file'      => esc_html__( 'File' , 'gutentor' ),
 			),
@@ -416,21 +424,17 @@ class Gutentor_Hooks {
 		);
 	}
 
-	/**
-	 * Callback functions for enqueue_block_assets,
-	 * Enqueue Gutenberg block assets for both frontend + backend.
-	 *
-	 * @since    1.0.0
-	 * @access   public
-	 *
-	 * @param null
-	 * @return void
-	 */
-	function block_assets() { // phpcs:ignore
-
-	    if( !( is_singular() || gutentor_is_edit_page() || apply_filters('gutentor_force_load_block_assets',false ))){
-	       return;
-        }
+    /**
+     * Callback functions for init,
+     * Register scripts and styles
+     *
+     * @since    2.1.2
+     * @access   public
+     *
+     * @param null
+     * @return void
+     */
+    function register_script_style(){ // phpcs:ignore
         /*Animate CSS*/
         wp_register_style(
             'animate',
@@ -542,16 +546,52 @@ class Gutentor_Hooks {
             array(),
             '1.0.0'
         );
-        wp_style_add_data( 'wpness-grid', 'rtl', 'replace' );
+        /*Gutentor Specific CSS/JS*/
+        wp_register_style(
+            'gutentor-css', // Handle.
+            GUTENTOR_URL . '/dist/blocks.style.build.css',
+            array('wp-editor'), // Dependency to include the CSS after it.
+            GUTENTOR_VERSION // Version: File modification time.
+        );
+        wp_register_script(
+            'gutentor-block', // Handle.
+            GUTENTOR_URL . '/assets/js/gutentor' . GUTENTOR_SCRIPT_PREFIX . '.js',
+            array('jquery'), // Dependencies, defined above.
+            GUTENTOR_VERSION, // Version: File modification time.
+            true // Enqueue the script in the footer.
+        );
+        /*CSS for default/popular themes*/
+        $templates = array('twentynineteen', "twentytwenty", "generatepress");
+        $current_template =  get_template();
+        if (in_array($current_template, $templates)){
+            wp_register_style(
+                'gutentor-theme-'.esc_attr($current_template), // Handle.
+                GUTENTOR_URL . '/dist/gutentor-'.esc_attr($current_template).'.css',
+                array(), // Dependency to include the CSS after it.
+                GUTENTOR_VERSION // Version: File modification time.
+            );
+            wp_style_add_data( 'gutentor-theme-'.esc_attr($current_template), 'rtl', 'replace' );
+        }
+    }
 
+    /**
+     * Load scripts and styles
+     *
+     * @since    2.1.2
+     * @access   public
+     *
+     * @param null
+     * @return void
+     */
+    function load_lib_assets(){
         /*fontawesome CSS
-        load front end and backend
-        Reason: Common for many blocks
-        */
+       load front end and backend
+       Reason: Common for many blocks
+       */
         wp_enqueue_style('fontawesome');
         wp_style_add_data( 'fontawesome', 'rtl', 'replace' );
 
-		if( !is_admin()){
+        if( !is_admin()){
 
             /*Animate CSS
           load front
@@ -640,7 +680,7 @@ class Gutentor_Hooks {
             gutentor/e3
            */
             if ( has_block( 'gutentor/counter-box' ) || has_block( 'gutentor/e3' ) ||
-                has_block( 'gutentor/progress-bar' ) ||has_block( 'gutentor/e9' )){
+                has_block( 'gutentor/progress-bar' ) || has_block( 'gutentor/e9' )){
                 wp_enqueue_script('waypoints');
             }
 
@@ -659,73 +699,95 @@ class Gutentor_Hooks {
             gutentor/google-map
             gutentor/e4
             */
-			if ( has_block( 'gutentor/google-map' ) || has_block( 'gutentor/e4' )) {
+            if ( has_block( 'gutentor/google-map' ) || has_block( 'gutentor/e4' )) {
 
-				// Get the API key
-				if ( gutentor_get_options( 'gutentor_map_api' ) ) {
-					$apikey =  gutentor_get_options('gutentor_map_api');
-				} else {
-					$apikey = false;
-				}
+                // Get the API key
+                if ( gutentor_get_options( 'gutentor_map_api' ) ) {
+                    $apikey =  gutentor_get_options('gutentor_map_api');
+                } else {
+                    $apikey = false;
+                }
 
-				// Don't output anything if there is no API key
-				if ( null === $apikey || empty( $apikey ) ) {
-					return;
-				}
+                // Don't output anything if there is no API key
+                if ( null === $apikey || empty( $apikey ) ) {
+                    return;
+                }
 
-				wp_enqueue_script(
-					'gutentor-google-maps',
-					GUTENTOR_URL . '/assets/js/google-map-loader' . GUTENTOR_SCRIPT_PREFIX . '.js',
-					array('jquery'), // Dependencies, defined above.
-					'1.0.0',
-					true
-				);
+                wp_enqueue_script(
+                    'gutentor-google-maps',
+                    GUTENTOR_URL . '/assets/js/google-map-loader' . GUTENTOR_SCRIPT_PREFIX . '.js',
+                    array('jquery'), // Dependencies, defined above.
+                    '1.0.0',
+                    true
+                );
 
-				wp_enqueue_script(
-					'google-maps',
-					'https://maps.googleapis.com/maps/api/js?key=' . $apikey . '&libraries=places&callback=initMapScript',
-					array( 'gutentor-google-maps' ),
-					'1.0.0',
-					true
-				);
-
-			}
-		}
+                wp_enqueue_script(
+                    'google-maps',
+                    'https://maps.googleapis.com/maps/api/js?key=' . $apikey . '&libraries=places&callback=initMapScript',
+                    array( 'gutentor-google-maps' ),
+                    '1.0.0',
+                    true
+                );
+            }
+        }
 
         /*wpness grid Needed for Admin and Frontend*/
         wp_enqueue_style('wpness-grid');
         wp_style_add_data( 'wpness-grid', 'rtl', 'replace' );
 
+        $this->library_loaded = true;
+        if( gutentor_is_edit_page() ){
+            $this->load_last_scripts();
+        }
+
+
+    }
+	/**
+	 * Callback functions for enqueue_block_assets,
+	 * Enqueue Gutenberg block assets for both frontend + backend.
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 *
+	 * @param null
+	 * @return void
+	 */
+	function block_assets() { // phpcs:ignore
+
+	    if( !( is_singular() || gutentor_is_edit_page() || apply_filters('gutentor_force_load_block_assets',false ))){
+	       return;
+        }
+	    $this->load_lib_assets();
+	}
+
+    /**
+     * Load gutentor scripts at last
+     * Becuase it has lot of dependency
+     *
+     * @since    2.1.2
+     * @access   public
+     *
+     * @param null
+     * @return boolean||void
+     */
+    function load_last_scripts(){
+        if( !$this->library_loaded ){
+            return false;
+        }
         /*Gutentor Specific CSS/JS*/
-        wp_enqueue_style(
-			'gutentor-css', // Handle.
-			GUTENTOR_URL . '/dist/blocks.style.build.css',
-			array('wp-editor'), // Dependency to include the CSS after it.
-			GUTENTOR_VERSION // Version: File modification time.
-		);
+        wp_enqueue_style('gutentor-css');
         wp_style_add_data( 'gutentor-css', 'rtl', 'replace' );
 
-		wp_enqueue_script(
-			'gutentor-block', // Handle.
-			GUTENTOR_URL . '/assets/js/gutentor' . GUTENTOR_SCRIPT_PREFIX . '.js',
-			array('jquery'), // Dependencies, defined above.
-			GUTENTOR_VERSION, // Version: File modification time.
-			true // Enqueue the script in the footer.
-		);
+        wp_enqueue_script('gutentor-block');
 
-		/*CSS for default/popular themes*/
-		$templates = array('twentynineteen', "twentytwenty", "generatepress");
-		$current_template =  get_template();
-		if (in_array($current_template, $templates)){
-		  	wp_enqueue_style(
-				'gutentor-theme-'.esc_attr($current_template), // Handle.
-				GUTENTOR_URL . '/dist/gutentor-'.esc_attr($current_template).'.css',
-				array(), // Dependency to include the CSS after it.
-				GUTENTOR_VERSION // Version: File modification time.
-			);
+        /*CSS for default/popular themes*/
+        $templates = array('twentynineteen', "twentytwenty", "generatepress");
+        $current_template =  get_template();
+        if (in_array($current_template, $templates)){
+            wp_enqueue_style('gutentor-theme-'.esc_attr($current_template));
             wp_style_add_data( 'gutentor-theme-'.esc_attr($current_template), 'rtl', 'replace' );
         }
-	}
+    }
 
 	/**
 	 * Callback functions for enqueue_block_editor_assets,
@@ -941,6 +1003,6 @@ class Gutentor_Hooks {
  *
  * @since    1.0.0
  */
-function gutentor_hooks( ) {
+function gutentor_hooks() {
 	return Gutentor_Hooks::instance();
 }

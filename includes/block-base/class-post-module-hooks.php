@@ -113,12 +113,13 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function run(){
             /*Block Specific PHP hooks*/
             $this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_main_wrap_classes',10,2);
+            $this->add_filter( 'gutentor_post_module_before_container', $this, 'addAdvancedVideoOutput',10,2);
             $this->add_filter( 'gutentor_post_module_container_class', $this, 'add_container_remove_space_classes',15,2);
             $this->add_filter( 'gutentor_post_module_grid_row_class', $this, 'add_row_remove_space_classes',15,2);
             $this->add_filter( 'gutentor_post_module_grid_column_class', $this, 'add_column_remove_space_classes',15,2);
             $this->add_filter( 'gutentor_post_module_p2_grid_class', $this, 'add_column_remove_space_classes',15,2);
-            $this->add_filter( 'gutentor_post_module_before_block_items', $this, 'addAdvancedBlockShapeTop',15,2);
-            $this->add_filter( 'gutentor_post_module_after_block_items', $this, 'addAdvancedBlockShapeBottom',15,2);
+            $this->add_filter( 'gutentor_post_module_before_container', $this, 'addAdvancedBlockShapeTop',15,2);
+            $this->add_filter( 'gutentor_post_module_after_container', $this, 'addAdvancedBlockShapeBottom',15,2);
             $this->add_filter( 'gutentor_save_item_image_display_data', $this, 'add_link_to_post_thumbnails',15,3);
             $this->add_filter( 'gutentor_post_module_grid_column_class', $this, 'add_column_class',10,2);
             $this->add_filter( 'gutentor_save_link_attr', $this, 'addButtonLinkAttr',10,3);
@@ -144,6 +145,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 			}
 
 			$local_data                  = '';
+
             $elementAnimation =  isset($attributes['mAnimation']) ? $attributes['mAnimation'] : false;
             $has_animation = ($elementAnimation && array_key_exists('Animation',$attributes['mAnimation'])) ? $attributes['mAnimation']['Animation'] :false;
             $animation_class  =   ($has_animation && 'none' != $has_animation) ? gutentor_concat_space('wow animated ', $has_animation): '';
@@ -165,6 +167,13 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 				$local_data           = gutentor_concat_space($local_data, $position_mobile);
 
 			}
+
+            $blockComponentBGType = (isset($attributes['mBGType'])) ? $attributes['mBGType'] : '';
+			if($blockComponentBGType){
+                /* Bg classes */
+                $bg_class = GutentorBackgroundOptionsCSSClasses($blockComponentBGType);
+                $local_data = gutentor_concat_space($local_data, $bg_class);
+            }
 
 			/*Section Desktop Display*/
 			if(isset($attributes['mHideMode'])){
@@ -224,7 +233,6 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
                 $local_data           = gutentor_concat_space($local_data,$align_d_class);
 
             }
-
             /*add categories position class name*/
             if(isset($attributes['pPostCatPos']) && $attributes['pPostCatPos'] ){
                 $cat_position_class     = ($attributes['pPostCatPos']) ? $attributes['pPostCatPos'] : '';
@@ -237,6 +245,58 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
                 $local_data           = gutentor_concat_space($local_data,$post_format_position_class);
             }
 
+            /*Shape Top select classes*/
+            $blockShapeTopSelect = (isset($attributes['mTShape'])) ? true : false;
+            if($blockShapeTopSelect){
+                $blockShapeTopSelectClass = $blockShapeTopSelect ? 'has-gutentor-block-shape-top' : '';
+                $local_data = gutentor_concat_space($local_data, $blockShapeTopSelectClass);
+            }
+
+            /*Shape Bottom select classes*/
+            $blockShapeBottomSelect = (isset($attributes['mBShape'])) ? true : false;
+            if($blockShapeBottomSelect){
+                $blockShapeBottomSelectClass = $blockShapeBottomSelect ? 'has-gutentor-block-shape-bottom' : '';
+                $local_data = gutentor_concat_space($local_data, $blockShapeBottomSelectClass);
+            }
+
+            /*mTShapePos select classes*/
+            $mTShapePos = (isset($attributes['mTShapePos'])) ? $attributes['mTShapePos'] : false;
+            if($mTShapePos){
+                $mTShapePos = $mTShapePos ? 'gutentor-block-shape-top-bring-front' : '';
+                $local_data = gutentor_concat_space($local_data, $mTShapePos);
+            }
+
+            /*mBShapePos select classes*/
+            $mBShapePos = (isset($attributes['mBShapePos'])) ? $attributes['mBShapePos'] : false;
+            if($mBShapePos){
+                $mBShapePos = $mBShapePos ? 'gutentor-block-shape-bottom-bring-front' : '';
+                $local_data = gutentor_concat_space($local_data, $mBShapePos);
+            }
+
+            /*mTShapeVFlip select classes*/
+            $mTShapeVFlip = (isset($attributes['mTShapeVFlip'])) ? $attributes['mTShapeVFlip'] : false;
+            if($mTShapeVFlip){
+                $local_data = gutentor_concat_space($local_data, 'gutentor-tshape-fv');
+            }
+
+            /*mTShapeHFlip select classes*/
+            $mTShapeHFlip = (isset($attributes['mTShapeHFlip'])) ? $attributes['mTShapeHFlip'] : false;
+            if($mTShapeHFlip){
+                $local_data = gutentor_concat_space($local_data, 'gutentor-tshape-hv');
+            }
+
+            /*mTShapeHFlip select classes*/
+            $mBShapeVFlip = (isset($attributes['mBShapeVFlip'])) ? $attributes['mBShapeVFlip'] : false;
+            if($mBShapeVFlip){
+                $local_data = gutentor_concat_space($local_data,'gutentor-bshape-fv');
+            }
+
+            /*mTShapeHFlip select classes*/
+            $mBShapeHFlip = (isset($attributes['mBShapeHFlip'])) ? $attributes['mBShapeHFlip'] : false;
+            if($mBShapeHFlip){
+                $local_data = gutentor_concat_space($local_data,'gutentor-bshape-hv');
+            }
+
             /*Concat Output with local data*/
 			$local_data = gutentor_concat_space($output, $local_data);
 
@@ -244,6 +304,37 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 
 
 		}
+
+        /**
+         * Advanced Options Video Output
+         * @param {object} output
+         * @param {object} props
+         * @return {object} Inline CSS
+         */
+        public function addAdvancedVideoOutput($output, $attributes)
+        {
+            $gutentorBlockName = (isset($attributes['gName'])) ? $attributes['gName'] : '';
+            $block_list = array('gutentor/p1');
+            $block_list = apply_filters('gutentor_post_block_access_bg_video_html', $block_list);
+            if (!in_array($gutentorBlockName, $block_list)) {
+                return $output;
+            }
+            $blockComponentBGType = (isset($attributes['mBGType'])) ? $attributes['mBGType'] : '';
+            if ('video' !== $blockComponentBGType) {
+                return $output;
+            }
+            $blockComponentBGVideo = (isset($attributes['mBGVideo'])) ? $attributes['mBGVideo'] : '';
+            if(!$blockComponentBGVideo){
+                return $output;
+            }
+            $blockComponentBGVideoLoop = (isset($attributes['mBGVideoLoop'])) ? $attributes['mBGVideoLoop'] : '';
+            $blockComponentBGVideoMuted = (isset($attributes['mBGVideoMute'])) ? $attributes['mBGVideoMute'] : '';
+            $videoOutput = GutentorBackgroundVideoOutput($blockComponentBGType, $blockComponentBGVideo, $blockComponentBGVideoLoop, $blockComponentBGVideoMuted);
+            if($videoOutput){
+                $output = gutentor_concat_space($output, $videoOutput);
+            }
+            return $output;
+        }
 
 		/**
 		 * Adding Container Remove Classes

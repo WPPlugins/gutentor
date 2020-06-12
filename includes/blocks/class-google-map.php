@@ -162,44 +162,6 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 		}
 
 		/**
-		 * Add Dynamic Css
-		 *
-		 * @since    1.0.0
-		 * @access   public
-		 *
-		 * @param array $data
-		 * @param array $attributes
-		 * @return array | boolean
-		 */
-		function add_dynamic_css( $data, $attributes ) {
-
-			if ($attributes['gutentorBlockName'] != 'gutentor/google-map') {
-				return $data;
-			}
-
-			$google_map_default_val       = $this->get_default_values();
-			$attributes                   = wp_parse_args($attributes, $google_map_default_val);
-			$local_dynamic_css            = array();
-			$local_dynamic_css['all']     = '';
-			$local_dynamic_css['tablet']  = '';
-			$local_dynamic_css['desktop'] = '';
-
-			/* Map Height*/
-			$local_dynamic_css['all']     .= '#' . $attributes['id'] . '{
-            ' . gutentor_responsive_height_width('height',$attributes['mapHeight']) . ' 
-        }';
-			$local_dynamic_css['desktop'] .= '#' . $attributes['id'] . '{
-            ' . gutentor_responsive_height_width('height',$attributes['mapHeight'], 'desktop') . ' 
-        }';
-			$local_dynamic_css['tablet']  .= '#' . $attributes['id'] . '{
-            ' . gutentor_responsive_height_width('height',$attributes['mapHeight'], 'tablet') . ' 
-        }';
-
-			$output = array_merge_recursive($data, $local_dynamic_css);
-			return $output;
-		}
-
-		/**
 		 * Render Google Map Data
 		 *
 		 * @since    1.0.1
@@ -210,14 +172,7 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 		 * @return string
 		 */
 		public function render_callback( $attributes, $content ) {
-			$google_style = '';
-			if(gutentor_get_options('gutentor_dynamic_style_location')){
-				$gutentor_dynamic_style_location =  gutentor_get_options('gutentor_dynamic_style_location');
-				if('default' == $gutentor_dynamic_style_location){
-					$google_style .= $this->get_common_css($attributes);
-				}
 
-			}
 			$id      = isset($attributes['id']) ? $attributes['id'] : 'gutentor-google-map-' . rand(10, 100);
 			$blockID = isset($attributes['blockID']) ? $attributes['blockID'] : '';
 			$class   = 'gutentor-google-map';
@@ -233,7 +188,6 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 			$blockItemsWrapAnimation = isset($attributes['blockItemsWrapAnimation']) ? $attributes['blockItemsWrapAnimation'] : '';
 
 			$output         = '<'.$tag.' class="'.apply_filters('gutentor_save_section_class', 'gutentor-section gutentor-google-map '.$align, $attributes).'" id="section-' . esc_attr($blockID) . '"   '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
-			$output         .= '<style>'.$google_style.'</style>';
 			$output         .= apply_filters( 'gutentor_save_before_container', '', $attributes );
 			$output         .= "<div class='".apply_filters( 'gutentor_save_container_class','grid-container', $attributes  )."'>";
 			$output         .= apply_filters('gutentor_save_before_block_items', '', $attributes);

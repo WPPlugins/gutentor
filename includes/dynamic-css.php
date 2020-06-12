@@ -509,21 +509,10 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 				}
 
 				if ( is_array( $block ) && isset( $block['innerHTML'] ) ){
-					if( 'gutentor/blog-post' == $block['blockName']){
-						$get_style .= gutentor_block_base()->get_common_css($block['attrs']);
-					}
-					elseif('gutentor/google-map' == $block['blockName']){
-						$get_style .= gutentor_block_base()->get_common_css($block['attrs']);
-					}
-					elseif('gutentor/e4' == $block['blockName']){
-						$get_style .= gutentor_block_base()->get_common_css($block['attrs']);
-					}
-					else{
-						preg_match("'<style>(.*?)</style>'si", $block['innerHTML'], $match );
-						if( isset( $match[1])){
-							$get_style .= $match[1];
-						}
-					}
+                    preg_match("'<style>(.*?)</style>'si", $block['innerHTML'], $match );
+                    if( isset( $match[1])){
+                        $get_style .= $match[1];
+                    }
 				}
 			}
 			return $get_style;
@@ -623,6 +612,16 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
 		 */
 		public static function dynamic_css( ) {
             if ( is_customize_preview() ) {
+                ?>
+                <style type="text/css">
+                    <?php
+                    echo gutentor_post_format_colors(true);
+                    echo gutentor_pm_post_categories_color(true);
+                    ?>
+                </style>
+                <?php
+            }
+            if ( has_block( 'gutentor/p1' ) ) {
                 ?>
                 <style type="text/css">
                     <?php

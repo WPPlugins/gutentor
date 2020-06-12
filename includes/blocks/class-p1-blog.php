@@ -146,10 +146,6 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 		 */
 		public function render_callback( $attributes, $content ) {
 
-		    $gutentor_dynamic_style_location = '';
-			if(gutentor_get_options('gutentor_dynamic_style_location')){
-				$gutentor_dynamic_style_location =  gutentor_get_options('gutentor_dynamic_style_location');
-			}
 			$blockID = isset($attributes['pID']) ? $attributes['pID'] : $attributes['gID'];
 			$gID = isset($attributes['gID']) ? $attributes['gID'] : '';
 			$output = '';
@@ -171,10 +167,6 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 
 			if ($the_query->have_posts()) :
 				$output  .= '<'.$tag.' class="'.apply_filters('gutentor_post_module_main_wrap_class',gutentor_concat_space('gutentor-post-module','gutentor-post-module-p1', 'section-'.$gID,$template,$align), $attributes).'" id="'. esc_attr($blockID) . '" '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
-				if('default' == $gutentor_dynamic_style_location){
-					$blog_style = $this->get_common_css($attributes);
-					$output .= '<style>'.$blog_style.'</style>';
-				}
 				$output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
 				$output .= "<div class='".apply_filters( 'gutentor_post_module_container_class','grid-container', $attributes  )."'>";
 				$output .= apply_filters('gutentor_post_module_before_block_items', '', $attributes);

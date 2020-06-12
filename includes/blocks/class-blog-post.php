@@ -420,84 +420,6 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 			return $blog_attr;
 		}
 
-		/**
-		 * Dynamic Css
-		 *
-		 * @since    1.0.0
-		 * @access   public
-		 *
-		 * @param array $data
-		 * @param array $attributes
-		 * @return array | boolean
-		 */
-		public function add_dynamic_css( $data, $attributes ) {
-
-			if( $attributes['gutentorBlockName']  != 'gutentor/blog-post'){
-				return $data;
-			}
-
-			$blog_default_val = $this->get_default_values();
-			$attributes       = wp_parse_args($attributes, $blog_default_val);
-			$local_dynamic_css            = array();
-			$local_dynamic_css['all']     = '';
-			$local_dynamic_css['tablet']  = '';
-			$local_dynamic_css['desktop'] = '';
-
-			/*Entry Meta Css*/
-			$meta_color_enable     = isset($attributes['entryMetaColor']) && $attributes['entryMetaColor']['enable'] ? $attributes['entryMetaColor']['enable'] : '';
-			$entry_meta_typography     = (isset($attributes['blockEntryMetaTypography']) && $attributes['blockEntryMetaTypography']) ? $attributes['blockEntryMetaTypography']  : false;
-			$entry_meta_margin     = (isset($attributes['blockEntryMetaMargin']) && $attributes['blockEntryMetaMargin']) ? $attributes['blockEntryMetaMargin']  : false;
-			$entry_meta_padding    = (isset($attributes['blockEntryMetaPadding']) && $attributes['blockEntryMetaPadding']) ? $attributes['blockEntryMetaPadding']  : false;
-			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div {
-             '. gutentor_generate_css('color', ($meta_color_enable && $attributes['entryMetaColor']['normal']) ? $attributes['entryMetaColor']['normal']['hex'] : null) . '
-             '.gutentor_typography_options_css($entry_meta_typography).'
-             '.gutentor_box_four_device_options_css('margin',$entry_meta_margin).'
-             '.gutentor_box_four_device_options_css('padding',$entry_meta_padding).'
-        }';
-			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div:hover,
-	        #section-' . $attributes['blockID'] . ' .entry-meta div a:hover{
-	           ' . gutentor_generate_css('color', ($meta_color_enable && $attributes['entryMetaColor']['hover']) ? $attributes['entryMetaColor']['hover']['hex'] : null) . '
-	        }';
-
-			$local_dynamic_css['tablet']  .= '#section-' . $attributes['blockID'] . ' .entry-meta div{
-            '. gutentor_typography_options_responsive_css($entry_meta_typography,'tablet') . '
-             '.gutentor_box_four_device_options_css('margin',$entry_meta_margin,'tablet').'
-             '.gutentor_box_four_device_options_css('padding',$entry_meta_padding,'tablet').'
-            }';
-			$local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . ' .entry-meta div{
-            '. gutentor_typography_options_responsive_css($entry_meta_typography,'desktop') . '
-            '.gutentor_box_four_device_options_css('margin',$entry_meta_margin,'desktop').'
-            '.gutentor_box_four_device_options_css('padding',$entry_meta_padding,'desktop').'
-        }';
-
-			/*Image overlay css*/
-			$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-single-item-image-box .overlay{
-           ' . gutentor_generate_css('color', ($meta_color_enable && $attributes['entryMetaColor']['hover']) ? $attributes['entryMetaColor']['hover']['hex'] : null) . '
-        }';
-			if ($attributes['enablePostImage']) {
-
-				if ('bg-image' === $attributes['imageDisplayOptions']) {
-					$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-bg-image{
-                    '.gutentor_border_css($attributes['imageBorder']) . '
-                    '.gutentor_background_image_options($attributes['bgImageOptions']).'
-                }';
-				}
-				else {
-					$local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] . ' .gutentor-single-item .gutentor-thumb-image{
-                   '.gutentor_border_css($attributes['imageBorder']) . '
-                }';
-				}
-				$local_dynamic_css['tablet'] .= '#section-' . $attributes['blockID'] . '.gutentor-single-item .gutentor-bg-image{
-              ' . gutentor_background_responsive_height($attributes['bgImageOptions'],'tablet') . '
-            }';
-				$local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . '.gutentor-single-item .gutentor-bg-image{
-              ' . gutentor_background_responsive_height($attributes['bgImageOptions'],'desktop') . '
-            }';
-			}
-
-			$output = array_merge_recursive($data, $local_dynamic_css);
-			return $output;
-		}
 
 		/**
 		 * Render Blog Post Data
@@ -510,14 +432,6 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 		 * @return string
 		 */
 		public function render_callback( $attributes, $content ) {
-			$blog_style = '';
-			if(gutentor_get_options('gutentor_dynamic_style_location')){
-				$gutentor_dynamic_style_location =  gutentor_get_options('gutentor_dynamic_style_location');
-				if('default' == $gutentor_dynamic_style_location){
-					//$blog_style .= $this->get_common_css($attributes);
-				}
-
-			}
 
 			$blockID = isset($attributes['blockID']) ? $attributes['blockID'] : '';
 			$output = '';
@@ -540,7 +454,6 @@ if ( ! class_exists( 'Gutentor_Blog_Post' ) ) {
 
 			if ($the_query->have_posts()) :
 				$output  .= '<'.$tag.' class="'.apply_filters('gutentor_save_section_class', 'gutentor-section gutentor-blog-post-wrapper '.gutentor_concat_space($template,$align).'', $attributes).'" id="section-' . esc_attr($blockID) . '" '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
-				//$output .= '<style>'.$blog_style.'</style>';
 				$output .= apply_filters( 'gutentor_save_before_container', '', $attributes );
 				$output .= "<div class='".apply_filters( 'gutentor_save_container_class','grid-container', $attributes  )."'>";
 				$output .= apply_filters('gutentor_save_before_block_items', '', $attributes);

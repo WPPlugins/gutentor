@@ -1,107 +1,104 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+if (!defined('ABSPATH')) {
+    exit;
 }
 
-if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
+if (!class_exists('Gutentor_Block_Base')) {
 
-	/**
-	 * Base Class For Gutentor for common functions
-	 * @package Gutentor
-	 * @since 1.0.1
-	 *
-	 */
-	class Gutentor_Block_Base{
+    /**
+     * Base Class For Gutentor for common functions
+     * @package Gutentor
+     * @since 1.0.1
+     *
+     */
+    class Gutentor_Block_Base
+    {
 
-		/**
-		 * Prevent some functions to called many times
-		 * @access private
-		 * @since 1.0.1
-		 * @var integer
-		 */
-		private static $counter = 0;
+        /**
+         * Prevent some functions to called many times
+         * @access private
+         * @since 1.0.1
+         * @var integer
+         */
+        private static $counter = 0;
 
-		/**
-		 * Gets an instance of this object.
-		 * Prevents duplicate instances which avoid artefacts and improves performance.
-		 *
-		 * @static
-		 * @access public
-		 * @since 1.0.1
-		 * @return object
-		 */
-		public static function get_base_instance() {
+        /**
+         * Gets an instance of this object.
+         * Prevents duplicate instances which avoid artefacts and improves performance.
+         *
+         * @static
+         * @access public
+         * @return object
+         * @since 1.0.1
+         */
+        public static function get_base_instance()
+        {
 
-			// Store the instance locally to avoid private static replication
-			static $instance = null;
+            // Store the instance locally to avoid private static replication
+            static $instance = null;
 
-			// Only run these methods if they haven't been ran previously
-			if ( null === $instance ) {
-				$instance = new self();
-			}
+            // Only run these methods if they haven't been ran previously
+            if (null === $instance) {
+                $instance = new self();
+            }
 
-			// Always return the instance
-			return $instance;
+            // Always return the instance
+            return $instance;
 
-		}
+        }
 
-	    /**
-		 * Run Block
-		 *
-		 * @access public
-		 * @since 1.0.1
-		 * @return void
-		 */
-		public function run(){
+        /**
+         * Run Block
+         *
+         * @access public
+         * @return void
+         * @since 1.0.1
+         */
+        public function run()
+        {
 
-			if( method_exists( $this, 'load_dependencies' ) ){
-				$this->load_dependencies();
-			}
-			add_action( 'init', array( $this, 'register_and_render' ) );
+            if (method_exists($this, 'load_dependencies')) {
+                $this->load_dependencies();
+            }
+            add_action('init', array($this, 'register_and_render'));
 
-			if( method_exists( $this, 'add_dynamic_css' ) ){
-				add_filter( 'gutentor_dynamic_css', array( $this, 'add_dynamic_css' ), 10, 2 );
-			}
+            if (self::$counter === 0) {
+                add_filter('gutentor_common_attr_default_value', array($this, 'add_single_item_common_attrs_default_values'));
+                self::$counter++;
+            }
+        }
 
-			if( self::$counter === 0 ){
+        /**
+         * Register this Block
+         * Callback will aut called by this function register_block_type
+         *
+         * @access public
+         * @return void
+         * @since 1.0.1
+         */
+        public function register_and_render()
+        {
 
-				add_filter( 'gutentor_common_attr_default_value', array( $this, 'add_single_item_common_attrs_default_values' ));
-				self::$counter++;
-			}
-		}
+            $args = array();
 
-		/**
-		 * Register this Block
-		 * Callback will aut called by this function register_block_type
-		 *
-		 * @access public
-		 * @since 1.0.1
-		 * @return void
-		 */
-		public function register_and_render(){
-
-			$args = array();
-
-			if( method_exists( $this, 'render_callback' ) ){
-				$args = array(
-					'render_callback' => array( $this, 'render_callback' ),
-				);
-				if($this->block_name === 'p1'){
+            if (method_exists($this, 'render_callback')) {
+                $args = array(
+                    'render_callback' => array($this, 'render_callback'),
+                );
+                if ($this->block_name === 'p1') {
                     $attributes = $this->get_attrs();
-                }
-				else{
-                    if( method_exists( $this, 'get_attrs' ) ){
-                        $attributes = array_merge_recursive( $this->get_attrs(), $this->get_common_attrs() );
-                    }
-                    else{
+                } else {
+                    if (method_exists($this, 'get_attrs')) {
+                        $attributes = array_merge_recursive($this->get_attrs(), $this->get_common_attrs());
+                    } else {
                         $attributes = $this->get_common_attrs();
                     }
                 }
 
-				$args['attributes'] = $attributes;
-			}
+                $args['attributes'] = $attributes;
+            }
 
-            register_block_type( 'gutentor/'.$this->block_name, $args );
+            register_block_type('gutentor/' . $this->block_name, $args);
 
         }
 
@@ -113,21 +110,22 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
          * @package    Gutentor
          * @author     Gutentor <info@gutentor.com>
          */
-        public function get_common_attrs(){
+        public function get_common_attrs()
+        {
             $common_attrs = array(
 
                 /*column*/
                 'blockItemsColumn' => array(
-                    'type'    => 'object',
+                    'type' => 'object',
                     'default' => array(
-                        'desktop'   => 'grid-md-4',
-                        'tablet'    => 'grid-sm-4',
-                        'mobile'    => 'grid-xs-12',
+                        'desktop' => 'grid-md-4',
+                        'tablet' => 'grid-sm-4',
+                        'mobile' => 'grid-xs-12',
                     )
                 ),
                 'blockSectionHtmlTag' => array(
-                    'type'    => 'string',
-                    'default' =>'section'
+                    'type' => 'string',
+                    'default' => 'section'
                 ),
 
                 /*Advanced Attr*/
@@ -135,8 +133,8 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'type' => 'object',
                     'default' => array(
                         'Animation' => 'none',
-                        'Delay'     => '',
-                        'Speed'     => '',
+                        'Delay' => '',
+                        'Speed' => '',
                         'Iteration' => '',
                     )
                 ),
@@ -166,84 +164,85 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 ),
                 'blockComponentBGVideoLoop' => array(
                     'type' => 'object',
-                    'default'=> true
+                    'default' => true
                 ),
                 'blockComponentBGVideoMuted' => array(
                     'type' => 'boolean',
-                    'default'=> true
+                    'default' => true
                 ),
                 'blockComponentEnableOverlay' => array(
                     'type' => 'boolean',
-                    'default'=> true
+                    'default' => false
                 ),
                 'blockComponentOverlayColor' => array(
                     'type' => 'string',
-                    'default'=> ''
+                    'default' => ''
                 ),
                 'blockComponentBoxBorder' => array(
                     'type' => 'object',
                     'default' => array(
-                        'borderStyle'        => 'none',
-                        'borderTop'          => '',
-                        'borderRight'        => '',
-                        'borderBottom'       => '',
-                        'borderLeft'         => '',
-                        'borderColorNormal'  => '',
-                        'borderColorHover'   => '',
-                        'borderRadiusType'   => 'px',
-                        'borderRadiusTop'    => '',
-                        'borderRadiusRight'  => '',
+                        'borderStyle' => 'none',
+                        'borderTop' => '',
+                        'borderRight' => '',
+                        'borderBottom' => '',
+                        'borderLeft' => '',
+                        'borderColorNormal' => '',
+                        'borderColorHover' => '',
+                        'borderRadiusType' => 'px',
+                        'borderRadiusTop' => '',
+                        'borderRadiusRight' => '',
                         'borderRadiusBottom' => '',
-                        'borderRadiusLeft'   => '',
+                        'borderRadiusLeft' => '',
                     )
                 ),
                 'blockComponentMargin' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
-                        'tabletTop'     => '',
-                        'tabletRight'   => '',
-                        'tabletBottom'  => 'px',
-                        'tabletLeft'    => '',
-                        'mobileTop'     => '',
-                        'mobileRight'   => '',
-                        'mobileBottom'  => '',
-                        'mobileLeft'    => '',
+                        'desktopLeft' => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => 'px',
+                        'tabletLeft' => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
+                        'mobileLeft' => '',
                     )
                 ),
                 'blockComponentPadding' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
-                        'tabletTop'     => '',
-                        'tabletRight'   => '',
-                        'tabletBottom'  => 'px',
-                        'tabletLeft'    => '',
-                        'mobileTop'     => '',
-                        'mobileRight'   => '',
-                        'mobileBottom'  => '',
-                        'mobileLeft'    => '',
+                        'desktopLeft' => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => 'px',
+                        'tabletLeft' => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
+                        'mobileLeft' => '',
                     )
                 ),
                 'blockComponentBoxShadowOptions' => array(
                     'type' => 'object',
                     'default' => array(
-                        'boxShadowColor'    => '',
-                        'boxShadowX'        => '',
-                        'boxShadowY'        => '',
-                        'boxShadowBlur'     => '',
-                        'boxShadowSpread'   => '',
+                        'boxShadowColor' => '',
+                        'boxShadowX' => '',
+                        'boxShadowY' => '',
+                        'boxShadowBlur' => '',
+                        'boxShadowSpread' => '',
                         'boxShadowPosition' => '',
                     )
                 ),
+
 
                 /*adv shape*/
                 'blockShapeTopSelect' => array(
@@ -252,7 +251,15 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 ),
                 'blockShapeTopSelectEnableColor' => array(
                     'type' => 'boolean',
-                    'default' => '',
+                    'default' => false,
+                ),
+                'blockShapeTopFlipHorizontally' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'blockShapeTopFlipVertically' => array(
+                    'type' => 'boolean',
+                    'default' => false,
                 ),
                 'blockShapeTopSelectColor' => array(
                     'type' => 'object',
@@ -261,19 +268,19 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockShapeTopHeight' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'    => 'px',
+                        'type' => 'px',
                         'desktop' => '',
-                        'tablet'  => '',
-                        'mobile'  => '',
+                        'tablet' => '',
+                        'mobile' => '',
                     )
                 ),
                 'blockShapeTopWidth' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'    => 'px',
+                        'type' => 'px',
                         'desktop' => '',
-                        'tablet'  => '',
-                        'mobile'  => '',
+                        'tablet' => '',
+                        'mobile' => '',
                     )
                 ),
                 'blockShapeTopPosition' => array(
@@ -295,19 +302,19 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockShapeBottomHeight' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'    => 'px',
+                        'type' => 'px',
                         'desktop' => '',
-                        'tablet'  => '',
-                        'mobile'  => '',
+                        'tablet' => '',
+                        'mobile' => '',
                     )
                 ),
                 'blockShapeBottomWidth' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'    => 'px',
+                        'type' => 'px',
                         'desktop' => '',
-                        'tablet'  => '',
-                        'mobile'  => '',
+                        'tablet' => '',
+                        'mobile' => '',
                     )
                 ),
                 'blockShapeBottomPosition' => array(
@@ -319,202 +326,209 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'default' => false,
                 ),
                 'blockComponentHeight' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'type'    => 'px',
-		                'desktop' => '',
-		                'tablet'  => '',
-		                'mobile'  => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'desktop' => '',
+                        'tablet' => '',
+                        'mobile' => '',
+                    )
+                ),
+                'blockShapeBottomFlipVertically' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'blockShapeBottomFlipHorizontally' => array(
+                    'type' => 'boolean',
+                    'default' => false,
                 ),
                 'blockComponentEnablePosition' => array(
-	                'type' => 'boolean',
-	                'default' => false,
+                    'type' => 'boolean',
+                    'default' => false,
                 ),
                 'blockComponentPositionTypeDesktop' => array(
-	                'type' => 'string',
-	                'default' => 'gutentor-position-default-desktop',
+                    'type' => 'string',
+                    'default' => 'gutentor-position-default-desktop',
                 ),
                 'blockComponentPositionTypeTablet' => array(
-	                'type' => 'string',
-	                'default' => 'gutentor-position-default-tablet',
+                    'type' => 'string',
+                    'default' => 'gutentor-position-default-tablet',
                 ),
                 'blockComponentPositionTypeMobile' => array(
-	                'type' => 'string',
-	                'default' => 'gutentor-position-default-mobile',
+                    'type' => 'string',
+                    'default' => 'gutentor-position-default-mobile',
                 ),
                 'blockComponentPositionDesktop' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'type'    => 'px',
-		                'top' => '',
-		                'right' => '',
-		                'bottom'  => '',
-		                'left'  => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'top' => '',
+                        'right' => '',
+                        'bottom' => '',
+                        'left' => '',
+                    )
                 ),
                 'blockComponentPositionDesktopWidth' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'type'    => 'px',
-		                'width' => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'width' => '',
+                    )
                 ),
                 'blockComponentPositionTablet' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'type'    => 'px',
-		                'top' => '',
-		                'right' => '',
-		                'bottom'  => '',
-		                'left'  => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'top' => '',
+                        'right' => '',
+                        'bottom' => '',
+                        'left' => '',
+                    )
                 ),
                 'blockComponentPositionTabletWidth' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'type'    => 'px',
-		                'width' => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'width' => '',
+                    )
                 ),
                 'blockComponentPositionMobile' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'type'    => 'px',
-		                'top' => '',
-		                'right' => '',
-		                'bottom'  => '',
-		                'left'  => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'top' => '',
+                        'right' => '',
+                        'bottom' => '',
+                        'left' => '',
+                    )
                 ),
                 'blockComponentPositionMobileWidth' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'type'    => 'px',
-		                'width' => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'width' => '',
+                    )
                 ),
                 'blockComponentEnableZIndex' => array(
-	                'type' => 'boolean',
-	                'default' => false,
+                    'type' => 'boolean',
+                    'default' => false,
                 ),
                 'blockComponentZIndex' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'desktop' => '',
-		                'tablet'  => '',
-		                'mobile'  => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'desktop' => '',
+                        'tablet' => '',
+                        'mobile' => '',
+                    )
                 ),
                 'blockComponentDesktopDisplayMode' => array(
-	                'type' => 'boolean',
-	                'default' => false,
+                    'type' => 'boolean',
+                    'default' => false,
                 ),
                 'blockComponentTabletDisplayMode' => array(
-	                'type' => 'boolean',
-	                'default' => false,
+                    'type' => 'boolean',
+                    'default' => false,
                 ),
                 'blockComponentMobileDisplayMode' => array(
-	                'type' => 'boolean',
-	                'default' => false,
+                    'type' => 'boolean',
+                    'default' => false,
                 ),
                 'blockComponentRemoveContainerSpace' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'desktop' => '',
-		                'tablet'  => '',
-		                'mobile'  => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'desktop' => '',
+                        'tablet' => '',
+                        'mobile' => '',
+                    )
                 ),
                 'blockComponentRemoveRowSpace' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'desktop' => '',
-		                'tablet'  => '',
-		                'mobile'  => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'desktop' => '',
+                        'tablet' => '',
+                        'mobile' => '',
+                    )
                 ),
                 'blockComponentRemoveColumnSpace' => array(
-	                'type' => 'object',
-	                'default' => array(
-		                'desktop' => '',
-		                'tablet'  => '',
-		                'mobile'  => '',
-	                )
+                    'type' => 'object',
+                    'default' => array(
+                        'desktop' => '',
+                        'tablet' => '',
+                        'mobile' => '',
+                    )
                 ),
-
 
 
                 /* block component title*/
-                'blockComponentTitleEnable'			=> array(
-                    'type'    => 'boolean',
+                'blockComponentTitleEnable' => array(
+                    'type' => 'boolean',
                     'default' => true,
                 ),
-                'blockComponentTitle'           => array(
+                'blockComponentTitle' => array(
                     'type' => 'string',
-                    'default' => __('Block Title','gutentor'),
+                    'default' => __('Block Title', 'gutentor'),
                 ),
-                'blockComponentTitleTag'           => array(
+                'blockComponentTitleTag' => array(
                     'type' => 'string',
                     'default' => 'h2'
                 ),
-                'blockComponentTitleAlign'           => array(
+                'blockComponentTitleAlign' => array(
                     'type' => 'string',
                     'default' => 'text-center'
                 ),
-                'blockComponentTitleColorEnable'           => array(
+                'blockComponentTitleColorEnable' => array(
                     'type' => 'boolean',
                     'default' => true
                 ),
-                'blockComponentTitleColor'           => array(
+                'blockComponentTitleColor' => array(
                     'type' => 'object',
-                    'default'=> array(
+                    'default' => array(
                         'hex' => '#111111',
                     )
                 ),
-                'blockComponentTitleTypography'           => array(
+                'blockComponentTitleTypography' => array(
                     'type' => 'object',
                     'default' => array(
-                        'fontType'       => 'default',
-                        'systemFont'     => '',
-                        'googleFont'     => '',
-                        'customFont'     => '',
+                        'fontType' => 'default',
+                        'systemFont' => '',
+                        'googleFont' => '',
+                        'customFont' => '',
 
-                        'desktopFontSize'     => '',
-                        'tabletFontSize'     => '',
-                        'mobileFontSize'     => '',
+                        'desktopFontSize' => '',
+                        'tabletFontSize' => '',
+                        'mobileFontSize' => '',
 
-                        'fontWeight'     => '',
-                        'textTransform'  => '',
-                        'fontStyle'      => '',
+                        'fontWeight' => '',
+                        'textTransform' => '',
+                        'fontStyle' => '',
                         'textDecoration' => '',
 
-                        'desktopLineHeight'     => '',
-                        'tabletLineHeight'     => '',
-                        'mobileLineHeight'     => '',
+                        'desktopLineHeight' => '',
+                        'tabletLineHeight' => '',
+                        'mobileLineHeight' => '',
 
-                        'desktopLetterSpacing'     => '',
-                        'tabletLetterSpacing'     => '',
-                        'mobileLetterSpacing'     => '',
+                        'desktopLetterSpacing' => '',
+                        'tabletLetterSpacing' => '',
+                        'mobileLetterSpacing' => '',
                     )
                 ),
                 'blockComponentTitleMargin' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'       => 'px',
-                        'desktopTop'     => '',
-                        'desktopRight'     => '',
-                        'desktopBottom'     => '',
-                        'desktopLeft'     => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
+                        'desktopBottom' => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'     => '',
-                        'tabletRight'     => '',
-                        'tabletBottom'     => '',
-                        'tabletLeft'     => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'     => '',
-                        'mobileRight'  => '',
-                        'mobileBottom'      => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
                         'mobileLeft' => '',
 
                     )
@@ -522,20 +536,20 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockComponentTitlePadding' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'       => 'px',
-                        'desktopTop'     => '',
-                        'desktopRight'     => '',
-                        'desktopBottom'     => '',
-                        'desktopLeft'     => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
+                        'desktopBottom' => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'     => '',
-                        'tabletRight'     => '',
-                        'tabletBottom'     => '',
-                        'tabletLeft'     => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'     => '',
-                        'mobileRight'  => '',
-                        'mobileBottom'      => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
                         'mobileLeft' => '',
 
                     )
@@ -544,91 +558,91 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'type' => 'object',
                     'default' => array(
                         'Animation' => 'none',
-                        'Delay'     => '',
-                        'Speed'     => '',
+                        'Delay' => '',
+                        'Speed' => '',
                         'Iteration' => '',
                     )
                 ),
                 'blockComponentTitleDesignEnable' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => true,
                 ),
-                'blockComponentTitleSeperatorPosition'  => array(
+                'blockComponentTitleSeperatorPosition' => array(
                     'type' => 'string',
                     'default' => 'seperator-bottom',
                 ),
 
                 /* block component sub title*/
                 'blockComponentSubTitleEnable' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => false,
                 ),
-                'blockComponentSubTitle'  => array(
+                'blockComponentSubTitle' => array(
                     'type' => 'string',
-                    'default' => __('Block Title','gutentor'),
+                    'default' => __('Block Title', 'gutentor'),
                 ),
-                'blockComponentSubTitleTag'           => array(
+                'blockComponentSubTitleTag' => array(
                     'type' => 'string',
                     'default' => 'p'
                 ),
-                'blockComponentSubTitleAlign'           => array(
+                'blockComponentSubTitleAlign' => array(
                     'type' => 'string',
                     'default' => 'text-center'
                 ),
-                'blockComponentSubTitleColorEnable'           => array(
+                'blockComponentSubTitleColorEnable' => array(
                     'type' => 'boolean',
                     'default' => true
                 ),
-                'blockComponentSubTitleColor'           => array(
+                'blockComponentSubTitleColor' => array(
                     'type' => 'object',
-                    'default'=> array(
+                    'default' => array(
                         'hex' => '#111111',
                     )
                 ),
                 'blockComponentSubTitleTypography' => array(
                     'type' => 'object',
                     'default' => array(
-                        'fontType'       => 'default',
-                        'systemFont'     => '',
-                        'googleFont'     => '',
-                        'customFont'     => '',
+                        'fontType' => 'default',
+                        'systemFont' => '',
+                        'googleFont' => '',
+                        'customFont' => '',
 
-                        'desktopFontSize'     => '',
-                        'tabletFontSize'     => '',
-                        'mobileFontSize'     => '',
+                        'desktopFontSize' => '',
+                        'tabletFontSize' => '',
+                        'mobileFontSize' => '',
 
-                        'fontWeight'     => '',
-                        'textTransform'  => '',
-                        'fontStyle'      => '',
+                        'fontWeight' => '',
+                        'textTransform' => '',
+                        'fontStyle' => '',
                         'textDecoration' => '',
 
-                        'desktopLineHeight'     => '',
-                        'tabletLineHeight'     => '',
-                        'mobileLineHeight'     => '',
+                        'desktopLineHeight' => '',
+                        'tabletLineHeight' => '',
+                        'mobileLineHeight' => '',
 
-                        'desktopLetterSpacing'     => '',
-                        'tabletLetterSpacing'     => '',
-                        'mobileLetterSpacing'     => '',
+                        'desktopLetterSpacing' => '',
+                        'tabletLetterSpacing' => '',
+                        'mobileLetterSpacing' => '',
 
                     )
                 ),
                 'blockComponentSubTitleMargin' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'       => 'px',
-                        'desktopTop'     => '',
-                        'desktopRight'     => '',
-                        'desktopBottom'     => '',
-                        'desktopLeft'     => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
+                        'desktopBottom' => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'     => '',
-                        'tabletRight'     => '',
-                        'tabletBottom'     => '',
-                        'tabletLeft'     => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'     => '',
-                        'mobileRight'  => '',
-                        'mobileBottom'      => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
                         'mobileLeft' => '',
 
                     )
@@ -636,20 +650,20 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockComponentSubTitlePadding' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'       => 'px',
-                        'desktopTop'     => '',
-                        'desktopRight'     => '',
-                        'desktopBottom'     => '',
-                        'desktopLeft'     => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
+                        'desktopBottom' => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'     => '',
-                        'tabletRight'     => '',
-                        'tabletBottom'     => '',
-                        'tabletLeft'     => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'     => '',
-                        'mobileRight'  => '',
-                        'mobileBottom'      => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
                         'mobileLeft' => '',
 
                     )
@@ -657,23 +671,23 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockComponentSubTitleAnimation' => array(
                     'type' => 'object',
                     'default' => array(
-                        'Animation'       => 'px',
-                        'Delay'     => '',
-                        'Speed'     => '',
-                        'Iteration'     => '',
+                        'Animation' => 'px',
+                        'Delay' => '',
+                        'Speed' => '',
+                        'Iteration' => '',
                     )
                 ),
                 'blockComponentSubTitleDesignEnable' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => true,
                 ),
-                'blockComponentSubTitleSeperatorPosition'  => array(
+                'blockComponentSubTitleSeperatorPosition' => array(
                     'type' => 'string',
                     'default' => 'seperator-bottom',
                 ),
 
                 /* primary button */
-                'blockComponentPrimaryButtonEnable'    => array(
+                'blockComponentPrimaryButtonEnable' => array(
                     'type' => 'boolean',
                     'default' => false,
                 ),
@@ -684,7 +698,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'rel' => '',
                     ),
                 ),
-                'blockComponentPrimaryButtonColor'    => array(
+                'blockComponentPrimaryButtonColor' => array(
                     'type' => 'object',
                     'default' => array(
                         'enable' => true,
@@ -708,17 +722,17 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         ),
                     )
                 ),
-                'blockComponentPrimaryButtonTextColor'    => array(
+                'blockComponentPrimaryButtonTextColor' => array(
                     'type' => 'object',
                     'default' => array(
                         'enable' => true,
                         'normal' => array(
                             'hex' => '#fff',
                         ),
-                        'hover'=>'',
+                        'hover' => '',
                     )
                 ),
-                'blockComponentPrimaryButtonMargin'    => array(
+                'blockComponentPrimaryButtonMargin' => array(
                     'type' => 'object',
                     'default' => array(
                         'type' => 'px',
@@ -736,7 +750,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'mobileLeft' => '',
                     )
                 ),
-                'blockComponentPrimaryButtonPadding'    => array(
+                'blockComponentPrimaryButtonPadding' => array(
                     'type' => 'object',
                     'default' => array(
                         'type' => 'px',
@@ -814,7 +828,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'borderRadiusLeft' => '3',
                     )
                 ),
-                'blockComponentPrimaryButtonBoxShadow'    => array(
+                'blockComponentPrimaryButtonBoxShadow' => array(
                     'type' => 'object',
                     'default' => array(
                         'boxShadowColor' => '',
@@ -825,48 +839,48 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'boxShadowPosition' => '',
                     )
                 ),
-                'blockComponentPrimaryButtonTypography'    => array(
+                'blockComponentPrimaryButtonTypography' => array(
                     'type' => 'object',
                     'default' => array(
-                        'fontType'             => 'default',
-                        'systemFont'           => '',
-                        'googleFont'           => '',
-                        'customFont'           => '',
+                        'fontType' => 'default',
+                        'systemFont' => '',
+                        'googleFont' => '',
+                        'customFont' => '',
 
-                        'desktopFontSize'      => '16',
-                        'tabletFontSize'       => '16',
-                        'mobileFontSize'       => '16',
+                        'desktopFontSize' => '16',
+                        'tabletFontSize' => '16',
+                        'mobileFontSize' => '16',
 
-                        'fontWeight'           => '',
-                        'textTransform'        =>'normal',
-                        'fontStyle'            => '',
-                        'textDecoration'      => '',
+                        'fontWeight' => '',
+                        'textTransform' => 'normal',
+                        'fontStyle' => '',
+                        'textDecoration' => '',
 
-                        'desktopLineHeight'    => '',
-                        'tabletLineHeight'     => '',
-                        'mobileLineHeight'     => '',
+                        'desktopLineHeight' => '',
+                        'tabletLineHeight' => '',
+                        'mobileLineHeight' => '',
 
                         'desktopLetterSpacing' => '',
-                        'tabletLetterSpacing'  => '',
-                        'mobileLetterSpacing'  => ''
+                        'tabletLetterSpacing' => '',
+                        'mobileLetterSpacing' => ''
 
                     )
                 ),
                 'blockComponentPrimaryButtonIcon' => array(
                     'type' => 'object',
                     'default' => array(
-                        'label'             => 'fa-book',
-                        'value'             => 'fas fa-book',
-                        'code'             => 'f108',
+                        'label' => 'fa-book',
+                        'value' => 'fas fa-book',
+                        'code' => 'f108',
                     )
                 ),
                 'blockComponentPrimaryButtonText' => array(
                     'type' => 'string',
-                    'default'=>   __('View More')
+                    'default' => __('View More')
                 ),
                 'blockComponentPrimaryButtonLink' => array(
                     'type' => 'string',
-                    'default'=>   __('#')
+                    'default' => __('#')
                 ),
 
                 /*Secondary Button*/
@@ -877,7 +891,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'rel' => '',
                     ),
                 ),
-                'blockComponentSecondaryButtonColor'    => array(
+                'blockComponentSecondaryButtonColor' => array(
                     'type' => 'object',
                     'default' => array(
                         'enable' => true,
@@ -901,17 +915,17 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         ),
                     )
                 ),
-                'blockComponentSecondaryButtonTextColor'    => array(
+                'blockComponentSecondaryButtonTextColor' => array(
                     'type' => 'object',
                     'default' => array(
                         'enable' => true,
                         'normal' => array(
                             'hex' => '#fff',
                         ),
-                        'hover'=>'',
+                        'hover' => '',
                     )
                 ),
-                'blockComponentSecondaryButtonMargin'    => array(
+                'blockComponentSecondaryButtonMargin' => array(
                     'type' => 'object',
                     'default' => array(
                         'type' => 'px',
@@ -929,7 +943,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'mobileLeft' => '',
                     )
                 ),
-                'blockComponentSecondaryButtonPadding'    => array(
+                'blockComponentSecondaryButtonPadding' => array(
                     'type' => 'object',
                     'default' => array(
                         'type' => 'px',
@@ -1007,7 +1021,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'borderRadiusLeft' => '3',
                     )
                 ),
-                'blockComponentSecondaryButtonBoxShadow'    => array(
+                'blockComponentSecondaryButtonBoxShadow' => array(
                     'type' => 'object',
                     'default' => array(
                         'boxShadowColor' => '',
@@ -1018,90 +1032,90 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'boxShadowPosition' => '',
                     )
                 ),
-                'blockComponentSecondaryButtonTypography'    => array(
+                'blockComponentSecondaryButtonTypography' => array(
                     'type' => 'object',
                     'default' => array(
-                        'fontType'             => 'default',
-                        'systemFont'           => '',
-                        'googleFont'           => '',
-                        'customFont'           => '',
+                        'fontType' => 'default',
+                        'systemFont' => '',
+                        'googleFont' => '',
+                        'customFont' => '',
 
-                        'desktopFontSize'      => '16',
-                        'tabletFontSize'       => '16',
-                        'mobileFontSize'       => '16',
+                        'desktopFontSize' => '16',
+                        'tabletFontSize' => '16',
+                        'mobileFontSize' => '16',
 
-                        'fontWeight'           => '',
-                        'textTransform'        =>'normal',
-                        'fontStyle'            => '',
-                        'textDecoration'      => '',
+                        'fontWeight' => '',
+                        'textTransform' => 'normal',
+                        'fontStyle' => '',
+                        'textDecoration' => '',
 
-                        'desktopLineHeight'    => '',
-                        'tabletLineHeight'     => '',
-                        'mobileLineHeight'     => '',
+                        'desktopLineHeight' => '',
+                        'tabletLineHeight' => '',
+                        'mobileLineHeight' => '',
 
                         'desktopLetterSpacing' => '',
-                        'tabletLetterSpacing'  => '',
-                        'mobileLetterSpacing'  => ''
+                        'tabletLetterSpacing' => '',
+                        'mobileLetterSpacing' => ''
 
                     )
                 ),
                 'blockComponentSecondaryButtonIcon' => array(
                     'type' => 'object',
                     'default' => array(
-                        'label'             => 'fa-book',
-                        'value'             => 'fas fa-book',
-                        'code'             => 'f108',
+                        'label' => 'fa-book',
+                        'value' => 'fas fa-book',
+                        'code' => 'f108',
                     )
                 ),
                 'blockComponentSecondaryButtonText' => array(
                     'type' => 'string',
-                    'default'=>   __('View More')
+                    'default' => __('View More')
                 ),
                 'blockComponentSecondaryButtonLink' => array(
                     'type' => 'string',
-                    'default'=>   __('#')
+                    'default' => __('#')
                 ),
 
                 /*carousel attr*/
                 'blockItemsCarouselEnable' => array(
                     'type' => 'boolean',
-                    'default'=> false
+                    'default' => false
                 ),
                 'blockItemsCarouselDots' => array(
                     'type' => 'boolean',
-                    'default'=> false
+                    'default' => false
                 ),
                 'blockItemsCarouselDotsTablet' => array(
                     'type' => 'boolean',
-                    'default'=> false
+                    'default' => false
                 ),
                 'blockItemsCarouselDotsMobile' => array(
                     'type' => 'boolean',
-                    'default'=> false
+                    'default' => false
                 ),
                 'blockItemsCarouselDotsColor' => array(
-                    'type'   => 'object',
-                    'default'=> array(
+                    'type' => 'object',
+                    'default' => array(
                         'enable' => false,
                         'normal' => '',
-                        'hover'  => ''
+                        'hover' => ''
                     ),
                 ),
                 'blockItemsCarouselDotsButtonBorder' => array(
-                    'type'   => 'object',
-                    'default'=> array(
-                        'borderStyle'        => 'none',
-                        'borderTop'          => '',
-                        'borderRight'        => '',
-                        'borderBottom'       => '',
-                        'borderLeft'         => '',
-                        'borderColorNormal'  => '',
-                        'borderColorHover'   => '',
-                        'borderRadiusType'   => 'px',
-                        'borderRadiusTop'    => '',
-                        'borderRadiusRight'  => '',
+                    'type' => 'object',
+                    'default' => array(
+                        'borderStyle' => 'none',
+                        'borderTop' => '',
+                        'borderRight' => '',
+                        'borderBottom' => '',
+                        'borderLeft' => '',
+                        'borderColorNormal' => '',
+                        'borderColorHover' => '',
+                        'borderRadiusType' => 'px',
+                        'borderRadiusTop' => '',
+                        'borderRadiusRight' => '',
                         'borderRadiusBottom' => '',
-                        'borderRadiusLeft'   => ''
+                        'borderRadiusLeft' => ''
                     ),
                 ),
                 'blockItemsCarouselDotsButtonHeight' => array(
@@ -1112,202 +1126,202 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 ),
                 'blockItemsCarouselArrows' => array(
                     'type' => 'boolean',
-                    'default'=> true
+                    'default' => true
                 ),
                 'blockItemsCarouselArrowsTablet' => array(
                     'type' => 'boolean',
-                    'default'=> true
+                    'default' => true
                 ),
                 'blockItemsCarouselArrowsMobile' => array(
                     'type' => 'boolean',
-                    'default'=> true
+                    'default' => true
                 ),
                 'blockItemsCarouselArrowsBgColor' => array(
-                    'type'   => 'object',
-                    'default'=> array(
+                    'type' => 'object',
+                    'default' => array(
                         'enable' => false,
                         'normal' => '',
-                        'hover'  => ''
+                        'hover' => ''
                     ),
                 ),
                 'blockItemsCarouselArrowsTextColor' => array(
-                    'type'   => 'object',
-                    'default'=> array(
+                    'type' => 'object',
+                    'default' => array(
                         'enable' => false,
                         'normal' => '',
-                        'hover'  => ''
+                        'hover' => ''
                     ),
                 ),
                 'blockItemsCarouselInfinite' => array(
                     'type' => 'boolean',
-                    'default'=> false
+                    'default' => false
                 ),
                 'blockItemsCarouselFade' => array(
                     'type' => 'boolean',
-                    'default'=> false
+                    'default' => false
                 ),
                 'blockItemsCarouselAutoPlay' => array(
                     'type' => 'boolean',
-                    'default'=> false
+                    'default' => false
                 ),
                 'blockItemsCarouselSlideSpeed' => array(
                     'type' => 'number',
-                    'default'=> 300
+                    'default' => 300
                 ),
                 'blockItemsCarouselCenterMode' => array(
                     'type' => 'boolean',
-                    'default'=> false
+                    'default' => false
                 ),
                 'blockItemsCarouselCenterPadding' => array(
                     'type' => 'number',
-                    'default'=> 60
+                    'default' => 60
                 ),
                 'blockItemsCarouselAutoPlaySpeed' => array(
                     'type' => 'number',
-                    'default'=> 1200
+                    'default' => 1200
                 ),
                 'blockItemsCarouselResponsiveSlideItem' => array(
-                    'type'   => 'object',
-                    'default'=> array(
+                    'type' => 'object',
+                    'default' => array(
                         'desktop' => '4',
-                        'tablet'=> '3',
+                        'tablet' => '3',
                         'mobile' => '2',
                     ),
                 ),
                 'blockItemsCarouselResponsiveSlideScroll' => array(
-                    'type'   => 'object',
-                    'default'=> array(
+                    'type' => 'object',
+                    'default' => array(
                         'desktop' => '4',
-                        'tablet'  => '3',
-                        'mobile'  => '2',
+                        'tablet' => '3',
+                        'mobile' => '2',
                     ),
                 ),
 
                 'blockItemsCarouselNextArrow' => array(
-                    'type'   => 'object',
-                    'default'=> array(
+                    'type' => 'object',
+                    'default' => array(
                         'label' => 'fa-angle-right',
-                        'value'=> 'fas fa-angle-right',
+                        'value' => 'fas fa-angle-right',
                         'code' => 'f105',
                     ),
                 ),
                 'blockItemsCarouselPrevArrow' => array(
-                    'type'   => 'object',
-                    'default'=> array(
+                    'type' => 'object',
+                    'default' => array(
                         'label' => 'fa-angle-left',
-                        'value'=> 'fas fa-angle-left',
+                        'value' => 'fas fa-angle-left',
                         'code' => 'f104',
                     ),
                 ),
                 'blockItemsCarouselButtonIconSize' => array(
                     'type' => 'number',
-                    'default'=> 16
+                    'default' => 16
                 ),
                 'blockItemsCarouselArrowButtonHeight' => array(
-                    'type'   => 'object',
-                    'default'=> array(
+                    'type' => 'object',
+                    'default' => array(
                         'desktop' => '40',
-                        'tablet'  => '30',
-                        'mobile'  => '20',
+                        'tablet' => '30',
+                        'mobile' => '20',
                     ),
                 ),
                 'blockItemsCarouselArrowButtonWidth' => array(
-                    'type'   => 'object',
-                    'default'=> array(
+                    'type' => 'object',
+                    'default' => array(
                         'desktop' => '40',
-                        'tablet'  => '30',
-                        'mobile'  => '20',
+                        'tablet' => '30',
+                        'mobile' => '20',
                     ),
                 ),
                 'blockItemsCarouselArrowButtonBorder' => array(
-                    'type'   => 'object',
-                    'default'=> array(
-                        'borderStyle'        => 'none',
-                        'borderTop'          => '',
-                        'borderRight'        => '',
-                        'borderBottom'       => '',
-                        'borderLeft'         => '',
-                        'borderColorNormal'  => '',
-                        'borderColorHover'   => '',
-                        'borderRadiusType'   => 'px',
-                        'borderRadiusTop'    => '',
-                        'borderRadiusRight'  => '',
+                    'type' => 'object',
+                    'default' => array(
+                        'borderStyle' => 'none',
+                        'borderTop' => '',
+                        'borderRight' => '',
+                        'borderBottom' => '',
+                        'borderLeft' => '',
+                        'borderColorNormal' => '',
+                        'borderColorHover' => '',
+                        'borderRadiusType' => 'px',
+                        'borderRadiusTop' => '',
+                        'borderRadiusRight' => '',
                         'borderRadiusBottom' => '',
-                        'borderRadiusLeft'   => ''
+                        'borderRadiusLeft' => ''
                     ),
                 ),
 
                 /*Image Options attr*/
                 'blockImageBoxImageOverlayColor' => array(
-                    'type'    => 'object',
+                    'type' => 'object',
                     'default' => array(
                         'enable' => false,
                         'normal' => '',
-                        'hover'  => '',
+                        'hover' => '',
                     ),
                 ),
                 'blockFullImageEnable' => array(
-                    'type'    => 'boolean',
-                    'default'=>false
+                    'type' => 'boolean',
+                    'default' => false
                 ),
                 'blockEnableImageBoxWidth' => array(
-                    'type'    => 'boolean',
-                    'default'=>false
+                    'type' => 'boolean',
+                    'default' => false
                 ),
                 'blockImageBoxWidth' => array(
-                    'type'    => 'number',
-                    'default'=>''
+                    'type' => 'number',
+                    'default' => ''
                 ),
                 'blockEnableImageBoxHeight' => array(
-                    'type'    => 'boolean',
-                    'default'=>false
+                    'type' => 'boolean',
+                    'default' => false
                 ),
                 'blockImageBoxHeight' => array(
-                    'type'    => 'number',
-                    'default'=>''
+                    'type' => 'number',
+                    'default' => ''
                 ),
                 'blockEnableImageBoxDisplayOptions' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => false
                 ),
                 'blockImageBoxDisplayOptions' => array(
-                    'type'    => 'string',
-                    'default' =>'normal-image'
+                    'type' => 'string',
+                    'default' => 'normal-image'
                 ),
                 'blockImageBoxBackgroundImageOptions' => array(
-                    'type'    => 'object',
+                    'type' => 'object',
                     'default' => array(
 
                         'backgroundImage' => '',
                         'desktopHeight' => '',
-                        'tabletHeight'  => '',
-                        'mobileHeight'  => '',
+                        'tabletHeight' => '',
+                        'mobileHeight' => '',
 
-                        'backgroundSize'       => '',
-                        'backgroundPosition'   => '',
-                        'backgroundRepeat'     => '',
+                        'backgroundSize' => '',
+                        'backgroundPosition' => '',
+                        'backgroundRepeat' => '',
                         'backgroundAttachment' => '',
                     ),
                 ),
                 'blockEnableImageBoxBorder' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => false
                 ),
                 'blockImageBoxBorder' => array(
-                    'type'    => 'object',
+                    'type' => 'object',
                     'default' => array(
-                        'borderStyle'        => 'none',
-                        'borderTop'          => '',
-                        'borderRight'        => '',
-                        'borderBottom'       => '',
-                        'borderLeft'         => '',
-                        'borderColorNormal'  => '',
-                        'borderColorHover'   => '',
-                        'borderRadiusType'   => 'px',
-                        'borderRadiusTop'    => '',
-                        'borderRadiusRight'  => '',
+                        'borderStyle' => 'none',
+                        'borderTop' => '',
+                        'borderRight' => '',
+                        'borderBottom' => '',
+                        'borderLeft' => '',
+                        'borderColorNormal' => '',
+                        'borderColorHover' => '',
+                        'borderRadiusType' => 'px',
+                        'borderRadiusTop' => '',
+                        'borderRadiusRight' => '',
                         'borderRadiusBottom' => '',
-                        'borderRadiusLeft'   => '',
+                        'borderRadiusLeft' => '',
                     ),
                 ),
 
@@ -1315,51 +1329,51 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockItemsWrapMargin' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
-                        'tabletTop'     => '',
-                        'tabletRight'   => '',
-                        'tabletBottom'  => '',
-                        'tabletLeft'    => '',
-                        'mobileTop'     => '',
-                        'mobileRight'   => '',
-                        'mobileBottom'  => '',
-                        'mobileLeft'    => '',
+                        'desktopLeft' => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => '',
+                        'tabletLeft' => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
+                        'mobileLeft' => '',
                     )
                 ),
                 'blockItemsWrapPadding' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
-                        'tabletTop'     => '',
-                        'tabletRight'   => '',
-                        'tabletBottom'  => '',
-                        'tabletLeft'    => '',
-                        'mobileTop'     => '',
-                        'mobileRight'   => '',
-                        'mobileBottom'  => '',
-                        'mobileLeft'    => '',
+                        'desktopLeft' => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => '',
+                        'tabletLeft' => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
+                        'mobileLeft' => '',
                     )
                 ),
                 'blockItemsWrapAnimation' => array(
                     'type' => 'object',
                     'default' => array(
                         'Animation' => 'none',
-                        'Delay'     => '',
-                        'Speed'     => '',
+                        'Delay' => '',
+                        'Speed' => '',
                         'Iteration' => '',
                     )
                 ),
             );
 
-            return apply_filters('gutentor_get_common_attrs', $common_attrs );
+            return apply_filters('gutentor_get_common_attrs', $common_attrs);
         }
 
         /**
@@ -1367,25 +1381,26 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
          * eg Title, Description, Button etc
          *
          * @access public
-         * @since 1.0.1
          * @return array
+         * @since 1.0.1
          */
-        public function get_single_item_common_attrs(){
+        public function get_single_item_common_attrs()
+        {
 
             return array(
 
                 /*single item title*/
                 'blockSingleItemTitleEnable' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => true,
                 ),
-                'blockSingleItemTitleTag'           => array(
+                'blockSingleItemTitleTag' => array(
                     'type' => 'string',
                     'default' => 'h3'
                 ),
-                'blockSingleItemTitleColor'           => array(
+                'blockSingleItemTitleColor' => array(
                     'type' => 'object',
-                    'default'=> array(
+                    'default' => array(
                         'enable' => 'false',
                         'normal' => array(
                             'hex' => '#111111',
@@ -1393,174 +1408,174 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'hover' => '',
                     )
                 ),
-                'blockSingleItemTitleTypography'           => array(
+                'blockSingleItemTitleTypography' => array(
                     'type' => 'object',
                     'default' => array(
-                        'fontType'   => 'default',
+                        'fontType' => 'default',
                         'systemFont' => '',
                         'googleFont' => '',
                         'customFont' => '',
 
                         'desktopFontSize' => '',
-                        'tabletFontSize'  => '',
-                        'mobileFontSize'  => '',
+                        'tabletFontSize' => '',
+                        'mobileFontSize' => '',
 
-                        'fontWeight'     => '',
-                        'textTransform'  => '',
-                        'fontStyle'      => '',
+                        'fontWeight' => '',
+                        'textTransform' => '',
+                        'fontStyle' => '',
                         'textDecoration' => '',
 
                         'desktopLineHeight' => '',
-                        'tabletLineHeight'  => '',
-                        'mobileLineHeight'  => '',
+                        'tabletLineHeight' => '',
+                        'mobileLineHeight' => '',
 
                         'desktopLetterSpacing' => '',
-                        'tabletLetterSpacing'  => '',
-                        'mobileLetterSpacing'  => '',
+                        'tabletLetterSpacing' => '',
+                        'mobileLetterSpacing' => '',
                     )
                 ),
                 'blockSingleItemTitleMargin' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'    => '',
-                        'tabletRight'  => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
                         'tabletBottom' => '',
-                        'tabletLeft'   => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'    => '',
-                        'mobileRight'  => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
                         'mobileBottom' => '',
-                        'mobileLeft'   => '',
+                        'mobileLeft' => '',
 
                     )
                 ),
                 'blockSingleItemTitlePadding' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'    => '',
-                        'tabletRight'  => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
                         'tabletBottom' => '',
-                        'tabletLeft'   => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'    => '',
-                        'mobileRight'  => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
                         'mobileBottom' => '',
-                        'mobileLeft'   => '',
+                        'mobileLeft' => '',
 
                     )
                 ),
 
                 /* single item description*/
                 'blockSingleItemDescriptionEnable' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => true,
                 ),
-                'blockSingleItemDescriptionTag'           => array(
+                'blockSingleItemDescriptionTag' => array(
                     'type' => 'string',
                     'default' => 'p'
                 ),
-                'blockSingleItemDescriptionColor'           => array(
+                'blockSingleItemDescriptionColor' => array(
                     'type' => 'object',
-                    'default'=> array(
+                    'default' => array(
                         'enable' => 'false',
                         'normal' => '',
                         'hover' => '',
                     )
                 ),
-                'blockSingleItemDescriptionTypography'           => array(
+                'blockSingleItemDescriptionTypography' => array(
                     'type' => 'object',
                     'default' => array(
-                        'fontType'   => 'default',
+                        'fontType' => 'default',
                         'systemFont' => '',
                         'googleFont' => '',
                         'customFont' => '',
 
                         'desktopFontSize' => '',
-                        'tabletFontSize'  => '',
-                        'mobileFontSize'  => '',
+                        'tabletFontSize' => '',
+                        'mobileFontSize' => '',
 
-                        'fontWeight'     => '',
-                        'textTransform'  => '',
-                        'fontStyle'      => '',
+                        'fontWeight' => '',
+                        'textTransform' => '',
+                        'fontStyle' => '',
                         'textDecoration' => '',
 
                         'desktopLineHeight' => '',
-                        'tabletLineHeight'  => '',
-                        'mobileLineHeight'  => '',
+                        'tabletLineHeight' => '',
+                        'mobileLineHeight' => '',
 
                         'desktopLetterSpacing' => '',
-                        'tabletLetterSpacing'  => '',
-                        'mobileLetterSpacing'  => '',
+                        'tabletLetterSpacing' => '',
+                        'mobileLetterSpacing' => '',
                     )
                 ),
                 'blockSingleItemDescriptionMargin' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'    => '',
-                        'tabletRight'  => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
                         'tabletBottom' => '',
-                        'tabletLeft'   => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'    => '',
-                        'mobileRight'  => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
                         'mobileBottom' => '',
-                        'mobileLeft'   => '',
+                        'mobileLeft' => '',
 
                     )
                 ),
                 'blockSingleItemDescriptionPadding' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'    => '',
-                        'tabletRight'  => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
                         'tabletBottom' => '',
-                        'tabletLeft'   => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'    => '',
-                        'mobileRight'  => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
                         'mobileBottom' => '',
-                        'mobileLeft'   => '',
+                        'mobileLeft' => '',
 
                     )
                 ),
 
                 /*single item button*/
                 'blockSingleItemButtonEnable' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => false,
                 ),
                 'blockSingleItemButtonLinkOptions' => array(
                     'type' => 'object',
                     'default' => array(
                         'openInNewTab' => false,
-                        'rel'          => '',
+                        'rel' => '',
                     ),
                 ),
-                'blockSingleItemButtonColor'    => array(
+                'blockSingleItemButtonColor' => array(
                     'type' => 'object',
                     'default' => array(
                         'enable' => true,
@@ -1584,147 +1599,147 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         ),
                     )
                 ),
-                'blockSingleItemButtonTextColor'    => array(
+                'blockSingleItemButtonTextColor' => array(
                     'type' => 'object',
                     'default' => array(
                         'enable' => true,
                         'normal' => array(
                             'hex' => '#fff',
                         ),
-                        'hover'=>'',
+                        'hover' => '',
                     )
                 ),
-                'blockSingleItemButtonMargin'    => array(
+                'blockSingleItemButtonMargin' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
-                        'tabletTop'     => '',
-                        'tabletRight'   => '',
-                        'tabletBottom'  => '',
-                        'tabletLeft'    => '',
-                        'mobileTop'     => '',
-                        'mobileRight'   => '',
-                        'mobileBottom'  => '',
-                        'mobileLeft'    => '',
+                        'desktopLeft' => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => '',
+                        'tabletLeft' => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
+                        'mobileLeft' => '',
                     )
                 ),
-                'blockSingleItemButtonPadding'    => array(
+                'blockSingleItemButtonPadding' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '10',
-                        'desktopRight'  => '15',
+                        'type' => 'px',
+                        'desktopTop' => '10',
+                        'desktopRight' => '15',
                         'desktopBottom' => '10',
-                        'desktopLeft'   => '15',
-                        'tabletTop'     => '10',
-                        'tabletRight'   => '15',
-                        'tabletBottom'  => '10',
-                        'tabletLeft'    => '15',
-                        'mobileTop'     => '10',
-                        'mobileRight'   => '15',
-                        'mobileBottom'  => '10',
-                        'mobileLeft'    => '15',
+                        'desktopLeft' => '15',
+                        'tabletTop' => '10',
+                        'tabletRight' => '15',
+                        'tabletBottom' => '10',
+                        'tabletLeft' => '15',
+                        'mobileTop' => '10',
+                        'mobileRight' => '15',
+                        'mobileBottom' => '10',
+                        'mobileLeft' => '15',
                     ),
                 ),
                 'blockSingleItemButtonIconOptions' => array(
                     'type' => 'object',
                     'default' => array(
                         'position' => 'hide',
-                        'size'     => '',
+                        'size' => '',
                     )
                 ),
                 'blockSingleItemButtonIconMargin' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
-                        'tabletTop'     => '',
-                        'tabletRight'   => '',
-                        'tabletBottom'  => '',
-                        'tabletLeft'    => '',
-                        'mobileTop'     => '',
-                        'mobileRight'   => '',
-                        'mobileBottom'  => '',
-                        'mobileLeft'    => '',
+                        'desktopLeft' => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => '',
+                        'tabletLeft' => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
+                        'mobileLeft' => '',
                     )
                 ),
                 'blockSingleItemButtonIconPadding' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
-                        'tabletTop'     => '',
-                        'tabletRight'   => '',
-                        'tabletBottom'  => '',
-                        'tabletLeft'    => '',
-                        'mobileTop'     => '',
-                        'mobileRight'   => '',
-                        'mobileBottom'  => '',
-                        'mobileLeft'    => '',
+                        'desktopLeft' => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
+                        'tabletBottom' => '',
+                        'tabletLeft' => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
+                        'mobileBottom' => '',
+                        'mobileLeft' => '',
                     )
                 ),
                 'blockSingleItemButtonBorder' => array(
                     'type' => 'object',
                     'default' => array(
-                        'borderStyle'        => '',
-                        'borderTop'          => '',
-                        'borderRight'        => '',
-                        'borderBottom'       => '',
-                        'borderLeft'         => '',
-                        'borderColorNormal'  => '',
-                        'borderColorHover'   => '',
-                        'borderRadiusType'   => 'px',
-                        'borderRadiusTop'    => '3',
-                        'borderRadiusRight'  => '3',
+                        'borderStyle' => '',
+                        'borderTop' => '',
+                        'borderRight' => '',
+                        'borderBottom' => '',
+                        'borderLeft' => '',
+                        'borderColorNormal' => '',
+                        'borderColorHover' => '',
+                        'borderRadiusType' => 'px',
+                        'borderRadiusTop' => '3',
+                        'borderRadiusRight' => '3',
                         'borderRadiusBottom' => '3',
-                        'borderRadiusLeft'   => '3',
+                        'borderRadiusLeft' => '3',
                     )
                 ),
-                'blockSingleItemButtonBoxShadow'    => array(
+                'blockSingleItemButtonBoxShadow' => array(
                     'type' => 'object',
                     'default' => array(
-                        'boxShadowColor'    => '',
-                        'boxShadowX'        => '',
-                        'boxShadowY'        => '',
-                        'boxShadowBlur'     => '',
-                        'boxShadowSpread'   => '',
+                        'boxShadowColor' => '',
+                        'boxShadowX' => '',
+                        'boxShadowY' => '',
+                        'boxShadowBlur' => '',
+                        'boxShadowSpread' => '',
                         'boxShadowPosition' => '',
                     )
                 ),
-                'blockSingleItemButtonTypography'    => array(
+                'blockSingleItemButtonTypography' => array(
                     'type' => 'object',
                     'default' => array(
-                        'fontType'             => 'system',
-                        'systemFont'           => '',
-                        'googleFont'           => '',
-                        'customFont'           => '',
+                        'fontType' => 'system',
+                        'systemFont' => '',
+                        'googleFont' => '',
+                        'customFont' => '',
 
-                        'desktopFontSize'      => '14',
-                        'tabletFontSize'       => '14',
-                        'mobileFontSize'       => '14',
+                        'desktopFontSize' => '14',
+                        'tabletFontSize' => '14',
+                        'mobileFontSize' => '14',
 
-                        'fontWeight'           => '',
-                        'textTransform'        =>'normal',
-                        'fontStyle'            => '',
-                        'textDecoration'      => '',
+                        'fontWeight' => '',
+                        'textTransform' => 'normal',
+                        'fontStyle' => '',
+                        'textDecoration' => '',
 
-                        'desktopLineHeight'    => '',
-                        'tabletLineHeight'     => '',
-                        'mobileLineHeight'     => '',
+                        'desktopLineHeight' => '',
+                        'tabletLineHeight' => '',
+                        'mobileLineHeight' => '',
 
                         'desktopLetterSpacing' => '',
-                        'tabletLetterSpacing'  => '',
-                        'mobileLetterSpacing'  => ''
+                        'tabletLetterSpacing' => '',
+                        'mobileLetterSpacing' => ''
                     )
                 ),
 
@@ -1732,484 +1747,539 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockSingleItemBoxColor' => array(
                     'type' => 'object',
                     'default' => array(
-                        'enable'       => true,
-                        'normal'     => '',
-                        'hover'     => '',
+                        'enable' => true,
+                        'normal' => '',
+                        'hover' => '',
                     )
                 ),
                 'blockSingleItemBoxBorder' => array(
                     'type' => 'object',
                     'default' => array(
-                        'borderStyle'        => '',
-                        'borderTop'          => '',
-                        'borderRight'        => '',
-                        'borderBottom'       => '',
-                        'borderLeft'         => '',
-                        'borderColorNormal'  => '',
-                        'borderColorHover'   => '',
-                        'borderRadiusType'   => 'px',
-                        'borderRadiusTop'    => '3',
-                        'borderRadiusRight'  => '3',
+                        'borderStyle' => '',
+                        'borderTop' => '',
+                        'borderRight' => '',
+                        'borderBottom' => '',
+                        'borderLeft' => '',
+                        'borderColorNormal' => '',
+                        'borderColorHover' => '',
+                        'borderRadiusType' => 'px',
+                        'borderRadiusTop' => '3',
+                        'borderRadiusRight' => '3',
                         'borderRadiusBottom' => '3',
-                        'borderRadiusLeft'   => '3',
+                        'borderRadiusLeft' => '3',
                     )
                 ),
-                'blockSingleItemBoxShadowOptions'    => array(
+                'blockSingleItemBoxShadowOptions' => array(
                     'type' => 'object',
                     'default' => array(
-                        'boxShadowColor'    => '',
-                        'boxShadowX'        => '',
-                        'boxShadowY'        => '',
-                        'boxShadowBlur'     => '',
-                        'boxShadowSpread'   => '',
+                        'boxShadowColor' => '',
+                        'boxShadowX' => '',
+                        'boxShadowY' => '',
+                        'boxShadowBlur' => '',
+                        'boxShadowSpread' => '',
                         'boxShadowPosition' => '',
                     )
                 ),
                 'blockSingleItemBoxMargin' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'    => '',
-                        'tabletRight'  => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
                         'tabletBottom' => '',
-                        'tabletLeft'   => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'    => '',
-                        'mobileRight'  => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
                         'mobileBottom' => '',
-                        'mobileLeft'   => '',
+                        'mobileLeft' => '',
 
                     )
                 ),
                 'blockSingleItemBoxPadding' => array(
                     'type' => 'object',
                     'default' => array(
-                        'type'          => 'px',
-                        'desktopTop'    => '',
-                        'desktopRight'  => '',
+                        'type' => 'px',
+                        'desktopTop' => '',
+                        'desktopRight' => '',
                         'desktopBottom' => '',
-                        'desktopLeft'   => '',
+                        'desktopLeft' => '',
 
-                        'tabletTop'    => '',
-                        'tabletRight'  => '',
+                        'tabletTop' => '',
+                        'tabletRight' => '',
                         'tabletBottom' => '',
-                        'tabletLeft'   => '',
+                        'tabletLeft' => '',
 
-                        'mobileTop'    => '',
-                        'mobileRight'  => '',
+                        'mobileTop' => '',
+                        'mobileRight' => '',
                         'mobileBottom' => '',
-                        'mobileLeft'   => '',
+                        'mobileLeft' => '',
                     )
                 ),
             );
         }
 
 
-		/**
-		 * Element Common attributes
-		 * eg Title, Description, Button etc
-		 *
-		 * @access public
-		 * @since 1.0.1
-		 * @return array
-		 */
-		public function get_element_common_attrs(){
+        /**
+         * Element Common attributes
+         * eg Title, Description, Button etc
+         *
+         * @access public
+         * @return array
+         * @since 1.0.1
+         */
+        public function get_element_common_attrs()
+        {
 
-			return array(
+            return array(
 
-				/*single item title*/
-				'eAnimation' => array(
-					'type'    => 'object',
-				),
-				'eOnPos' => array(
-					'type'    => 'boolean',
-					'default' => false,
-				),
-				'ePosTypeD' => array(
-					'type' => 'string',
-					'default' => 'g-pos-d'
-				),
-				'ePosTypeM' => array(
-					'type' => 'string',
-					'default' => 'g-pos-d'
-				),
-				'ePosTypeT'           => array(
-					'type' => 'string',
-					'default' => 'g-pos-d'
-				),
-				'ePosD'           => array(
-				'type' => 'object',
-				),
-				'ePosDWidth'           => array(
-					'type' => 'object',
-					'default' => array(
-						'type'   => 'px',
-						'width'   => '',
-					)
-				),
-				'ePosT' => array(
-					'type' => 'object',
-				),
-				'ePosTWidth'  => array(
-					'type' => 'object',
-					'default' => array(
-						'type'   => 'px',
-						'width'   => '',
-					)
-				),
-				'ePosM' => array(
-					'type' => 'object',
-				),
-				'ePosMWidth'  => array(
-					'type' => 'object',
-					'default' => array(
-						'type'   => 'px',
-						'width'   => '',
-					)
-				),
-				'eZIndex' => array(
-					'type' => 'object',
-				),
-				'eHideMode' => array(
-					'type' => 'object',
-				)
-			);
-		}
+                /*single item title*/
+                'eAnimation' => array(
+                    'type' => 'object',
+                ),
+                'eOnPos' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'ePosTypeD' => array(
+                    'type' => 'string',
+                    'default' => 'g-pos-d'
+                ),
+                'ePosTypeM' => array(
+                    'type' => 'string',
+                    'default' => 'g-pos-d'
+                ),
+                'ePosTypeT' => array(
+                    'type' => 'string',
+                    'default' => 'g-pos-d'
+                ),
+                'ePosD' => array(
+                    'type' => 'object',
+                ),
+                'ePosDWidth' => array(
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'width' => '',
+                    )
+                ),
+                'ePosT' => array(
+                    'type' => 'object',
+                ),
+                'ePosTWidth' => array(
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'width' => '',
+                    )
+                ),
+                'ePosM' => array(
+                    'type' => 'object',
+                ),
+                'ePosMWidth' => array(
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'width' => '',
+                    )
+                ),
+                'eZIndex' => array(
+                    'type' => 'object',
+                ),
+                'eHideMode' => array(
+                    'type' => 'object',
+                )
+            );
+        }
 
 
-		/**
-		 * Module Common attributes
-		 * eg Title, Description, Button etc
-		 *
-		 * @access public
-		 * @since 1.0.1
-		 * @return array
-		 */
-		public function get_module_common_attrs(){
+        /**
+         * Module Common attributes
+         * eg Title, Description, Button etc
+         *
+         * @access public
+         * @return array
+         * @since 1.0.1
+         */
+        public function get_module_common_attrs()
+        {
 
-			return array(
+            return array(
                 'mTag' => array(
                     'type' => 'string',
                     'default' => 'section'
                 ),
-				/*single item title*/
-				'mAnimation' => array(
-					'type'    => 'object',
-				),
-				'mTShape' => array(
-					'type'    => 'string',
-				),
-				'mBShape' => array(
-					'type'    => 'string',
-				),
-				'pID' => array(
-					'type'    => 'string',
-				),
-				'mOnPos' => array(
-					'type'    => 'boolean',
-					'default' => false,
-				),
-				'mPosTypeD' => array(
-					'type' => 'string',
-					'default' => 'g-pos-d'
-				),
-				'mPosTypeM' => array(
-					'type' => 'string',
-					'default' => 'g-pos-d'
-				),
-				'mPosTypeT'           => array(
-					'type' => 'string',
-					'default' => 'g-pos-d'
-				),
-				'mPosD'           => array(
-					'type' => 'object',
-				),
-				'mPosDWidth'           => array(
-					'type' => 'object',
-					'default' => array(
-						'type'   => 'px',
-						'width'   => '',
-					)
-				),
-				'mPosT' => array(
-					'type' => 'object',
-				),
-				'mPosTWidth'  => array(
-					'type' => 'object',
-					'default' => array(
-						'type'   => 'px',
-						'width'   => '',
-					)
-				),
-				'mPosM' => array(
-					'type' => 'object',
-				),
-				'mPosMWidth'  => array(
-					'type' => 'object',
-					'default' => array(
-						'type'   => 'px',
-						'width'   => '',
-					)
-				),
-				'mZIndex' => array(
-					'type' => 'object',
-				),
-				'mHideMode' => array(
-					'type' => 'object',
-				),
-                'mOnOverlay'            => array(
-                    'type'    => 'boolean',
-                    'default' =>false,
+                /*single item title*/
+                'mAnimation' => array(
+                    'type' => 'object',
                 ),
-                'mOverlayColor'            => array(
-                    'type'    => 'string',
-                    'default' =>'normal-image'
+                'pID' => array(
+                    'type' => 'string',
                 ),
-			);
-		}
+                'mOnPos' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'mPosTypeD' => array(
+                    'type' => 'string',
+                    'default' => 'g-pos-d'
+                ),
+                'mPosTypeM' => array(
+                    'type' => 'string',
+                    'default' => 'g-pos-d'
+                ),
+                'mPosTypeT' => array(
+                    'type' => 'string',
+                    'default' => 'g-pos-d'
+                ),
+                'mPosD' => array(
+                    'type' => 'object',
+                ),
+                'mPosDWidth' => array(
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'width' => '',
+                    )
+                ),
+                'mPosT' => array(
+                    'type' => 'object',
+                ),
+                'mPosTWidth' => array(
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'width' => '',
+                    )
+                ),
+                'mPosM' => array(
+                    'type' => 'object',
+                ),
+                'mPosMWidth' => array(
+                    'type' => 'object',
+                    'default' => array(
+                        'type' => 'px',
+                        'width' => '',
+                    )
+                ),
+                'mZIndex' => array(
+                    'type' => 'object',
+                ),
+                'mHideMode' => array(
+                    'type' => 'object',
+                ),
+                'mOnOverlay' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'mOverlayColor' => array(
+                    'type' => 'string',
+                    'default' => 'normal-image'
+                ),
+                /*top shape*/
+                'mTShape' => array(
+                    'type' => 'string',
+                ),
+                'mTShapeOnColor' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'mTShapeVFlip' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'mTShapeHFlip' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'mTShapeColor' => array(
+                    'type' => 'string',
+                ),
+                'mTShapeHeight' => array(
+                    'type' => 'object',
+                ),
+                'mTShapeWidth' => array(
+                    'type' => 'object',
+                ),
+                'mTShapePos' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                /*Bottom shape*/
+                'mBShape' => array(
+                    'type' => 'string',
+                ),
+                'mBShapeOnColor' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'mBShapeVFlip' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'mBShapeHFlip' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'mBShapeColor' => array(
+                    'type' => 'string',
+                ),
+                'mBShapeHeight' => array(
+                    'type' => 'object',
+                ),
+                'mBShapeWidth' => array(
+                    'type' => 'object',
+                ),
+                'mBShapePos' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+            );
+        }
 
-		/**
-		 * Module Common attributes
-		 * eg Title, Description, Button etc
-		 *
-		 * @access public
-		 * @since 1.0.1
-		 * @return array
-		 */
-		public function get_module_query_elements_common_attrs(){
-			return array(
-                'blockSortableItems'            => array(
-                    'type'    => "object",
+        /**
+         * Module Common attributes
+         * eg Title, Description, Button etc
+         *
+         * @access public
+         * @return array
+         * @since 1.0.1
+         */
+        public function get_module_query_elements_common_attrs()
+        {
+            return array(
+                'blockSortableItems' => array(
+                    'type' => "object",
                     'default' => array(
                         array(
-                            'itemValue'      => 'featured-image',
-                            'itemLabel'      =>__('Featured Image'),
+                            'itemValue' => 'featured-image',
+                            'itemLabel' => __('Featured Image'),
                         ),
                         array(
-                            'itemValue'      => 'title',
-                            'itemLabel'      => __('Title'),
+                            'itemValue' => 'title',
+                            'itemLabel' => __('Title'),
                         ),
                         array(
-                            'itemValue'      =>'primary-entry-meta',
-                            'itemLabel'      => __('Primary Entry Meta'),
+                            'itemValue' => 'primary-entry-meta',
+                            'itemLabel' => __('Primary Entry Meta'),
                         ),
                         array(
-                            'itemValue'      =>'description',
-                            'itemLabel'      => __('Description/Excerpt'),
+                            'itemValue' => 'description',
+                            'itemLabel' => __('Description/Excerpt'),
                         ),
                         array(
-                            'itemValue'      =>'button',
-                            'itemLabel'      => __('Button'),
+                            'itemValue' => 'button',
+                            'itemLabel' => __('Button'),
                         ),
                         array(
-                            'itemValue'      =>'secondary-entry-meta',
-                            'itemLabel'      => __('Secondary Entry Meta'),
+                            'itemValue' => 'secondary-entry-meta',
+                            'itemLabel' => __('Secondary Entry Meta'),
                         ),
                     )
 
                 ),
-                'pMeta1Sorting'            => array(
-                    'type'    => "object",
+                'pMeta1Sorting' => array(
+                    'type' => "object",
                     'default' => array(
                         array(
-                            'itemValue'      => 'meta-author',
-                            'itemLabel'      => __('Author'),
+                            'itemValue' => 'meta-author',
+                            'itemLabel' => __('Author'),
                         ),
                         array(
-                            'itemValue'      => 'meta-date',
-                            'itemLabel'      => __('Date'),
+                            'itemValue' => 'meta-date',
+                            'itemLabel' => __('Date'),
                         ),
                         array(
-                            'itemValue'      =>'meta-category',
-                            'itemLabel'      => __('Category'),
+                            'itemValue' => 'meta-category',
+                            'itemLabel' => __('Category'),
                         ),
                         array(
-                            'itemValue'      =>'meta-comment',
-                            'itemLabel'      => __('Comments'),
+                            'itemValue' => 'meta-comment',
+                            'itemLabel' => __('Comments'),
                         ),
                     )
 
                 ),
-                'pMeta2Sorting'            => array(
-                    'type'    => "object",
+                'pMeta2Sorting' => array(
+                    'type' => "object",
                     'default' => array(
                         array(
-                            'itemValue'      => 'meta-author',
-                            'itemLabel'      => __('Author'),
+                            'itemValue' => 'meta-author',
+                            'itemLabel' => __('Author'),
                         ),
                         array(
-                            'itemValue'      => 'meta-date',
-                            'itemLabel'      => __('Date'),
+                            'itemValue' => 'meta-date',
+                            'itemLabel' => __('Date'),
                         ),
                         array(
-                            'itemValue'      =>'meta-category',
-                            'itemLabel'      => __('Category'),
+                            'itemValue' => 'meta-category',
+                            'itemLabel' => __('Category'),
                         ),
                         array(
-                            'itemValue'      =>'meta-comment',
-                            'itemLabel'      => __('Comments'),
+                            'itemValue' => 'meta-comment',
+                            'itemLabel' => __('Comments'),
                         ),
                     )
                 ),
-				'pOnTitle' => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
-				'pTitleTag' => array(
-					'type' => 'string',
-					'default' => 'h3'
-				),
-				'pOnDesc' => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
-				'PExcerptLen'         => array(
-					'type'    => 'number',
-					'default' => 100
-				),
-				'pOnMeta1' => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
+                'pOnTitle' => array(
+                    'type' => 'boolean',
+                    'default' => true,
+                ),
+                'pTitleTag' => array(
+                    'type' => 'string',
+                    'default' => 'h3'
+                ),
+                'pOnDesc' => array(
+                    'type' => 'boolean',
+                    'default' => true,
+                ),
+                'PExcerptLen' => array(
+                    'type' => 'number',
+                    'default' => 100
+                ),
+                'pOnMeta1' => array(
+                    'type' => 'boolean',
+                    'default' => true,
+                ),
                 'pOnMeta2' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => false,
                 ),
                 'pOnAuthorMeta1' => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
-                'pOnAuthorMeta2' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => true,
                 ),
-				'pOnDateMeta1' => array(
-                    'type'    => 'boolean',
+                'pOnAuthorMeta2' => array(
+                    'type' => 'boolean',
+                    'default' => true,
+                ),
+                'pOnDateMeta1' => array(
+                    'type' => 'boolean',
                     'default' => true,
                 ),
                 'pOnDateMeta2' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => true,
                 ),
-				'pOnCatMeta1' => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
+                'pOnCatMeta1' => array(
+                    'type' => 'boolean',
+                    'default' => true,
+                ),
                 'pOnCatMeta2' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => true,
                 ),
                 'pOnCommentMeta1' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => true,
                 ),
                 'pOnCommentMeta2' => array(
-                    'type'    => 'boolean',
+                    'type' => 'boolean',
                     'default' => true,
                 ),
-				'categories' => array(
-					'type'    => 'string',
-					'default' => '',
-				),
-				'pOnFImg' => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
-				'pOnBtn' => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
-				'pBtnIconOpt'            => array(
-					'type'    => "object",
-					'default' => array(
-						'position'      => '',
-						'size'       => '',
-					)
-				),
-				'pBtnIcon'            => array(
-					'type'    => "object",
-					'default' => array(
-						'label'      => 'fa-book',
-						'value'       => '',
-						'code'       => '',
-					)
-				),
-				'pBtnLink'            => array(
-					'type'    => "object",
-					'default' => array(
-						'openInNewTab'      => '',
-						'rel'       => '',
-					)
-				),
-				'pBtnText' => array(
-					'type'    => 'string',
-					'default' => __( 'Read More' )
-				),
-				'pImgOnLink' => array(
-					'type'    => 'boolean',
-					'default' => false,
-				),
+                'categories' => array(
+                    'type' => 'string',
+                    'default' => '',
+                ),
+                'pOnFImg' => array(
+                    'type' => 'boolean',
+                    'default' => true,
+                ),
+                'pOnBtn' => array(
+                    'type' => 'boolean',
+                    'default' => true,
+                ),
+                'pBtnIconOpt' => array(
+                    'type' => "object",
+                    'default' => array(
+                        'position' => '',
+                        'size' => '',
+                    )
+                ),
+                'pBtnIcon' => array(
+                    'type' => "object",
+                    'default' => array(
+                        'label' => 'fa-book',
+                        'value' => '',
+                        'code' => '',
+                    )
+                ),
+                'pBtnLink' => array(
+                    'type' => "object",
+                    'default' => array(
+                        'openInNewTab' => '',
+                        'rel' => '',
+                    )
+                ),
+                'pBtnText' => array(
+                    'type' => 'string',
+                    'default' => __('Read More')
+                ),
+                'pImgOnLink' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
                 'pImgOpenNewTab' => array(
-					'type'    => 'boolean',
-					'default' => false,
-				),
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
                 'pImgLinkRel' => array(
-                    'type'    => 'string',
+                    'type' => 'string',
                     'default' => 'noopener noreferrer',
                 ),
-				'pFImgOColor'            => array(
-					'type'    => "object",
-					'default' => array(
-						'enable'      =>false,
-						'normal'       => '',
-						'hover'       => '',
-					)
-				),
-				'pImgBgOpt'            => array(
-					'type'    => "object",
-					'default' => array(
-						'backgroundImage'      =>'',
-						'desktopHeight'       => '',
-						'tabletHeight'       => '',
-						'mobileHeight'       => '',
-						'type'       => 'px',
-						'backgroundSize'       => '',
-						'backgroundPosition'       => '',
-						'backgroundRepeat'       => '',
-						'backgroundAttachment'       => '',
-					)
-				),
-				'pOnImgDisplayOpt'            => array(
-					'type'    => 'boolean',
-					'default' =>false,
-				),
-				'pImgDisplayOpt'            => array(
-					'type'    => 'string',
-					'default' =>'normal-image'
-				),
-                'pOnFeaturedCat'            => array(
-                    'type'    => 'boolean',
-                    'default' =>false,
+                'pFImgOColor' => array(
+                    'type' => "object",
+                    'default' => array(
+                        'enable' => false,
+                        'normal' => '',
+                        'hover' => '',
+                    )
                 ),
-                'pPostCatPos'            => array(
-                    'type'    => 'string',
-                    'default' =>'gutentor-cat-pos-img-top-left'
+                'pImgBgOpt' => array(
+                    'type' => "object",
+                    'default' => array(
+                        'backgroundImage' => '',
+                        'desktopHeight' => '',
+                        'tabletHeight' => '',
+                        'mobileHeight' => '',
+                        'type' => 'px',
+                        'backgroundSize' => '',
+                        'backgroundPosition' => '',
+                        'backgroundRepeat' => '',
+                        'backgroundAttachment' => '',
+                    )
                 ),
-                'pOnPostFormatOpt'            => array(
-                    'type'    => 'boolean',
-                    'default' =>false,
+                'pOnImgDisplayOpt' => array(
+                    'type' => 'boolean',
+                    'default' => false,
                 ),
-                'pPostFormatPos'            => array(
-                    'type'    => 'string',
-                    'default' =>'gutentor-pf-pos-img-top-right'
+                'pImgDisplayOpt' => array(
+                    'type' => 'string',
+                    'default' => 'normal-image'
+                ),
+                'pOnFeaturedCat' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'pPostCatPos' => array(
+                    'type' => 'string',
+                    'default' => 'gutentor-cat-pos-img-top-left'
+                ),
+                'pOnPostFormatOpt' => array(
+                    'type' => 'boolean',
+                    'default' => false,
+                ),
+                'pPostFormatPos' => array(
+                    'type' => 'string',
+                    'default' => 'gutentor-pf-pos-img-top-right'
                 )
-			);
-		}
+            );
+        }
 
         /**
          * Gutentor Common Attr Default Value
@@ -2219,13 +2289,14 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
          * @package    Gutentor
          * @author     Gutentor <info@gutentor.com>
          */
-        public function get_common_attrs_default_values() {
+        public function get_common_attrs_default_values()
+        {
             $default_attr = [
                 /*column*/
                 'blockItemsColumn' => [
-                    'desktop'   => 'grid-md-4',
-                    'tablet'    => 'grid-sm-4',
-                    'mobile'    => 'grid-xs-12',
+                    'desktop' => 'grid-md-4',
+                    'tablet' => 'grid-sm-4',
+                    'mobile' => 'grid-xs-12',
                 ],
                 'blockSectionHtmlTag' => 'section',
                 'gutentorBlockName' => '',
@@ -2234,72 +2305,72 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 /*Advanced attr*/
                 'blockComponentAnimation' => [
                     'Animation' => 'none',
-                    'Delay'     => '',
-                    'Speed'     => '',
+                    'Delay' => '',
+                    'Speed' => '',
                     'Iteration' => '',
                 ],
-                'blockComponentBGType'  => '',
-                'blockComponentBGImage'  => '',
-                'blockComponentBGVideo'  => '',
-                'blockComponentBGColor'  => '',
-                'blockComponentBGImageSize'  => '',
-                'blockComponentBGImagePosition'  => '',
-                'blockComponentBGImageRepeat'  => '',
-                'blockComponentBGImageAttachment'  => '',
-                'blockComponentBGVideoLoop'  => true,
-                'blockComponentBGVideoMuted'  => true,
-                'blockComponentEnableOverlay'  => true,
-                'blockComponentOverlayColor'  => '',
+                'blockComponentBGType' => '',
+                'blockComponentBGImage' => '',
+                'blockComponentBGVideo' => '',
+                'blockComponentBGColor' => '',
+                'blockComponentBGImageSize' => '',
+                'blockComponentBGImagePosition' => '',
+                'blockComponentBGImageRepeat' => '',
+                'blockComponentBGImageAttachment' => '',
+                'blockComponentBGVideoLoop' => true,
+                'blockComponentBGVideoMuted' => true,
+                'blockComponentEnableOverlay' => false,
+                'blockComponentOverlayColor' => '',
                 'blockComponentBoxBorder' => [
-                    'borderStyle'        => 'none',
-                    'borderTop'          => '',
-                    'borderRight'        => '',
-                    'borderBottom'       => '',
-                    'borderLeft'         => '',
-                    'borderColorNormal'  => '',
-                    'borderColorHover'   => '',
-                    'borderRadiusType'   => 'px',
-                    'borderRadiusTop'    => '',
-                    'borderRadiusRight'  => '',
+                    'borderStyle' => 'none',
+                    'borderTop' => '',
+                    'borderRight' => '',
+                    'borderBottom' => '',
+                    'borderLeft' => '',
+                    'borderColorNormal' => '',
+                    'borderColorHover' => '',
+                    'borderRadiusType' => 'px',
+                    'borderRadiusTop' => '',
+                    'borderRadiusRight' => '',
                     'borderRadiusBottom' => '',
-                    'borderRadiusLeft'   => '',
+                    'borderRadiusLeft' => '',
                 ],
                 'blockComponentMargin' => [
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
-                    'tabletTop'     => '',
-                    'tabletRight'   => '',
-                    'tabletBottom'  => 'px',
-                    'tabletLeft'    => '',
-                    'mobileTop'     => '',
-                    'mobileRight'   => '',
-                    'mobileBottom'  => '',
-                    'mobileLeft'    => '',
+                    'desktopLeft' => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => 'px',
+                    'tabletLeft' => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
+                    'mobileLeft' => '',
                 ],
                 'blockComponentPadding' => [
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
-                    'tabletTop'     => '',
-                    'tabletRight'   => '',
-                    'tabletBottom'  => 'px',
-                    'tabletLeft'    => '',
-                    'mobileTop'     => '',
-                    'mobileRight'   => '',
-                    'mobileBottom'  => '',
-                    'mobileLeft'    => '',
+                    'desktopLeft' => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => 'px',
+                    'tabletLeft' => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
+                    'mobileLeft' => '',
                 ],
                 'blockComponentBoxShadowOptions' => [
-                    'boxShadowColor'    => '',
-                    'boxShadowX'        => '',
-                    'boxShadowY'        => '',
-                    'boxShadowBlur'     => '',
-                    'boxShadowSpread'   => '',
+                    'boxShadowColor' => '',
+                    'boxShadowX' => '',
+                    'boxShadowY' => '',
+                    'boxShadowBlur' => '',
+                    'boxShadowSpread' => '',
                     'boxShadowPosition' => '',
                 ],
 
@@ -2309,264 +2380,264 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockShapeTopSelectColor' => '',
                 'blockShapeTopHeight' => [
 
-                    'type'    => 'px',
+                    'type' => 'px',
                     'desktop' => '',
-                    'tablet'  => '',
-                    'mobile'  => '',
+                    'tablet' => '',
+                    'mobile' => '',
                 ],
                 'blockShapeTopWidth' => [
 
-                    'type'    => 'px',
+                    'type' => 'px',
                     'desktop' => '',
-                    'tablet'  => '',
-                    'mobile'  => '',
+                    'tablet' => '',
+                    'mobile' => '',
                 ],
-                'blockShapeTopPosition' => '',
+                'blockShapeTopPosition' => false,
                 'blockShapeBottomSelect' => '',
                 'blockShapeBottomSelectEnableColor' => '',
                 'blockShapeBottomSelectColor' => '',
                 'blockShapeBottomHeight' => [
-                    'type'    => 'px',
+                    'type' => 'px',
                     'desktop' => '',
-                    'tablet'  => '',
-                    'mobile'  => '',
+                    'tablet' => '',
+                    'mobile' => '',
                 ],
-                'blockShapeBottomWidth' =>  [
-                    'type'    => 'px',
+                'blockShapeBottomWidth' => [
+                    'type' => 'px',
                     'desktop' => '',
-                    'tablet'  => '',
-                    'mobile'  => '',
+                    'tablet' => '',
+                    'mobile' => '',
                 ],
                 'blockShapeBottomPosition' => '',
-                'blockComponentEnableHeight' =>false,
+                'blockComponentEnableHeight' => false,
                 'blockComponentHeight' => [
-	                'type'    => 'px',
-	                'desktop' => '',
-	                'tablet'  => '',
-	                'mobile'  => '',
+                    'type' => 'px',
+                    'desktop' => '',
+                    'tablet' => '',
+                    'mobile' => '',
                 ],
                 'blockComponentEnablePosition' => false,
                 'blockComponentPositionTypeDesktop' => 'gutentor-position-default-desktop',
                 'blockComponentPositionTypeTablet' => 'gutentor-position-default-tablet',
                 'blockComponentPositionTypeMobile' => 'gutentor-position-default-mobile',
                 'blockComponentPositionDesktop' => [
-	                'type'    => 'px',
-	                'top'   => '',
-	                'right'   => '',
-	                'bottom'  => '',
-	                'left'  => '',
+                    'type' => 'px',
+                    'top' => '',
+                    'right' => '',
+                    'bottom' => '',
+                    'left' => '',
                 ],
-                'blockComponentPositionDesktopWidth' =>  [
-	                'type'    => 'px',
-	                'width' => '',
+                'blockComponentPositionDesktopWidth' => [
+                    'type' => 'px',
+                    'width' => '',
                 ],
                 'blockComponentPositionTablet' => [
-	                'type'    => 'px',
-	                'top'   => '',
-	                'right'   => '',
-	                'bottom'  => '',
-	                'left'  => '',
+                    'type' => 'px',
+                    'top' => '',
+                    'right' => '',
+                    'bottom' => '',
+                    'left' => '',
                 ],
-                'blockComponentPositionTabletWidth' =>  [
-	                'type'    => 'px',
-	                'width' => '',
+                'blockComponentPositionTabletWidth' => [
+                    'type' => 'px',
+                    'width' => '',
                 ],
                 'blockComponentPositionMobile' => [
-	                'type'    => 'px',
-	                'top'   => '',
-	                'right'   => '',
-	                'bottom'  => '',
-	                'left'  => '',
+                    'type' => 'px',
+                    'top' => '',
+                    'right' => '',
+                    'bottom' => '',
+                    'left' => '',
                 ],
-                'blockComponentPositionMobileWidth' =>  [
-	                'type'    => 'px',
-	                'width' => '',
+                'blockComponentPositionMobileWidth' => [
+                    'type' => 'px',
+                    'width' => '',
                 ],
                 'blockComponentEnableZIndex' => false,
                 'blockComponentZIndex' => [
-	                'desktop' => '',
-	                'tablet'  => '',
-	                'mobile'  => '',
+                    'desktop' => '',
+                    'tablet' => '',
+                    'mobile' => '',
                 ],
-                'blockComponentDesktopDisplayMode' =>false,
-                'blockComponentTabletDisplayMode' =>false,
-                'blockComponentMobileDisplayMode' =>false,
-                'blockComponentRemoveContainerSpace' =>  [
-	                'desktop' => '',
-	                'tablet'  => '',
-	                'mobile'  => '',
+                'blockComponentDesktopDisplayMode' => false,
+                'blockComponentTabletDisplayMode' => false,
+                'blockComponentMobileDisplayMode' => false,
+                'blockComponentRemoveContainerSpace' => [
+                    'desktop' => '',
+                    'tablet' => '',
+                    'mobile' => '',
                 ],
-                'blockComponentRemoveRowSpace' =>  [
-	                'desktop' => '',
-	                'tablet'  => '',
-	                'mobile'  => '',
+                'blockComponentRemoveRowSpace' => [
+                    'desktop' => '',
+                    'tablet' => '',
+                    'mobile' => '',
                 ],
-                'blockComponentRemoveColumnSpace' =>  [
-	                'desktop' => '',
-	                'tablet'  => '',
-	                'mobile'  => '',
+                'blockComponentRemoveColumnSpace' => [
+                    'desktop' => '',
+                    'tablet' => '',
+                    'mobile' => '',
                 ],
 
                 /*Block Title*/
-                'blockComponentTitleEnable'          => true,
-                'blockComponentTitle'                => __('Block Title', 'gutentor'),
-                'blockComponentTitleTag'             => 'h2',
-                'blockComponentTitleAlign'           => 'text-center',
-                'blockComponentTitleColorEnable'     => true,
-                'blockComponentTitleColor'           => [
+                'blockComponentTitleEnable' => true,
+                'blockComponentTitle' => __('Block Title', 'gutentor'),
+                'blockComponentTitleTag' => 'h2',
+                'blockComponentTitleAlign' => 'text-center',
+                'blockComponentTitleColorEnable' => true,
+                'blockComponentTitleColor' => [
                     'hex' => '#111111',
                 ],
-                'blockComponentTitleTypography'      => [
+                'blockComponentTitleTypography' => [
 
-                    'fontType'   => '',
+                    'fontType' => '',
                     'systemFont' => '',
                     'googleFont' => '',
                     'customFont' => '',
 
                     'desktopFontSize' => '',
-                    'tabletFontSize'  => '',
-                    'mobileFontSize'  => '',
+                    'tabletFontSize' => '',
+                    'mobileFontSize' => '',
 
-                    'fontWeight'        => '',
-                    'textTransform'     => '',
-                    'fontStyle'         => '',
-                    'textDecoration'    => '',
+                    'fontWeight' => '',
+                    'textTransform' => '',
+                    'fontStyle' => '',
+                    'textDecoration' => '',
                     'desktopLineHeight' => '',
-                    'tabletLineHeight'  => '',
-                    'mobileLineHeight'  => '',
+                    'tabletLineHeight' => '',
+                    'mobileLineHeight' => '',
 
                     'desktopLetterSpacing' => '',
-                    'tabletLetterSpacing'  => '',
-                    'mobileLetterSpacing'  => '',
+                    'tabletLetterSpacing' => '',
+                    'mobileLetterSpacing' => '',
 
                 ],
-                'blockComponentTitleMargin'      => [
+                'blockComponentTitleMargin' => [
 
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
+                    'desktopLeft' => '',
 
-                    'tabletTop'    => '',
-                    'tabletRight'  => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
                     'tabletBottom' => '',
-                    'tabletLeft'   => '',
+                    'tabletLeft' => '',
 
-                    'mobileTop'    => '',
-                    'mobileRight'  => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
                     'mobileBottom' => '',
-                    'mobileLeft'   => '',
+                    'mobileLeft' => '',
 
                 ],
-                'blockComponentTitlePadding'      => [
+                'blockComponentTitlePadding' => [
 
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
+                    'desktopLeft' => '',
 
-                    'tabletTop'    => '',
-                    'tabletRight'  => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
                     'tabletBottom' => '',
-                    'tabletLeft'   => '',
+                    'tabletLeft' => '',
 
-                    'mobileTop'    => '',
-                    'mobileRight'  => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
                     'mobileBottom' => '',
-                    'mobileLeft'   => '',
+                    'mobileLeft' => '',
                 ],
 
-                'blockComponentTitleAnimation' =>[
+                'blockComponentTitleAnimation' => [
                     'Animation' => 'px',
-                    'Delay'     => '',
-                    'Speed'     => '',
+                    'Delay' => '',
+                    'Speed' => '',
                     'Iteration' => '',
                 ],
-                'blockComponentTitleDesignEnable' =>true,
+                'blockComponentTitleDesignEnable' => true,
                 'blockComponentTitleSeperatorPosition' => 'seperator-bottom',
 
                 /*Block Sub title*/
-                'blockComponentSubTitleEnable'          => false,
-                'blockComponentSubTitle'                => __('Block Sub Title', 'gutentor'),
-                'blockComponentSubTitleTag'             => 'p',
-                'blockComponentSubTitleAlign'           => 'text-center',
-                'blockComponentSubTitleColorEnable'     => true,
-                'blockComponentSubTitleColor'           => [
+                'blockComponentSubTitleEnable' => false,
+                'blockComponentSubTitle' => __('Block Sub Title', 'gutentor'),
+                'blockComponentSubTitleTag' => 'p',
+                'blockComponentSubTitleAlign' => 'text-center',
+                'blockComponentSubTitleColorEnable' => true,
+                'blockComponentSubTitleColor' => [
                     'hex' => '#111111',
                 ],
-                'blockComponentSubTitleTypography'      => [
+                'blockComponentSubTitleTypography' => [
 
-                    'fontType'       => '',
-                    'systemFont'     => '',
-                    'googleFont'     => '',
-                    'customFont'     => '',
+                    'fontType' => '',
+                    'systemFont' => '',
+                    'googleFont' => '',
+                    'customFont' => '',
 
-                    'desktopFontSize'     => '',
-                    'tabletFontSize'     => '',
-                    'mobileFontSize'     => '',
+                    'desktopFontSize' => '',
+                    'tabletFontSize' => '',
+                    'mobileFontSize' => '',
 
-                    'fontWeight'     => '',
-                    'textTransform'  => '',
-                    'fontStyle'      => '',
+                    'fontWeight' => '',
+                    'textTransform' => '',
+                    'fontStyle' => '',
                     'textDecoration' => '',
-                    'desktopLineHeight'     => '',
-                    'tabletLineHeight'     => '',
-                    'mobileLineHeight'     => '',
+                    'desktopLineHeight' => '',
+                    'tabletLineHeight' => '',
+                    'mobileLineHeight' => '',
 
-                    'desktopLetterSpacing'     => '',
-                    'tabletLetterSpacing'     => '',
-                    'mobileLetterSpacing'     => '',
+                    'desktopLetterSpacing' => '',
+                    'tabletLetterSpacing' => '',
+                    'mobileLetterSpacing' => '',
 
                 ],
-                'blockComponentSubTitleMargin'      => [
+                'blockComponentSubTitleMargin' => [
 
-                    'type'       => 'px',
-                    'desktopTop'     => '',
-                    'desktopRight'     => '',
-                    'desktopBottom'     => '',
-                    'desktopLeft'     => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
+                    'desktopBottom' => '',
+                    'desktopLeft' => '',
 
-                    'tabletTop'     => '',
-                    'tabletRight'     => '',
-                    'tabletBottom'     => '',
-                    'tabletLeft'     => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => '',
+                    'tabletLeft' => '',
 
-                    'mobileTop'     => '',
-                    'mobileRight'  => '',
-                    'mobileBottom'      => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
                     'mobileLeft' => '',
 
                 ],
-                'blockComponentSubTitlePadding'      => [
+                'blockComponentSubTitlePadding' => [
 
-                    'type'       => 'px',
-                    'desktopTop'     => '',
-                    'desktopRight'     => '',
-                    'desktopBottom'     => '',
-                    'desktopLeft'     => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
+                    'desktopBottom' => '',
+                    'desktopLeft' => '',
 
-                    'tabletTop'     => '',
-                    'tabletRight'     => '',
-                    'tabletBottom'     => '',
-                    'tabletLeft'     => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => '',
+                    'tabletLeft' => '',
 
-                    'mobileTop'     => '',
-                    'mobileRight'  => '',
-                    'mobileBottom'      => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
                     'mobileLeft' => '',
 
                 ],
-                'blockComponentSubTitleAnimation'      => [
+                'blockComponentSubTitleAnimation' => [
 
-                    'Animation'       => 'px',
-                    'Delay'     => '',
-                    'Speed'     => '',
-                    'Iteration'     => '',
+                    'Animation' => 'px',
+                    'Delay' => '',
+                    'Speed' => '',
+                    'Iteration' => '',
 
                 ],
-                'blockComponentSubTitleDesignEnable' =>false,
+                'blockComponentSubTitleDesignEnable' => false,
                 'blockComponentSubTitleSeperatorPosition' => 'seperator-bottom',
 
                 /*primary button*/
@@ -2603,7 +2674,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     ],
                     'hover' => '',
                 ],
-                'blockComponentPrimaryButtonMargin'    => [
+                'blockComponentPrimaryButtonMargin' => [
                     'type' => 'px',
                     'desktopTop' => '',
                     'desktopRight' => '',
@@ -2618,7 +2689,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'mobileBottom' => '',
                     'mobileLeft' => '',
                 ],
-                'blockComponentPrimaryButtonPadding'   => [
+                'blockComponentPrimaryButtonPadding' => [
                     'type' => 'px',
                     'desktopTop' => '12',
                     'desktopRight' => '25',
@@ -2633,7 +2704,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'mobileBottom' => '12',
                     'mobileLeft' => '25',
                 ],
-                'blockComponentPrimaryButtonIconOptions'=> [
+                'blockComponentPrimaryButtonIconOptions' => [
 
                     'position' => 'hide',
                     'size' => '',
@@ -2669,21 +2740,21 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'mobileLeft' => '',
                 ],
                 'blockComponentPrimaryButtonBorder' => [
-                    'borderStyle'        => '',
-                    'borderTop'          => '',
-                    'borderRight'        => '',
-                    'borderBottom'       => '',
-                    'borderLeft'         => '',
-                    'borderColorNormal'  => '',
-                    'borderColorHover'   => '',
-                    'borderRadiusType'   => 'px',
-                    'borderRadiusTop'    => '3',
-                    'borderRadiusRight'  => '3',
+                    'borderStyle' => '',
+                    'borderTop' => '',
+                    'borderRight' => '',
+                    'borderBottom' => '',
+                    'borderLeft' => '',
+                    'borderColorNormal' => '',
+                    'borderColorHover' => '',
+                    'borderRadiusType' => 'px',
+                    'borderRadiusTop' => '3',
+                    'borderRadiusRight' => '3',
                     'borderRadiusBottom' => '3',
-                    'borderRadiusLeft'   => '3',
+                    'borderRadiusLeft' => '3',
 
                 ],
-                'blockComponentPrimaryButtonBoxShadow'  => [
+                'blockComponentPrimaryButtonBoxShadow' => [
                     'boxShadowColor' => '',
                     'boxShadowX' => '',
                     'boxShadowY' => '',
@@ -2691,37 +2762,37 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'boxShadowSpread' => '',
                     'boxShadowPosition' => '',
                 ],
-                'blockComponentPrimaryButtonTypography'=> [
-                    'fontType'             => 'system',
-                    'systemFont'           => '',
-                    'googleFont'           => '',
-                    'customFont'           => '',
+                'blockComponentPrimaryButtonTypography' => [
+                    'fontType' => 'system',
+                    'systemFont' => '',
+                    'googleFont' => '',
+                    'customFont' => '',
 
-                    'desktopFontSize'      => '16',
-                    'tabletFontSize'       => '16',
-                    'mobileFontSize'       => '16',
+                    'desktopFontSize' => '16',
+                    'tabletFontSize' => '16',
+                    'mobileFontSize' => '16',
 
-                    'fontWeight'           => '',
-                    'textTransform'        =>'normal',
-                    'fontStyle'            => '',
-                    'textDecoration'      => '',
+                    'fontWeight' => '',
+                    'textTransform' => 'normal',
+                    'fontStyle' => '',
+                    'textDecoration' => '',
 
-                    'desktopLineHeight'    => '',
-                    'tabletLineHeight'     => '',
-                    'mobileLineHeight'     => '',
+                    'desktopLineHeight' => '',
+                    'tabletLineHeight' => '',
+                    'mobileLineHeight' => '',
 
                     'desktopLetterSpacing' => '',
-                    'tabletLetterSpacing'  => '',
-                    'mobileLetterSpacing'  => ''
+                    'tabletLetterSpacing' => '',
+                    'mobileLetterSpacing' => ''
                 ],
                 'blockComponentPrimaryButtonIcon' => [
 
-                    'label'             => 'fa-book',
-                    'value'             => 'fas fa-book',
-                    'code'             => 'f108',
+                    'label' => 'fa-book',
+                    'value' => 'fas fa-book',
+                    'code' => 'f108',
                 ],
-                'blockComponentPrimaryButtonText'  => __('View More'),
-                'blockComponentPrimaryButtonLink'  => __('#'),
+                'blockComponentPrimaryButtonText' => __('View More'),
+                'blockComponentPrimaryButtonLink' => __('#'),
 
                 /*Secondary Button*/
                 'blockComponentSecondaryButtonEnable' => false,
@@ -2757,7 +2828,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     ],
                     'hover' => '',
                 ],
-                'blockComponentSecondaryButtonMargin'    => [
+                'blockComponentSecondaryButtonMargin' => [
                     'type' => 'px',
                     'desktopTop' => '',
                     'desktopRight' => '',
@@ -2772,7 +2843,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'mobileBottom' => '',
                     'mobileLeft' => '',
                 ],
-                'blockComponentSecondaryButtonPadding'   => [
+                'blockComponentSecondaryButtonPadding' => [
                     'type' => 'px',
                     'desktopTop' => '12',
                     'desktopRight' => '25',
@@ -2787,7 +2858,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'mobileBottom' => '12',
                     'mobileLeft' => '25',
                 ],
-                'blockComponentSecondaryButtonIconOptions'=> [
+                'blockComponentSecondaryButtonIconOptions' => [
                     'position' => 'hide',
                     'size' => '',
                 ],
@@ -2835,7 +2906,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'borderRadiusBottom' => '3',
                     'borderRadiusLeft' => '3',
                 ],
-                'blockComponentSecondaryButtonBoxShadow'  => [
+                'blockComponentSecondaryButtonBoxShadow' => [
                     'boxShadowColor' => '',
                     'boxShadowX' => '',
                     'boxShadowY' => '',
@@ -2843,36 +2914,36 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'boxShadowSpread' => '',
                     'boxShadowPosition' => '',
                 ],
-                'blockComponentSecondaryButtonTypography'=> [
-                    'fontType'             => 'system',
-                    'systemFont'           => '',
-                    'googleFont'           => '',
-                    'customFont'           => '',
+                'blockComponentSecondaryButtonTypography' => [
+                    'fontType' => 'system',
+                    'systemFont' => '',
+                    'googleFont' => '',
+                    'customFont' => '',
 
-                    'desktopFontSize'      => '16',
-                    'tabletFontSize'       => '16',
-                    'mobileFontSize'       => '16',
+                    'desktopFontSize' => '16',
+                    'tabletFontSize' => '16',
+                    'mobileFontSize' => '16',
 
-                    'fontWeight'           => '',
-                    'textTransform'        =>'normal',
-                    'fontStyle'            => '',
-                    'textDecoration'      => '',
+                    'fontWeight' => '',
+                    'textTransform' => 'normal',
+                    'fontStyle' => '',
+                    'textDecoration' => '',
 
-                    'desktopLineHeight'    => '',
-                    'tabletLineHeight'     => '',
-                    'mobileLineHeight'     => '',
+                    'desktopLineHeight' => '',
+                    'tabletLineHeight' => '',
+                    'mobileLineHeight' => '',
 
                     'desktopLetterSpacing' => '',
-                    'tabletLetterSpacing'  => '',
-                    'mobileLetterSpacing'  => ''
+                    'tabletLetterSpacing' => '',
+                    'mobileLetterSpacing' => ''
                 ],
                 'blockComponentSecondaryButtonIcon' => [
-                    'label'             => 'fa-book',
-                    'value'             => 'fas fa-book',
-                    'code'             => 'f108',
+                    'label' => 'fa-book',
+                    'value' => 'fas fa-book',
+                    'code' => 'f108',
                 ],
-                'blockComponentSecondaryButtonText'  => __('View More','gutentor'),
-                'blockComponentSecondaryButtonLink'  => __('#'),
+                'blockComponentSecondaryButtonText' => __('View More', 'gutentor'),
+                'blockComponentSecondaryButtonLink' => __('#'),
 
                 /*carousel attr*/
                 'blockItemsCarouselEnable' => false,
@@ -2882,21 +2953,21 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockItemsCarouselDotsColor' => [
                     'enable' => false,
                     'normal' => '',
-                    'hover'  => ''
+                    'hover' => ''
                 ],
                 'blockItemsCarouselDotsButtonBorder' => [
-                    'borderStyle'        => 'none',
-                    'borderTop'          => '',
-                    'borderRight'        => '',
-                    'borderBottom'       => '',
-                    'borderLeft'         => '',
-                    'borderColorNormal'  => '',
-                    'borderColorHover'   => '',
-                    'borderRadiusType'   => 'px',
-                    'borderRadiusTop'    => '',
-                    'borderRadiusRight'  => '',
+                    'borderStyle' => 'none',
+                    'borderTop' => '',
+                    'borderRight' => '',
+                    'borderBottom' => '',
+                    'borderLeft' => '',
+                    'borderColorNormal' => '',
+                    'borderColorHover' => '',
+                    'borderRadiusType' => 'px',
+                    'borderRadiusTop' => '',
+                    'borderRadiusRight' => '',
                     'borderRadiusBottom' => '',
-                    'borderRadiusLeft'   => ''
+                    'borderRadiusLeft' => ''
                 ],
                 'blockItemsCarouselDotsButtonHeight' => [],
                 'blockItemsCarouselDotsButtonWidth' => [],
@@ -2906,12 +2977,12 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockItemsCarouselArrowsBgColor' => [
                     'enable' => false,
                     'normal' => '',
-                    'hover'  => ''
+                    'hover' => ''
                 ],
                 'blockItemsCarouselArrowsTextColor' => [
                     'enable' => false,
                     'normal' => '',
-                    'hover'  => ''
+                    'hover' => ''
                 ],
                 'blockItemsCarouselInfinite' => false,
                 'blockItemsCarouselFade' => false,
@@ -2922,56 +2993,56 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 'blockItemsCarouselAutoPlaySpeed' => 1200,
                 'blockItemsCarouselResponsiveSlideItem' => [
                     'desktop' => '4',
-                    'tablet'=> '3',
+                    'tablet' => '3',
                     'mobile' => '2',
                 ],
                 'blockItemsCarouselResponsiveSlideScroll' => [
                     'desktop' => '4',
-                    'tablet'=> '3',
+                    'tablet' => '3',
                     'mobile' => '2',
                 ],
 
                 'blockItemsCarouselNextArrow' => [
                     'label' => 'fa-angle-right',
-                    'value'=> 'fas fa-angle-right',
+                    'value' => 'fas fa-angle-right',
                     'code' => 'f105',
                 ],
                 'blockItemsCarouselPrevArrow' => [
                     'label' => 'fa-angle-left',
-                    'value'=> 'fas fa-angle-left',
+                    'value' => 'fas fa-angle-left',
                     'code' => 'f104',
                 ],
                 'blockItemsCarouselButtonIconSize' => 16,
                 'blockItemsCarouselArrowButtonHeight' => [
                     'desktop' => '40',
-                    'tablet'  => '30',
-                    'mobile'  => '20',
+                    'tablet' => '30',
+                    'mobile' => '20',
                 ],
                 'blockItemsCarouselArrowButtonWidth' => [
                     'desktop' => '40',
-                    'tablet'  => '30',
-                    'mobile'  => '20',
+                    'tablet' => '30',
+                    'mobile' => '20',
                 ],
                 'blockItemsCarouselArrowButtonBorder' => [
-                    'borderStyle'        => 'none',
-                    'borderTop'          => '',
-                    'borderRight'        => '',
-                    'borderBottom'       => '',
-                    'borderLeft'         => '',
-                    'borderColorNormal'  => '',
-                    'borderColorHover'   => '',
-                    'borderRadiusType'   => 'px',
-                    'borderRadiusTop'    => '',
-                    'borderRadiusRight'  => '',
+                    'borderStyle' => 'none',
+                    'borderTop' => '',
+                    'borderRight' => '',
+                    'borderBottom' => '',
+                    'borderLeft' => '',
+                    'borderColorNormal' => '',
+                    'borderColorHover' => '',
+                    'borderRadiusType' => 'px',
+                    'borderRadiusTop' => '',
+                    'borderRadiusRight' => '',
                     'borderRadiusBottom' => '',
-                    'borderRadiusLeft'   => ''
+                    'borderRadiusLeft' => ''
                 ],
 
                 /*Image option attr*/
                 'blockImageBoxImageOverlayColor' => [
                     'enable' => false,
                     'normal' => '',
-                    'hover'  => '',
+                    'hover' => '',
                 ],
                 'blockImageBoxMargin' => [
                     'type' => 'px',
@@ -3005,9 +3076,9 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 ],
                 'blockFullImageEnable' => false,
                 'blockEnableImageBoxWidth' => false,
-                'blockImageBoxWidth' =>'',
+                'blockImageBoxWidth' => '',
                 'blockEnableImageBoxHeight' => false,
-                'blockImageBoxHeight' =>'',
+                'blockImageBoxHeight' => '',
                 'blockEnableImageBoxDisplayOptions' => false,
                 'blockImageBoxDisplayOptions' => 'normal-image',
                 'blockImageBoxBackgroundImageOptions' => [
@@ -3015,69 +3086,69 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                     'backgroundImage' => '',
 
                     'desktopHeight' => '',
-                    'tabletHeight'  => '',
-                    'mobileHeight'  => '',
+                    'tabletHeight' => '',
+                    'mobileHeight' => '',
 
-                    'backgroundSize'       => '',
-                    'backgroundPosition'   => '',
-                    'backgroundRepeat'     => '',
+                    'backgroundSize' => '',
+                    'backgroundPosition' => '',
+                    'backgroundRepeat' => '',
                     'backgroundAttachment' => '',
                 ],
                 'blockEnableImageBoxBorder' => false,
                 'blockImageBoxBorder' => [
-                    'borderStyle'        => 'none',
-                    'borderTop'          => '',
-                    'borderRight'        => '',
-                    'borderBottom'       => '',
-                    'borderLeft'         => '',
-                    'borderColorNormal'  => '',
-                    'borderColorHover'   => '',
-                    'borderRadiusType'   => 'px',
-                    'borderRadiusTop'    => '',
-                    'borderRadiusRight'  => '',
+                    'borderStyle' => 'none',
+                    'borderTop' => '',
+                    'borderRight' => '',
+                    'borderBottom' => '',
+                    'borderLeft' => '',
+                    'borderColorNormal' => '',
+                    'borderColorHover' => '',
+                    'borderRadiusType' => 'px',
+                    'borderRadiusTop' => '',
+                    'borderRadiusRight' => '',
                     'borderRadiusBottom' => '',
-                    'borderRadiusLeft'   => '',
+                    'borderRadiusLeft' => '',
                 ],
 
                 /*Item Wrap*/
                 'blockItemsWrapMargin' => [
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
-                    'tabletTop'     => '',
-                    'tabletRight'   => '',
-                    'tabletBottom'  => '',
-                    'tabletLeft'    => '',
-                    'mobileTop'     => '',
-                    'mobileRight'   => '',
-                    'mobileBottom'  => '',
-                    'mobileLeft'    => '',
+                    'desktopLeft' => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => '',
+                    'tabletLeft' => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
+                    'mobileLeft' => '',
                 ],
                 'blockItemsWrapPadding' => [
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
-                    'tabletTop'     => '',
-                    'tabletRight'   => '',
-                    'tabletBottom'  => '',
-                    'tabletLeft'    => '',
-                    'mobileTop'     => '',
-                    'mobileRight'   => '',
-                    'mobileBottom'  => '',
-                    'mobileLeft'    => '',
+                    'desktopLeft' => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => '',
+                    'tabletLeft' => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
+                    'mobileLeft' => '',
                 ],
                 'blockItemsWrapAnimation' => [
                     'Animation' => 'px',
-                    'Delay'     => '',
-                    'Speed'     => '',
+                    'Delay' => '',
+                    'Speed' => '',
                     'Iteration' => '',
                 ],
             ];
-            $default_attr = apply_filters( 'gutentor_common_attr_default_value',$default_attr );
+            $default_attr = apply_filters('gutentor_common_attr_default_value', $default_attr);
             return $default_attr;
         }
 
@@ -3085,161 +3156,162 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
          * Repeater Common Attr Default Values
          * Default Values
          * @access public
-         * @since 1.0.1
          * @return array
+         * @since 1.0.1
          */
-        public function get_single_item_common_attrs_default_values(){
+        public function get_single_item_common_attrs_default_values()
+        {
 
             $gutentor_repeater_attr_default_val = [
 
                 /*single item title*/
-                'blockSingleItemTitleEnable'           => true,
-                'blockSingleItemTitleTag'              => 'h3',
-                'blockSingleItemTitleColor'            => [
+                'blockSingleItemTitleEnable' => true,
+                'blockSingleItemTitleTag' => 'h3',
+                'blockSingleItemTitleColor' => [
                     'enable' => false,
                     'normal' => [
                         'hex' => '#111111',
                     ],
                     'hover' => '',
                 ],
-                'blockSingleItemTitleTypography'       => [
-                    'fontType'   => '',
+                'blockSingleItemTitleTypography' => [
+                    'fontType' => '',
                     'systemFont' => '',
                     'googleFont' => '',
                     'customFont' => '',
 
                     'desktopFontSize' => '',
-                    'tabletFontSize'  => '',
-                    'mobileFontSize'  => '',
+                    'tabletFontSize' => '',
+                    'mobileFontSize' => '',
 
-                    'fontWeight'        => '',
-                    'textTransform'     => '',
-                    'fontStyle'         => '',
-                    'textDecoration'    => '',
+                    'fontWeight' => '',
+                    'textTransform' => '',
+                    'fontStyle' => '',
+                    'textDecoration' => '',
                     'desktopLineHeight' => '',
-                    'tabletLineHeight'  => '',
-                    'mobileLineHeight'  => '',
+                    'tabletLineHeight' => '',
+                    'mobileLineHeight' => '',
 
                     'desktopLetterSpacing' => '',
-                    'tabletLetterSpacing'  => '',
-                    'mobileLetterSpacing'  => '',
+                    'tabletLetterSpacing' => '',
+                    'mobileLetterSpacing' => '',
 
                 ],
-                'blockSingleItemTitleMargin'           => [
+                'blockSingleItemTitleMargin' => [
 
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
+                    'desktopLeft' => '',
 
-                    'tabletTop'    => '',
-                    'tabletRight'  => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
                     'tabletBottom' => '',
-                    'tabletLeft'   => '',
+                    'tabletLeft' => '',
 
-                    'mobileTop'    => '',
-                    'mobileRight'  => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
                     'mobileBottom' => '',
-                    'mobileLeft'   => '',
+                    'mobileLeft' => '',
 
                 ],
-                'blockSingleItemTitlePadding'          => [
+                'blockSingleItemTitlePadding' => [
 
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
+                    'desktopLeft' => '',
 
-                    'tabletTop'    => '',
-                    'tabletRight'  => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
                     'tabletBottom' => '',
-                    'tabletLeft'   => '',
+                    'tabletLeft' => '',
 
-                    'mobileTop'    => '',
-                    'mobileRight'  => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
                     'mobileBottom' => '',
-                    'mobileLeft'   => '',
+                    'mobileLeft' => '',
 
                 ],
 
                 /*single item description*/
-                'blockSingleItemDescriptionEnable'     => true,
-                'blockSingleItemDescriptionTag'        => 'p',
-                'blockSingleItemDescriptionColor'      => [
+                'blockSingleItemDescriptionEnable' => true,
+                'blockSingleItemDescriptionTag' => 'p',
+                'blockSingleItemDescriptionColor' => [
                     'enable' => false,
                     'normal' => '',
                     'hover' => '',
                 ],
                 'blockSingleItemDescriptionTypography' => [
 
-                    'fontType'   => '',
+                    'fontType' => '',
                     'systemFont' => '',
                     'googleFont' => '',
                     'customFont' => '',
 
                     'desktopFontSize' => '',
-                    'tabletFontSize'  => '',
-                    'mobileFontSize'  => '',
+                    'tabletFontSize' => '',
+                    'mobileFontSize' => '',
 
-                    'fontWeight'        => '',
-                    'textTransform'     => '',
-                    'fontStyle'         => '',
-                    'textDecoration'    => '',
+                    'fontWeight' => '',
+                    'textTransform' => '',
+                    'fontStyle' => '',
+                    'textDecoration' => '',
                     'desktopLineHeight' => '',
-                    'tabletLineHeight'  => '',
-                    'mobileLineHeight'  => '',
+                    'tabletLineHeight' => '',
+                    'mobileLineHeight' => '',
 
                     'desktopLetterSpacing' => '',
-                    'tabletLetterSpacing'  => '',
-                    'mobileLetterSpacing'  => '',
+                    'tabletLetterSpacing' => '',
+                    'mobileLetterSpacing' => '',
 
                 ],
-                'blockSingleItemDescriptionMargin'     => [
+                'blockSingleItemDescriptionMargin' => [
 
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
+                    'desktopLeft' => '',
 
-                    'tabletTop'    => '',
-                    'tabletRight'  => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
                     'tabletBottom' => '',
-                    'tabletLeft'   => '',
+                    'tabletLeft' => '',
 
-                    'mobileTop'    => '',
-                    'mobileRight'  => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
                     'mobileBottom' => '',
-                    'mobileLeft'   => '',
+                    'mobileLeft' => '',
                 ],
-                'blockSingleItemDescriptionPadding'    => [
+                'blockSingleItemDescriptionPadding' => [
 
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
+                    'desktopLeft' => '',
 
-                    'tabletTop'    => '',
-                    'tabletRight'  => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
                     'tabletBottom' => '',
-                    'tabletLeft'   => '',
+                    'tabletLeft' => '',
 
-                    'mobileTop'    => '',
-                    'mobileRight'  => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
                     'mobileBottom' => '',
-                    'mobileLeft'   => '',
+                    'mobileLeft' => '',
                 ],
 
                 /*single item button*/
-                'blockSingleItemButtonEnable'      => false,
+                'blockSingleItemButtonEnable' => false,
                 'blockSingleItemButtonLinkOptions' => [
                     'openInNewTab' => false,
-                    'rel'          => '',
+                    'rel' => '',
                 ],
-                'blockSingleItemButtonColor'       => [
+                'blockSingleItemButtonColor' => [
                     'enable' => true,
                     'normal' => [
                         'hex' => '#275cf6',
@@ -3250,7 +3322,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                             'a' => '1',
                         )
                     ],
-                    'hover'  => [
+                    'hover' => [
                         'hex' => '#1949d4',
                         'rgb' => [
                             'r' => '25',
@@ -3260,407 +3332,201 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         ]
                     ],
                 ],
-                'blockSingleItemButtonTextColor'   => [
+                'blockSingleItemButtonTextColor' => [
                     'enable' => true,
                     'normal' => [
                         'hex' => '#fff',
                     ],
-                    'hover'  => '',
+                    'hover' => '',
                 ],
-                'blockSingleItemButtonMargin'      => [
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                'blockSingleItemButtonMargin' => [
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
-                    'tabletTop'     => '',
-                    'tabletRight'   => '',
-                    'tabletBottom'  => '',
-                    'tabletLeft'    => '',
-                    'mobileTop'     => '',
-                    'mobileRight'   => '',
-                    'mobileBottom'  => '',
-                    'mobileLeft'    => '',
+                    'desktopLeft' => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => '',
+                    'tabletLeft' => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
+                    'mobileLeft' => '',
                 ],
-                'blockSingleItemButtonPadding'     => [
-                    'type'          => 'px',
-                    'desktopTop'    => '10',
-                    'desktopRight'  => '15',
+                'blockSingleItemButtonPadding' => [
+                    'type' => 'px',
+                    'desktopTop' => '10',
+                    'desktopRight' => '15',
                     'desktopBottom' => '10',
-                    'desktopLeft'   => '15',
-                    'tabletTop'     => '10',
-                    'tabletRight'   => '15',
-                    'tabletBottom'  => '10',
-                    'tabletLeft'    => '15',
-                    'mobileTop'     => '10',
-                    'mobileRight'   => '15',
-                    'mobileBottom'  => '10',
-                    'mobileLeft'    => '15',
+                    'desktopLeft' => '15',
+                    'tabletTop' => '10',
+                    'tabletRight' => '15',
+                    'tabletBottom' => '10',
+                    'tabletLeft' => '15',
+                    'mobileTop' => '10',
+                    'mobileRight' => '15',
+                    'mobileBottom' => '10',
+                    'mobileLeft' => '15',
                 ],
                 'blockSingleItemButtonIconOptions' => [
 
                     'position' => 'hide',
-                    'size'     => '',
+                    'size' => '',
                 ],
-                'blockSingleItemButtonIconMargin'  => [
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                'blockSingleItemButtonIconMargin' => [
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
-                    'tabletTop'     => '',
-                    'tabletRight'   => '',
-                    'tabletBottom'  => '',
-                    'tabletLeft'    => '',
-                    'mobileTop'     => '',
-                    'mobileRight'   => '',
-                    'mobileBottom'  => '',
-                    'mobileLeft'    => '',
+                    'desktopLeft' => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => '',
+                    'tabletLeft' => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
+                    'mobileLeft' => '',
                 ],
                 'blockSingleItemButtonIconPadding' => [
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
-                    'tabletTop'     => '',
-                    'tabletRight'   => '',
-                    'tabletBottom'  => '',
-                    'tabletLeft'    => '',
-                    'mobileTop'     => '',
-                    'mobileRight'   => '',
-                    'mobileBottom'  => '',
-                    'mobileLeft'    => '',
+                    'desktopLeft' => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => '',
+                    'tabletLeft' => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
+                    'mobileLeft' => '',
                 ],
-                'blockSingleItemButtonBorder'      => [
-                    'borderStyle'        => '',
-                    'borderTop'          => '',
-                    'borderRight'        => '',
-                    'borderBottom'       => '',
-                    'borderLeft'         => '',
-                    'borderColorNormal'  => '',
-                    'borderColorHover'   => '',
-                    'borderRadiusType'   => 'px',
-                    'borderRadiusTop'    => '3',
-                    'borderRadiusRight'  => '3',
+                'blockSingleItemButtonBorder' => [
+                    'borderStyle' => '',
+                    'borderTop' => '',
+                    'borderRight' => '',
+                    'borderBottom' => '',
+                    'borderLeft' => '',
+                    'borderColorNormal' => '',
+                    'borderColorHover' => '',
+                    'borderRadiusType' => 'px',
+                    'borderRadiusTop' => '3',
+                    'borderRadiusRight' => '3',
                     'borderRadiusBottom' => '3',
-                    'borderRadiusLeft'   => '3',
+                    'borderRadiusLeft' => '3',
                 ],
-                'blockSingleItemButtonBoxShadow'   => [
-                    'boxShadowColor'    => '',
-                    'boxShadowX'        => '',
-                    'boxShadowY'        => '',
-                    'boxShadowBlur'     => '',
-                    'boxShadowSpread'   => '',
+                'blockSingleItemButtonBoxShadow' => [
+                    'boxShadowColor' => '',
+                    'boxShadowX' => '',
+                    'boxShadowY' => '',
+                    'boxShadowBlur' => '',
+                    'boxShadowSpread' => '',
                     'boxShadowPosition' => '',
                 ],
-                'blockSingleItemButtonTypography'  => [
-                    'fontType'   => 'system',
+                'blockSingleItemButtonTypography' => [
+                    'fontType' => 'system',
                     'systemFont' => '',
                     'googleFont' => '',
                     'customFont' => '',
 
                     'desktopFontSize' => '14',
-                    'tabletFontSize'  => '14',
-                    'mobileFontSize'  => '14',
+                    'tabletFontSize' => '14',
+                    'mobileFontSize' => '14',
 
-                    'fontWeight'     => '',
-                    'textTransform'  => 'normal',
-                    'fontStyle'      => '',
+                    'fontWeight' => '',
+                    'textTransform' => 'normal',
+                    'fontStyle' => '',
                     'textDecoration' => '',
 
                     'desktopLineHeight' => '',
-                    'tabletLineHeight'  => '',
-                    'mobileLineHeight'  => '',
+                    'tabletLineHeight' => '',
+                    'mobileLineHeight' => '',
 
                     'desktopLetterSpacing' => '',
-                    'tabletLetterSpacing'  => '',
-                    'mobileLetterSpacing'  => ''
+                    'tabletLetterSpacing' => '',
+                    'mobileLetterSpacing' => ''
                 ],
 
                 /*single item box*/
-                'blockSingleItemBoxColor'         => [
+                'blockSingleItemBoxColor' => [
                     'enable' => true,
                     'normal' => '',
-                    'hover'  => '',
+                    'hover' => '',
                 ],
-                'blockSingleItemBoxBorder'        => [
-                    'borderStyle'        => 'none',
-                    'borderTop'          => '',
-                    'borderRight'        => '',
-                    'borderBottom'       => '',
-                    'borderLeft'         => '',
-                    'borderColorNormal'  => '',
-                    'borderColorHover'   => '',
-                    'borderRadiusType'   => 'px',
-                    'borderRadiusTop'    => '',
-                    'borderRadiusRight'  => '',
+                'blockSingleItemBoxBorder' => [
+                    'borderStyle' => 'none',
+                    'borderTop' => '',
+                    'borderRight' => '',
+                    'borderBottom' => '',
+                    'borderLeft' => '',
+                    'borderColorNormal' => '',
+                    'borderColorHover' => '',
+                    'borderRadiusType' => 'px',
+                    'borderRadiusTop' => '',
+                    'borderRadiusRight' => '',
                     'borderRadiusBottom' => '',
-                    'borderRadiusLeft'   => '',
+                    'borderRadiusLeft' => '',
                 ],
                 'blockSingleItemBoxShadowOptions' => [
-                    'boxShadowColor'    => '',
-                    'boxShadowX'        => '',
-                    'boxShadowY'        => '',
-                    'boxShadowBlur'     => '',
-                    'boxShadowSpread'   => '',
+                    'boxShadowColor' => '',
+                    'boxShadowX' => '',
+                    'boxShadowY' => '',
+                    'boxShadowBlur' => '',
+                    'boxShadowSpread' => '',
                     'boxShadowPosition' => '',
                 ],
-                'blockSingleItemBoxMargin'        => [
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                'blockSingleItemBoxMargin' => [
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
-                    'tabletTop'     => '',
-                    'tabletRight'   => '',
-                    'tabletBottom'  => '',
-                    'tabletLeft'    => '',
-                    'mobileTop'     => '',
-                    'mobileRight'   => '',
-                    'mobileBottom'  => '',
-                    'mobileLeft'    => '',
+                    'desktopLeft' => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => '',
+                    'tabletLeft' => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
+                    'mobileLeft' => '',
                 ],
-                'blockSingleItemBoxPadding'       => [
-                    'type'          => 'px',
-                    'desktopTop'    => '',
-                    'desktopRight'  => '',
+                'blockSingleItemBoxPadding' => [
+                    'type' => 'px',
+                    'desktopTop' => '',
+                    'desktopRight' => '',
                     'desktopBottom' => '',
-                    'desktopLeft'   => '',
-                    'tabletTop'     => '',
-                    'tabletRight'   => '',
-                    'tabletBottom'  => '',
-                    'tabletLeft'    => '',
-                    'mobileTop'     => '',
-                    'mobileRight'   => '',
-                    'mobileBottom'  => '',
-                    'mobileLeft'    => '',
+                    'desktopLeft' => '',
+                    'tabletTop' => '',
+                    'tabletRight' => '',
+                    'tabletBottom' => '',
+                    'tabletLeft' => '',
+                    'mobileTop' => '',
+                    'mobileRight' => '',
+                    'mobileBottom' => '',
+                    'mobileLeft' => '',
                 ],
             ];
 
             return $gutentor_repeater_attr_default_val;
         }
 
-		/**
-		 * Repeater Attributes
-		 *
-		 * @access public
-		 * @since 1.0.1
-		 * @return array
-		 */
-
-		public function add_single_item_common_attrs_default_values( $attr ){
-
-			return array_merge_recursive( $attr, $this->get_single_item_common_attrs_default_values() );
-		}
-
         /**
-         * Gutentor Common Dynamic Style
+         * Repeater Attributes
          *
-         * @since      1.0.0
-         * @package    Gutentor
-         * @author     Gutentor <info@gutentor.com>
-         *
-         * @param array $attributes
-         * @return mixed
+         * @access public
+         * @return array
+         * @since 1.0.1
          */
-        public function get_common_css( $attributes ) {
 
-            $attr_default_val       = $this->get_common_attrs_default_values();
-            $attributes             = wp_parse_args( $attributes, $attr_default_val );
+        public function add_single_item_common_attrs_default_values($attr)
+        {
 
-            $local_dynamic_css            = array();
-            $local_dynamic_css['all']     = '';
-            $local_dynamic_css['tablet']  = '';
-            $local_dynamic_css['desktop'] = '';
-
-            $advBorder      = $attributes['blockComponentBoxBorder'] ? $attributes['blockComponentBoxBorder']  : false;
-            $advBoxShadow   = $attributes['blockComponentBoxShadowOptions'] ? $attributes['blockComponentBoxShadowOptions']  : false;
-            $adv_Margin     = $attributes['blockComponentMargin'] ? $attributes['blockComponentMargin']  : false;
-            $adv_Padding    = $attributes['blockComponentPadding'] ? $attributes['blockComponentPadding']  : false;
-            $enable_height  = $attributes['blockComponentEnableHeight'] ? $attributes['blockComponentEnableHeight']  : false;
-            $section_height = $attributes['blockComponentHeight'] ? $attributes['blockComponentHeight']  : false;
-
-	        $enable_z_index = ($attributes['blockComponentEnableZIndex']) ? $attributes['blockComponentEnableZIndex'] : false;
-	        $z_index = $attributes['blockComponentZIndex'] ? $attributes['blockComponentZIndex']  : false;
-
-            /* global css*/
-            if($attributes['blockComponentEnableOverlay']){
-                $bg_overlay_color = (($attributes['blockComponentOverlayColor']) && isset($attributes['blockComponentOverlayColor']['rgb']))  ? $attributes['blockComponentOverlayColor']['rgb'] : '';
-                $local_dynamic_css['all']     .= '#section-' . $attributes['blockID'] . '.has-gutentor-overlay::after {
-                '.gutentor_generate_css('background-color',$bg_overlay_color ? gutentor_rgb_string($bg_overlay_color) :null).'
-                }';
-            }
-
-            /* Common Advanced Css */
-            $local_dynamic_css['all']     .= '#section-' . $attributes['blockID'] . '{
-            '.gutentor_advanced_background_css($attributes) . ' 
-            '.gutentor_box_four_device_options_css('margin',$adv_Margin).'
-            '.gutentor_box_four_device_options_css('padding',$adv_Padding).'
-            '.gutentor_border_css($advBorder).'
-            '.gutentor_border_shadow_css($advBoxShadow).'
-            '.GutentorResponsiveCSSWithEnable('height',$enable_height,$section_height).'
-            '.GutentorResponsiveCSSWithEnableWithoutUnit('z-index',$enable_z_index,$z_index ).'
-        }';
-            $local_dynamic_css['tablet']  .= '#section-' . $attributes['blockID'] . '{
-            '.gutentor_box_four_device_options_css('margin',$adv_Margin,'tablet').'
-            '.gutentor_box_four_device_options_css('padding',$adv_Padding,'tablet').'
-            '.GutentorResponsiveCSSWithEnable('height',$enable_height,$section_height,'tablet').'
-            '.GutentorResponsiveCSSWithEnableWithoutUnit('z-index',$enable_z_index,$z_index,'tablet').'
-        }';
-            $local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . '{
-          '.gutentor_box_four_device_options_css('margin',$adv_Margin,'desktop').'
-          '.gutentor_box_four_device_options_css('padding',$adv_Padding,'desktop').'
-          '.GutentorResponsiveCSSWithEnable('height',$enable_height,$section_height,'desktop').'
-          '.GutentorResponsiveCSSWithEnableWithoutUnit('z-index',$enable_z_index,$z_index,'desktop').'          
-        }';
-
-            /* Adv Option position*/
-	        $enable_position     = ($attributes['blockComponentEnablePosition']) ? $attributes['blockComponentEnablePosition'] : false;
-	        $positionTypeDesktop = $attributes['blockComponentPositionTypeDesktop'] ? $attributes['blockComponentPositionTypeDesktop']  : false;
-	        $positionTypeDesktopClass = $positionTypeDesktop ? $attributes['blockComponentPositionTypeDesktop'].'-desktop'  : false;
-	        $positionDesktop = $attributes['blockComponentPositionDesktop'] ? $attributes['blockComponentPositionDesktop']  : false;
-	        $desktopWidth = $attributes['blockComponentPositionDesktopWidth'] ? $attributes['blockComponentPositionDesktopWidth']  : false;
-
-	        $positionTypeTablet = $attributes['blockComponentPositionTypeTablet'] ? $attributes['blockComponentPositionTypeTablet']  : false;
-	        $positionTypeTabletClass = $attributes['blockComponentPositionTypeTablet'] ? $attributes['blockComponentPositionTypeTablet'].'-tablet'  : false;
-	        $positionTablet = $attributes['blockComponentPositionTablet'] ? $attributes['blockComponentPositionTablet']  : false;
-	        $tabletWidth = $attributes['blockComponentPositionTabletWidth'] ? $attributes['blockComponentPositionTabletWidth']  : false;
-
-	        $positionTypeMobile = $attributes['blockComponentPositionTypeMobile'] ? $attributes['blockComponentPositionTypeMobile'] : false;
-	        $positionTypeMobileClass = $attributes['blockComponentPositionTypeMobile'] ? $attributes['blockComponentPositionTypeMobile'].'-mobile'  : false;
-	        $positionMobile = $attributes['blockComponentPositionMobile'] ? $attributes['blockComponentPositionMobile']  : false;
-	        $mobileWidth = $attributes['blockComponentPositionMobileWidth'] ? $attributes['blockComponentPositionMobileWidth']  : false;
-
-	        $local_dynamic_css['all']     .= '#section-' . $attributes['blockID'] . '.'.$positionTypeMobileClass.'{
-            '.GutentorBoxFourDevicePositionOptionsCss($enable_position,$positionTypeMobile,$positionMobile ).'
-            '.GutentorRangeControlCss('width',$mobileWidth,$enable_position,$positionTypeMobile).'
-            }';
-
-	        $local_dynamic_css['tablet']     .= '#section-' . $attributes['blockID'] . '.'.$positionTypeTabletClass.'{
-            '.GutentorBoxFourDevicePositionOptionsCss($enable_position,$positionTypeTablet,$positionTablet ).'
-            '.GutentorRangeControlCss('width',$tabletWidth,$enable_position,$positionTypeTablet).'
-            }';
-
-	        $local_dynamic_css['desktop']     .= '#section-' . $attributes['blockID'] . '.'.$positionTypeDesktopClass.'{
-            '.GutentorBoxFourDevicePositionOptionsCss($enable_position,$positionTypeDesktop,$positionDesktop ).'
-            '.GutentorRangeControlCss('width',$desktopWidth,$enable_position,$positionTypeDesktop).'
-            }';
-
-
-            /*adv Top shape*/
-            $blockShapeTopSelect            = $attributes['blockShapeTopSelect'] ? $attributes['blockShapeTopSelect'] : false;
-            $blockShapeTopSelectEnableColor = $attributes['blockShapeTopSelectEnableColor'] ? $attributes['blockShapeTopSelectEnableColor'] : false;
-            $blockShapeTopPosition          = $attributes['blockShapeTopPosition'] ? $attributes['blockShapeTopPosition'] : false;
-
-            /*top shape height*/
-            $blockShapeTopHeight            = $attributes['blockShapeTopHeight'] ? $attributes['blockShapeTopHeight'] : false;
-
-            /* top shape width*/
-            $blockShapeTopWidth             = $attributes['blockShapeTopWidth'] ? $attributes['blockShapeTopWidth'] : false;
-
-            /*fill shape*/
-            $local_dynamic_css['all']     .= '#section-' . $attributes['blockID'] . ' .gutentor-block-shape-top svg path{
-             '.gutentor_generate_css('fill',(($blockShapeTopSelect && $blockShapeTopSelectEnableColor && isset($attributes['blockShapeTopSelectColor']['rgb'])) ? gutentor_rgb_string($attributes['blockShapeTopSelectColor']['rgb']):null)).'
-        }';
-
-            /* top shape height and width*/
-            $local_dynamic_css['all']     .= '#section-' . $attributes['blockID'] . ' .gutentor-block-shape-top svg{
-            ' . gutentor_responsive_height_width('height',$blockShapeTopHeight) . ' 
-            ' . gutentor_responsive_height_width('width',$blockShapeTopWidth) . ' 
-        }';
-
-            /*top shape tablet height and width */
-            $local_dynamic_css['tablet']     .= '#section-' . $attributes['blockID'] . ' .gutentor-block-shape-top svg{
-            ' . gutentor_responsive_height_width('height',$blockShapeTopHeight,'tablet') . ' 
-            ' . gutentor_responsive_height_width('width',$blockShapeTopWidth,'tablet') . ' 
-        }';
-
-            /*top shape desktop height and width */
-            $local_dynamic_css['desktop']     .= '#section-' . $attributes['blockID'] . ' .gutentor-block-shape-top svg{
-            ' . gutentor_responsive_height_width('height',$blockShapeTopHeight,'desktop') . ' 
-            ' . gutentor_responsive_height_width('width',$blockShapeTopWidth,'desktop') . ' 
-        }';
-
-
-            /*adv Bottom shape*/
-            $blockShapeBottomSelect             = $attributes['blockShapeBottomSelect'] ? $attributes['blockShapeBottomSelect'] : false;
-            $blockShapeBottomSelectEnableColor  = $attributes['blockShapeBottomSelectEnableColor'] ? $attributes['blockShapeBottomSelectEnableColor'] : false;
-            $blockShapeBottomPosition           = $attributes['blockShapeBottomPosition'] ? $attributes['blockShapeBottomPosition'] : false;
-
-            /*bottom shape height*/
-            $blockShapeBottomHeight            = $attributes['blockShapeBottomHeight'] ? $attributes['blockShapeBottomHeight'] : false;
-
-            /*bottom shape width*/
-            $blockShapeBottomWidth            = $attributes['blockShapeBottomWidth'] ? $attributes['blockShapeBottomWidth'] : false;
-
-            /* fill shape*/
-            $local_dynamic_css['all']     .= '#section-' . $attributes['blockID'] . ' .gutentor-block-shape-bottom svg path{
-             '.gutentor_generate_css('fill',($blockShapeBottomSelect && $blockShapeBottomSelectEnableColor && isset($attributes['blockShapeBottomSelectColor']['rgb'])) ? gutentor_rgb_string($attributes['blockShapeBottomSelectColor']['rgb']):null).'
-        }';
-
-            /* bottom shape height and width*/
-            $local_dynamic_css['all']     .= '#section-' . $attributes['blockID'] . ' .gutentor-block-shape-bottom svg{
-            ' . gutentor_responsive_height_width('height',$blockShapeBottomHeight) . ' 
-            ' . gutentor_responsive_height_width('width',$blockShapeBottomWidth) . '
-        }';
-
-            /* bottom shape tablet height and width*/
-            $local_dynamic_css['tablet']     .= '#section-' . $attributes['blockID'] . ' .gutentor-block-shape-bottom svg{
-            ' . gutentor_responsive_height_width('height',$blockShapeBottomHeight,'tablet') . ' 
-            ' . gutentor_responsive_height_width('width',$blockShapeBottomWidth,'tablet') . '
-        }';
-
-            /* bottom shape desktop height and width*/
-            $local_dynamic_css['desktop']     .= '#section-' . $attributes['blockID'] . ' .gutentor-block-shape-bottom svg{
-            ' . gutentor_responsive_height_width('height',$blockShapeBottomHeight,'desktop') . ' 
-            ' . gutentor_responsive_height_width('width',$blockShapeBottomWidth,'desktop') . '
-        }';
-
-            /*Item Wrap*/
-            $item_wrap_Margin     = $attributes['blockItemsWrapMargin'] ? $attributes['blockItemsWrapMargin']  : false;
-            $item_wrap_Padding     = $attributes['blockItemsWrapPadding'] ? $attributes['blockItemsWrapPadding']  : false;
-            $local_dynamic_css['all']     .= '#section-' . $attributes['blockID'] . ' .gutentor-grid-item-wrap{
-            '.gutentor_box_four_device_options_css('margin',$item_wrap_Margin).'
-            '.gutentor_box_four_device_options_css('padding',$item_wrap_Padding).'
-        }';
-            $local_dynamic_css['tablet']  .= '#section-' . $attributes['blockID'] . ' .gutentor-grid-item-wrap{
-            '.gutentor_box_four_device_options_css('margin',$item_wrap_Margin,'tablet').'
-            '.gutentor_box_four_device_options_css('padding',$item_wrap_Padding,'tablet').'
-        }';
-            $local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . ' .gutentor-grid-item-wrap{
-          '.gutentor_box_four_device_options_css('margin',$item_wrap_Margin,'desktop').'
-          '.gutentor_box_four_device_options_css('padding',$item_wrap_Padding,'desktop').'
-        }';
-
-            /*Block Title*/
-            $title_color_enable = $attributes['blockComponentTitleColorEnable'] ? $attributes['blockComponentTitleColorEnable']  : false;
-            $title_typography = $attributes['blockComponentTitleTypography'] ? $attributes['blockComponentTitleTypography']  : false;
-            $title_Margin     = $attributes['blockComponentTitleMargin'] ? $attributes['blockComponentTitleMargin']  : false;
-            $title_Padding    = $attributes['blockComponentTitlePadding'] ? $attributes['blockComponentTitlePadding']  : false;
-            $local_dynamic_css['all'] .= '#section-' . $attributes['blockID'] .' .gutentor-section-title .gutentor-title{
-                 '.gutentor_generate_css('color',($title_color_enable && isset($attributes['blockComponentTitleColor'])) ? $attributes['blockComponentTitleColor']['hex']:null).'
-                 '.gutentor_typography_options_css($title_typography).'
-                 '.gutentor_box_four_device_options_css('margin',$title_Margin).'
-                 '.gutentor_box_four_device_options_css('padding',$title_Padding).'
-        }';
-            $local_dynamic_css['tablet'] .= '#section-' . $attributes['blockID'] . ' .gutentor-section-title .gutentor-title{
-              ' . gutentor_typography_options_responsive_css($title_typography,'tablet') . '
-                  '.gutentor_box_four_device_options_css('margin',$title_Margin,'tablet').'
-                 '.gutentor_box_four_device_options_css('padding',$title_Padding,'tablet').'
-        }';
-            $local_dynamic_css['desktop'] .= '#section-' . $attributes['blockID'] . ' .gutentor-section-title .gutentor-title{
-              ' . gutentor_typography_options_responsive_css($title_typography, 'desktop') . '
-               ' . gutentor_box_four_device_options_css('margin', $title_Margin, 'desktop') . '
-               ' . gutentor_box_four_device_options_css('padding', $title_Padding, 'desktop') . '
-        }';
-
-            /*Imp hook for adding dynamic css*/
-            $local_dynamic_css = apply_filters('gutentor_dynamic_css',$local_dynamic_css,$attributes);
-            $output = gutentor_get_dynamic_css($local_dynamic_css);
-            return $output;
+            return array_merge_recursive($attr, $this->get_single_item_common_attrs_default_values());
         }
-	}
+    }
 }
 
 /**
@@ -3668,10 +3534,11 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
  *
  * @since    1.0.0
  */
-if( !function_exists( 'gutentor_block_base')){
+if (!function_exists('gutentor_block_base')) {
 
-	function gutentor_block_base() {
+    function gutentor_block_base()
+    {
 
-		return Gutentor_Block_Base::get_base_instance();
-	}
+        return Gutentor_Block_Base::get_base_instance();
+    }
 }

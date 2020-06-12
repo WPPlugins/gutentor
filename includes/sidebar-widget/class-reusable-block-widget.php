@@ -26,6 +26,8 @@ if ( ! class_exists( 'Gutentor_WP_Block_Widget' ) ) {
                     'description' => esc_html__( 'Feel free to add Gutenberg Block on the Widgets', 'gutentor' )
                 )
             );
+            /*Add Scripts*/
+            add_action('wp_enqueue_scripts', array($this, 'scripts'));
         }
 
         /*Widget Backend*/
@@ -123,7 +125,7 @@ if ( ! class_exists( 'Gutentor_WP_Block_Widget' ) ) {
             }
             if( !empty ( $wp_block_id ) ) :
                 $g_args = array(
-                    'p'                     => $wp_block_id,
+                    'p'                   => $wp_block_id,
                     'post_type'           => 'wp_block',
                 );
                 $g_query = new WP_Query( $g_args );
@@ -140,6 +142,40 @@ if ( ! class_exists( 'Gutentor_WP_Block_Widget' ) ) {
                 wp_reset_postdata();
             endif;
             echo $args['after_widget'];
+        }
+        /**
+         * Load scripts and styles
+         *
+         * @since    2.1.2
+         * @access   public
+         *
+         * @param null
+         * @return void
+         */
+        function scripts(){
+            if ( !is_active_widget(false, false, $this->id_base, true) ) {
+                return;
+            }
+            $gwb_options = $this->get_settings();
+            if( is_array($gwb_options) && !empty($gwb_options)){
+                foreach ( $gwb_options as $gwb_option){
+                    if( isset( $gwb_option[ 'wp_block_id' ] ) && $gwb_option[ 'wp_block_id' ] != 0 ){
+                        $wp_block_id    = absint( $gwb_option[ 'wp_block_id' ] );
+                        $g_args = array(
+                            'p'                   => $wp_block_id,
+                            'post_type'           => 'wp_block',
+                        );
+                        $g_query = new WP_Query( $g_args );
+                        /*The Loop*/
+                        if ( $g_query->have_posts() ):
+                            while( $g_query->have_posts() ):$g_query->the_post();
+                                gutentor_hooks()->load_lib_assets();
+                            endwhile;
+                        endif;
+                        wp_reset_postdata();
+                    }
+                }
+            }
         }
     } // Class Gutentor_WP_Block_Widget ends here
 }
