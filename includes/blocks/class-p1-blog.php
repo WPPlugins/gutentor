@@ -68,7 +68,7 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
          * @since 1.0.1
          * @return array
          */
-        protected function get_attrs(){
+        public function get_attrs(){
             $blog_post_attr = array(
                 'gID'   => array(
                     'type'    => 'string',
@@ -99,6 +99,32 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
                     'type'    => "string",
                     'default' => "gutentor-blog-grid"
                 ),
+                'pTaxTerm' => array(
+                    'type' => "array",
+                    'items' => array(
+                        'type' => "object",
+                        'label' => array(
+                            'type' => "string",
+                        ),
+                        'value' => array(
+                            'type' => "number",
+                        ),
+                    ),
+                ),
+                'pTaxType' => array(
+                    'type' => "string",
+                    'default' => "category"
+                ),
+                'pPostType' => array(
+                    'type' => "string",
+                    'default' => "post"
+                ),
+                'pIncludePosts' => array(
+                    'type' => "string",
+                ),
+                'pExcludePosts' => array(
+                    'type' => "string",
+                ),
                 'postsToShow'               => array(
                     'type'    => 'number',
                     'default' => 6
@@ -120,6 +146,10 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
                     'default'    => false,
                 ),
                 'pReverseContent'=> array(
+                    'type'    => 'boolean',
+                    'default'    => false,
+                ),
+                'pOnColInList'=> array(
                     'type'    => 'boolean',
                     'default'    => false,
                 ),
@@ -149,29 +179,72 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 			$blockID = isset($attributes['pID']) ? $attributes['pID'] : $attributes['gID'];
 			$gID = isset($attributes['gID']) ? $attributes['gID'] : '';
 			$output = '';
-			// the query
-			$args      = array(
-				'posts_per_page'      => $attributes['postsToShow'],
-				'orderby'             => $attributes['orderBy'],
-				'order'               => $attributes['order'],
-				'cat'                 => $attributes['categories'],
-				'ignore_sticky_posts' => 1
-			);
 
 			$tag = $attributes['mTag'] ? $attributes['mTag'] : 'div';
 			$template = $attributes['p1Temp'] ? $attributes['p1Temp'] : '';
 			$align = isset($attributes['align']) ? 'align'.$attributes['align'] : '';
 			$blockComponentAnimation = isset($attributes['mAnimation']) ? $attributes['mAnimation'] : '';
 
-			$the_query = new WP_Query( $args );
+            /*query args*/
+            $query_args = array(
+                'posts_per_page'    => isset($attributes['postsToShow'])?$attributes['postsToShow']:6,
+                'post_type'         => isset($attributes['pPostType'])?$attributes['pPostType']:'post',
+                'orderby'           => isset($attributes['orderBy'])?$attributes['orderBy']:'date',
+                'order'             => isset($attributes['order'])?$attributes['order']:'desc',
+                'paged'             => isset($attributes['paged'])?$attributes['paged']:1,
+                'ignore_sticky_posts'=> true,
+                'post_status'       => 'publish'
+            );
+
+            /*Backward compatible*/
+            if( isset($attributes['categories']) && !empty( $attributes['categories'])){
+                if( is_array($attributes['categories']) && !gutentor_is_array_empty($attributes['categories'])){
+                    $query_args['taxonomy'] = 'category';
+                    $query_args['term'] = $attributes['categories'];
+                }
+                if( !is_array($attributes['categories'])){
+                    $query_args['taxonomy'] = 'category';
+                    $query_args['term'] = $attributes['categories'];
+                }
+            }
+
+            if(isset( $attributes['pTaxType']) && !empty( $attributes['pTaxType']) &&
+                isset( $attributes['pTaxTerm']) && !empty( $attributes['pTaxTerm'])){
+
+                $query_args['taxonomy'] = $attributes['pTaxType'];
+
+                if( is_array( $attributes['pTaxTerm'])){
+                    $p1_terms = array();
+                    foreach ( $attributes['pTaxTerm'] as $p1_term){
+                        $p1_terms []= $p1_term['value'];
+                    }
+                    $query_args['term'] = $p1_terms;
+                }
+                elseif ( is_string($attributes['pTaxTerm'] ) || is_numeric($attributes['pTaxTerm'] )){
+                    $query_args['term'] = $attributes['pTaxTerm'];
+                }
+            }
+
+            if( isset( $attributes['offset']) && !empty($query_args['paged'] > 1) ){
+                $query_args['offset'] = $attributes['offset'];
+            }
+            if( isset( $attributes['pIncludePosts']) && !empty( $attributes['pIncludePosts'])){
+                $query_args['post__in'] = $attributes['pIncludePosts'];
+            }
+            if(isset( $attributes['pExcludePosts']) && !empty($attributes['pExcludePosts'])){
+                $query_args['post__not_in'] = $attributes['pExcludePosts'];
+            }
+
+			$the_query = new WP_Query( gutentor_get_query($query_args) );
 
 			if ($the_query->have_posts()) :
-				$output  .= '<'.$tag.' class="'.apply_filters('gutentor_post_module_main_wrap_class',gutentor_concat_space('gutentor-post-module','gutentor-post-module-p1', 'section-'.$gID,$template,$align), $attributes).'" id="'. esc_attr($blockID) . '" '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
+				$output  .= '<'.$tag.' class="'.apply_filters('gutentor_post_module_main_wrap_class',gutentor_concat_space('gutentor-post-module','gutentor-post-module-p1', 'section-'.$gID,$template,$align), $attributes).'" id="'. esc_attr($blockID) . '" data-gbid="'. esc_attr($gID) . '" '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
 				$output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
 				$output .= "<div class='".apply_filters( 'gutentor_post_module_container_class','grid-container', $attributes  )."'>";
 				$output .= apply_filters('gutentor_post_module_before_block_items', '', $attributes);
-				$output .= "<div class='". apply_filters('gutentor_post_module_grid_row_class', 'grid-row' , $attributes)."'>";
-				while ($the_query->have_posts()) : $the_query->the_post();
+				$output .= "<div class='". apply_filters('gutentor_post_module_grid_row_class', 'grid-row' , $attributes)."' ". gutentor_get_html_attr(apply_filters('gutentor_post_module_attr', array(), $attributes )).">";
+
+                while ($the_query->have_posts()) : $the_query->the_post();
 					$thumb_class = has_post_thumbnail() ? '' : 'gutentor-post-no-thumb';
 					$output .= "<article class='".apply_filters('gutentor_post_module_grid_column_class', gutentor_concat_space('gutentor-post',$thumb_class) , $attributes) . "'>";
 					$output .= '<div class="gutentor-post-item">';

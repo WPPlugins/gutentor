@@ -11,8 +11,7 @@ if (!class_exists('Gutentor_Block_Base')) {
      * @since 1.0.1
      *
      */
-    class Gutentor_Block_Base
-    {
+    class Gutentor_Block_Base{
 
         /**
          * Prevent some functions to called many times
@@ -31,8 +30,7 @@ if (!class_exists('Gutentor_Block_Base')) {
          * @return object
          * @since 1.0.1
          */
-        public static function get_base_instance()
-        {
+        public static function get_base_instance(){
 
             // Store the instance locally to avoid private static replication
             static $instance = null;
@@ -54,8 +52,7 @@ if (!class_exists('Gutentor_Block_Base')) {
          * @return void
          * @since 1.0.1
          */
-        public function run()
-        {
+        public function run(){
 
             if (method_exists($this, 'load_dependencies')) {
                 $this->load_dependencies();
@@ -76,8 +73,7 @@ if (!class_exists('Gutentor_Block_Base')) {
          * @return void
          * @since 1.0.1
          */
-        public function register_and_render()
-        {
+        public function register_and_render(){
 
             $args = array();
 
@@ -110,8 +106,7 @@ if (!class_exists('Gutentor_Block_Base')) {
          * @package    Gutentor
          * @author     Gutentor <info@gutentor.com>
          */
-        public function get_common_attrs()
-        {
+        public function get_common_attrs(){
             $common_attrs = array(
 
                 /*column*/
@@ -1929,13 +1924,25 @@ if (!class_exists('Gutentor_Block_Base')) {
                     'type' => 'string',
                     'default' => 'g-pos-d'
                 ),
+                'mPosOptD' => array(
+                    'type' => 'string',
+                    'default' => 'g-pos-custom'
+                ),
                 'mPosTypeM' => array(
                     'type' => 'string',
                     'default' => 'g-pos-d'
                 ),
+                'mPosOptM' => array(
+                    'type' => 'string',
+                    'default' => 'g-pos-custom'
+                ),
                 'mPosTypeT' => array(
                     'type' => 'string',
                     'default' => 'g-pos-d'
+                ),
+                'mPosOptT' => array(
+                    'type' => 'string',
+                    'default' => 'g-pos-custom'
                 ),
                 'mPosD' => array(
                     'type' => 'object',
@@ -3521,8 +3528,7 @@ if (!class_exists('Gutentor_Block_Base')) {
          * @since 1.0.1
          */
 
-        public function add_single_item_common_attrs_default_values($attr)
-        {
+        public function add_single_item_common_attrs_default_values($attr){
 
             return array_merge_recursive($attr, $this->get_single_item_common_attrs_default_values());
         }
@@ -3536,8 +3542,7 @@ if (!class_exists('Gutentor_Block_Base')) {
  */
 if (!function_exists('gutentor_block_base')) {
 
-    function gutentor_block_base()
-    {
+    function gutentor_block_base(){
 
         return Gutentor_Block_Base::get_base_instance();
     }

@@ -621,7 +621,7 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' )):
                 </style>
                 <?php
             }
-            if ( has_block( 'gutentor/p1' ) ) {
+            if ( has_block( 'gutentor/p1' ) || has_block( 'gutentor/p2' )) {
                 ?>
                 <style type="text/css">
                     <?php

@@ -85,7 +85,7 @@ if ( ! class_exists( 'Gutentor_P2_Post3_Template1' ) ) {
             }
             $index = 0;
             while ($the_query->have_posts()) : $the_query->the_post();
-                $output .= "<div class='".apply_filters('gutentor_post_module_p2_grid_class',"grid-4", $attributes) . "'>";
+                $output .= "<div class='".apply_filters('gutentor_post_module_p2_grid_class',"grid-lg-4 grid-md-4 grid-12", $attributes) . "'>";
                 $output .= $this->p2_single_article(get_post(), $attributes, $index);
                 $output .= '</div>';
                 $index++;

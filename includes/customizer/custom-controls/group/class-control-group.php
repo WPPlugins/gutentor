@@ -64,7 +64,7 @@ if ( class_exists( 'WP_Customize_Control' ) && !class_exists( 'Gutentor_Custom_C
 				$values = $this->value();
 			}
 			?>
-            <ul class="gutentor-gutentor-group-field-control-wrap">
+            <ul class="gutentor-group-field-control-wrap">
 				<?php $this->get_fields(); ?>
             </ul>
             <input type="hidden" <?php $this->link(); ?> class="gutentor-group-collection" value="<?php echo esc_attr( $values ); ?>"/>

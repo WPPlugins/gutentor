@@ -417,8 +417,7 @@ endif;
  */
 if (!function_exists('gutentor_get_theme_support')) :
 
-    function gutentor_get_theme_support()
-    {
+    function gutentor_get_theme_support(){
         $theme_support = get_theme_support('gutentor');
 
         return $theme_support;
@@ -547,26 +546,28 @@ if (!function_exists('gutentor_post_format_colors')) {
         $local_dynamic_css = '';
         /*Post Format color options*/
         $post_formats = get_theme_support('post-formats');
-        if (is_array($post_formats[0])) {
+        if (is_array($post_formats) && !empty($post_formats) && isset($post_formats[0])) {
             $post_formats = $post_formats[0];
-            array_unshift($post_formats, "standard");
-            foreach ($post_formats as $post_format) {
-                $post_format_color_css = '';
-                $post_format_data = get_option('gutentor-pf-' . esc_attr($post_format));
-                $post_format_data = json_decode($post_format_data, true);
-                $bg_color = (!is_null($post_format_data) && isset($post_format_data['bg_color']) && !empty($post_format_data['bg_color'])) ? $post_format_data['bg_color'] : '#fff';
-                $icon_color = (!is_null($post_format_data) && isset($post_format_data['icon_color']) && !empty($post_format_data['icon_color'])) ? $post_format_data['icon_color'] : '#1974d2';
-                if ($icon_color) {
-                    $post_format_color_css .= 'color:' . $icon_color . $important;
-                }
-                if ($bg_color) {
-                    $post_format_color_css .= 'background:' . $bg_color . $important;
-                }
-                /* add post format css */
-                if (!empty($post_format_color_css)) {
-                    $local_dynamic_css .= ".gutentor-post-format.gutentor-post-format-{$post_format}{
+            if (is_array($post_formats) && !empty($post_formats)) {
+                array_unshift($post_formats, "standard");
+                foreach ($post_formats as $post_format) {
+                    $post_format_color_css = '';
+                    $post_format_data = get_option('gutentor-pf-' . esc_attr($post_format));
+                    $post_format_data = json_decode($post_format_data, true);
+                    $bg_color = (!is_null($post_format_data) && isset($post_format_data['bg_color']) && !empty($post_format_data['bg_color'])) ? $post_format_data['bg_color'] : '#fff';
+                    $icon_color = (!is_null($post_format_data) && isset($post_format_data['icon_color']) && !empty($post_format_data['icon_color'])) ? $post_format_data['icon_color'] : '#1974d2';
+                    if ($icon_color) {
+                        $post_format_color_css .= 'color:' . $icon_color . $important;
+                    }
+                    if ($bg_color) {
+                        $post_format_color_css .= 'background:' . $bg_color . $important;
+                    }
+                    /* add post format css */
+                    if (!empty($post_format_color_css)) {
+                        $local_dynamic_css .= ".gutentor-post-format.gutentor-post-format-{$post_format}{
                        " . $post_format_color_css . "
                     }";
+                    }
                 }
             }
         }
@@ -604,8 +605,7 @@ if (!function_exists('gutentor_is_edit_page')) {
  *
  */
 if (!function_exists('gutentor_get_post_format_default_icon')) {
-    function gutentor_get_post_format_default_icon($post_format)
-    {
+    function gutentor_get_post_format_default_icon($post_format){
         switch ($post_format):
             case 'aside':
                 $icon = 'fas fa-columns';
@@ -654,8 +654,7 @@ if (!function_exists('gutentor_get_post_format_default_icon')) {
  *
  */
 if (!function_exists('gutentor_get_post_format_icon')) {
-    function gutentor_get_post_format_icon($post_format)
-    {
+    function gutentor_get_post_format_icon($post_format){
         $icon = gutentor_get_options('gutentor-pf-' . esc_attr($post_format));
         if (!$icon) {
             $icon = gutentor_get_post_format_default_icon($post_format);
@@ -674,17 +673,18 @@ if (!function_exists('gutentor_get_post_format_icon')) {
  *
  */
 if (!function_exists('gutentor_get_all_post_format_icons')) {
-    function gutentor_get_all_post_format_icons()
-    {
+    function gutentor_get_all_post_format_icons(){
         $post_formats = get_theme_support('post-formats');
         $icons = array();
-        if (is_array($post_formats[0])) {
+        if (is_array($post_formats) && !empty($post_formats) && isset($post_formats[0])) {
             $post_formats = $post_formats[0];
-            array_unshift($post_formats, "standard");
-            foreach ($post_formats as $post_format) {
-                $post_format_icon = gutentor_get_post_format_icon($post_format);
-                $decoded_post_format_icon = json_decode(gutentor_get_post_format_icon($post_format));
-                $icons[$post_format] = is_null($decoded_post_format_icon) ? $post_format_icon : $decoded_post_format_icon;
+            if (is_array($post_formats) && !empty($post_formats)) {
+                array_unshift($post_formats, "standard");
+                foreach ($post_formats as $post_format) {
+                    $post_format_icon = gutentor_get_post_format_icon($post_format);
+                    $decoded_post_format_icon = json_decode(gutentor_get_post_format_icon($post_format));
+                    $icons[$post_format] = is_null($decoded_post_format_icon) ? $post_format_icon : $decoded_post_format_icon;
+                }
             }
         }
         return $icons;
@@ -700,12 +700,203 @@ if (!function_exists('gutentor_get_all_post_format_icons')) {
  *
  */
 if (!function_exists('gutentor_check_post_format_support_enable')) {
-    function gutentor_check_post_format_support_enable()
-    {
+    function gutentor_check_post_format_support_enable(){
         $post_formats = get_theme_support('post-formats');
-        if (is_array($post_formats[0]) && !empty($post_formats[0])) {
-            return true;
+        if (is_array($post_formats) && !empty($post_formats) && isset($post_formats[0])){
+            if (is_array($post_formats[0]) && !empty($post_formats[0])) {
+                return true;
+            }
         }
         return false;
     }
+}
+
+/**
+ * Convert boolean to string
+ * gutentor_boolean_to_string
+ *
+ * @param  [mix] $var
+ * @return [boolean]
+ */
+if (!function_exists('gutentor_boolean_to_string')) {
+    function gutentor_boolean_to_string( $var ) {
+        if ( $var ) {
+            return 'true';
+        }
+        else{
+            return 'false';
+        }
+    }
+}
+
+/**
+ * Convert array to html attr
+ *
+ * @param  [array] $attr_list
+ * @return [string]
+ */
+if (!function_exists('gutentor_get_html_attr')) {
+    function gutentor_get_html_attr( $attr_list ) {
+        if( !is_array( $attr_list )){
+            return '';
+        }
+        $attr = '';
+        foreach ($attr_list as $key => $value) {
+            if( $value )
+                $attr.= esc_attr($key) . '="' . esc_attr($value) . '" ';
+        }
+        return  $attr;
+    }
+}
+
+/**
+ * Function to create query args
+ *
+ * @param  [array] $attr
+ * @return array
+ */
+function gutentor_get_query($attr) {
+    $query_args = array(
+        'posts_per_page'    => isset($attr['posts_per_page']) ? $attr['posts_per_page'] : 3,
+        'post_type'         => isset($attr['post_type']) ? $attr['post_type'] : 'post',
+        'orderby'           => isset($attr['orderby']) ? $attr['orderby'] : 'date',
+        'order'             => isset($attr['order']) ? $attr['order'] : 'desc',
+        'paged'             => isset($attr['paged']) ? $attr['paged'] : 1,
+        'ignore_sticky_posts'=> true,
+        'post_status'       => 'publish'
+    );
+
+    if(isset( $attr['taxonomy'] ) && $attr['taxonomy'] &&
+        isset( $attr['term'] ) && $attr['term'] && $attr['term'] != 'gAll') {
+        $query_args['tax_query'] = array(
+            array(
+                'taxonomy' => $attr['taxonomy'],
+                'field'    => 'id',
+                'terms'    => $attr['term'],
+            ),
+        );
+    }
+    if(isset($attr['offset']) && $attr['offset'] && !($query_args['paged'] > 1) ){
+        $query_args['offset'] = isset($attr['offset']) ? $attr['offset'] : 0;
+    }
+    if(isset($attr['post__in']) && $attr['post__in']){
+        $query_args['post__in'] = explode(',', $attr['post__in']);
+    }
+    if(isset($attr['post__not_in']) && $attr['post__not_in']){
+        $query_args['post__not_in'] = explode(',', $attr['post__not_in']);
+    }
+    return $query_args;
+}
+
+/**
+ * Function to create query args
+ *
+ * @param  [array] $attr
+ * @return array
+ */
+function gutentor_get_block_by_id($blocks, $blockId) {
+    if ( is_array( $blocks ) && !empty( $blocks ) ) {
+        foreach ( $blocks as $block ) {
+
+            if ( isset($block['attrs']['gID']) && $block['attrs']['gID'] == $blockId){
+                return $block;
+            }
+            if ( isset( $block['innerBlocks'] ) && ! empty( $block['innerBlocks'] ) && is_array( $block['innerBlocks'] ) ) {
+                if( gutentor_get_block_by_id( $block['innerBlocks'],$blockId )){
+                    return gutentor_get_block_by_id( $block['innerBlocks'],$blockId );
+                }
+            }
+        }
+    }
+    return array();
+}
+
+/**
+ * Function create pagination
+ *
+ * @param  [array] $attr
+ * @return String
+ */
+function gutentor_pagination( $paged= false, $max_num_pages = false ) {
+    $phtml = '';
+    if( !$paged){
+        $paged = get_query_var('paged') ? get_query_var('paged') : 1;
+    }
+    if(!$max_num_pages) {
+        global $wp_query;
+        $max_num_pages = $wp_query->max_num_pages;
+        if(!$max_num_pages) {
+            $max_num_pages = 1;
+        }
+    }
+    $mid_pages = $paged >= 3? array($paged-1,$paged,$paged+1):array(1,2,3);
+    if($max_num_pages>1) {
+        if (!in_array(1, $mid_pages)){
+            $phtml .= '<li class="gutentor-pagination-item">
+                    <a class="gutentor-pagination-link" href="#" data-gpage="1">'.__('1','gutentor').'</a>
+                </li>';
+        }
+        if( $paged > 3 ){
+            $phtml .= '<li class="gutentor-pagination-item gutentor-pagination-dots"><a class="gutentor-pagination-link" href="#">...</a></li>';
+        }
+        foreach ($mid_pages as $i) {
+            if($max_num_pages >= $i){
+                $is_active = $paged === $i?' gutentor-pagination-active':'';
+                $phtml .= '<li class="gutentor-pagination-item'.$is_active.'">
+                    <a class="gutentor-pagination-link" href="#" data-gpage="'.$i.'">'.__($i,'gutentor').'</a>
+                </li>';
+            }
+        }
+        if( $max_num_pages > $paged+1){
+            if( $max_num_pages > 3 ){
+                $phtml .= '<li class="gutentor-pagination-item gutentor-pagination-dots"><a class="gutentor-pagination-link" href="#">...</a></li>';
+            }
+            if( $max_num_pages > 3 ){
+                $phtml .= '<li class="gutentor-pagination-item">
+                    <a class="gutentor-pagination-link" href="#" data-gpage="'.$max_num_pages.'">'.__($max_num_pages,'gutentor').'</a>
+                </li>';
+            }
+        }
+    }
+    return $phtml;
+}
+
+
+/**
+ * Get Post Types.
+ *
+ * @since 2.1.0
+ */
+function gutentor_get_post_types(){
+
+    $post_types = get_post_types(
+        array(
+            'public'       => true,
+            'show_in_rest' => true,
+        ),
+        'objects'
+    );
+
+    $options = array();
+
+    foreach ($post_types as $post_type) {
+        if ('product' === $post_type->name || 'attachment' === $post_type->name) {
+            continue;
+        }
+
+        $options[] = array(
+            'value' => $post_type->name,
+            'label' => $post_type->label,
+        );
+    }
+
+    return $options;
+}
+
+function gutentor_is_array_empty($array) {
+    foreach($array as $key => $val) {
+        if (trim($val) !== '')
+            return false;
+    }
+    return true;
 }

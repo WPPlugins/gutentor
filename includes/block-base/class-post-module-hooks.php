@@ -113,6 +113,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function run(){
             /*Block Specific PHP hooks*/
             $this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_main_wrap_classes',10,2);
+            $this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_main_wrap_additional_classes',10,2);
             $this->add_filter( 'gutentor_post_module_before_container', $this, 'addAdvancedVideoOutput',10,2);
             $this->add_filter( 'gutentor_post_module_container_class', $this, 'add_container_remove_space_classes',15,2);
             $this->add_filter( 'gutentor_post_module_grid_row_class', $this, 'add_row_remove_space_classes',15,2);
@@ -125,11 +126,12 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
             $this->add_filter( 'gutentor_save_link_attr', $this, 'addButtonLinkAttr',10,3);
             $this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'addingBlogStyleOptionsClass',15,2);
             $this->add_filter( 'gutentor_post_module_enable_column', $this, 'remove_column_class_blog_post',8,2);
+            $this->add_filter( 'gutentor_edit_news_ticker_data_attr', $this, 'add_news_ticker_data',15,2);
 
 		}
 
 		/**
-		 * Adding Google Map Section Classes
+		 * Adding Main  Section Classes
 		 *
 		 * @param {array} output
 		 * @param {object} props
@@ -146,48 +148,12 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 
 			$local_data                  = '';
 
-            $elementAnimation =  isset($attributes['mAnimation']) ? $attributes['mAnimation'] : false;
-            $has_animation = ($elementAnimation && array_key_exists('Animation',$attributes['mAnimation'])) ? $attributes['mAnimation']['Animation'] :false;
-            $animation_class  =   ($has_animation && 'none' != $has_animation) ? gutentor_concat_space('wow animated ', $has_animation): '';
-			$local_data =  gutentor_concat_space($local_data, $animation_class);
-
-			/*Section Enable Position*/
-			$enable_position     = (isset($attributes['mOnPos'])) ? $attributes['mOnPos'] : false;
-			if($enable_position){
-				/*Section Desktop Position*/
-				$position_desktop      = ($attributes['mPosTypeD']) ? $attributes['mPosTypeD'].'-desktop' : false;
-				$local_data          = gutentor_concat_space($local_data, $position_desktop);
-
-				/*Section Tablet Position*/
-				$position_tablet      = ($attributes['mPosTypeT']) ? $attributes['mPosTypeT'].'-tablet' : false;
-				$local_data          = gutentor_concat_space($local_data, $position_tablet);
-
-				/*Section Mobile Position*/
-				$position_mobile      = ($attributes['mPosTypeM']) ? $attributes['mPosTypeM'].'-mobile' : false;
-				$local_data           = gutentor_concat_space($local_data, $position_mobile);
-
-			}
-
             $blockComponentBGType = (isset($attributes['mBGType'])) ? $attributes['mBGType'] : '';
 			if($blockComponentBGType){
                 /* Bg classes */
                 $bg_class = GutentorBackgroundOptionsCSSClasses($blockComponentBGType);
                 $local_data = gutentor_concat_space($local_data, $bg_class);
             }
-
-			/*Section Desktop Display*/
-			if(isset($attributes['mHideMode'])){
-				$section_desktop      = array_key_exists('desktop',$attributes['mHideMode']) && $attributes['mHideMode']['desktop'] ? 'd-lg-none' : '';
-				$local_data           = gutentor_concat_space($local_data, $section_desktop);
-
-				/*Section Tablet Display*/
-				$section_tablet      = array_key_exists('tablet',$attributes['mHideMode']) && $attributes['mHideMode']['tablet'] ? 'd-md-none d-lg-block' : '';
-				$local_data          = gutentor_concat_space($local_data, $section_tablet);
-
-				/*Section Mobile Display*/
-				$section_mobile      = array_key_exists('mobile',$attributes['mHideMode']) && $attributes['mHideMode']['mobile'] ? 'd-none d-sm-block' : '';
-				$local_data          = gutentor_concat_space($local_data, $section_mobile);
-			}
 
             /*Overlay classes*/
             $enable_overlay = (isset($attributes['mOnOverlay'])) ? $attributes['mOnOverlay'] : false;
@@ -202,11 +168,6 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
                 $local_data           = gutentor_concat_space($local_data,$enable_width_img);
             }
 
-            /*add list reverse class name*/
-            if(isset($attributes['gStyle']) && $attributes['pReverseContent'] ){
-                $list_reverse_class     = ($attributes['pReverseContent'] && 'gutentor-blog-list' === $attributes['gStyle']) ? 'gutentor-reverse-list' : '';
-                $local_data           = gutentor_concat_space($local_data,$list_reverse_class);
-            }
 
             /*content vertical align class*/
             $module_height_enable  = (isset($attributes['mOnHeight'])) ? $attributes['mOnHeight'] : false;
@@ -221,7 +182,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
             $align_desktop  = (isset($attributes['mContVAlignD']) )? $attributes['mContVAlignD'] : false;
 
             $vertical_align_condition = ($module_height_enable && $module_height && ($module_height_desktop || $module_height_tablet || $module_height_mobile));
-            if($vertical_align_condition && $align_enable){
+            if(!in_array($gutentorBlockName , array('gutentor/p2')) && $vertical_align_condition && $align_enable){
 
                 $align_m_class     = ($align_mobile) ? $align_mobile.'-mobile': '';
                 $local_data           = gutentor_concat_space($local_data,$align_m_class);
@@ -306,6 +267,80 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		}
 
         /**
+         * Adding Main  Section Classes
+         *
+         * @param {array} output
+         * @param {object} props
+         * @return {array}
+         */
+        public function add_main_wrap_additional_classes( $output, $attributes ){
+
+            $gutentorBlockName      = (isset($attributes['gName'])) ? $attributes['gName'] : '';
+            $block_list             = array('gutentor/p1','gutentor/p2','gutentor/p5');
+            $block_list             = apply_filters('gutentor_post_module_main_wrap_class_accessor_block',$block_list);
+            if(!in_array($gutentorBlockName , $block_list)){
+                return $output;
+            }
+
+            $local_data                  = '';
+
+            $elementAnimation =  isset($attributes['mAnimation']) ? $attributes['mAnimation'] : false;
+            $has_animation = ($elementAnimation && array_key_exists('Animation',$attributes['mAnimation'])) ? $attributes['mAnimation']['Animation'] :false;
+            $animation_class  =   ($has_animation && 'none' != $has_animation) ? gutentor_concat_space('wow animated ', $has_animation): '';
+            $local_data =  gutentor_concat_space($local_data, $animation_class);
+
+            /*Section Enable Position*/
+            $enable_position     = (isset($attributes['mOnPos'])) ? $attributes['mOnPos'] : false;
+            if($enable_position){
+                /*Section Desktop Position*/
+                $position_desktop      = ($attributes['mPosTypeD']) ? $attributes['mPosTypeD'].'-desktop' : false;
+                $local_data          = gutentor_concat_space($local_data, $position_desktop);
+
+                /*Section Tablet Position*/
+                $position_tablet      = ($attributes['mPosTypeT']) ? $attributes['mPosTypeT'].'-tablet' : false;
+                $local_data          = gutentor_concat_space($local_data, $position_tablet);
+
+                /*Section Mobile Position*/
+                $position_mobile      = ($attributes['mPosTypeM']) ? $attributes['mPosTypeM'].'-mobile' : false;
+                $local_data           = gutentor_concat_space($local_data, $position_mobile);
+
+                /*Section Desktop Position*/
+                $position_opt_desktop   = ($attributes['mPosOptD']) ? $attributes['mPosOptD'].'-desktop' : false;
+                $local_data             = gutentor_concat_space($local_data, $position_opt_desktop);
+
+                /*Section Tablet Position*/
+                $position_opt_tablet    = ($attributes['mPosOptT']) ? $attributes['mPosOptT'].'-tablet' : false;
+                $local_data             = gutentor_concat_space($local_data, $position_opt_tablet);
+
+                /*Section Mobile Position*/
+                $position_opt_mobile    = ($attributes['mPosOptM']) ? $attributes['mPosOptM'].'-mobile' : false;
+                $local_data             = gutentor_concat_space($local_data, $position_opt_mobile);
+
+            }
+
+            /*Section Desktop Display*/
+            if(isset($attributes['mHideMode'])){
+                $section_desktop      = array_key_exists('desktop',$attributes['mHideMode']) && $attributes['mHideMode']['desktop'] ? 'd-lg-none' : '';
+                $local_data           = gutentor_concat_space($local_data, $section_desktop);
+
+                /*Section Tablet Display*/
+                $section_tablet      = array_key_exists('tablet',$attributes['mHideMode']) && $attributes['mHideMode']['tablet'] ? 'd-md-none d-lg-block' : '';
+                $local_data          = gutentor_concat_space($local_data, $section_tablet);
+
+                /*Section Mobile Display*/
+                $section_mobile      = array_key_exists('mobile',$attributes['mHideMode']) && $attributes['mHideMode']['mobile'] ? 'd-none d-sm-block' : '';
+                $local_data          = gutentor_concat_space($local_data, $section_mobile);
+            }
+
+            /*Concat Output with local data*/
+            $local_data = gutentor_concat_space($output, $local_data);
+
+            return $local_data;
+
+
+        }
+
+        /**
          * Advanced Options Video Output
          * @param {object} output
          * @param {object} props
@@ -314,7 +349,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
         public function addAdvancedVideoOutput($output, $attributes)
         {
             $gutentorBlockName = (isset($attributes['gName'])) ? $attributes['gName'] : '';
-            $block_list = array('gutentor/p1');
+            $block_list = array('gutentor/p1','gutentor/p2');
             $block_list = apply_filters('gutentor_post_block_access_bg_video_html', $block_list);
             if (!in_array($gutentorBlockName, $block_list)) {
                 return $output;
@@ -521,6 +556,9 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
          * @return {array}
          */
         public function add_column_class( $output, $attributes ){
+            if( isset($attributes['p1CarouselOpt']) && $attributes['p1CarouselOpt']['enable']){
+                return $output;
+            }
 
 	        $gutentorBlockName      = (isset($attributes['gName'])) ? $attributes['gName'] : '';
 	        $block_list             = array('gutentor/p1');
@@ -594,10 +632,44 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
             if ('gutentor/p1' !== $attributes['gName']) {
                 return $output;
             }
-            if ($attributes['gStyle'] === 'gutentor-blog-list') {
+            if ($attributes['gStyle'] === 'gutentor-blog-list' && !$attributes['pOnColInList']) {
                 return false;
             }
             return $output;
+        }
+
+        /**
+         * Adding News Ticker Data
+         *
+         * @param {array} output
+         * @param {object} props
+         * @return {array}
+         */
+        public function add_news_ticker_data( $output, $attributes ){
+            if ('gutentor/p5' !== $attributes['gName']) {
+                return $output;
+            }
+            $local_data = array();
+            if( isset($attributes['p5Type'])){
+                $type = ($attributes['p5Type']) ? $attributes['p5Type'] : false;
+                if($type){
+                    $local_data['data-type'] = $type;
+                }
+            }
+            if( isset($attributes['p5Direction'])){
+                $direction = ($attributes['p5Direction']) ? $attributes['p5Direction'] : false;
+                if($direction){
+                    $local_data['data-direction'] = $direction;
+                }
+            }
+            if( isset($attributes['p5Speed'])){
+                $local_data['data-speed']  = $attributes['p5Speed'];
+            }
+            if( isset($attributes['p5PauseOnHover'])){
+                $local_data['data-pauseOnHover']  = $attributes['p5PauseOnHover'];
+            }
+            return $local_data;
+
         }
 
 	}

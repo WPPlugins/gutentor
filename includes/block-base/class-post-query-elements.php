@@ -102,6 +102,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$overlay_enable = ($overlay_obj && array_key_exists('enable',$overlay_obj)) ? $attributes['pFImgOColor']['enable'] :false;
 
 			$overlay = ($overlay_enable) ? "<div class='overlay'></div>" : '';
+            $overlay= ($overlay_enable) ? 'gutentor-overlay':'';
 			$enable_image_display = isset($attributes['pOnImgDisplayOpt']) ? $attributes['pOnImgDisplayOpt'] : false;
 			$image_display = isset($attributes['pImgDisplayOpt']) ? $attributes['pImgDisplayOpt'] : false;
 			if (isset($attributes['pOnFImg']) && $attributes['pOnFImg'] ) {
@@ -110,14 +111,14 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					if ( 'bg-image' == $image_display && $enable_image_display ) {
 						$url = wp_get_attachment_url( get_post_thumbnail_id( $post->ID ) );
 						if ( $url ) {
-							$image_output .= '<div class="gutentor-bg-image" style="background-image:url(' . $url . ')">';
-							$image_output .= $overlay;
+                            $image_output .= '<div class="'.gutentor_concat_space('gutentor-bg-image',$overlay).'" style="background-image:url(' . $url . ')">';
+                            $image_output .= $overlay;
 							$image_output .= '</div>';
 						}
 
 					} else {
-						$image_output .= '<div class="gutentor-image-thumb">';
-						$image_output .= get_the_post_thumbnail( '', '', '' );
+                        $image_output .= '<div class="'.gutentor_concat_space('gutentor-image-thumb',$overlay).'">';
+                        $image_output .= get_the_post_thumbnail( '', '', '' );
 						$image_output .= $overlay;
 						$image_output .= '</div>';
 					}

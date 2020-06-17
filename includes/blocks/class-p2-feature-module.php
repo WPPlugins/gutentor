@@ -124,6 +124,32 @@ if ( ! class_exists( 'Gutentor_P2_Feature_Module' ) ) {
                     'type'    => "number",
                     'default' => 1
                 ),
+                'pTaxType' => array(
+                    'type' => "string",
+                    'default' => "category"
+                ),
+                'pTaxTerm' => array(
+                    'type' => "array",
+                    'items' => array(
+                        'type' => "object",
+                        'label' => array(
+                            'type' => "string",
+                        ),
+                        'value' => array(
+                            'type' => "number",
+                        ),
+                    ),
+                ),
+                'pPostType' => array(
+                    'type' => "string",
+                    'default' => "post"
+                ),
+                'pIncludePosts' => array(
+                    'type' => "string",
+                ),
+                'pExcludePosts' => array(
+                    'type' => "string",
+                ),
                 'postsToShow'               => array(
                     'type'    => 'number',
                     'default' => 6
@@ -191,24 +217,68 @@ if ( ! class_exists( 'Gutentor_P2_Feature_Module' ) ) {
 			$blockID = isset($attributes['pID']) ? $attributes['pID'] : $attributes['gID'];
 			$gID = isset($attributes['gID']) ? $attributes['gID'] : '';
 			$output = '';
-			// the query
-			$args      = array(
-				'posts_per_page'      => $attributes['postsToShow'],
-				'orderby'             => $attributes['orderBy'],
-				'order'               => $attributes['order'],
-				'cat'                 => $attributes['categories'],
-				'ignore_sticky_posts' => 1
-			);
 
 			$tag = $attributes['mTag'] ? $attributes['mTag'] : 'section';
 			$template = $attributes['p2Temp'] ? $attributes['p2Temp'] : '';
 			$post_number = $attributes['postsToShow'] ? $attributes['postsToShow'] : '';
-			$blockComponentAnimation = isset($attributes['mAnimation']) ? $attributes['mAnimation'] : '';
+            $align = isset($attributes['align']) ? 'align'.$attributes['align'] : '';
+            $blockComponentAnimation = isset($attributes['mAnimation']) ? $attributes['mAnimation'] : '';
 
-            $gutentor_p2_news_the_query = new WP_Query( $args );
+            /*query args*/
+            $query_args = array(
+                'posts_per_page'    => isset($attributes['postsToShow'])?$attributes['postsToShow']:6,
+                'post_type'         => isset($attributes['pPostType'])?$attributes['pPostType']:'post',
+                'orderby'           => isset($attributes['orderBy'])?$attributes['orderBy']:'date',
+                'order'             => isset($attributes['order'])?$attributes['order']:'desc',
+                'paged'             => isset($attributes['paged'])?$attributes['paged']:1,
+                'ignore_sticky_posts'=> true,
+                'post_status'       => 'publish'
+            );
+
+            /*Backward compatible*/
+            if( isset($attributes['categories']) && !empty( $attributes['categories'])){
+                if( is_array($attributes['categories']) && !gutentor_is_array_empty($attributes['categories'])){
+                    $query_args['taxonomy'] = 'category';
+                    $query_args['term'] = $attributes['categories'];
+                }
+                if( !is_array($attributes['categories'])){
+                    $query_args['taxonomy'] = 'category';
+                    $query_args['term'] = $attributes['categories'];
+                }
+            }
+
+            if(isset( $attributes['pTaxType']) && !empty( $attributes['pTaxType']) &&
+                isset( $attributes['pTaxTerm']) && !empty( $attributes['pTaxTerm'])){
+
+                $query_args['taxonomy'] = $attributes['pTaxType'];
+
+                if( is_array( $attributes['pTaxTerm'])){
+                    $p2_terms = array();
+                    foreach ( $attributes['pTaxTerm'] as $p2_term){
+                        $p2_terms []= $p2_term['value'];
+                    }
+                    $query_args['term'] = $p2_terms;
+                }
+                elseif ( is_string($attributes['pTaxTerm'] ) || is_numeric($attributes['pTaxTerm'] )){
+                    $query_args['term'] = $attributes['pTaxTerm'];
+                }
+
+            }
+
+            if( isset( $attributes['offset']) && !empty($query_args['paged'] > 1) ){
+                $query_args['offset'] = $attributes['offset'];
+            }
+            if( isset( $attributes['pIncludePosts']) && !empty( $attributes['pIncludePosts'])){
+                $query_args['post__in'] = $attributes['pIncludePosts'];
+            }
+            if(isset( $attributes['pExcludePosts']) && !empty($attributes['pExcludePosts'])){
+                $query_args['post__not_in'] = $attributes['pExcludePosts'];
+            }
+
+            $gutentor_p2_news_the_query = new WP_Query( gutentor_get_query($query_args) );
 
 			if ($gutentor_p2_news_the_query->have_posts()) :
-				$output  .= '<'.$tag.' class="'.apply_filters('gutentor_post_module_main_wrap_class',gutentor_concat_space('section-'.$gID,'gutentor-post-module','gutentor-post-module-p2','gutentor-post-'.$post_number,'gutentor-template-'.$template), $attributes).'" id="'. esc_attr($blockID) . '" '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
+				$output  .= '<'.$tag.' class="'.apply_filters('gutentor_post_module_main_wrap_class',gutentor_concat_space('section-'.$gID,'gutentor-post-module','gutentor-post-module-p2','gutentor-post-'.$post_number,$align,'gutentor-template-'.$template), $attributes).'" id="'. esc_attr($blockID) . '" '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
 				$output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
 				$output .= "<div class='".apply_filters( 'gutentor_post_module_container_class','grid-container', $attributes  )."'>";
 				$output .= "<div class='".apply_filters( 'gutentor_post_module_grid_row_class','grid-row', $attributes  )."'>";
@@ -226,8 +296,7 @@ if ( ! class_exists( 'Gutentor_P2_Feature_Module' ) ) {
 
 			// Restore original Post Data
 			wp_reset_postdata();
-			wp_reset_query();
-            return $output;
+			return $output;
 		}
 	}
 }

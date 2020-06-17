@@ -168,6 +168,7 @@ class Gutentor {
 		require_once GUTENTOR_PATH . 'includes/block-base/class-post-query-elements.php';
 		require_once GUTENTOR_PATH . 'includes/block-base/class-block-hooks.php';
 		require_once GUTENTOR_PATH . 'includes/block-base/class-post-module-hooks.php';
+		require_once GUTENTOR_PATH . 'includes/block-base/class-post-carousel-hooks.php';
 
 		/*Blocks*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-about-block.php';
@@ -206,6 +207,10 @@ class Gutentor {
          /*Post Module*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p1-blog.php';/* ***Do not remove required for PHP BLOCK*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p2-feature-module.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-p5-news-ticker.php';/* ***Do not remove required for PHP BLOCK*/
+
+        /*Frontend Rest API*/
+        require_once GUTENTOR_PATH . 'includes/tools/class-self-api-handler.php';
 
 		/*Advanced Import*/
 		require_once GUTENTOR_PATH . 'includes/tools/class-advanced-import.php';

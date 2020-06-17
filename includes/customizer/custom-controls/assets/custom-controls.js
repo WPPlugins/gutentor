@@ -354,10 +354,10 @@ jQuery( document ).ready( function( $ ) {
         });
 
 
-        customize_theme_controls.on('keyup change', '.gutentor-gutentor-group-field-control-wrap [data-single-name], .gutentor-gutentor-group-field-control-wrap [data-cssbox-name], .responsive-range',function(){
+        customize_theme_controls.on('keyup change', '.gutentor-group-field-control-wrap [data-single-name], .gutentor-group-field-control-wrap [data-cssbox-name], .responsive-range',function(){
 
             var group_field = $(this),
-                control_wrap = $(this).closest(".gutentor-gutentor-group-field-control-wrap");
+                control_wrap = $(this).closest(".gutentor-group-field-control-wrap");
             
             if( group_field.hasClass('gutentor-groupcssbox-field') ){
                 if( !group_field.hasClass('groupcssbox_link') ){
@@ -406,7 +406,7 @@ jQuery( document ).ready( function( $ ) {
 
             var selectParent        = group_field.parent().closest(".single-field"),
                 select_data_attr    = group_field.attr('data-single-name'),
-                control_wrap        = $(this).closest(".gutentor-gutentor-group-field-control-wrap"),
+                control_wrap        = $(this).closest(".gutentor-group-field-control-wrap"),
                 image_preview_wrap   = selectParent.siblings().find('.img-preview-wrap');
 
             if( select_data_attr === 'enable-overlay' ){
@@ -439,19 +439,19 @@ jQuery( document ).ready( function( $ ) {
             }
         }
 
-        customize_theme_controls.on('change', '.gutentor-gutentor-group-field-control-wrap select[data-single-name]',function(){
+        customize_theme_controls.on('change', '.gutentor-group-field-control-wrap select[data-single-name]',function(){
             cosmoswp_group_field_border_style_control($(this))
         });
 
-        customize_theme_controls.find('.gutentor-gutentor-group-field-control-wrap select[data-single-name]').each(function(){
+        customize_theme_controls.find('.gutentor-group-field-control-wrap select[data-single-name]').each(function(){
             cosmoswp_group_field_border_style_control($(this))
         });
 
-        customize_theme_controls.on('change', '.gutentor-gutentor-group-field-control-wrap input[type="checkbox"]',function(){
+        customize_theme_controls.on('change', '.gutentor-group-field-control-wrap input[type="checkbox"]',function(){
             cosmoswp_group_field_check_overlay_color_control($(this))
         });
 
-        customize_theme_controls.find('.gutentor-gutentor-group-field-control-wrap input[type="checkbox"]').each(function(){
+        customize_theme_controls.find('.gutentor-group-field-control-wrap input[type="checkbox"]').each(function(){
             cosmoswp_group_field_check_overlay_color_control($(this))
         });
 

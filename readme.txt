@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.4.1
 Requires PHP: 5.6.20
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,7 @@ Gutentor is a lightweight WordPress plugin, it is optimized for performance. Int
 * Device specific responsive controls
 * Advanced Typography Options which includes all available google fonts and systems fonts
 * Video background Options
+* Highly Optimized, Performance focused
 * Inline, Internal or External CSS files for dynamic CSS
 
 While you use Template Library features of Gutentor, Gutentor fetches screenshots, images and templates(demo) JSON files from [Gutentor Demo Library](https://www.demo.gutentor.com/) and after your insert template library images link are from the external site. You have to change the images after you import templates and blocks. This helps you to import templates with a single click. You must accept [terms](https://www.gutentor.com/terms/) and [privacy](https://www.gutentor.com/privacy/) to use Gutentor Template Library Features.
@@ -51,6 +52,7 @@ While you use Template Library features of Gutentor, Gutentor fetches screenshot
 * Templates
 * Impressive slider and carousel
 * Highly Responsive and SEO friendly
+* JS/CSS Framework only load if block is being used on the post and page
 * Quality support service
 
 == ADVANCED PAGE BUILDING GUTENBERG BLOCKS INSIDE GUTENTOR ==
@@ -86,6 +88,9 @@ Gutentor Blocks are categorized on 3 different types:
 
 * Post Module
 * Post Feature Module
+* Advanced Post Module
+* Post Carousel Module
+* Post News Ticker Module
 
 === 4. GUTENTOR WIDGET ===
 
@@ -119,13 +124,13 @@ Gutentor Blocks are categorized on 3 different types:
 * Timeline
 * Video Popup
 
-Gutentor provides awesome and innovative gutenberg blocks for enhancing your website at an advanced level.
+Gutentor provides awesome and innovative Gutenberg blocks for enhancing your website at an advanced level.
 
 Here are the details of the Gutentor blocks:
 
 === 1. GUTENTOR ELEMENT ===
 
-Gutentor elements are conceptualized to use inside the Gutentor Module but of course, you can use it anywhere on your editor. Gutentor elements are small unit of Gutenberg blocks with all set of designing options, combining gutentor elements you can move up to the elegant blocks, sections and full page.
+Gutentor elements are conceptualized to use inside the Gutentor Module but of course, you can use it anywhere on your editor. Gutentor elements are a small unit of Gutenberg blocks with all set of designing options, combining gutentor elements you can move up to the elegant blocks, sections and full page.
 
 - **Advanced Text:** Insert text with advanced options.
 - **Button:** Prompt visitors to take action with attractive buttons.
@@ -155,11 +160,27 @@ We have the plan to develop more gutentor elements and gutentor module on the co
 
 === 3. GUTENTOR POSTS ===
 
-Gutentor posts category are collections of blocks related to WordPress posts.
+Gutentor posts category is collections of blocks related to WordPress posts and post types. We have developed post blocks in such a way that you can create almost every possible design from post and post types for FREE!!!
 
-- **Post Module:** Display Blog Post with list and grid view with different template. Control each small unit of blog-post like feature image, title, excerpt, meta elements with advanced options, sort elements and so on.
+- Perfect to create Blog, News and Magazine Sites
+
+Upcoming Features:
+
+- WooCommerce Cart Support
+- EDD Cart Support
+- Suggest us [here](https://wordpress.org/support/plugin/gutentor/)
+
+Gutenberg Block in Gutentor Post
+
+- **Post Module:** Display Blog Post with a list and grid view with a different template. Control each small unit of blog-post like feature image, title, excerpt, meta elements with advanced options, sort elements and so on.
 
 - **Post Feature Module:** - Showcase your Blog Article Post with an attractive design template. Currently, we have 38 unique and lovely templates available with advanced design options. You can create an unlimited number of stunning blog section designs for your site and customize them as per your need. This block module is developed especially for blog, news or magazine sites.
+
+- **Advanced Post Module:** - Advanced Post Module is a combination of multiple blocks like Post Module, Post Header and Post Footer. Post Header is a template combination of Gutentor Simple Text, Term Filter and Navigation. Similarly, Post Footer is a template combination of Gutentor Simple Text, Term Filter, Pagination, Navigation and Load more button. This module is the most advanced block we have ever build, try it out and control each element.
+
+- **Post Carousel Module:** - Post Carousel Module use Post Module as an inner block. You have all options of Post Module on Post Carousel Module with added Advanced Carousel Options. Since we are using framework Slick Carousel, we have added almost all possible and useful options related to the Slick Carousel. Create beautiful and unique Post Carousel using our Post Carousel Module.
+
+- **Post News Ticker Module:** - News Ticker is very important for Magazine and News Site. To create a news ticker module on Gutentor, we have developed our own jQuery library AcmeTicker. It includes all major and useful options to create News Ticker unique and beautiful.
 
 === 4. GUTENTOR WIDGET ===
 
@@ -260,32 +281,68 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Changelog ==
 
+= 2.1.3 - 2020-06-12 =
+
+MAJOR UPDATE on POST MODULE
+You can now design your Blog, News and Magazine site without any limitations.
+
+* Added : New Block => Advanced Post Module
+* Added : New Block => Post Carousel Module
+* Added : New Block => Post News Ticker Module
+* Added : New Block => Post Header
+* Added : New Block => Post Footer
+* Added : New Block => Single column for Post Header and Footer
+* Added : New Block => Pagination
+* Added : New Block => Navigation
+* Added : New Block => Term Filter
+* Added : New advanced query control on Post and Post Feature Module
+* Added : Advanced Column Sticky Options
+* Added : Advanced Column 3-6-3 column template
+* Updated : Advanced Column editor design
+* Updated : Post Module to column management for Post Carousel
+* Updated : Post Featured Module cat color
+* Updated : Post Featured Module with align class
+* Updated : Post Featured Module with background CSS
+* Updated : Post Slider reverse options
+* Updated : Allowed Post and Post Feature on dynamic column and slider
+* Updated : Button without link options
+* Updated : Gutentor element dynamic CSS
+* Updated : Gutentor Image Block now support external url image
+* Updated : Optimized gutentor js
+* Updated : Advanced Options Position with Vertical-Horizontal Center
+* Updated : woocomerce.js removed
+* Fixed : Old Button
+* Fixed : Gutentor Module Carousel CSS
+* Fixed : Count Down CSS
+* Fixed : Customizer CSS
+* Fixed : Trying to access array offset on value of type bool on functions files
+
 = 2.1.2 - 2020-05-09 =
-* Added : Equal column height on Advanced and Dynamic Column
-* Updated : Gutentor category and post format color
-* Updated : Position issue on some blocks
-* Updated : Dynamic column html
-* Updated : Overlay color css of element image
-* Updated : WOW JS
-* Removed : Unnecessary css of advanced column
-* Fixed : Addons Gutentor Block Widget Assets
-* Fixed : Old button
-* Fixed : Php notification on search result page
-* Fixed : Editor reusable css
-* Fixed : waypoints JS
-* Fixed : Video background on some blocks
-* Fixed : Block Shape on some blocks
+* Added: Equal column height on Advanced and Dynamic Column
+* Updated: Gutentor category and post format colour
+* Updated: Position issue on some blocks
+* Updated: Dynamic column HTML
+* Updated: Overlay colour CSS of element image
+* Updated: WOW JS
+* Removed: Unnecessary CSS of advanced column
+* Fixed: Addons Gutentor Block Widget Assets
+* Fixed: Old button
+* Fixed: Php notification on the search result page
+* Fixed: Editor reusable CSS
+* Fixed: waypoints JS
+* Fixed: Video background on some blocks
+* Fixed: Block Shape on some blocks
 
 = 2.1.1 - 2020-05-04 =
-* Fixed : Editor Design
-* Fixed : Inspector Design
-* Fixed : Position on element, module, post and widget blocks
-* Fixed : Post module template 3
-* Fixed : Google map button design
-* Fixed : Default Google fonts on primary and secondary button
-* Fixed : Slick Slider reset
-* Fixed : Block Shape
-* Fixed : Post Category Color
+* Fixed: Editor Design
+* Fixed: Inspector Design
+* Fixed: Position on the element, module, post and widget blocks
+* Fixed: Post module template 3
+* Fixed: Google map button design
+* Fixed: Default Google fonts on primary and secondary button
+* Fixed: Slick Slider reset
+* Fixed: Block Shape
+* Fixed: Post Category Color
 
 = 2.1.0 - 2020-04-25 =
 
@@ -310,29 +367,29 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 = 2.0.8 - 2020-03-27 =
 
-* Added : RTL Support
+* Added: RTL Support
 
 = 2.0.7 - 2020-03-21 =
 
-* Updated : Readme typo
-* Fixed : Post Module Block Template 2
+* Updated: Readme typo
+* Fixed: Post Module Block Template 2
 
 = 2.0.6 - 2020-03-20 =
 
-* Added : Post Module Block
-* Added : Category Color Options on Customizer
-* Fixed : Editor icon color issues
-* Fixed : Advanced text content alignment
-* Fixed : Old button border issue
-* Fixed : Global image thumb height issue
-* Fixed : Slick slider loading issue css in widgets
-* Fixed : Shape issue
-* Fixed : Button group reload issue
-* Fixed : Carousel with advanced columns
-* Fixed : z-index in css of element
-* Fixed : Pricing element with alignment and position issue
-* Fixed : Block manager icon design issue
-* Fixed : GeneratePress theme compatibility
+* Added: Post Module Block
+* Added: Category Color Options on Customizer
+* Fixed: Editor icon colour issues
+* Fixed: Advanced text content alignment
+* Fixed: Old button border issue
+* Fixed: Global image thumb height issue
+* Fixed: Slick slider loading issue CSS in widgets
+* Fixed: Shape issue
+* Fixed: Button group reload issue
+* Fixed: Carousel with advanced columns
+* Fixed: z-index in CSS of element block
+* Fixed: Pricing element with alignment and position issue
+* Fixed: Block manager icon design issue
+* Fixed: GeneratePress theme compatibility
 
 = 2.0.5 - 2020-02-17 =
 
@@ -344,43 +401,43 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 = 2.0.4 - 2020-02-13 =
 
-* Added : Block ID on some Module
-* Added : Link Options on Element Advanced Text
-* Updated : Element Pricing
-* Updated : Module Button Group
-* Fixed : Box shadow issue on Module Slider
-* Fixed : Element Icon style
-* Fixed : Element Position
-* Fixed : Module Advanced Column
-* Fixed : Widget Blog full image options
+* Added: Block ID on some Module
+* Added: Link Options on Element Advanced Text
+* Updated: Element Pricing
+* Updated: Module Button Group
+* Fixed: Box shadow issue on Module Slider
+* Fixed: Element Icon style
+* Fixed: Element Position
+* Fixed: Module Advanced Column
+* Fixed: Widget Blog full image options
 
 = 2.0.3 - 2020-02-06 =
 
-* Added : Team designation color
-* Added : Addons Gutentor Block Widget
-* Added : Missing columns on Advanced Column
-* Fixed : Slider Issue
-* Fixed : Editor advanced column design
-* Fixed : Google map issue
-* Fixed : Link Options on various blocks
-* Fixed : Pricing duration color issue
-* Fixed : Video Popup overlay color
-* Fixed : Prefix/Postfix on Counter element
-* Fixed : Pricing element margin padding
+* Added: Team designation colour
+* Added: Addons Gutentor Block Widget
+* Added: Missing columns on Advanced Column
+* Fixed: Slider Issue
+* Fixed: Editor advanced column design
+* Fixed: Google map issue
+* Fixed: Link Options on various blocks
+* Fixed: Pricing duration colour issue
+* Fixed: Video Popup overlay colour
+* Fixed: Prefix/Postfix on Counter element
+* Fixed: Pricing element margin padding
 
 = 2.0.2 - 2020-02-02 =
 
-* Fixed : Widget Icon Box Link
+* Fixed: Widget Icon Box Link
 
 = 2.0.1 - 2020-01-31 =
 
-* Fixed : Icon Element Style
-* Fixed : Button Widgets
-* Fixed : Button Element
-* Fixed : List Element
-* Fixed : Google Map Element
-* Fixed : Dynamic Column Space
-* Updated : Some Design Issue
+* Fixed: Icon Element Style
+* Fixed: Button Widgets
+* Fixed: Button Element
+* Fixed: List Element
+* Fixed: Google Map Element
+* Fixed: Dynamic Column Space
+* Updated: Some Design Issue
 
 = 2.0.0 - 2020-01-25 =
 
@@ -462,12 +519,12 @@ MAJOR UPDATE
 * Updated : Depreciated editor function
 
 = 1.1.4 - 2019-11-10 =
-* Fixed : Dynamic CSS
-* Fixed : Image Box block design issue
-* Fixed : Blog Block Dynamic CSS on default
-* Fixed : Google Map Block Dynamic CSS on default
-* Fixed : Blog Block list style
-* Updated : Other minor changes
+* Fixed: Dynamic CSS
+* Fixed: Image Box block design issue
+* Fixed: Blog Block Dynamic CSS on default
+* Fixed: Google Map Block Dynamic CSS on default
+* Fixed: Post Block list style
+* Updated: Other minor changes
 
 = 1.1.3 - 2019-11-01 =
 * Updated : Template library url changed to gutentor
