@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Author_Profile' ) ) {
 
 	/**
 	 * Functions related to Author Profile
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Author_Profile extends Gutentor_Block_Base{
+	class Gutentor_Author_Profile extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

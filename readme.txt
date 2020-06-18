@@ -4,9 +4,9 @@ Contributors: gutentor
 Donate link: https://www.gutentor.com/
 Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts
 Requires at least: 5.0
-Tested up to: 5.4.1
+Tested up to: 5.4.2
 Requires PHP: 5.6.20
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,7 +57,7 @@ While you use Template Library features of Gutentor, Gutentor fetches screenshot
 
 == ADVANCED PAGE BUILDING GUTENBERG BLOCKS INSIDE GUTENTOR ==
 
-Gutentor Blocks are categorized on 3 different types:
+Gutentor Blocks are categorized on 4 different types:
 
 === 1. GUTENTOR ELEMENT ===
 
@@ -280,6 +280,17 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 2.1.4 - 2020-06-17 =
+
+* Updated : Post Header and Post Footer elements Z-index
+* Updated : PHP Code with PHPCS
+* Fixed : Advanced Post Module prev/next and mobile full width CSS
+* Fixed : Post Featured Module post box padding for responsive device
+* Fixed : Post Featured Module default value of post box padding in all devices
+* Fixed : CountUp
+* Fixed : Advanced Post Module filter
+* Fixed : Module Carousel arrow position
 
 = 2.1.3 - 2020-06-12 =
 

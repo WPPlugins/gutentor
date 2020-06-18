@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Icon_Box' ) ) {
 
 	/**
 	 * Functions related to Icon Box
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Icon_Box extends Gutentor_Block_Base{
+	class Gutentor_Icon_Box extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

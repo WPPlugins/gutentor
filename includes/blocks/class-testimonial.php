@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Testimonial' ) ) {
 
 	/**
 	 * Functions related to Testimonial
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Testimonial extends Gutentor_Block_Base{
+	class Gutentor_Testimonial extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

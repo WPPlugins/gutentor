@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Image_Slider' ) ) {
 
 	/**
 	 * Functions related to Image Slider
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Image_Slider extends Gutentor_Block_Base{
+	class Gutentor_Image_Slider extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

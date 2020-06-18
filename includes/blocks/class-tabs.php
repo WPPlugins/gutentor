@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Tabs' ) ) {
 
 	/**
 	 * Functions related to Tabs
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Tabs extends Gutentor_Block_Base{
+	class Gutentor_Tabs extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

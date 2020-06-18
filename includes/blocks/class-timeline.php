@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Timeline' ) ) {
 
 	/**
 	 * Functions related to Timeline
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Timeline extends Gutentor_Block_Base{
+	class Gutentor_Timeline extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

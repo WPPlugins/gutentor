@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Call_To_Action' ) ) {
 
 	/**
 	 * Functions related to Call To Action
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Call_To_Action extends Gutentor_Block_Base{
+	class Gutentor_Call_To_Action extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

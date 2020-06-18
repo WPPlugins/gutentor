@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Single_Column' ) ) {
 
 	/**
 	 * Functions related to Single Column
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Single_Column extends Gutentor_Block_Base{
+	class Gutentor_Single_Column extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

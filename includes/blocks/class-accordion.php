@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Accordion' ) ) {
 
 	/**
 	 * Functions related to Accordion
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Accordion extends Gutentor_Block_Base{
+	class Gutentor_Accordion extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

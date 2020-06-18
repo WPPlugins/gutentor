@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Opening_Hours' ) ) {
 
 	/**
 	 * Functions related to Opening Hours
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Opening_Hours extends Gutentor_Block_Base{
+	class Gutentor_Opening_Hours extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

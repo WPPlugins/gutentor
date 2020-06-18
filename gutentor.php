@@ -1,5 +1,5 @@
 <?php
-// If this file is called directly, abort.
+/**If this file is called directly, abort.*/
 if ( ! defined( 'WPINC' ) ) {
 	echo 'Hi there!  I\'m just a plugin, not much I can do when called directly.';
 	exit;
@@ -14,7 +14,7 @@ if ( ! defined( 'WPINC' ) ) {
  * @wordpress-plugin
  * Plugin Name:       Gutenberg Blocks - Gutentor Page Builder for Gutenberg
  * Description:       Advanced yet easy, Gutenberg editor page builder blocks. Create a masterpiece, pixel perfect websites using modern WordPress Gutenberg blocks.
- * Version:           2.1.3
+ * Version:           2.1.4
  * Author:            Gutentor
  * Author URI:        https://www.gutentor.com/
  * License:           GPL-2.0+
@@ -24,7 +24,7 @@ if ( ! defined( 'WPINC' ) ) {
  */
 
 /*Define Constants for this plugin*/
-define( 'GUTENTOR_VERSION', '2.1.3' );
+define( 'GUTENTOR_VERSION', '2.1.4' );
 define( 'GUTENTOR_PLUGIN_NAME', 'gutentor' );
 define( 'GUTENTOR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GUTENTOR_URL', plugin_dir_url( __FILE__ ) );
@@ -57,10 +57,10 @@ function deactivate_gutentor() {
 register_activation_hook( __FILE__, 'activate_gutentor' );
 register_deactivation_hook( __FILE__, 'deactivate_gutentor' );
 
-//comment on post added
-function gutentor_count_comments($object){
-    $comments_count = wp_count_comments($object['id']);
-    return $comments_count->total_comments;
+// comment on post added.
+function gutentor_count_comments( $object ) {
+	$comments_count = wp_count_comments( $object['id'] );
+	return $comments_count->total_comments;
 }
 
 /**
@@ -68,19 +68,19 @@ function gutentor_count_comments($object){
  *
  * @since 1.0.9
  */
-function gutentor_register_rest_fields(){
-    // Add comment info.
-    register_rest_field(
-        'post',
-        'gutentor_comment',
-        array(
-            'get_callback'    => 'gutentor_count_comments',
-            'update_callback' => null,
-            'schema'          => null,
-        )
-    );
+function gutentor_register_rest_fields() {
+	// Add comment info.
+	register_rest_field(
+		'post',
+		'gutentor_comment',
+		array(
+			'get_callback'    => 'gutentor_count_comments',
+			'update_callback' => null,
+			'schema'          => null,
+		)
+	);
 }
-add_action('rest_api_init', 'gutentor_register_rest_fields');
+add_action( 'rest_api_init', 'gutentor_register_rest_fields' );
 
 /**
  * Begins execution of the plugin.
@@ -91,7 +91,7 @@ add_action('rest_api_init', 'gutentor_register_rest_fields');
  *
  * @since    1.0.0
  */
-if( !function_exists( 'run_gutentor')){
+if ( ! function_exists( 'run_gutentor' ) ) {
 
 	function run_gutentor() {
 
@@ -99,4 +99,3 @@ if( !function_exists( 'run_gutentor')){
 	}
 	run_gutentor()->run();
 }
-

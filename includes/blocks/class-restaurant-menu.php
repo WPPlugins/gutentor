@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Restaurant_Menu' ) ) {
 
 	/**
 	 * Functions related to Restaurant Menu
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Restaurant_Menu extends Gutentor_Block_Base{
+	class Gutentor_Restaurant_Menu extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

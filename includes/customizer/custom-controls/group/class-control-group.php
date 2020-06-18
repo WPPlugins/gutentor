@@ -1,12 +1,12 @@
 <?php
 
-if ( class_exists( 'WP_Customize_Control' ) && !class_exists( 'Gutentor_Custom_Control_Group' )):
+if ( class_exists( 'WP_Customize_Control' ) && ! class_exists( 'Gutentor_Custom_Control_Group' ) ) :
 	/**
 	 * Custom Control Group
+	 *
 	 * @package Gutentor
 	 * @subpackage Gutentor
 	 * @since 2.0.5
-	 *
 	 */
 	class Gutentor_Custom_Control_Group extends WP_Customize_Control {
 
@@ -22,7 +22,7 @@ if ( class_exists( 'WP_Customize_Control' ) && !class_exists( 'Gutentor_Custom_C
 
 
 
-        /**
+		/**
 		 * The fields that each container row will contain.
 		 *
 		 * @access public
@@ -37,8 +37,8 @@ if ( class_exists( 'WP_Customize_Control' ) && !class_exists( 'Gutentor_Custom_C
 		 */
 		public function __construct( $manager, $id, $args = array(), $fields = array() ) {
 
-            $this->fields         = $fields;
-			$this->label          = $args['label'];
+			$this->fields = $fields;
+			$this->label  = $args['label'];
 			parent::__construct( $manager, $id, $args );
 		}
 
@@ -53,117 +53,117 @@ if ( class_exists( 'WP_Customize_Control' ) && !class_exists( 'Gutentor_Custom_C
 
 			?><li id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $class ); ?>">
 			<?php $this->render_content(); ?>
-            </li><?php
+			</li>
+			<?php
 		}
 
 		public function render_content() {
-			if( is_array( $this->value() ) && !empty( $this->value() )){
+			if ( is_array( $this->value() ) && ! empty( $this->value() ) ) {
 				$values = json_encode( $this->value() );
-			}
-			else{
+			} else {
 				$values = $this->value();
 			}
 			?>
-            <ul class="gutentor-group-field-control-wrap">
+			<ul class="gutentor-group-field-control-wrap">
 				<?php $this->get_fields(); ?>
-            </ul>
-            <input type="hidden" <?php $this->link(); ?> class="gutentor-group-collection" value="<?php echo esc_attr( $values ); ?>"/>
+			</ul>
+			<input type="hidden" <?php $this->link(); ?> class="gutentor-group-collection" value="<?php echo esc_attr( $values ); ?>"/>
 			<?php
 		}
 
 		private function get_fields() {
 			$fields = $this->fields;
-			if( is_array( $this->value() ) && !empty( $this->value() )){
+			if ( is_array( $this->value() ) && ! empty( $this->value() ) ) {
 				$values = $this->value();
+			} else {
+				$values = json_decode( $this->value(), true );
 			}
-			else{
-				$values = json_decode( $this->value(),true );
-			}
-            ?>
-            <li class="gutentor-group-field-control">
-                <h3 class="accordion-section-title">
+			?>
+			<li class="gutentor-group-field-control">
+				<h3 class="accordion-section-title">
 					<?php
-					echo "<span class='group-field-title'>".esc_html( $this->label ).'</span>';
+					echo "<span class='group-field-title'>" . esc_html( $this->label ) . '</span>';
 					?>
-                </h3>
+				</h3>
 
 				<?php if ( $this->description ) { ?>
-	                <span class="description customize-control-description">
-	                    <?php echo wp_kses_post( $this->description ); ?>
-	                </span>
+					<span class="description customize-control-description">
+						<?php echo wp_kses_post( $this->description ); ?>
+					</span>
 					<?php
 				}
 				?>
-                <div class="group-fields hidden">
+				<div class="group-fields hidden">
 					<?php
 					foreach ( $fields as $key => $field ) {
-                        $class = isset( $field['class'] ) ? $field['class'] : '';
+						$class = isset( $field['class'] ) ? $field['class'] : '';
 						?>
-                        <div class="single-field type-<?php echo esc_attr( $field['type'] ) . ' ' . $class; ?>">
+						<div class="single-field type-<?php echo esc_attr( $field['type'] ) . ' ' . $class; ?>">
 							<?php
 							$label       = isset( $field['label'] ) ? $field['label'] : '';
 							$description = isset( $field['description'] ) ? $field['description'] : '';
-							if ( $field['type'] != 'checkbox' ) { ?>
-                                <span class="customize-control-title"><?php echo esc_html( $label ); ?></span>
-                                <span class="description customize-control-description"><?php echo esc_html( $description ); ?></span>
+							if ( $field['type'] != 'checkbox' ) {
+								?>
+								<span class="customize-control-title"><?php echo esc_html( $label ); ?></span>
+								<span class="description customize-control-description"><?php echo esc_html( $description ); ?></span>
 								<?php
 							}
-							$new_value = isset( $values[$key] ) ? $values[$key] : '';
+							$new_value = isset( $values[ $key ] ) ? $values[ $key ] : '';
 							$default   = isset( $field['default'] ) ? $field['default'] : '';
 
 							switch ( $field['type'] ) {
 								case 'responsive_number':
-									$desktop_value = isset($new_value['desktop'])?$new_value['desktop']:'';
-									$tablet_value = isset($new_value['tablet'])?$new_value['tablet']:'';
-									$mobile_value = isset($new_value['mobile'])?$new_value['mobile']:'';
+									$desktop_value = isset( $new_value['desktop'] ) ? $new_value['desktop'] : '';
+									$tablet_value  = isset( $new_value['tablet'] ) ? $new_value['tablet'] : '';
+									$mobile_value  = isset( $new_value['mobile'] ) ? $new_value['mobile'] : '';
 
-									$desktop_default = isset($default['desktop'])?$default['desktop']:'';
-									$tablet_default = isset($default['tablet'])?$default['tablet']:'';
-									$mobile_default = isset($default['mobile'])?$default['mobile']:'';
+									$desktop_default = isset( $default['desktop'] ) ? $default['desktop'] : '';
+									$tablet_default  = isset( $default['tablet'] ) ? $default['tablet'] : '';
+									$mobile_default  = isset( $default['mobile'] ) ? $default['mobile'] : '';
 
-									$min = isset( $field['min'] )?$field['min']:0;
-									$max = isset( $field['max'] )?$field['max']:1000;
-									$step = isset( $field['step'] )?$field['step']:1;
+									$min  = isset( $field['min'] ) ? $field['min'] : 0;
+									$max  = isset( $field['max'] ) ? $field['max'] : 1000;
+									$step = isset( $field['step'] ) ? $field['step'] : 1;
 									?>
-                                    <ul class="responsive-switchers">
-                                        <li class="desktop">
-                                            <button type="button" class="preview-desktop active" data-device="desktop">
-                                                <i class="dashicons dashicons-desktop"></i>
-                                            </button>
-                                        </li>
-                                        <li class="tablet">
-                                            <button type="button" class="preview-tablet" data-device="tablet">
-                                                <i class="dashicons dashicons-tablet"></i>
-                                            </button>
-                                        </li>
-                                        <li class="mobile">
-                                            <button type="button" class="preview-mobile" data-device="mobile">
-                                                <i class="dashicons dashicons-smartphone"></i>
-                                            </button>
-                                        </li>
-                                    </ul>
-                                    <div class="responsive-switchers-fields" data-responsive-name="<?php echo esc_attr( $key );?>">
-                                        <ul class="desktop control-wrap active">
+									<ul class="responsive-switchers">
+										<li class="desktop">
+											<button type="button" class="preview-desktop active" data-device="desktop">
+												<i class="dashicons dashicons-desktop"></i>
+											</button>
+										</li>
+										<li class="tablet">
+											<button type="button" class="preview-tablet" data-device="tablet">
+												<i class="dashicons dashicons-tablet"></i>
+											</button>
+										</li>
+										<li class="mobile">
+											<button type="button" class="preview-mobile" data-device="mobile">
+												<i class="dashicons dashicons-smartphone"></i>
+											</button>
+										</li>
+									</ul>
+									<div class="responsive-switchers-fields" data-responsive-name="<?php echo esc_attr( $key ); ?>">
+										<ul class="desktop control-wrap active">
 
-                                            <li class="group-wrap desktop_top">
-                                                <input data-default="<?php echo esc_attr( $desktop_default );?>" min="<?php echo esc_attr($min); ?>" max="<?php echo esc_attr($max); ?>" step="<?php echo esc_attr( $step );?>" type="number" class="group-desktop responsive-range" value="<?php echo esc_attr( $desktop_value );?>">
-                                            </li>
-                                        </ul>
+											<li class="group-wrap desktop_top">
+												<input data-default="<?php echo esc_attr( $desktop_default ); ?>" min="<?php echo esc_attr( $min ); ?>" max="<?php echo esc_attr( $max ); ?>" step="<?php echo esc_attr( $step ); ?>" type="number" class="group-desktop responsive-range" value="<?php echo esc_attr( $desktop_value ); ?>">
+											</li>
+										</ul>
 
-                                        <ul class="tablet control-wrap">
+										<ul class="tablet control-wrap">
 
-                                            <li class="group-wrap tablet_top">
-                                                <input data-default="<?php echo esc_attr( $tablet_default );?>" min="<?php echo esc_attr($min); ?>" max="<?php echo esc_attr($max); ?>" step="<?php echo esc_attr( $step );?>" type="number" class="group-tablet responsive-range" value="<?php echo esc_attr( $tablet_value );?>">
-                                            </li>
-                                        </ul>
+											<li class="group-wrap tablet_top">
+												<input data-default="<?php echo esc_attr( $tablet_default ); ?>" min="<?php echo esc_attr( $min ); ?>" max="<?php echo esc_attr( $max ); ?>" step="<?php echo esc_attr( $step ); ?>" type="number" class="group-tablet responsive-range" value="<?php echo esc_attr( $tablet_value ); ?>">
+											</li>
+										</ul>
 
-                                        <ul class="mobile control-wrap">
+										<ul class="mobile control-wrap">
 
-                                            <li class="group-wrap mobile_top">
-                                                <input data-default="<?php echo esc_attr( $mobile_default );?>" min="<?php echo esc_attr($min); ?>" max="<?php echo esc_attr($max); ?>" step="<?php echo esc_attr( $step );?>"  type="number" class="group-mobile responsive-range" value="<?php echo esc_attr( $mobile_value );?>">
-                                            </li>
-                                        </ul>
-                                    </div>
+											<li class="group-wrap mobile_top">
+												<input data-default="<?php echo esc_attr( $mobile_default ); ?>" min="<?php echo esc_attr( $min ); ?>" max="<?php echo esc_attr( $max ); ?>" step="<?php echo esc_attr( $step ); ?>"  type="number" class="group-mobile responsive-range" value="<?php echo esc_attr( $mobile_value ); ?>">
+											</li>
+										</ul>
+									</div>
 
 
 									<?php
@@ -182,12 +182,12 @@ if ( class_exists( 'WP_Customize_Control' ) && !class_exists( 'Gutentor_Custom_C
 									break;
 
 								case 'checkbox':
-								    echo "<span class='customize-control-checkbox-wrap'>";
-									echo '<input id="' . esc_attr( $this->id.'-checkbox' ) . '" '.checked(true, $new_value,false).' data-default="' . esc_attr( $default ) . '" data-single-name="' . esc_attr( $key ) . '" type="checkbox" value="' . esc_attr( $new_value ) . '"/>';
+									echo "<span class='customize-control-checkbox-wrap'>";
+									echo '<input id="' . esc_attr( $this->id . '-checkbox' ) . '" ' . checked( true, $new_value, false ) . ' data-default="' . esc_attr( $default ) . '" data-single-name="' . esc_attr( $key ) . '" type="checkbox" value="' . esc_attr( $new_value ) . '"/>';
 									?>
-                                    <label for="<?php echo  esc_attr( $this->id.'-checkbox' ); ?>" class="customize-control-title checkbox"><?php echo esc_html( $label ); ?></label>
-                                    </span>
-                                    <span class="description customize-control-description"><?php echo esc_html( $description ); ?></span>
+									<label for="<?php echo esc_attr( $this->id . '-checkbox' ); ?>" class="customize-control-title checkbox"><?php echo esc_html( $label ); ?></label>
+									</span>
+									<span class="description customize-control-description"><?php echo esc_html( $description ); ?></span>
 									<?php
 									break;
 
@@ -198,11 +198,11 @@ if ( class_exists( 'WP_Customize_Control' ) && !class_exists( 'Gutentor_Custom_C
 								case 'select':
 									$options = $field['options'];
 									echo '<select  class="group-control-select" data-value="' . esc_attr( $new_value ) . '" data-default="' . esc_attr( $default ) . '"  data-single-name="' . esc_attr( $key ) . '">';
-									if( !empty( $options )){
+									if ( ! empty( $options ) ) {
 										foreach ( $options as $option => $val ) {
 											printf( '<option value="%s" %s>%s</option>', esc_attr( $option ), selected( $new_value, $option, false ), esc_html( $val ) );
 										}
-                                    }
+									}
 									echo '</select>';
 									break;
 
@@ -211,18 +211,17 @@ if ( class_exists( 'WP_Customize_Control' ) && !class_exists( 'Gutentor_Custom_C
 									break;
 
 								case 'image':
-
 									$gutentor_display_none = '';
-									if ( empty( $new_value ) ){
+									if ( empty( $new_value ) ) {
 										$gutentor_display_none = ' style="display:none;" ';
 									}
 									echo '<input data-default="' . esc_attr( $default ) . '" data-single-name="' . esc_attr( $key ) . '" type="text" value="' . esc_attr( $new_value ) . '" class="hidden image-value-url"/>';
 									?>
-                                    <span class="img-preview-wrap" <?php echo  $gutentor_display_none ; ?>>
-                                            <img class="widefat" src="<?php echo esc_url( $new_value ); ?>" alt="<?php esc_attr_e( 'Image preview', 'gutentor' ); ?>"  />
-                                    </span><!-- .img-preview-wrap -->
-                                    <input type="button" value="<?php esc_attr_e( 'Upload Image', 'gutentor' ); ?>" class="button gutentor-image-upload" data-title="<?php esc_attr_e( 'Select Image','gutentor'); ?>" data-button="<?php esc_attr_e( 'Select Image','gutentor'); ?>"/>
-                                    <input type="button" value="<?php esc_attr_e( 'Remove Image', 'gutentor' ); ?>" class="button gutentor-image-remove" />
+									<span class="img-preview-wrap" <?php echo $gutentor_display_none; ?>>
+											<img class="widefat" src="<?php echo esc_url( $new_value ); ?>" alt="<?php esc_attr_e( 'Image preview', 'gutentor' ); ?>"  />
+									</span><!-- .img-preview-wrap -->
+									<input type="button" value="<?php esc_attr_e( 'Upload Image', 'gutentor' ); ?>" class="button gutentor-image-upload" data-title="<?php esc_attr_e( 'Select Image', 'gutentor' ); ?>" data-button="<?php esc_attr_e( 'Select Image', 'gutentor' ); ?>"/>
+									<input type="button" value="<?php esc_attr_e( 'Remove Image', 'gutentor' ); ?>" class="button gutentor-image-remove" />
 
 									<?php
 									break;
@@ -231,130 +230,128 @@ if ( class_exists( 'WP_Customize_Control' ) && !class_exists( 'Gutentor_Custom_C
 									break;
 							}
 							?>
-                        </div>
+						</div>
 						<?php
 					}
 					?>
 
-                    <div class="clearfix group-footer">
-                        <a class="group-field-close" href="#close">
-							<?php esc_html_e( 'Close', 'gutentor' ) ?>
-                        </a>
-                    </div>
-                </div>
-            </li>
+					<div class="clearfix group-footer">
+						<a class="group-field-close" href="#close">
+							<?php esc_html_e( 'Close', 'gutentor' ); ?>
+						</a>
+					</div>
+				</div>
+			</li>
 			<?php
 		}
 
-		public function css_box( $values = array(),$key, $cssbox_fields  ) {
-			$box_fields = isset( $cssbox_fields['box_fields'] )?$cssbox_fields['box_fields']:array();
-			$attr = isset( $cssbox_fields['attr'] )?$cssbox_fields['attr']:array();
-			$devices = array(
-				'desktop'=>array(
+		public function css_box( $values = array(), $key, $cssbox_fields ) {
+			$box_fields = isset( $cssbox_fields['box_fields'] ) ? $cssbox_fields['box_fields'] : array();
+			$attr       = isset( $cssbox_fields['attr'] ) ? $cssbox_fields['attr'] : array();
+			$devices    = array(
+				'desktop' => array(
 					'icon' => 'dashicons-laptop',
 				),
-				'tablet'=>array(
+				'tablet'  => array(
 					'icon' => 'dashicons-tablet',
 
 				),
-				'mobile'=>array(
+				'mobile'  => array(
 					'icon' => 'dashicons-smartphone ',
 				),
 			);
-			$default_fields = array(
-				'top'=> true,
-				'right'=> true,
-				'bottom'=> true,
-				'left'=> true,
+			$default_fields  = array(
+				'top'    => true,
+				'right'  => true,
+				'bottom' => true,
+				'left'   => true,
 			);
-			$box_fields_attr =  !empty($box_fields)? $box_fields : $default_fields;
+			$box_fields_attr = ! empty( $box_fields ) ? $box_fields : $default_fields;
 
-			$min = isset( $attr['min'] )?$attr['min']:0;
-			$max = isset( $attr['max'] )?$attr['max']:1000;
-			$step = isset( $attr['step'] )?$attr['step']:1;
-			$link = isset( $attr['link'] )?$attr['link']:1;
-			$link_toggle = isset( $attr['link_toggle'] )?$attr['link_toggle']:true;
-			$devices = isset( $attr['devices'] )?$attr['devices']:$devices;
-			$link_text = isset( $attr['link_text'] )?$attr['link_text']:esc_html__('Link','gutentor');
+			$min         = isset( $attr['min'] ) ? $attr['min'] : 0;
+			$max         = isset( $attr['max'] ) ? $attr['max'] : 1000;
+			$step        = isset( $attr['step'] ) ? $attr['step'] : 1;
+			$link        = isset( $attr['link'] ) ? $attr['link'] : 1;
+			$link_toggle = isset( $attr['link_toggle'] ) ? $attr['link_toggle'] : true;
+			$devices     = isset( $attr['devices'] ) ? $attr['devices'] : $devices;
+			$link_text   = isset( $attr['link_text'] ) ? $attr['link_text'] : esc_html__( 'Link', 'gutentor' );
 
-			if( count($devices) > 1 ){
-			    ?>
-                <ul class="responsive-switchers">
+			if ( count( $devices ) > 1 ) {
+				?>
+				<ul class="responsive-switchers">
 					<?php
 					$i = 1;
-					foreach( $devices as $device_id => $device_details ){
-						if( $i == 1){
+					foreach ( $devices as $device_id => $device_details ) {
+						if ( $i == 1 ) {
 							$active = ' active';
-						}
-						else{
+						} else {
 							$active = '';
 						}
 						?>
-                        <li class="<?php echo esc_attr( $device_id );?>">
-                            <button type="button" class="preview-<?php echo esc_attr( $device_id ).' '.$active;?>" data-device="<?php echo esc_attr( $device_id );?>">
-                                <i class="dashicons <?php echo esc_attr( $device_details['icon'] );?>"></i>
-                            </button>
-                        </li>
+						<li class="<?php echo esc_attr( $device_id ); ?>">
+							<button type="button" class="preview-<?php echo esc_attr( $device_id ) . ' ' . $active; ?>" data-device="<?php echo esc_attr( $device_id ); ?>">
+								<i class="dashicons <?php echo esc_attr( $device_details['icon'] ); ?>"></i>
+							</button>
+						</li>
 						<?php
 						$i ++;
 					}
 					?>
-                </ul>
-                <?php
-            }
+				</ul>
+				<?php
+			}
 			?>
-            <div class="responsive-switchers-cssboxfields" data-responsive-name="<?php echo esc_attr( $key );?>">
+			<div class="responsive-switchers-cssboxfields" data-responsive-name="<?php echo esc_attr( $key ); ?>">
 			<?php
 			$i = 1;
-			foreach( $devices as $device_id => $device_details ){
-				if( $i == 1){
+			foreach ( $devices as $device_id => $device_details ) {
+				if ( $i == 1 ) {
 					$active = ' active';
-				}
-				else{
+				} else {
 					$active = '';
 				}
-				echo '<ul class="groupcssbox-device-wrap control-wrap '.$device_id.' '.$active.'">';
+				echo '<ul class="groupcssbox-device-wrap control-wrap ' . $device_id . ' ' . $active . '">';
 
-				foreach( $box_fields_attr as $field_id => $box_single_field ){
+				foreach ( $box_fields_attr as $field_id => $box_single_field ) {
 
-					$value = isset( $values[$device_id][$field_id] )?$values[$device_id][$field_id]:'';
-					$default = isset( $box_single_field[$device_id][$field_id] )?$box_single_field[$device_id][$field_id]:'';
+					$value   = isset( $values[ $device_id ][ $field_id ] ) ? $values[ $device_id ][ $field_id ] : '';
+					$default = isset( $box_single_field[ $device_id ][ $field_id ] ) ? $box_single_field[ $device_id ][ $field_id ] : '';
 					if ( ! $value ) {
 						if ( isset( $box_single_field['default'] ) ) {
 							$value = $box_single_field['default'];
 						}
 					}
-					echo "<li>";
+					echo '<li>';
 					?>
-                    <label>
-                        <span>
-                            <?php echo ucfirst(esc_attr( $field_id )) ?>
-                        </span>
-                        <input data-device="<?php echo esc_attr( $device_id )?>" data-cssbox-name="<?php echo esc_attr( $field_id )?>" data-default="<?php echo esc_attr( $default );?>" min="<?php echo esc_attr($min); ?>" max="<?php echo esc_attr($max); ?>" step="<?php echo esc_attr( $step );?>" type="number" class="gutentor-groupcssbox-field" value="<?php echo esc_attr( $value );?>">
-                    </label>
+					<label>
+						<span>
+							<?php echo ucfirst( esc_attr( $field_id ) ); ?>
+						</span>
+						<input data-device="<?php echo esc_attr( $device_id ); ?>" data-cssbox-name="<?php echo esc_attr( $field_id ); ?>" data-default="<?php echo esc_attr( $default ); ?>" min="<?php echo esc_attr( $min ); ?>" max="<?php echo esc_attr( $max ); ?>" step="<?php echo esc_attr( $step ); ?>" type="number" class="gutentor-groupcssbox-field" value="<?php echo esc_attr( $value ); ?>">
+					</label>
 					<?php
-					echo "</li>";
+					echo '</li>';
 				}
-				if( $link ){
-					$cssbox_link = isset( $values[$device_id]['cssbox_link'] )?$values[$device_id]['cssbox_link']:'';
-					$link_toggle_class = $link_toggle?'groupcssbox_link' : '';
+				if ( $link ) {
+					$cssbox_link       = isset( $values[ $device_id ]['cssbox_link'] ) ? $values[ $device_id ]['cssbox_link'] : '';
+					$link_toggle_class = $link_toggle ? 'groupcssbox_link' : '';
 					?>
-                    <li>
-                        <label>
-                            <span title="<?php echo esc_attr( $link_text ); ?>"><?php echo esc_html ( $link_text ); ?></span>
-                            <span class="field-link">
-                                <input data-device="<?php echo esc_attr( $device_id )?>" data-cssbox-name="cssbox_link" data-default="<?php echo esc_attr( $default );?>"  type="checkbox" class="gutentor-groupcssbox-field <?php echo $link_toggle_class;?>" value="<?php echo esc_attr( $value );?>" <?php checked(true, $cssbox_link,true)?>>
-                                <span class="tgl-btn"></span>
-                            </span>
-                        </label>
-                    </li>
+					<li>
+						<label>
+							<span title="<?php echo esc_attr( $link_text ); ?>"><?php echo esc_html( $link_text ); ?></span>
+							<span class="field-link">
+								<input data-device="<?php echo esc_attr( $device_id ); ?>" data-cssbox-name="cssbox_link" data-default="<?php echo esc_attr( $default ); ?>"  type="checkbox" class="gutentor-groupcssbox-field <?php echo $link_toggle_class; ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( true, $cssbox_link, true ); ?>>
+								<span class="tgl-btn"></span>
+							</span>
+						</label>
+					</li>
 					<?php
 				}
 				echo '</ul>';
 				$i ++;
 			}
 			?>
-            </div>
+			</div>
 			<?php
 		}
 	}

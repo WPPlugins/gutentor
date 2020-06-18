@@ -28,6 +28,6 @@ class Gutentor_Activator {
 	 * @since    1.0.0
 	 */
 	public static function activate() {
-        update_option( '__gutentor_do_redirect', true );
+		update_option( '__gutentor_do_redirect', true );
 	}
 }

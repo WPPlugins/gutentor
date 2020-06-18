@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 
 	/**
 	 * Functions related to Google Map
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Google_Map extends Gutentor_Block_Base{
+	class Gutentor_Google_Map extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.
@@ -56,27 +56,27 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 		 */
 
 		public function get_default_values() {
-			$google_map_attr = [
-				'id'                                       => '',
-				'location'                                 => 'La Sagrada Familia, Barcelona, Spain',
-				'containerWidth'                           => 'grid-container',
-				'latitude'                                 => '41.4036299',
-				'longitude'                                => '2.1743558000000576',
-				'type'                                     => 'roadmap',
-				'zoom'                                     => 15,
-				'mapHeight'                                => [
+			$google_map_attr = array(
+				'id'                => '',
+				'location'          => 'La Sagrada Familia, Barcelona, Spain',
+				'containerWidth'    => 'grid-container',
+				'latitude'          => '41.4036299',
+				'longitude'         => '2.1743558000000576',
+				'type'              => 'roadmap',
+				'zoom'              => 15,
+				'mapHeight'         => array(
 					'type'    => 'px',
 					'desktop' => '250',
 					'tablet'  => '250',
 					'mobile'  => '150',
-				],
-				'draggable'                                => true,
-				'mapTypeControl'                           => true,
-				'zoomControl'                              => true,
-				'fullscreenControl'                        => true,
-				'streetViewControl'                        => true,
-				'markers'                                  => [],
-			];
+				),
+				'draggable'         => true,
+				'mapTypeControl'    => true,
+				'zoomControl'       => true,
+				'fullscreenControl' => true,
+				'streetViewControl' => true,
+				'markers'           => array(),
+			);
 			$google_map_attr = apply_filters( 'gutentor_google_map_get_default_values', $google_map_attr );
 			return $google_map_attr;
 		}
@@ -89,74 +89,74 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 		 * @since 1.0.0
 		 * @return array
 		 */
-		protected function get_attrs(){
+		protected function get_attrs() {
 			$google_map_attr = array(
-				'id'				=> array(
-					'type'    => 'string',
+				'id'                => array(
+					'type' => 'string',
 				),
-				'blockID'				=> array(
-					'type'    => 'string',
+				'blockID'           => array(
+					'type' => 'string',
 				),
 				'gutentorBlockName' => array(
-					'type'    => 'string',
+					'type' => 'string',
 				),
-				'containerWidth'=> array(
+				'containerWidth'    => array(
 					'type'    => 'string',
-					'default' => 'grid-container'
+					'default' => 'grid-container',
 				),
-				'location'			=> array(
+				'location'          => array(
 					'type'    => 'string',
 					'default' => 'La Sagrada Familia, Barcelona, Spain',
 				),
-				'latitude'			=> array(
+				'latitude'          => array(
 					'type'    => 'string',
 					'default' => '41.4036299',
 				),
-				'longitude'			=> array(
+				'longitude'         => array(
 					'type'    => 'string',
 					'default' => '2.1743558000000576',
 				),
-				'type'				=> array(
+				'type'              => array(
 					'type'    => 'string',
 					'default' => 'roadmap',
 				),
-				'zoom'				=> array(
+				'zoom'              => array(
 					'type'    => 'number',
 					'default' => 15,
 				),
-				'mapHeight' => array(
+				'mapHeight'         => array(
 					'type'    => 'object',
-					'default'=> array(
-						'type' => 'px',
+					'default' => array(
+						'type'    => 'px',
 						'desktop' => '250',
 						'tablet'  => '250',
 						'mobile'  => '150',
-					)
+					),
 				),
-				'draggable'			=> array(
+				'draggable'         => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'mapTypeControl'	=> array(
+				'mapTypeControl'    => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'zoomControl'		=> array(
+				'zoomControl'       => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'fullscreenControl'	=> array(
+				'fullscreenControl' => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'streetViewControl'	=> array(
+				'streetViewControl' => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'markers'			=> array(
+				'markers'           => array(
 					'type'    => 'object',
 					'default' => array(),
-				)
+				),
 			);
 			return $google_map_attr;
 		}
@@ -167,41 +167,41 @@ if ( ! class_exists( 'Gutentor_Google_Map' ) ) {
 		 * @since    1.0.1
 		 * @access   public
 		 *
-		 * @param array $attributes
+		 * @param array  $attributes
 		 * @param string $content
 		 * @return string
 		 */
 		public function render_callback( $attributes, $content ) {
 
-			$id      = isset($attributes['id']) ? $attributes['id'] : 'gutentor-google-map-' . rand(10, 100);
-			$blockID = isset($attributes['blockID']) ? $attributes['blockID'] : '';
+			$id      = isset( $attributes['id'] ) ? $attributes['id'] : 'gutentor-google-map-' . rand( 10, 100 );
+			$blockID = isset( $attributes['blockID'] ) ? $attributes['blockID'] : '';
 			$class   = 'gutentor-google-map';
 
-			if (isset($attributes['className'])) {
-				$class .= ' ' . esc_attr($attributes['className']);
+			if ( isset( $attributes['className'] ) ) {
+				$class .= ' ' . esc_attr( $attributes['className'] );
 			}
 
-			$align = isset($attributes['align']) ? 'align'.$attributes['align'] : '';
-			$tag = $attributes['blockSectionHtmlTag'] ? $attributes['blockSectionHtmlTag'] : 'section';
+			$align = isset( $attributes['align'] ) ? 'align' . $attributes['align'] : '';
+			$tag   = $attributes['blockSectionHtmlTag'] ? $attributes['blockSectionHtmlTag'] : 'section';
 
-			$blockComponentAnimation = isset($attributes['blockComponentAnimation']) ? $attributes['blockComponentAnimation'] : '';
-			$blockItemsWrapAnimation = isset($attributes['blockItemsWrapAnimation']) ? $attributes['blockItemsWrapAnimation'] : '';
+			$blockComponentAnimation = isset( $attributes['blockComponentAnimation'] ) ? $attributes['blockComponentAnimation'] : '';
+			$blockItemsWrapAnimation = isset( $attributes['blockItemsWrapAnimation'] ) ? $attributes['blockItemsWrapAnimation'] : '';
 
-			$output         = '<'.$tag.' class="'.apply_filters('gutentor_save_section_class', 'gutentor-section gutentor-google-map '.$align, $attributes).'" id="section-' . esc_attr($blockID) . '"   '.GutentorAnimationOptionsDataAttr($blockComponentAnimation).'>' . "\n";
-			$output         .= apply_filters( 'gutentor_save_before_container', '', $attributes );
-			$output         .= "<div class='".apply_filters( 'gutentor_save_container_class','grid-container', $attributes  )."'>";
-			$output         .= apply_filters('gutentor_save_before_block_items', '', $attributes);
-			$output         .= '<div class="' . apply_filters('gutentor_save_grid_row_class', gutentor_concat_space(esc_attr($class),'gutentor-grid-item-wrap' ), $attributes). '" id="' . esc_attr($id) . '" '.GutentorAnimationOptionsDataAttr($blockItemsWrapAnimation).'></div>' . "\n";
-			$output         .= apply_filters('gutentor_save_after_block_items', '', $attributes);
-			$output         .= '</div>' . "\n";
-			$output         .= apply_filters( 'gutentor_save_after_container', '', $attributes );
-			$output         .= '</'.$tag.'>' . "\n";
-			$output         .= '<script type="text/javascript">' . "\n";
-			$output         .= '	/* <![CDATA[ */' . "\n";
-			$output         .= '		if ( ! window.gutentorGoogleMaps ) window.gutentorGoogleMaps =[];' . "\n";
-			$output         .= '		window.gutentorGoogleMaps.push( { container: "' . $id . '", attributes: ' . json_encode($attributes) . ' } );' . "\n";
-			$output         .= '	/* ]]> */' . "\n";
-			$output         .= '</script>' . "\n";
+			$output  = '<' . $tag . ' class="' . apply_filters( 'gutentor_save_section_class', 'gutentor-section gutentor-google-map ' . $align, $attributes ) . '" id="section-' . esc_attr( $blockID ) . '"   ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
+			$output .= apply_filters( 'gutentor_save_before_container', '', $attributes );
+			$output .= "<div class='" . apply_filters( 'gutentor_save_container_class', 'grid-container', $attributes ) . "'>";
+			$output .= apply_filters( 'gutentor_save_before_block_items', '', $attributes );
+			$output .= '<div class="' . apply_filters( 'gutentor_save_grid_row_class', gutentor_concat_space( esc_attr( $class ), 'gutentor-grid-item-wrap' ), $attributes ) . '" id="' . esc_attr( $id ) . '" ' . GutentorAnimationOptionsDataAttr( $blockItemsWrapAnimation ) . '></div>' . "\n";
+			$output .= apply_filters( 'gutentor_save_after_block_items', '', $attributes );
+			$output .= '</div>' . "\n";
+			$output .= apply_filters( 'gutentor_save_after_container', '', $attributes );
+			$output .= '</' . $tag . '>' . "\n";
+			$output .= '<script type="text/javascript">' . "\n";
+			$output .= '	/* <![CDATA[ */' . "\n";
+			$output .= '		if ( ! window.gutentorGoogleMaps ) window.gutentorGoogleMaps =[];' . "\n";
+			$output .= '		window.gutentorGoogleMaps.push( { container: "' . $id . '", attributes: ' . json_encode( $attributes ) . ' } );' . "\n";
+			$output .= '	/* ]]> */' . "\n";
+			$output .= '</script>' . "\n";
 
 			return $output;
 		}

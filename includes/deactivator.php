@@ -28,6 +28,6 @@ class Gutentor_Deactivator {
 	 * @since    1.0.0
 	 */
 	public static function deactivate() {
-        update_option( '__gutentor_do_redirect', false );
+		update_option( '__gutentor_do_redirect', false );
 	}
 }

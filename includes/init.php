@@ -82,7 +82,7 @@ class Gutentor {
 
 		// Only run these methods if they haven't been ran previously
 		if ( null === $instance ) {
-			$instance = new Gutentor;
+			$instance = new Gutentor();
 
 			do_action( 'gutentor_loaded' );
 		}
@@ -106,10 +106,10 @@ class Gutentor {
 		} else {
 			$this->version = '1.0.0';
 		}
-		$this->plugin_name = GUTENTOR_PLUGIN_NAME;
-		$this->plugin_full_name = esc_html__('Gutentor','gutentor');
+		$this->plugin_name      = GUTENTOR_PLUGIN_NAME;
+		$this->plugin_full_name = esc_html__( 'Gutentor', 'gutentor' );
 
-		if(function_exists('register_block_type')){
+		if ( function_exists( 'register_block_type' ) ) {
 			$this->load_dependencies();
 			$this->set_locale();
 
@@ -136,7 +136,7 @@ class Gutentor {
 	 * @access   private
 	 */
 	private function load_dependencies() {
-		
+
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
@@ -154,15 +154,15 @@ class Gutentor {
 		 */
 		require_once GUTENTOR_PATH . 'includes/customizer/sanitize.php';
 
-
 		require_once GUTENTOR_PATH . 'includes/functions.php';
 		require_once GUTENTOR_PATH . 'includes/hooks.php';
 
-        /* admin */
-        require_once GUTENTOR_PATH . 'includes/admin/class-helper.php';
-        require_once GUTENTOR_PATH . 'includes/admin/class-admin.php';
+		/* admin */
+		require_once GUTENTOR_PATH . 'includes/admin/class-helper.php';
+		require_once GUTENTOR_PATH . 'includes/admin/class-admin.php';
 
-		/*Blocks*/
+		/*
+		Blocks*/
 		/*block-base*/
 		require_once GUTENTOR_PATH . 'includes/block-base/class-block-base.php';
 		require_once GUTENTOR_PATH . 'includes/block-base/class-post-query-elements.php';
@@ -204,13 +204,13 @@ class Gutentor {
 		require_once GUTENTOR_PATH . 'includes/blocks/class-video-popup.php';
 		require_once GUTENTOR_PATH . 'includes/sidebar-widget/class-reusable-block-widget.php';
 
-         /*Post Module*/
+		 /*Post Module*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p1-blog.php';/* ***Do not remove required for PHP BLOCK*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p2-feature-module.php';/* ***Do not remove required for PHP BLOCK*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p5-news-ticker.php';/* ***Do not remove required for PHP BLOCK*/
 
-        /*Frontend Rest API*/
-        require_once GUTENTOR_PATH . 'includes/tools/class-self-api-handler.php';
+		/*Frontend Rest API*/
+		require_once GUTENTOR_PATH . 'includes/tools/class-self-api-handler.php';
 
 		/*Advanced Import*/
 		require_once GUTENTOR_PATH . 'includes/tools/class-advanced-import.php';
@@ -253,13 +253,13 @@ class Gutentor {
 		$this->loader->add_action( 'customize_register', $plugin_hooks, 'customize_register' );
 		$this->loader->add_action( 'customize_controls_enqueue_scripts', $plugin_hooks, 'customize_controls_enqueue_scripts' );
 
-        /*Hook: Register Scripts*/
-        $this->loader->add_action( 'init', $plugin_hooks, 'register_script_style' );
+		/*Hook: Register Scripts*/
+		$this->loader->add_action( 'init', $plugin_hooks, 'register_script_style' );
 
 		/*Hook: Both Frontend and Backend assets.*/
 		$this->loader->add_action( 'enqueue_block_assets', $plugin_hooks, 'block_assets' );
 
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_hooks, 'load_last_scripts',99 );
+		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_hooks, 'load_last_scripts', 99 );
 
 		/*Hook: Editor assets.*/
 		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_hooks, 'block_editor_assets' );
@@ -267,9 +267,8 @@ class Gutentor {
 		/*Hook: Google Map Setting.*/
 		$this->loader->add_action( 'init', $plugin_hooks, 'register_gmap_settings' );
 
-
 		/*Hook Adding Block Categories*/
-		$this->loader->add_filter( 'block_categories', $plugin_hooks, 'add_block_categories',99999 );
+		$this->loader->add_filter( 'block_categories', $plugin_hooks, 'add_block_categories', 99999 );
 
 		/*Adding Body Class*/
 		$this->loader->add_filter( 'body_class', $plugin_hooks, 'add_body_class' );
@@ -278,19 +277,19 @@ class Gutentor {
 		$this->loader->add_filter( 'admin_body_class', $plugin_hooks, 'add_admin_body_class' );
 
 		/*Adding page templates*/
-        $this->loader->add_filter( 'theme_page_templates', $plugin_hooks, 'gutentor_add_page_template');
-        $this->loader->add_filter( 'page_template', $plugin_hooks, 'gutentor_redirect_page_template');
+		$this->loader->add_filter( 'theme_page_templates', $plugin_hooks, 'gutentor_add_page_template' );
+		$this->loader->add_filter( 'page_template', $plugin_hooks, 'gutentor_redirect_page_template' );
 
-        /*Adding style*/
-		$this->loader->add_filter( 'wp_kses_allowed_html', $plugin_hooks, 'allow_style_tags');
+		/*Adding style*/
+		$this->loader->add_filter( 'wp_kses_allowed_html', $plugin_hooks, 'allow_style_tags' );
 
 		/*Quick fix for acmethemes fontawesome*/
-		$this->loader->add_filter( 'gutentor_default_options', $plugin_hooks, 'acmethemes_alter_default_options');
+		$this->loader->add_filter( 'gutentor_default_options', $plugin_hooks, 'acmethemes_alter_default_options' );
 
-		$this->loader->add_action( 'widgets_init', $plugin_hooks, 'register_gutentor_reusable_block_selector_widget');
+		$this->loader->add_action( 'widgets_init', $plugin_hooks, 'register_gutentor_reusable_block_selector_widget' );
 
 		/*gutentor_force_load_block_assets*/
-		$this->loader->add_action( 'gutentor_force_load_block_assets', $plugin_hooks, 'force_load_block_assets');
+		$this->loader->add_action( 'gutentor_force_load_block_assets', $plugin_hooks, 'force_load_block_assets' );
 
 	}
 	/**

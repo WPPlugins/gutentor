@@ -7,11 +7,11 @@ if ( ! class_exists( 'Gutentor_P2_Post2_Template1' ) ) {
 
 	/**
 	 * Gutentor_P2_Post2_Template1 Class For Gutentor
+	 *
 	 * @package Gutentor
 	 * @since 2.0.0
-	 *
 	 */
-	class Gutentor_P2_Post2_Template1 extends Gutentor_Query_Elements{
+	class Gutentor_P2_Post2_Template1 extends Gutentor_Query_Elements {
 
 		/**
 		 * Gets an instance of this object.
@@ -36,62 +36,63 @@ if ( ! class_exists( 'Gutentor_P2_Post2_Template1' ) ) {
 			return $instance;
 
 		}
-		
-        /**
+
+		/**
 		 * Run Block
 		 *
 		 * @access public
 		 * @since 2.0.0
 		 * @return void
 		 */
-		public function run(){
-            add_filter( 'gutentor_post_module_p2_query_data', array( $this, 'template_data' ), 999, 3 );
-        }
+		public function run() {
+			add_filter( 'gutentor_post_module_p2_query_data', array( $this, 'template_data' ), 999, 3 );
+		}
 
-        /**
-         * Adding conformation
-         *
-         * @param {array} output
-         * @param {object} props
-         * @return {array}
-         */
-        public function conformation($attributes) {
-            $block_name = (isset($attributes['gName'])) ? $attributes['gName'] : '';
-            if ('gutentor/p2' !== $block_name) {
-                return false;
-            }
-            $template = (isset($attributes['p2Temp'])) ? $attributes['p2Temp'] : '';
-            if (1 !== $template) {
-                return false;
-            }
-            $postNumber = (isset($attributes['postsToShow'])) ? $attributes['postsToShow'] : '';
-            if (2 !== $postNumber) {
-                return false;
-            }
-            return true;
-        }
+		/**
+		 * Adding conformation
+		 *
+		 * @param {array} output
+		 * @param {object} props
+		 * @return {array}
+		 */
+		public function conformation( $attributes ) {
+			$block_name = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
+			if ( 'gutentor/p2' !== $block_name ) {
+				return false;
+			}
+			$template = ( isset( $attributes['p2Temp'] ) ) ? $attributes['p2Temp'] : '';
+			if ( 1 !== $template ) {
+				return false;
+			}
+			$postNumber = ( isset( $attributes['postsToShow'] ) ) ? $attributes['postsToShow'] : '';
+			if ( 2 !== $postNumber ) {
+				return false;
+			}
+			return true;
+		}
 
-        /**
-         * Content On Image Template 1
-         *
-         * @param {string} $data
-         * @param {array} $post
-         * @param {array} $attributes
-         * @return {mix}
-         */
-        public function template_data( $output, $the_query, $attributes ){
-            if( !$this->conformation($attributes)){
-                return $output;
-            }
-            $index = 0;
-            while ($the_query->have_posts()) : $the_query->the_post();
-                $output .= "<div class='".apply_filters('gutentor_post_module_p2_grid_class',"grid-12", $attributes) . "'>";
-                $output .= $this->p2_single_article(get_post(), $attributes, $index);
-                $output .= '</div>';
-                $index++;
-            endwhile;
-            return $output;
-        }
+		/**
+		 * Content On Image Template 1
+		 *
+		 * @param {string} $data
+		 * @param {array}  $post
+		 * @param {array}  $attributes
+		 * @return {mix}
+		 */
+		public function template_data( $output, $the_query, $attributes ) {
+			if ( ! $this->conformation( $attributes ) ) {
+				return $output;
+			}
+			$index = 0;
+			while ( $the_query->have_posts() ) :
+				$the_query->the_post();
+				$output .= "<div class='" . apply_filters( 'gutentor_post_module_p2_grid_class', 'grid-12', $attributes ) . "'>";
+				$output .= $this->p2_single_article( get_post(), $attributes, $index );
+				$output .= '</div>';
+				$index++;
+			endwhile;
+			return $output;
+		}
 	}
 }
 Gutentor_P2_Post2_Template1::get_instance()->run();

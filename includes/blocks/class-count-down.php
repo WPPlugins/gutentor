@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Count_Down' ) ) {
 
 	/**
 	 * Functions related to Count Down
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Count_Down extends Gutentor_Block_Base{
+	class Gutentor_Count_Down extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

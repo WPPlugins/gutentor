@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Advanced_Columns' ) ) {
 
 	/**
 	 * Functions related to Advanced Columns
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Advanced_Columns extends Gutentor_Block_Base{
+	class Gutentor_Advanced_Columns extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

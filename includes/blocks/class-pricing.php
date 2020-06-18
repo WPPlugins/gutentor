@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Pricing' ) ) {
 
 	/**
 	 * Functions related to Pricing
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Pricing extends Gutentor_Block_Base{
+	class Gutentor_Pricing extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

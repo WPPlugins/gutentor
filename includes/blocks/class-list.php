@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_List' ) ) {
 
 	/**
 	 * Functions related to About Block
+	 *
 	 * @package Gutentor
 	 * @since 1.1.5
-	 *
 	 */
 
-	class Gutentor_List extends Gutentor_Block_Base{
+	class Gutentor_List extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

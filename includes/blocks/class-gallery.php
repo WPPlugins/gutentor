@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Gallery' ) ) {
 
 	/**
 	 * Functions related to Gallery
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Gallery extends Gutentor_Block_Base{
+	class Gutentor_Gallery extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

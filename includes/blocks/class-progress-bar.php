@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Progress_Bar' ) ) {
 
 	/**
 	 * Functions related to Progress Bar
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Progress_Bar extends Gutentor_Block_Base{
+	class Gutentor_Progress_Bar extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.

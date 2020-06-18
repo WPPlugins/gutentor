@@ -152,7 +152,7 @@
         let startValue = parseInt(gThis.data('start')),
             endValue = parseInt(gThis.data('end')),
             duration = parseInt(gThis.data('duration')),
-            nCountUp = new CountUp(this, startValue, endValue, 0, duration);
+            nCountUp = new CountUp(gThis[0], startValue, endValue, 0, duration);
 
         nCountUp.start();
     }
@@ -381,12 +381,13 @@
         e.preventDefault();
 
         let gThis = $(this),
+            gList = gThis.closest('.gutentor-filter-list'),
             gAB = gThis.closest('.gutentor-advanced-post-module');
 
         if( gThis.parent().hasClass('gutentor-filter-item-active')){
             return false;
         }
-        gThis.parent().siblings().removeClass('gutentor-filter-item-active');
+        gList.find('.gutentor-filter-item').removeClass('gutentor-filter-item-active');
         gThis.parent().addClass('gutentor-filter-item-active');
         gApi(
             gAB,
@@ -538,6 +539,18 @@
             e.preventDefault();
         });
 
+        /* Module Accordion*/
+        gDocument.on('click', '.gutentor-accordion-item-heading', function (e) {
+
+            let gThis = $(this);
+            let accordion_parent = gThis.parent();
+            gThis.toggleClass('gutentor-accordion-active');
+            if(gThis.hasClass('gutentor-accordion-active')){
+                accordion_parent.siblings().find('.gutentor-accordion-item-heading').removeClass('gutentor-accordion-active');
+            }
+            e.preventDefault();
+        });
+
         /*Counter*/
         gDocument.on('click', '.gutentor-countup-wrap', function () {
             $(this).addClass('gutentor-countup-open');
@@ -636,8 +649,8 @@
 
         if (typeof $.fn.AcmeTicker !== 'undefined') {
             $('.gutentor-post-module-p5').each(function () {
-                let this_newsTicker = $(this);
-                let news_ticker_data = this_newsTicker.find('.gutentor-news-ticker-data'),
+                let this_newsTicker = $(this),
+                    news_ticker_data = this_newsTicker.find('.gutentor-news-ticker-data'),
                     news_ticker_Pause = this_newsTicker.find('.gutentor-news-ticker-controls').find('.gutentor-news-ticker-pause'),
                     news_ticker_up = this_newsTicker.find('.gutentor-news-ticker-controls').find('.gutentor-news-ticker-prev'),
                     news_ticker_down = this_newsTicker.find('.gutentor-news-ticker-controls').find('.gutentor-news-ticker-next');

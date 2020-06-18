@@ -7,12 +7,12 @@ if ( ! class_exists( 'Gutentor_Video_Popup' ) ) {
 
 	/**
 	 * Functions related to Video_Popup
+	 *
 	 * @package Gutentor
 	 * @since 1.0.1
-	 *
 	 */
 
-	class Gutentor_Video_Popup extends Gutentor_Block_Base{
+	class Gutentor_Video_Popup extends Gutentor_Block_Base {
 
 		/**
 		 * Name of the block.
