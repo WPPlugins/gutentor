@@ -295,62 +295,64 @@ class Gutentor_Hooks {
 		}
 
 		/*post format*/
-		$post_formats = get_theme_support( 'post-formats' );
-		if ( is_array( $post_formats[0] ) ) {
-			$post_formats = $post_formats[0];
-			/*adding sections for post format*/
-			$wp_customize->add_section(
-				'gutentor-theme-post-format-options',
-				array(
-					'priority'   => 30,
-					'capability' => 'edit_theme_options',
-					'title'      => esc_html__( 'Post Format Icon', 'gutentor' ),
-					'panel'      => 'gutentor-general-theme-options-panel',
-				)
-			);
-			array_unshift( $post_formats, 'standard' );
-			foreach ( $post_formats as $post_format ) {
-				$default = gutentor_get_post_format_default_icon( $post_format );
-				$wp_customize->add_setting(
-					'gutentor-pf-' . esc_attr( $post_format ) . '',
-					array(
-						'type'              => 'option',
-						'sanitize_callback' => 'gutentor_sanitize_field_background',
-						'default'           => '',
-					)
-				);
-				$wp_customize->add_control(
-					new Gutentor_Custom_Control_Group(
-						$wp_customize,
-						'gutentor-pf-' . esc_attr( $post_format ) . '',
-						array(
-							'label'    => sprintf( __( '%s Icon', 'gutentor' ), ucfirst( esc_attr( $post_format ) ) ),
-							'section'  => 'gutentor-theme-post-format-options',
-							'settings' => 'gutentor-pf-' . esc_attr( $post_format ) . '',
-							'priority' => $i,
-						),
-						array(
-							'icon'       => array(
-								'type'        => 'text',
-								'default'     => $default,
-								'label'       => esc_html__( 'Icon Class Name', 'gutentor' ),
-								'description' => esc_html__( 'Eg: fas fa-tags', 'gutentor' ),
-							),
-							'bg_color'   => array(
-								'type'    => 'color',
-								'default' => '',
-								'label'   => esc_html__( 'Background Color', 'gutentor' ),
-							),
-							'icon_color' => array(
-								'type'    => 'color',
-								'default' => '',
-								'label'   => esc_html__( 'Icon Color', 'gutentor' ),
-							),
-						)
-					)
-				);
-			}
-		}
+        $post_formats = get_theme_support( 'post-formats' );
+        if ( is_array( $post_formats ) && ! empty( $post_formats ) && isset( $post_formats[0] ) ) {
+            $post_formats = $post_formats[0];
+            if ( is_array( $post_formats ) && ! empty( $post_formats ) ) {
+                /*adding sections for post format*/
+                $wp_customize->add_section(
+                    'gutentor-theme-post-format-options',
+                    array(
+                        'priority'   => 30,
+                        'capability' => 'edit_theme_options',
+                        'title'      => esc_html__( 'Post Format Icon', 'gutentor' ),
+                        'panel'      => 'gutentor-general-theme-options-panel',
+                    )
+                );
+                array_unshift( $post_formats, 'standard' );
+                foreach ( $post_formats as $post_format ) {
+                    $default = gutentor_get_post_format_default_icon( $post_format );
+                    $wp_customize->add_setting(
+                        'gutentor-pf-' . esc_attr( $post_format ) . '',
+                        array(
+                            'type'              => 'option',
+                            'sanitize_callback' => 'gutentor_sanitize_field_background',
+                            'default'           => '',
+                        )
+                    );
+                    $wp_customize->add_control(
+                        new Gutentor_Custom_Control_Group(
+                            $wp_customize,
+                            'gutentor-pf-' . esc_attr( $post_format ) . '',
+                            array(
+                                'label'    => sprintf( __( '%s Icon', 'gutentor' ), ucfirst( esc_attr( $post_format ) ) ),
+                                'section'  => 'gutentor-theme-post-format-options',
+                                'settings' => 'gutentor-pf-' . esc_attr( $post_format ) . '',
+                                'priority' => $i,
+                            ),
+                            array(
+                                'icon'       => array(
+                                    'type'        => 'text',
+                                    'default'     => $default,
+                                    'label'       => esc_html__( 'Icon Class Name', 'gutentor' ),
+                                    'description' => esc_html__( 'Eg: fas fa-tags', 'gutentor' ),
+                                ),
+                                'bg_color'   => array(
+                                    'type'    => 'color',
+                                    'default' => '',
+                                    'label'   => esc_html__( 'Background Color', 'gutentor' ),
+                                ),
+                                'icon_color' => array(
+                                    'type'    => 'color',
+                                    'default' => '',
+                                    'label'   => esc_html__( 'Icon Color', 'gutentor' ),
+                                ),
+                            )
+                        )
+                    );
+                }
+            }
+        }
 
 	}
 

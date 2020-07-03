@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.4.2
 Requires PHP: 5.6.20
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,8 @@ Advanced yet easy, Gutenberg editor page builder blocks. Create a masterpiece, p
 
 https://www.youtube.com/watch?v=bGMi7L78hVk
 
+Don't be too late, It’s time for [Gutentor - Page Builder for Gutenberg](https://www.gutentor.com/)
+
 Gutentor is a WordPress Page Building Gutenberg Blocks collections with unlimited possibilities to design a webpage. Building professional elegant websites using new WordPress editor Gutenberg with very ease and with no absolute codes is what Gutentor is designed for. A page builder experience that brings advanced capabilities and graceful design never seen before on any Page Builder. Work with any theme, create any design.
 
 Gutentor extends Gutenberg editor with a large variety of beautiful blocks which can be later switched to build and design your best web pages with some clicks. This makes creating and designing content even more flexible. It minimizes limitations of any page builders and adds unlimited possibilities so that a user can build any simple to complex WordPress website using the Gutenberg editor. It has been developed with all necessary customization features for blocks to achieve any possible layout and design of web-page content with Gutenberg block editor. Gutentor makes designing any type of web pages just as simple as a matter of a few clicks and drag and drop.
@@ -24,6 +26,8 @@ Gutentor is a lightweight WordPress plugin, it is optimized for performance. Int
 
 === What's new on Gutentor ===
 
+* Faster site load
+* SEO friendly
 * One-click Demo Templates Library for ready-made templates and blocks
 * Faster Designing Experience
 * Complete Webpage building blocks with all necessary features
@@ -280,6 +284,10 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 2.1.5 - 2020-06-18 =
+
+* Fixed : Post Formats PHP notice on Customizer for Post Format unsupported themes
 
 = 2.1.4 - 2020-06-17 =
 
