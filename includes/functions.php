@@ -145,14 +145,22 @@ if ( ! function_exists( 'gutentor_generate_css' ) ) {
  * @return string
  */
 if ( ! function_exists( 'gutentor_get_excerpt_by_id' ) ) {
-	function gutentor_get_excerpt_by_id( $post_id, $excerpt_length = 200 ) {
+	function gutentor_get_excerpt_by_id( $post_id, $excerpt_length = 200, $in_words = false) {
 		$the_post    = get_post( $post_id );
-		$the_excerpt = $the_post->post_content;
-		/*remove style tags*/
-		$the_excerpt = preg_replace( '~<style(.*?)</style>~Usi', '', $the_excerpt );
-		$the_excerpt = preg_replace( '`\[[^\]]*\]`', '', $the_excerpt );
-		$the_excerpt = strip_tags( strip_shortcodes( $the_excerpt ) );
-		$the_excerpt = $the_excerpt ? substr( $the_excerpt, 0, (int) $excerpt_length + 1 ) : '';
+        $the_excerpt = $the_post->post_excerpt;
+        if( !$the_excerpt){
+            $the_excerpt = $the_post->post_content;
+        }
+        /*remove style tags*/
+        $the_excerpt = preg_replace( '`\[[^\]]*\]`', '', $the_excerpt );
+        $the_excerpt = strip_shortcodes( $the_excerpt );
+        $the_excerpt = wp_strip_all_tags(  $the_excerpt);
+		if( $in_words){
+            $the_excerpt = wp_trim_words($the_excerpt, $excerpt_length);
+        }
+		else{
+            $the_excerpt = $the_excerpt ? substr( $the_excerpt, 0, (int) $excerpt_length ).'...' : '';
+        }
 		return $the_excerpt;
 	}
 }

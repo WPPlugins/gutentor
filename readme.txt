@@ -6,7 +6,7 @@ Tags: blocks, block, block editor, drag-and-drop, landing page, website builder,
 Requires at least: 5.0
 Tested up to: 5.4.2
 Requires PHP: 5.6.20
-Stable tag: 2.1.5
+Stable tag: 2.1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,9 @@ Advanced yet easy, Gutenberg editor page builder blocks. Create a masterpiece, p
 
 https://www.youtube.com/watch?v=bGMi7L78hVk
 
-Don't be too late, It’s time for [Gutentor - Page Builder for Gutenberg](https://www.gutentor.com/)
+=== You might be surprised by all the features onboard at first. but once you get used to them you won't be able to live without them. ===
+
+It’s time for [Gutentor - Page Builder for Gutenberg](https://www.gutentor.com/). Try it now, Its Free!!!
 
 Gutentor is a WordPress Page Building Gutenberg Blocks collections with unlimited possibilities to design a webpage. Building professional elegant websites using new WordPress editor Gutenberg with very ease and with no absolute codes is what Gutentor is designed for. A page builder experience that brings advanced capabilities and graceful design never seen before on any Page Builder. Work with any theme, create any design.
 
@@ -53,7 +55,7 @@ While you use Template Library features of Gutentor, Gutentor fetches screenshot
 * Gutentor Module
 * Gutentor Posts
 * Gutentor Widget
-* Templates
+* 100+ ready-made Templates and Blocks to free import
 * Impressive slider and carousel
 * Highly Responsive and SEO friendly
 * JS/CSS Framework only load if block is being used on the post and page
@@ -87,6 +89,7 @@ Gutentor Blocks are categorized on 4 different types:
 * Container/Cover Block
 * Dynamic Columns
 * Slider
+* Accordion
 
 === 3. GUTENTOR POSTS ===
 
@@ -137,16 +140,27 @@ Here are the details of the Gutentor blocks:
 Gutentor elements are conceptualized to use inside the Gutentor Module but of course, you can use it anywhere on your editor. Gutentor elements are a small unit of Gutenberg blocks with all set of designing options, combining gutentor elements you can move up to the elegant blocks, sections and full page.
 
 - **Advanced Text:** Insert text with advanced options.
+
 - **Button:** Prompt visitors to take action with attractive buttons.
+
 - **Counter:** Insert an animated number to display the counter number.
+
 - **Google Map:** Display a Google Map on your website with Google Map API.
+
 - **Icon:** Insert an icon to symbolize the text.
+
 - **Image:** Insert an image to create extra value on the content.
+
 - **List:** Represent the paragraphs in tabbed styles.
-- **List:** Insert the pricing to showcase the price of the product.
+
+- **Pricing:** Insert the pricing to showcase the price of the product.
+
 - **Progress Bar:** Showcase the progress of the work in an animated form.
+
 - **Rating:** Insert the rating element to represent the rating from 1-5 star.
+
 - **Simple Text:** Insert text with minimal but sufficient options.
+
 - **Video Popup:** Insert video on your website.
 
 === 2. GUTENTOR MODULE ===
@@ -154,11 +168,18 @@ Gutentor elements are conceptualized to use inside the Gutentor Module but of co
 Gutentor modules are designed and developed in such a way that you can construct a more complex structure on your web in a simple way. Technically most of the gutentor modules are composed of gutentor elements or used as a container of gutentor elements.
 
 - **Advanced Columns:** Insert advanced columns to create customizable columns within the page.
+
 - **Button Group:** Insert button group and add unlimited buttons.
+
 - **Carousel:** Insert carousel column and add element inside the columns.
+
 - **Container/Cover Block:** Insert the whole block of a single container on the page.
+
 - **Dynamic Columns:** Creating column on the editor is never been easier before, insert dynamic columns to insert unlimited columns with advanced options.
+
 - **Slider:** We present you the most advanced and awesome Slider. Insert slider with advanced options and add any elements within the slide like text, image, button, video and all gutentor elements.
+
+- **Accordion:** Accordion Module lets you design Accordion ( Collapse ) Items and pin any Gutentor Elements on Accordion Body. Accordion Panel ( Heading ) is created with Texts and Icons with various design options. Create beautiful FAQ, Accordion, and collapsible items using Accordion Module.
 
 We have the plan to develop more gutentor elements and gutentor module on the coming version. Gutenberg Blocks in Gutentor elements and Gutentor modules are designed and developed on the concept of Atomic Design with better UX and speedy design.
 
@@ -283,7 +304,33 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 8. Gutentor Export-Import: Export your blocks or templates in JSON files and import using inbuild file import
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
+== Upgrade Notice ==
+
+= 2.1.6 =
+Added : New Block => Accordion Module and Added Various New Features
+
 == Changelog ==
+
+= 2.1.6 - 2020-07-03 =
+
+* Added : New Block => Accordion Module
+* Added : Post Feature Module info message
+* Added : Post Feature Module image size
+* Added : Excerpt length in Words
+* Added : Background Image Size
+* Added : Select Parent Block on various inner blocks
+* Updated : List element editor toggle instead of tab
+* Fixed : Global Display Mode CSS condition while using combine with Content Vertical Alignment
+* Fixed : Post Module post query image size
+* Fixed : Post Module enable reverse content
+* Fixed : Block Base image size
+* Fixed : Post category font size
+* Fixed : Typography in dynamic css
+* Fixed : Advanced Post Module taxonomy frontend
+* Fixed : Feature image media_details console issue
+* Fixed : Z-index on all Gutentor blocks
+* Fixed : Slider Module container fixed
+* Fixed : Masonry JS
 
 = 2.1.5 - 2020-06-18 =
 

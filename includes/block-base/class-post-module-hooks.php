@@ -124,8 +124,10 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 			$this->add_filter( 'gutentor_post_module_after_container', $this, 'addAdvancedBlockShapeBottom', 15, 2 );
 			$this->add_filter( 'gutentor_save_item_image_display_data', $this, 'add_link_to_post_thumbnails', 15, 3 );
 			$this->add_filter( 'gutentor_post_module_grid_column_class', $this, 'add_column_class', 10, 2 );
+			$this->add_filter( 'gutentor_post_module_grid_column_class', $this, 'add_align_class', 10, 2 );
 			$this->add_filter( 'gutentor_save_link_attr', $this, 'addButtonLinkAttr', 10, 3 );
 			$this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'addingBlogStyleOptionsClass', 15, 2 );
+			$this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'adding_reverse_class', 15, 2 );
 			$this->add_filter( 'gutentor_post_module_enable_column', $this, 'remove_column_class_blog_post', 8, 2 );
 			$this->add_filter( 'gutentor_edit_news_ticker_data_attr', $this, 'add_news_ticker_data', 15, 2 );
 
@@ -582,6 +584,46 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 			return gutentor_concat_space( $output, $local_data );
 		}
 
+        /**
+         * Adding Align class
+         *
+         * @param {array} output
+         * @param {object} props
+         * @return {array}
+         */
+        public function add_align_class( $output, $attributes ) {
+
+            $gutentorBlockName = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
+            $block_list        = array( 'gutentor/p1' );
+            $block_list        = apply_filters( 'gutentor_post_module_align_class_accessor_block', $block_list );
+            if ( ! in_array( $gutentorBlockName, $block_list ) ) {
+                return $output;
+            }
+
+            if ( !isset( $attributes['pBxAlign'] ) ) {
+                return $output;
+            }
+            $local_data               = '';
+            $align_mobile  = ( isset( $attributes['pBxAlign']['mobile'] ) ) ? $attributes['pBxAlign']['mobile'] : false;
+            if($align_mobile){
+                $align_m_class = ( $align_mobile ) ? $align_mobile . '-mobile' : '';
+                $local_data    = gutentor_concat_space( $local_data, $align_m_class );
+            }
+            $align_tablet  = ( isset( $attributes['pBxAlign']['tablet'] ) ) ? $attributes['pBxAlign']['tablet'] : false;
+            if($align_tablet){
+
+                $align_t_class = ( $align_tablet ) ? $align_tablet . '-tablet' : '';
+                $local_data    = gutentor_concat_space( $local_data, $align_t_class );
+            }
+            $align_desktop = ( isset( $attributes['pBxAlign']['desktop'] ) ) ? $attributes['pBxAlign']['desktop'] : false;
+            if($align_desktop){
+
+                $align_d_class = ( $align_desktop ) ? $align_desktop . '-desktop' : '';
+                $local_data    = gutentor_concat_space( $local_data, $align_d_class );
+            }
+            return gutentor_concat_space( $output, $local_data );
+        }
+
 
 		/**
 		 * Add Button Attributes
@@ -619,6 +661,24 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 			$blog_style_class = $attributes['gStyle'] ? $attributes['gStyle'] : '';
 			return gutentor_concat_space( $output, $blog_style_class );
 		}
+
+        /**
+         * Adding Class
+         *
+         * @param {array} output
+         * @param {object} props
+         * @return {array}
+         */
+        public function adding_reverse_class( $output, $attributes ) {
+
+            if ( 'gutentor/p1' !== $attributes['gName'] || $attributes['gStyle'] !== 'gutentor-blog-list' || !$attributes['pReverseContent']) {
+                return $output;
+            }
+
+            return gutentor_concat_space( $output, 'gutentor-reverse-list' );
+        }
+
+
 
 		/**
 		 * Remove Column Class in Blog post

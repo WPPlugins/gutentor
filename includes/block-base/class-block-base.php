@@ -2141,6 +2141,10 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'number',
 					'default' => 100,
 				),
+                'pExcerptLenInWords'            => array(
+                    'type'    => 'boolean',
+                    'default' => false,
+                ),
 				'pOnMeta1'           => array(
 					'type'    => 'boolean',
 					'default' => true,
@@ -2277,6 +2281,19 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'string',
 					'default' => 'gutentor-pf-pos-img-top-right',
 				),
+                'pFImgSize'            => array(
+                    'type'    => 'string',
+                    'default' =>'full'
+                ),
+                /*column*/
+                'pBxAlign'                => array(
+                    'type'    => 'object',
+                    'default' => array(
+                        'desktop' => '',
+                        'tablet'  => '',
+                        'mobile'  => '',
+                    ),
+                ),
 			);
 		}
 

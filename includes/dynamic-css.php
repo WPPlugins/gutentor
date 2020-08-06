@@ -255,9 +255,14 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 					);
 
 					foreach ( $typography_data as $key => $typography ) {
-						if ( is_array( $typography ) && isset( $typography['fontType'] ) && 'google' == $typography['fontType'] ) {
+						if ( is_array( $typography )
+                            && isset( $typography['fontType'] )
+                            && 'google' == $typography['fontType']
+                            && isset( $typography['googleFont'] )
+                            && isset( $typography['fontWeight'] )
+                        ) {
 							$this->all_google_fonts[] = array(
-								'family'      => $typography['googleFont'],
+								'family'      => $typography['googleFont'] ,
 								'font-weight' => $typography['fontWeight'],
 							);
 

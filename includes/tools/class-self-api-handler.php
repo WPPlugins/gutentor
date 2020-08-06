@@ -203,13 +203,15 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 					}
 					$final_attrs          = array_merge( $default_attr, $p1Block['attrs'] );
 					$final_attrs['paged'] = $paged;
-					if ( $taxonomy != 'gAll' && $term != 'gAll' ) {
-						$final_attrs['pTaxType'] = $taxonomy;
-						$final_attrs['pTaxTerm'] = $term;
-					} else {
-						$final_attrs['pTaxType'] = '';
-						$final_attrs['pTaxTerm'] = '';
-					}
+                    if ( $term != 'default' ) {
+                        if ( $term != 'gAll' ) {
+                            $final_attrs['pTaxType'] = $taxonomy;
+                            $final_attrs['pTaxTerm'] = $term;
+                        } else {
+                            $final_attrs['pTaxType'] = '';
+                            $final_attrs['pTaxTerm'] = '';
+                        }
+                    }
 
 					$response = array();
 
@@ -522,8 +524,7 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 			$data['content']['block_version'] = block_version( $post->post_content );
 
 			/*Excerpt*/
-			$excerpt         = apply_filters( 'get_the_excerpt', $post->post_excerpt, $post );
-			$excerpt         = apply_filters( 'the_excerpt', $excerpt );
+            $excerpt         = gutentor_get_excerpt_by_id($post->ID,1000);
 			$data['excerpt'] = array(
 				'raw'       => $post->post_excerpt,
 				'rendered'  => post_password_required( $post ) ? '' : $excerpt,

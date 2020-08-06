@@ -116,18 +116,21 @@ if ( ! class_exists( 'Gutentor_Post_Carousel_Hooks' ) ) {
 			}
 
 			$arrow_postition       = $attributes['p1CarouselOpt']['arrowsPosition'];
+			$enable_desktop_arrow  = (isset( $attributes['p1CarouselOpt']['arrows'] )) ? $attributes['p1CarouselOpt']['arrows']  : false;
+			$enable_tablet_arrow  = (isset( $attributes['p1CarouselOpt']['arrowsT'] )) ? $attributes['p1CarouselOpt']['arrowsT']  : false;
+			$enable_mobile_arrow  = (isset( $attributes['p1CarouselOpt']['arrowsM'] )) ? $attributes['p1CarouselOpt']['arrowsM']  : false;
 			$arrow_desktop_desktop = array_key_exists( 'desktop', $arrow_postition ) ? $arrow_postition['desktop'] : false;
-			if ( $arrow_desktop_desktop ) {
+			if ( $enable_desktop_arrow && $arrow_desktop_desktop ) {
 				$output = gutentor_concat_space( $output, $arrow_desktop_desktop . '-desktop' );
 
 			}
 			$arrow_tablet_tablet = array_key_exists( 'tablet', $arrow_postition ) ? $arrow_postition['tablet'] : false;
-			if ( $arrow_tablet_tablet ) {
+			if ( $enable_tablet_arrow && $arrow_tablet_tablet ) {
 				$output = gutentor_concat_space( $output, $arrow_tablet_tablet . '-tablet' );
 
 			}
 			$arrow_tablet_mobile = array_key_exists( 'mobile', $arrow_postition ) ? $arrow_postition['mobile'] : false;
-			if ( $arrow_tablet_mobile ) {
+			if ( $enable_mobile_arrow && $arrow_tablet_mobile ) {
 				$output = gutentor_concat_space( $output, $arrow_tablet_mobile . '-mobile' );
 
 			}

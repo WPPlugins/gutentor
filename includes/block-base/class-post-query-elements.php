@@ -78,8 +78,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				return $output;
 			}
 			if ( $attributes['PExcerptLen'] > 0 && $attributes['pOnDesc'] ) {
+			    $in_words = (isset($attributes['pExcerptLenInWords']) && $attributes['pExcerptLenInWords']);
 				$output .= '<div class="gutentor-post-desc">';
-				$output .= '<p>' . gutentor_get_excerpt_by_id( $post->ID, $attributes['PExcerptLen'] ) . '</p>';
+				$output .= '<p>' . gutentor_get_excerpt_by_id( $post->ID, $attributes['PExcerptLen'], $in_words ) . '</p>';
 				$output .= '</div>';
 			}
 			return $output;
@@ -109,15 +110,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$image_output = '';
 				if ( has_post_thumbnail() ) {
 					if ( 'bg-image' == $image_display && $enable_image_display ) {
-						$url = wp_get_attachment_url( get_post_thumbnail_id( $post->ID ) );
+						$url = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ) , $attributes['pFImgSize'] );
 						if ( $url ) {
-							$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-bg-image', $overlay ) . '" style="background-image:url(' . $url . ')">';
+							$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-bg-image', $overlay ) . '" style="background-image:url(' . esc_url($url[0]) . ')">';
 							$image_output .= $overlay;
 							$image_output .= '</div>';
 						}
 					} else {
 						$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-image-thumb', $overlay ) . '">';
-						$image_output .= get_the_post_thumbnail( '', '', '' );
+						$image_output .= get_the_post_thumbnail( $post->ID , $attributes['pFImgSize'] , '' );
 						$image_output .= $overlay;
 						$image_output .= '</div>';
 					}
@@ -492,9 +493,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				if ( $overlayImage ) {
 					$enable_overlayImage = ( isset( $attributes['pFImgOColor']['enable'] ) ) ? $attributes['pFImgOColor']['enable'] : false;
 				}
-				$url     = wp_get_attachment_url( get_post_thumbnail_id( $post->ID ) );
+                $url     = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ) , $attributes['pFImgSize'] );
 				$overlay = $enable_overlayImage ? 'gutentor-overlay' : '';
-				$output .= '<div class="' . gutentor_concat_space( 'gutentor-bg-image', 'gutentor-post-height', $overlay ) . '" style="background-image:url(' . $url . ')">';
+				$output .= '<div class="' . gutentor_concat_space( 'gutentor-bg-image', 'gutentor-post-height', $overlay ) . '" style="background-image:url(' . esc_url($url[0]) . ')">';
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->get_post_format_data( $post, $attributes );
 				}

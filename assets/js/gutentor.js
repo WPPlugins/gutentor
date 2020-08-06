@@ -305,8 +305,8 @@
             gParam.gTerm = gAB.find('.gutentor-filter-item-active').children().attr('data-gterm')
         }
         else{
-            gParam.gTax = 'gAll';
-            gParam.gTerm = 'gAll';
+            gParam.gTax = 'default';
+            gParam.gTerm = 'default';
         }
         if( !gParam.paged){
             gParam.paged = 1;
@@ -540,13 +540,15 @@
         });
 
         /* Module Accordion*/
-        gDocument.on('click', '.gutentor-accordion-item-heading', function (e) {
+        gDocument.on('click', '.gutentor-module-accordion-item-heading', function (e) {
 
-            let gThis = $(this);
-            let accordion_parent = gThis.parent();
-            gThis.toggleClass('gutentor-accordion-active');
-            if(gThis.hasClass('gutentor-accordion-active')){
-                accordion_parent.siblings().find('.gutentor-accordion-item-heading').removeClass('gutentor-accordion-active');
+            let gThis = $(this),
+                accordion_grand_parent = gThis.closest('.gutentor-module-accordion'),
+                accordion_parent = gThis.closest('.gutentor-module-accordion-item'),
+                accordion_panel = gThis.closest('.gutentor-module-accordion-panel');
+            accordion_panel.toggleClass('gutentor-module-accordion-active');
+            if(accordion_grand_parent.hasClass('gutentor-module-accordion-enable-toggle') && accordion_panel.hasClass('gutentor-module-accordion-active')){
+                accordion_parent.siblings().find('.gutentor-module-accordion-panel').removeClass('gutentor-module-accordion-active');
             }
             e.preventDefault();
         });
@@ -685,7 +687,13 @@
                 $(thisTicker).closest('.gutentor-news-ticker').toggleClass('gutentor-ticker-pause')
             });
         }
+        /*Tabs*/
+        gTabs();
 
+    });
+
+    /*Window Load*/
+    gWindow.load(function () {
         //Gutentor Gallery Box
         let galleryWrapper = $('.gutentor-gallery-wrapper');
         galleryWrapper.each(function () {
@@ -704,13 +712,6 @@
             gMagnificPopup(masonryBoxes.find('.image-gallery'), true);
         });
 
-        /*Tabs*/
-        gTabs();
-
-    });
-
-    /*Window Load*/
-    gWindow.load(function () {
         //Gutentor filter Box
         let buttonFilters = {},
             buttonFilter = {},
