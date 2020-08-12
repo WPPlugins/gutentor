@@ -63,6 +63,7 @@ if ( ! class_exists( 'Gutentor_P1_Blog_Templates' ) ) {
 			$post_format_pos     = ( isset( $attributes['pPostFormatPos'] ) ) ? $attributes['pPostFormatPos'] : false;
 			$cat_pos             = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
+			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
 
 			$output = '';
 			if ( $query_sorting ) :
@@ -72,7 +73,7 @@ if ( ! class_exists( 'Gutentor_P1_Blog_Templates' ) ) {
 					}
 					switch ( $element['itemValue'] ) {
 						case 'featured-image':
-							if ( has_post_thumbnail( $post->ID ) ) {
+							if ( $enable_featured_img && has_post_thumbnail( $post->ID ) ) {
 								$output .= '<div class="gutentor-post-image-box">';
 								$output .= $this->get_featured_image( $post, $attributes );
 								if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
@@ -168,8 +169,10 @@ if ( ! class_exists( 'Gutentor_P1_Blog_Templates' ) ) {
 			$post_format_pos     = ( isset( $attributes['pPostFormatPos'] ) ) ? $attributes['pPostFormatPos'] : false;
 			$cat_pos             = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
+			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
+
 			$output              = '';
-			if ( has_post_thumbnail( $post->ID ) ) {
+			if ( $enable_featured_img && has_post_thumbnail( $post->ID ) ) {
 				$output .= '<div class="gutentor-post-image-box">';
 				$output .= $this->get_featured_image( $post, $attributes );
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {

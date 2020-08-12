@@ -184,6 +184,25 @@ class Gutentor_Hooks {
 			)
 		);
 
+		/*Disable Import and Export Block Button*/
+		$wp_customize->add_setting(
+			'gutentor_import_and_export_block_control',
+			array(
+				'type'              => 'option',
+				'default'           => $defaults['gutentor_import_and_export_block_control'],
+				'sanitize_callback' => 'gutentor_sanitize_checkbox',
+			)
+		);
+		$wp_customize->add_control(
+			'gutentor_import_and_export_block_control',
+			array(
+				'label'    => esc_html__( 'By default Gutentor Import and Export Block are visible in Editor. By checking this checkbox Import and Export Block will hide from Editor.', 'gutentor' ),
+				'section'  => 'gutentor-general-theme-options',
+				'settings' => 'gutentor_import_and_export_block_control',
+				'type'     => 'checkbox',
+			)
+		);
+
 		/*gutentor_dynamic_style_location*/
 		$wp_customize->add_setting(
 			'gutentor_dynamic_style_location',
@@ -402,7 +421,7 @@ class Gutentor_Hooks {
 				),
 				array(
 					'slug'  => 'gutentor-modules',
-					'title' => __( 'Gutentor Module', 'gutentor' ),
+					'title' => __( 'Gutentor Modules', 'gutentor' ),
 				),
 				array(
 					'slug'  => 'gutentor-posts',
@@ -410,7 +429,7 @@ class Gutentor_Hooks {
 				),
 				array(
 					'slug'  => 'gutentor',
-					'title' => __( 'Gutentor Widget', 'gutentor' ),
+					'title' => __( 'Gutentor Widgets', 'gutentor' ),
 				),
 			),
 			$categories
@@ -939,7 +958,6 @@ class Gutentor_Hooks {
 			array(
 				'currentTheme'                    => get_template(),
 				'postModuleGlobalCategoriesColor' => gutentor_pm_post_categories_color( true ),
-				'isProActive'                     => function_exists( 'gutentor_pro' ),
 				'thumbnailAllSizes'               => self::get_thumbnail_all_sizes(),
 				'mapsAPI'                         => '',
 				'dirUrl'                          => GUTENTOR_URL,
@@ -964,6 +982,7 @@ class Gutentor_Hooks {
 				'newsTickerSvg'                   => GUTENTOR_URL . 'assets/img/block-icons/news-ticker.svg',
 				'postFeaturedModuleSvg'           => GUTENTOR_URL . 'assets/img/block-icons/post-feature-module.svg',
 				'postModuleSvg'                   => GUTENTOR_URL . 'assets/img/block-icons/post-module.svg',
+			    'duplexPostModuleSvg'            => GUTENTOR_URL . 'assets/img/block-icons/duplex-post-module.svg',
 				'defaultImage'                    => GUTENTOR_URL . 'assets/img/default-image.jpg',
 				'gutentorSvg'                     => GUTENTOR_URL . 'assets/img/gutentor.svg',
 				'gutentorWhiteSvg'                => GUTENTOR_URL . 'assets/img/gutentor-white-logo.svg',
@@ -972,7 +991,12 @@ class Gutentor_Hooks {
 				'checkPostFormatSupport'          => gutentor_check_post_format_support_enable(),
 				'postFormatsIcons'                => gutentor_get_all_post_format_icons(),
 				'postFormatsColors'               => gutentor_post_format_colors(),
+				'postFeaturedFormatsColors'       => gutentor_post_featured_format_colors(),
 				'postTypeList'                    => gutentor_get_post_types(),
+				'disableImportExportBlockBtn'     => ( gutentor_get_options( 'gutentor_import_and_export_block_control' ) ) ? 'true' : 'false',
+				'gActiveProTemplates'             => apply_filters('gutentor_is_pro_active', array(
+				    'Gutentor' => false,
+                )),
 				'nonce'                           => wp_create_nonce( 'gutentorNonce' ),
 			)
 		);
@@ -1047,7 +1071,10 @@ class Gutentor_Hooks {
 	 */
 	function add_admin_body_class( $classes ) {
 		// Wrong: No space in the beginning/end.
-		$classes .= ' gutentor-active';
+		$classes .= ' gutentor-active ';
+        if ( current_theme_supports( 'align-wide' ) ){
+            $classes .= ' gutentor-wide-width ';
+        }
 
 		return $classes;
 	}

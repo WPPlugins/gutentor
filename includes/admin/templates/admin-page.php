@@ -23,7 +23,7 @@
 			</div> 
 		</div>
 		<div class="gutentor-tab-wrapper">
-			<section class="gutentor-tab-content gutentor-admin-element-content gutentor-active">
+			<section class="gutentor-tab-content gutentor-admin-element-content gutentor-active ">
 				<div class="gutentor-container">
 					<div class="gutentor-row">
 						<?php

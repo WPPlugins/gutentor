@@ -114,6 +114,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function run() {
 			/*Block Specific PHP hooks*/
 			$this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_main_wrap_classes', 10, 2 );
+			$this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_featured_post_main_wrap_classes', 10, 2 );
 			$this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_main_wrap_additional_classes', 10, 2 );
 			$this->add_filter( 'gutentor_post_module_before_container', $this, 'addAdvancedVideoOutput', 10, 2 );
 			$this->add_filter( 'gutentor_post_module_container_class', $this, 'add_container_remove_space_classes', 15, 2 );
@@ -133,6 +134,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 
 		}
 
+
 		/**
 		 * Adding Main  Section Classes
 		 *
@@ -143,7 +145,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_main_wrap_classes( $output, $attributes ) {
 
 			$gutentorBlockName = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
-			$block_list        = array( 'gutentor/p1', 'gutentor/p2' );
+			$block_list        = array( 'gutentor/p1', 'gutentor/p2','gutentor/p6' );
 			$block_list        = apply_filters( 'gutentor_post_module_main_wrap_class_accessor_block', $block_list );
 			if ( ! in_array( $gutentorBlockName, $block_list ) ) {
 				return $output;
@@ -196,14 +198,17 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 				$local_data    = gutentor_concat_space( $local_data, $align_d_class );
 
 			}
+			$fCatEnable  = isset( $attributes['pOnFeaturedCat'] ) ? $attributes['pOnFeaturedCat'] : false;
+
 			/*add categories position class name*/
-			if ( isset( $attributes['pPostCatPos'] ) && $attributes['pPostCatPos'] ) {
-				$cat_position_class = ( $attributes['pPostCatPos'] ) ? $attributes['pPostCatPos'] : '';
+			if ( $fCatEnable ) {
+				$cat_position_class = ( isset($attributes['pPostCatPos']) ) ? $attributes['pPostCatPos'] : '';
 				$local_data         = gutentor_concat_space( $local_data, $cat_position_class );
 			}
 
 			/*add post format Position class name*/
-			if ( isset( $attributes['pPostFormatPos'] ) && $attributes['pPostFormatPos'] ) {
+			$postFormatEnable  = isset( $attributes['pOnPostFormatOpt'] ) ? $attributes['pOnPostFormatOpt'] : false;
+			if ( $postFormatEnable ) {
 				$post_format_position_class = ( $attributes['pPostFormatPos'] ) ? $attributes['pPostFormatPos'] : '';
 				$local_data                 = gutentor_concat_space( $local_data, $post_format_position_class );
 			}
@@ -267,6 +272,42 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 
 		}
 
+
+		/**
+		 * Adding Main Section Classes For Featured Post
+		 *
+		 * @param {array} output
+		 * @param {object} props
+		 * @return {array}
+		 */
+		public function add_featured_post_main_wrap_classes( $output, $attributes ) {
+
+			$gutentorBlockName = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
+			$block_list        = array( 'gutentor/p6' );
+			if ( ! in_array( $gutentorBlockName, $block_list ) ) {
+				return $output;
+			}
+			$local_data = '';
+			$fpfCatEnable  = isset( $attributes['pOnFPFeaturedCat'] ) ? $attributes['pOnFPFeaturedCat'] : false;
+			/*add categories position class name*/
+			if ( $fpfCatEnable ) {
+				$cat_position_class = ( isset($attributes['pFPCatPos']) ) ? $attributes['pFPCatPos'] : '';
+				$local_data         = gutentor_concat_space( $local_data, $cat_position_class );
+
+			}
+
+			/*add post format Position class name*/
+			$fpPostFormatEnable  = isset( $attributes['pOnFPPostFormatOpt'] ) ? $attributes['pOnFPPostFormatOpt'] : false;
+			if ( $fpPostFormatEnable ) {
+				$post_format_position_class = ( isset( $attributes['pFPPostFormatOpt'] )) ? $attributes['pFPPostFormatOpt'] : '';
+				$local_data                 = gutentor_concat_space( $local_data, $post_format_position_class );
+			}
+			/*Concat Output with local data*/
+			$local_data = gutentor_concat_space( $output, $local_data );
+			return $local_data;
+
+		}
+
 		/**
 		 * Adding Main  Section Classes
 		 *
@@ -277,7 +318,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_main_wrap_additional_classes( $output, $attributes ) {
 
 			$gutentorBlockName = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
-			$block_list        = array( 'gutentor/p1', 'gutentor/p2', 'gutentor/p5' );
+			$block_list        = array( 'gutentor/p1', 'gutentor/p2', 'gutentor/p5', 'gutentor/p6' );
 			$block_list        = apply_filters( 'gutentor_post_module_main_wrap_class_accessor_block', $block_list );
 			if ( ! in_array( $gutentorBlockName, $block_list ) ) {
 				return $output;
@@ -306,17 +347,22 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 				$local_data      = gutentor_concat_space( $local_data, $position_mobile );
 
 				/*Section Desktop Position*/
-				$position_opt_desktop = ( $attributes['mPosOptD'] ) ? $attributes['mPosOptD'] . '-desktop' : false;
-				$local_data           = gutentor_concat_space( $local_data, $position_opt_desktop );
+				if($attributes['mPosTypeD'] != 'g-pos-d' && $attributes['mPosOptD'] != 'default'){
+					$position_opt_desktop = ( $attributes['mPosOptD'] ) ? $attributes['mPosOptD'] . '-desktop' : false;
+					$local_data           = gutentor_concat_space( $local_data, $position_opt_desktop );
+				}
 
 				/*Section Tablet Position*/
-				$position_opt_tablet = ( $attributes['mPosOptT'] ) ? $attributes['mPosOptT'] . '-tablet' : false;
-				$local_data          = gutentor_concat_space( $local_data, $position_opt_tablet );
+				if($attributes['mPosTypeT'] != 'g-pos-d' && $attributes['mPosOptT'] != 'default'){
+					$position_opt_tablet = ( $attributes['mPosOptT'] ) ? $attributes['mPosOptT'] . '-tablet' : false;
+					$local_data          = gutentor_concat_space( $local_data, $position_opt_tablet );
+				}
 
 				/*Section Mobile Position*/
-				$position_opt_mobile = ( $attributes['mPosOptM'] ) ? $attributes['mPosOptM'] . '-mobile' : false;
-				$local_data          = gutentor_concat_space( $local_data, $position_opt_mobile );
-
+				if($attributes['mPosTypeM'] != 'g-pos-d' && $attributes['mPosOptM'] != 'default'){
+					$position_opt_mobile = ( $attributes['mPosOptM'] ) ? $attributes['mPosOptM'] . '-mobile' : false;
+					$local_data          = gutentor_concat_space( $local_data, $position_opt_mobile );
+				}
 			}
 
 			/*Section Desktop Display*/
@@ -349,7 +395,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		 */
 		public function addAdvancedVideoOutput( $output, $attributes ) {
 			$gutentorBlockName = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
-			$block_list        = array( 'gutentor/p1', 'gutentor/p2' );
+			$block_list        = array( 'gutentor/p1', 'gutentor/p2','gutentor/p6' );
 			$block_list        = apply_filters( 'gutentor_post_block_access_bg_video_html', $block_list );
 			if ( ! in_array( $gutentorBlockName, $block_list ) ) {
 				return $output;
@@ -381,7 +427,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_container_remove_space_classes( $output, $attributes ) {
 
 			$gutentorBlockName = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
-			$block_list        = array( 'gutentor/p1', 'gutentor/p2' );
+			$block_list        = array( 'gutentor/p1', 'gutentor/p2', 'gutentor/p6' );
 			$block_list        = apply_filters( 'gutentor_post_module_container_remove_space_accessor_block', $block_list );
 			if ( ! in_array( $gutentorBlockName, $block_list ) ) {
 				return $output;
@@ -419,7 +465,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_row_remove_space_classes( $output, $attributes ) {
 
 			$gutentorBlockName = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
-			$block_list        = array( 'gutentor/p1', 'gutentor/p2' );
+			$block_list        = array( 'gutentor/p1', 'gutentor/p2', 'gutentor/p6'  );
 			$block_list        = apply_filters( 'gutentor_post_module_row_remove_space_accessor_block', $block_list );
 			if ( ! in_array( $gutentorBlockName, $block_list ) ) {
 				return $output;
@@ -456,7 +502,7 @@ if ( ! class_exists( 'Gutentor_Post_Module_Hooks' ) ) {
 		public function add_column_remove_space_classes( $output, $attributes ) {
 
 			$gutentorBlockName = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
-			$block_list        = array( 'gutentor/p1', 'gutentor/p2' );
+			$block_list        = array( 'gutentor/p1', 'gutentor/p2', 'gutentor/p6' );
 			$block_list        = apply_filters( 'gutentor_post_module_col_remove_space_accessor_block', $block_list );
 			if ( ! in_array( $gutentorBlockName, $block_list ) ) {
 				return $output;

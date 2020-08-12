@@ -204,10 +204,11 @@ class Gutentor {
 		require_once GUTENTOR_PATH . 'includes/blocks/class-video-popup.php';
 		require_once GUTENTOR_PATH . 'includes/sidebar-widget/class-reusable-block-widget.php';
 
-		 /*Post Module*/
+		 /*Post Modules*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p1-blog.php';/* ***Do not remove required for PHP BLOCK*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p2-feature-module.php';/* ***Do not remove required for PHP BLOCK*/
 		require_once GUTENTOR_PATH . 'includes/blocks/class-p5-news-ticker.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/class-p6.php';/* ***Do not remove required for PHP BLOCK*/
 
 		/*Frontend Rest API*/
 		require_once GUTENTOR_PATH . 'includes/tools/class-self-api-handler.php';

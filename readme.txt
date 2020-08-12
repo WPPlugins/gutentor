@@ -1,12 +1,12 @@
-=== Gutenberg Blocks - Gutentor Page Builder for Gutenberg Editor ===
+=== Gutentor - Gutenberg Blocks - Page Builder for Gutenberg Editor ===
 
-Contributors: gutentor
+Contributors: gutentor, acmeit, addonspress, codersantosh
 Donate link: https://www.gutentor.com/
 Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts
 Requires at least: 5.0
 Tested up to: 5.4.2
 Requires PHP: 5.6.20
-Stable tag: 2.1.6
+Stable tag: 2.1.7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Advanced yet easy, Gutenberg editor page builder blocks. Create a masterpiece, p
 
 https://www.youtube.com/watch?v=bGMi7L78hVk
 
-=== You might be surprised by all the features onboard at first. but once you get used to them you won't be able to live without them. ===
+=== You might be surprised by all the features on board at first. but once you get used to them you won't be able to live without them. ===
 
 It’s time for [Gutentor - Page Builder for Gutenberg](https://www.gutentor.com/). Try it now, Its Free!!!
 
@@ -52,9 +52,9 @@ While you use Template Library features of Gutentor, Gutentor fetches screenshot
 * Dynamic Column
 * Advanced Column
 * Gutentor Elements
-* Gutentor Module
+* Gutentor Modules
 * Gutentor Posts
-* Gutentor Widget
+* Gutentor Widgets
 * 100+ ready-made Templates and Blocks to free import
 * Impressive slider and carousel
 * Highly Responsive and SEO friendly
@@ -65,7 +65,7 @@ While you use Template Library features of Gutentor, Gutentor fetches screenshot
 
 Gutentor Blocks are categorized on 4 different types:
 
-=== 1. GUTENTOR ELEMENT ===
+=== 1. GUTENTOR ELEMENTS ===
 
 * Advanced Text
 * Button
@@ -81,7 +81,7 @@ Gutentor Blocks are categorized on 4 different types:
 * Simple Text
 * Video Popup
 
-=== 2. GUTENTOR MODULE ===
+=== 2. GUTENTOR MODULES ===
 
 * Advanced Columns
 * Button Group
@@ -90,6 +90,7 @@ Gutentor Blocks are categorized on 4 different types:
 * Dynamic Columns
 * Slider
 * Accordion
+* Tabs
 
 === 3. GUTENTOR POSTS ===
 
@@ -98,8 +99,9 @@ Gutentor Blocks are categorized on 4 different types:
 * Advanced Post Module
 * Post Carousel Module
 * Post News Ticker Module
+* Duplex Post Module
 
-=== 4. GUTENTOR WIDGET ===
+=== 4. GUTENTOR WIDGETS ===
 
 * About
 * Accordion
@@ -135,9 +137,9 @@ Gutentor provides awesome and innovative Gutenberg blocks for enhancing your web
 
 Here are the details of the Gutentor blocks:
 
-=== 1. GUTENTOR ELEMENT ===
+=== 1. GUTENTOR ELEMENTS ===
 
-Gutentor elements are conceptualized to use inside the Gutentor Module but of course, you can use it anywhere on your editor. Gutentor elements are a small unit of Gutenberg blocks with all set of designing options, combining gutentor elements you can move up to the elegant blocks, sections and full page.
+Gutentor elements are conceptualized to use inside the Gutentor Modules but of course, you can use it anywhere on your editor. Gutentor elements are a small unit of Gutenberg blocks with all set of designing options, combining gutentor elements you can move up to the elegant blocks, sections and full page.
 
 - **Advanced Text:** Insert text with advanced options.
 
@@ -163,7 +165,7 @@ Gutentor elements are conceptualized to use inside the Gutentor Module but of co
 
 - **Video Popup:** Insert video on your website.
 
-=== 2. GUTENTOR MODULE ===
+=== 2. GUTENTOR MODULES ===
 
 Gutentor modules are designed and developed in such a way that you can construct a more complex structure on your web in a simple way. Technically most of the gutentor modules are composed of gutentor elements or used as a container of gutentor elements.
 
@@ -180,6 +182,8 @@ Gutentor modules are designed and developed in such a way that you can construct
 - **Slider:** We present you the most advanced and awesome Slider. Insert slider with advanced options and add any elements within the slide like text, image, button, video and all gutentor elements.
 
 - **Accordion:** Accordion Module lets you design Accordion ( Collapse ) Items and pin any Gutentor Elements on Accordion Body. Accordion Panel ( Heading ) is created with Texts and Icons with various design options. Create beautiful FAQ, Accordion, and collapsible items using Accordion Module.
+
+- **Tabs:** Create beautiful and advanced tabs and add any Gutentor Element in the Tab Body. Tab Title is created using Texts and Icons with various design options. You can create both vertical and horizontal tabs.
 
 We have the plan to develop more gutentor elements and gutentor module on the coming version. Gutenberg Blocks in Gutentor elements and Gutentor modules are designed and developed on the concept of Atomic Design with better UX and speedy design.
 
@@ -207,9 +211,11 @@ Gutenberg Block in Gutentor Post
 
 - **Post News Ticker Module:** - News Ticker is very important for Magazine and News Site. To create a news ticker module on Gutentor, we have developed our own jQuery library AcmeTicker. It includes all major and useful options to create News Ticker unique and beautiful.
 
-=== 4. GUTENTOR WIDGET ===
+- **Duplex Post Module:** - This module allows you to design your post in two different ways - Feature Post and Normal Post. You can use Feature Post design in one way and Normal Post in another way; post design will be more beautiful with this Duplex Post Module.
 
-Gutentor widgets are independent blocks, a very simple way to create your site section and blocks.
+=== 4. GUTENTOR WIDGETS ===
+
+Gutentor widgets are independent blocks, a very simple way to create your site section and blocks. The main difference between Gutentor Module and Gutentor Modules is Gutentor widgets have already predefined elements, you will not be able to add new elements whereas on Gutentor Modules you have to add individual Gutentor Elements as you want.
 
 - **About:** Gutentor’s About block lets you add titles, photo, description and buttons to design the about section of your web page. You can choose the About Block design from 3 preset Template. Each individuals elements has its options for colour, margin-padding, typography, border and other necessary options.
 
@@ -306,50 +312,81 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Upgrade Notice ==
 
-= 2.1.6 =
-Added : New Block => Accordion Module and Added Various New Features
+= 2.1.7 =
+Added: New Block => Tabs Module and Duplex Post Module and Added Various New Features
 
 == Changelog ==
+
+= 2.1.7.1 - 2020-08-07 =
+
+* Updated : Removed word-break from advanced text
+
+= 2.1.7 - 2020-08-06 =
+
+* Added : New Block => Tabs Module
+* Added : New Block => Duplex Post Module
+* Added : Option to hide import and export button
+* Added : Z-index in all single column
+* Added : Animation info
+* Added : m6 and m7 with container
+* Added : Font Awesome version change notification
+* Added : Pro block and template support
+* Updated : Allow Duplex Post Module on Advanced Post Module
+* Updated : Template library design
+* Updated : Divider element
+* Updated : Advanced text element
+* Updated : List element
+* Updated : Re-arrange inspector option of elements and modules
+* Updated : [Max width issue](https://wordpress.org/support/plugin/gutentor/)
+* Updated : JS window load to window on load
+* Fixed : Nested Accordion
+* Fixed : Post embedded
+* Fixed : Editor width CSS
+* Fixed : Single Slider item height issue
+* Fixed : Accordion active icon
+* Fixed : Button alignment
+* Fixed : Position in Gutentor elements
+* Fixed: Global button CSS issue
 
 = 2.1.6 - 2020-07-03 =
 
 * Added : New Block => Accordion Module
-* Added : Post Feature Module info message
-* Added : Post Feature Module image size
-* Added : Excerpt length in Words
-* Added : Background Image Size
-* Added : Select Parent Block on various inner blocks
-* Updated : List element editor toggle instead of tab
-* Fixed : Global Display Mode CSS condition while using combine with Content Vertical Alignment
-* Fixed : Post Module post query image size
-* Fixed : Post Module enable reverse content
-* Fixed : Block Base image size
-* Fixed : Post category font size
-* Fixed : Typography in dynamic css
-* Fixed : Advanced Post Module taxonomy frontend
-* Fixed : Feature image media_details console issue
-* Fixed : Z-index on all Gutentor blocks
-* Fixed : Slider Module container fixed
-* Fixed : Masonry JS
+* Added: Post Feature Module info message
+* Added: Post Feature Module image size
+* Added: Excerpt length in Words
+* Added: Background Image Size
+* Added: Select Parent Block on various inner blocks
+* Updated: List element editor toggle instead of tab
+* Fixed: Global Display Mode CSS condition while using combine with Content Vertical Alignment
+* Fixed: Post Module post query image size
+* Fixed: Post Module enables reverse content
+* Fixed: Block Base image size
+* Fixed: Post category font size
+* Fixed: Typography in dynamic CSS
+* Fixed: Advanced Post Module taxonomy frontend
+* Fixed: Feature image media_details console issue
+* Fixed: Z-index on all Gutentor blocks
+* Fixed: Slider Module container fixed
+* Fixed: Masonry JS
 
 = 2.1.5 - 2020-06-18 =
 
-* Fixed : Post Formats PHP notice on Customizer for Post Format unsupported themes
+* Fixed: Post Formats PHP notice on Customizer for Post Format unsupported themes
 
 = 2.1.4 - 2020-06-17 =
 
-* Updated : Post Header and Post Footer elements Z-index
+* Updated: Post Header and Post Footer elements Z-index
 * Updated : PHP Code with PHPCS
-* Fixed : Advanced Post Module prev/next and mobile full width CSS
-* Fixed : Post Featured Module post box padding for responsive device
-* Fixed : Post Featured Module default value of post box padding in all devices
-* Fixed : CountUp
-* Fixed : Advanced Post Module filter
-* Fixed : Module Carousel arrow position
+* Fixed: Advanced Post Module prev/next and mobile full-width CSS
+* Fixed: Post Featured Module post box padding for responsive device
+* Fixed: Post Featured Module default value of post box padding in all devices
+* Fixed: CountUp
+* Fixed: Advanced Post Module filter
+* Fixed: Module Carousel arrow position
 
 = 2.1.3 - 2020-06-12 =
 
-MAJOR UPDATE on POST MODULE
+MAJOR UPDATE on POST MODULES
 You can now design your Blog, News and Magazine site without any limitations.
 
 * Added : New Block => Advanced Post Module
@@ -372,7 +409,7 @@ You can now design your Blog, News and Magazine site without any limitations.
 * Updated : Post Slider reverse options
 * Updated : Allowed Post and Post Feature on dynamic column and slider
 * Updated : Button without link options
-* Updated : Gutentor element dynamic CSS
+* Updated : Gutentor elements dynamic CSS
 * Updated : Gutentor Image Block now support external url image
 * Updated : Optimized gutentor js
 * Updated : Advanced Options Position with Vertical-Horizontal Center
@@ -381,7 +418,7 @@ You can now design your Blog, News and Magazine site without any limitations.
 * Fixed : Gutentor Module Carousel CSS
 * Fixed : Count Down CSS
 * Fixed : Customizer CSS
-* Fixed : Trying to access array offset on value of type bool on functions files
+* Fixed: Trying to access array offset on the value of type bool on functions files
 
 = 2.1.2 - 2020-05-09 =
 * Added: Equal column height on Advanced and Dynamic Column
@@ -391,7 +428,7 @@ You can now design your Blog, News and Magazine site without any limitations.
 * Updated: Overlay colour CSS of element image
 * Updated: WOW JS
 * Removed: Unnecessary CSS of advanced column
-* Fixed: Addons Gutentor Block Widget Assets
+* Fixed: Addons Gutentor Block Widgets Assets
 * Fixed: Old button
 * Fixed: Php notification on the search result page
 * Fixed: Editor reusable CSS
@@ -422,14 +459,14 @@ You can now design your Blog, News and Magazine site without any limitations.
 * Fixed : Post module CSS
 * Fixed : Media query dynamic CSS
 * Fixed : WordPress 5.4 Editor CSS
-* Fixed : Prefix class-name of various blocks
+* Fixed: Prefix class-name of various blocks
 
 = 2.0.9 - 2020-04-01 =
 
-* Added : Transient on template library
-* Fixed : GeneratePress theme CSS
-* Fixed : WordPress 5.4 Post Feature Image
-* Fixed : WordPress 5.4 Editor css
+* Added: Transient on template library
+* Fixed: GeneratePress theme CSS
+* Fixed: WordPress 5.4 Post Feature Image
+* Fixed: WordPress 5.4 Editor CSS
 
 = 2.0.8 - 2020-03-27 =
 
@@ -463,7 +500,7 @@ You can now design your Blog, News and Magazine site without any limitations.
 * Updated : Module Slider
 * Updated : Module Carousel
 * Updated : Advanced Options
-* Updated : Readme text
+* Updated: Readme text
 
 = 2.0.4 - 2020-02-13 =
 
@@ -531,7 +568,7 @@ MAJOR UPDATE
 * Fixed : Typography
 * Updated : Faster Dynamic CSS
 * Updated : Optimized Blocks
-* Updated : Some Design Issue
+* Updated: Some Design Issue
 
 = 1.2.2 - 2019-12-11 =
 * Added : Auto fix block
@@ -541,13 +578,13 @@ MAJOR UPDATE
 * Fixed : Blog Title Typography
 * Fixed : Display Mode
 * Fixed : Z-index
-* Fixed : Minor design
+* Fixed: Minor design
 
 = 1.2.1 - 2019-12-05 =
 * Fixed : Blog Block and Map Block
 * Updated : Removed unnecessary files/folders
 * Updated : Block Icons
-* Updated : Minor changes
+* Updated: Minor changes
 
 = 1.2.0 - 2019-12-04 =
 * Fixed : Advanced column import
@@ -555,24 +592,24 @@ MAJOR UPDATE
 * Fixed : Enable Title/Description on other RichText issue
 * Updated : Button Element
 * Updated :  WPNess grid CSS
-* Added : Style tag on allowedposttags
+* Added: Style tag on allowedposttags
 
 = 1.1.9 - 2019-11-20 =
-* Fixed : Template Import
+* Fixed: Template Import
 
 = 1.1.8 - 2019-11-20 =
 * Updated : Editor UI
 * Updated : Advanced List Block
 * Updated : Image Slider Block
 * Updated : 100+ Blocks and Template Library
-* Added : Support for Gutentor Template Library
+* Added: Support for Gutentor Template Library
 
 = 1.1.7 - 2019-11-16 =
-* Fixed : Image Slider Block Background Image
+* Fixed: Image Slider Block Background Image
 
 = 1.1.6 - 2019-11-16 =
 * Updated : Image Slider Block on 5.3
-* Updated : Advanced List on 5.3
+* Updated: Advanced List on 5.3
 
 = 1.1.5 - 2019-11-15 =
 * Added : Button Block
@@ -582,7 +619,7 @@ MAJOR UPDATE
 * Added : Twenty Ninteen CSS
 * Fixed : Blog Block on WordPress 5.3
 * Fixed : Margin Padding CSS Options
-* Updated : Depreciated editor function
+* Updated: Depreciated editor function
 
 = 1.1.4 - 2019-11-10 =
 * Fixed: Dynamic CSS
@@ -604,11 +641,11 @@ MAJOR UPDATE
 * Added : Image link options in featured, author and about block
 * Updated : Icon size control
 * Fixed : Typography font weight
-* Fixed : Minor Changes
+* Fixed: Minor Changes
 
 = 1.1.1 - 2019-09-30 =
 * Added : Option to choose Fontawesome 5 or Fontawesome 4
-* Fixed : Minor Changes
+* Fixed: Minor Changes
 
 = 1.1.0 - 2019-09-29 =
 * Added : Two hooks on Gutentor Full Width - gutentor_template_before_loop and gutentor_template_after_loop
@@ -616,40 +653,40 @@ MAJOR UPDATE
 * Added : Instance initialization on PHP Class Gutentor_Hooks
 * Added : Advanced Options Container and Row space, Useful on some advanced cases
 * Fixed : Button for themes compatibility
-* Fixed : Removed gutentor-active class CSS for theme compatibility
+* Fixed: Removed gutentor-active class CSS for theme compatibility
 
 = 1.0.9 - 2019-09-17 =
 * Added : Video Tutorial on Admin
-* Updated : Slick JS library to 1.7.1
+* Updated: Slick JS library to 1.7.1
 
 = 1.0.8 - 2019-09-16 =
 * Added : Introductory Video
-* Updated : Minor change and fixes
+* Updated: Minor change and fixes
 
 = 1.0.7 - 2019-09-12 =
 * Fixed : WP less than 5.0 error
 * Added : Construction templates
-* Added : GIFs assets
+* Added: GIFs assets
 
 = 1.0.6 - 2019-09-11 =
 * Fixed : Blog post category setAttributes
 * Fixed : Advanced Columns
 * Added : Check function `register_block_type` exist
 * Added : Fitness templates
-* Updated : Minor change and fixes
+* Updated: Minor change and fixes
 
 = 1.0.5 - 2019-09-10 =
 * Fixed : Video block
 * Added : Shape Divider on advanced column bottom
 * Added : Travel templates
-* Updated : Minor change and fixes
+* Updated: Minor change and fixes
 
 = 1.0.4 - 2019-09-09 =
 * Fixed : CountUp JS
 * Fixed : Blog Mobile Issue
 * Fixed : Advanced Column
 * Added : Agency templates
-* Updated : Minor change and fixes
+* Updated: Minor change and fixes
 
 = 1.0.3 - 2019-09-06 =
 * Fixed : Gallery Design
@@ -660,13 +697,13 @@ MAJOR UPDATE
 * Added : Getting Started Page
 * Added : `do_action( 'wp_body_open' )` on Gutentor Canvas Page Template
 * Updated : Tested upto 5.2.3
-* Updated : Minor change and fixes
+* Updated: Minor change and fixes
 
 = 1.0.2 - 2019-08-31 =
 * Fixed : Template library popup modal design
 * Fixed : Icon picker design
 * Fixed : Advanced Column Custom Width
-* Added : Content Box Block
+* Added: Content Box Block
 
 = 1.0.1 - 2019-08-25 =
 * Fixed: Excerpt on the blog block

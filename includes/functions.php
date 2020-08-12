@@ -366,6 +366,7 @@ if ( ! function_exists( 'gutentor_get_default_options' ) ) :
 		$default_theme_options = array(
 			'gutentor_map_api'                 => 'AIzaSyAq-PUmXMM3M2aQnwUslzap0TXaGyZlqZE',
 			'gutentor_force_load_block_assets' => false,
+			'gutentor_import_and_export_block_control' => false,
 			'gutentor_dynamic_style_location'  => 'head',
 			'gutentor_font_awesome_version'    => 5,
 		);
@@ -542,6 +543,52 @@ if ( ! function_exists( 'gutentor_post_format_colors' ) ) {
 					/* add post format css */
 					if ( ! empty( $post_format_color_css ) ) {
 						$local_dynamic_css .= ".gutentor-post-format.gutentor-post-format-{$post_format}{
+                       " . $post_format_color_css . '
+                    }';
+					}
+				}
+			}
+		}
+
+		return $local_dynamic_css;
+	}
+}
+
+/**
+ * Add Post Featured Format Dynamic Css
+ *
+ * @param array $data
+ * @param array $attributes
+ * @return array | boolean
+ * @since    1.0.0
+ * @access   public
+ */
+if ( ! function_exists( 'gutentor_post_featured_format_colors' ) ) {
+
+	function gutentor_post_featured_format_colors( $imp = false ) {
+		$important         = $imp ? ' !important;' : ';';
+		$local_dynamic_css = '';
+		/*Post Format color options*/
+		$post_formats = get_theme_support( 'post-formats' );
+		if ( is_array( $post_formats ) && ! empty( $post_formats ) && isset( $post_formats[0] ) ) {
+			$post_formats = $post_formats[0];
+			if ( is_array( $post_formats ) && ! empty( $post_formats ) ) {
+				array_unshift( $post_formats, 'standard' );
+				foreach ( $post_formats as $post_format ) {
+					$post_format_color_css = '';
+					$post_format_data      = get_option( 'gutentor-pf-' . esc_attr( $post_format ) );
+					$post_format_data      = json_decode( $post_format_data, true );
+					$bg_color              = ( ! is_null( $post_format_data ) && isset( $post_format_data['bg_color'] ) && ! empty( $post_format_data['bg_color'] ) ) ? $post_format_data['bg_color'] : '#fff';
+					$icon_color            = ( ! is_null( $post_format_data ) && isset( $post_format_data['icon_color'] ) && ! empty( $post_format_data['icon_color'] ) ) ? $post_format_data['icon_color'] : '#1974d2';
+					if ( $icon_color ) {
+						$post_format_color_css .= 'color:' . $icon_color . $important;
+					}
+					if ( $bg_color ) {
+						$post_format_color_css .= 'background:' . $bg_color . $important;
+					}
+					/* add post format css */
+					if ( ! empty( $post_format_color_css ) ) {
+						$local_dynamic_css .= ".gutentor-post-featured-format.gutentor-post-format-{$post_format}{
                        " . $post_format_color_css . '
                     }';
 					}

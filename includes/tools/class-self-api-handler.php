@@ -184,24 +184,30 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 			$postId   = $request->get_param( 'postId' );
 			$taxonomy = $request->get_param( 'gTax' );
 			$term     = $request->get_param( 'gTerm' );
+			$innerBlockType    = $request->get_param( 'innerBlockType' );
 
 			if ( $paged ) {
 				$post = get_post( $postId );
 				if ( has_blocks( $post->post_content ) ) {
 					$blocks  = parse_blocks( $post->post_content );
-					$p1Block = gutentor_get_block_by_id( $blocks, $blockId );
+					$pBlock = gutentor_get_block_by_id( $blocks, $blockId );
 
 					/*Get Default Attributes*/
-					$p1_attr          = Gutentor_P1_Blog::get_instance()->get_attrs();
+                    if( 'gutentor/p6' == $innerBlockType ){
+                        $p_attr          = Gutentor_P6::get_instance()->get_attrs();
+                    }
+                    else{
+                        $p_attr          = Gutentor_P1_Blog::get_instance()->get_attrs();
+                    }
 					$common_attr      = gutentor_block_base()->get_common_attrs();
-					$default_pre_attr = array_merge( $p1_attr, $common_attr );
+					$default_pre_attr = array_merge( $p_attr, $common_attr );
 					$default_attr     = array();
 					foreach ( $default_pre_attr as $key => $value ) {
 						if ( isset( $value['default'] ) ) {
 							$default_attr[ $key ] = $value['default'];
 						}
 					}
-					$final_attrs          = array_merge( $default_attr, $p1Block['attrs'] );
+					$final_attrs          = array_merge( $default_attr, $pBlock['attrs'] );
 					$final_attrs['paged'] = $paged;
                     if ( $term != 'default' ) {
                         if ( $term != 'gAll' ) {
@@ -215,7 +221,12 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 
 					$response = array();
 
-					$response['p1Blog'] = Gutentor_P1_Blog::get_instance()->render_callback( $final_attrs, '' );
+                    if( 'gutentor/p6' == $innerBlockType ){
+                        $response['pBlog'] = Gutentor_P6::get_instance()->render_callback( $final_attrs, '' );
+                    }
+                    else{
+                        $response['pBlog'] = Gutentor_P1_Blog::get_instance()->render_callback( $final_attrs, '' );
+                    }
 
 					/*
 					max num of pages*/
@@ -231,11 +242,11 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 						$query_args['taxonomy'] = $final_attrs['pTaxType'];
 
 						if ( is_array( $final_attrs['pTaxTerm'] ) ) {
-							$p1_terms = array();
-							foreach ( $final_attrs['pTaxTerm'] as $p1_term ) {
-								$p1_terms [] = $p1_term['value'];
+							$p_terms = array();
+							foreach ( $final_attrs['pTaxTerm'] as $p_term ) {
+								$p_terms [] = $p_term['value'];
 							}
-							$query_args['term'] = $p1_terms;
+							$query_args['term'] = $p_terms;
 						} elseif ( is_string( $final_attrs['pTaxTerm'] ) || is_numeric( $final_attrs['pTaxTerm'] ) ) {
 							$query_args['term'] = $final_attrs['pTaxTerm'];
 						}

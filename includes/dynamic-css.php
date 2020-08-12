@@ -616,6 +616,7 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 				<style type="text/css">
 					<?php
 					echo gutentor_post_format_colors( true );
+					echo gutentor_post_featured_format_colors( true );
 					echo gutentor_pm_post_categories_color( true );
 					?>
 				</style>
@@ -626,6 +627,17 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 				<style type="text/css">
 					<?php
 					echo gutentor_post_format_colors( true );
+					echo gutentor_pm_post_categories_color( true );
+					?>
+				</style>
+				<?php
+			}
+			if ( has_block( 'gutentor/p6' ) ) {
+				?>
+				<style type="text/css">
+					<?php
+					echo gutentor_post_format_colors( true );
+					echo gutentor_post_featured_format_colors( true );
 					echo gutentor_pm_post_categories_color( true );
 					?>
 				</style>

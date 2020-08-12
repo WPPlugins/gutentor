@@ -94,7 +94,7 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 				'p1Temp'                          => array(
 					'type'    => 'string',
 					'default' => 'gutentor_p1_template1',
-				),
+				),			
 				'gStyle'                          => array(
 					'type'    => 'string',
 					'default' => 'gutentor-blog-grid',
@@ -178,6 +178,7 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 
 			$blockID = isset( $attributes['pID'] ) ? $attributes['pID'] : $attributes['gID'];
 			$gID     = isset( $attributes['gID'] ) ? $attributes['gID'] : '';
+			$gStyle  = isset( $attributes['gStyle'] ) ? $attributes['gStyle'] : '';
 			$output  = '';
 
 			$tag                     = $attributes['mTag'] ? $attributes['mTag'] : 'div';
@@ -237,12 +238,11 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 			$the_query = new WP_Query( gutentor_get_query( $query_args ) );
 
 			if ( $the_query->have_posts() ) :
-				$output .= '<' . $tag . ' class="' . apply_filters( 'gutentor_post_module_main_wrap_class', gutentor_concat_space( 'gutentor-post-module', 'gutentor-post-module-p1', 'section-' . $gID, $template, $align ), $attributes ) . '" id="' . esc_attr( $blockID ) . '" data-gbid="' . esc_attr( $gID ) . '" ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
+				$output .= '<' . $tag . ' class="' . apply_filters( 'gutentor_post_module_main_wrap_class', gutentor_concat_space( 'gutentor-post-module','section-' . $gID,'gutentor-post-module-p1', $template, $align ), $attributes ) . '" id="' . esc_attr( $blockID ) . '" data-gbid="' . esc_attr( $gID ) . '" ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
 				$output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
 				$output .= "<div class='" . apply_filters( 'gutentor_post_module_container_class', 'grid-container', $attributes ) . "'>";
 				$output .= apply_filters( 'gutentor_post_module_before_block_items', '', $attributes );
 				$output .= "<div class='" . apply_filters( 'gutentor_post_module_grid_row_class', 'grid-row', $attributes ) . "' " . gutentor_get_html_attr( apply_filters( 'gutentor_post_module_attr', array(), $attributes ) ) . '>';
-
 				while ( $the_query->have_posts() ) :
 					$the_query->the_post();
 					$thumb_class = has_post_thumbnail() ? '' : 'gutentor-post-no-thumb';

@@ -1919,7 +1919,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 				),
 				'mPosOptD'       => array(
 					'type'    => 'string',
-					'default' => 'g-pos-custom',
+					'default' => 'default',
 				),
 				'mPosTypeM'      => array(
 					'type'    => 'string',
@@ -1927,7 +1927,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 				),
 				'mPosOptM'       => array(
 					'type'    => 'string',
-					'default' => 'g-pos-custom',
+					'default' => 'default',
 				),
 				'mPosTypeT'      => array(
 					'type'    => 'string',
@@ -1935,7 +1935,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 				),
 				'mPosOptT'       => array(
 					'type'    => 'string',
-					'default' => 'g-pos-custom',
+					'default' => 'default',
 				),
 				'mPosD'          => array(
 					'type' => 'object',
@@ -2141,7 +2141,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'number',
 					'default' => 100,
 				),
-                'pExcerptLenInWords'            => array(
+                'pExcerptLenInWords' => array(
                     'type'    => 'boolean',
                     'default' => false,
                 ),
@@ -2296,6 +2296,257 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                 ),
 			);
 		}
+
+		/**
+		* Module Featured Post Common attributes
+		* eg Title, Description, Button etc
+		*
+		* @access public
+		* @return array
+		* @since 1.0.1
+		*/
+	   public function get_module_featured_post_query_elements_common_attrs() {
+		   return array(
+			   'blockFPSortableItems' => array(
+				   'type'    => 'object',
+				   'default' => array(
+					   array(
+						   'itemValue' => 'title',
+						   'itemLabel' => __( 'Title' ),
+					   ),
+					   array(
+						   'itemValue' => 'primary-entry-meta',
+						   'itemLabel' => __( 'Primary Entry Meta' ),
+					   ),
+					   array(
+						   'itemValue' => 'description',
+						   'itemLabel' => __( 'Description/Excerpt' ),
+					   ),
+					   array(
+						   'itemValue' => 'button',
+						   'itemLabel' => __( 'Button' ),
+					   ),
+					   array(
+						   'itemValue' => 'secondary-entry-meta',
+						   'itemLabel' => __( 'Secondary Entry Meta' ),
+					   ),
+				   ),
+
+			   ),
+			   'pFPMeta1Sorting'      => array(
+				   'type'    => 'object',
+				   'default' => array(
+					   array(
+						   'itemValue' => 'meta-author',
+						   'itemLabel' => __( 'Author' ),
+					   ),
+					   array(
+						   'itemValue' => 'meta-date',
+						   'itemLabel' => __( 'Date' ),
+					   ),
+					   array(
+						   'itemValue' => 'meta-category',
+						   'itemLabel' => __( 'Category' ),
+					   ),
+					   array(
+						   'itemValue' => 'meta-comment',
+						   'itemLabel' => __( 'Comments' ),
+					   ),
+				   ),
+
+			   ),
+			   'pFPMeta2Sorting'      => array(
+				   'type'    => 'object',
+				   'default' => array(
+					   array(
+						   'itemValue' => 'meta-author',
+						   'itemLabel' => __( 'Author' ),
+					   ),
+					   array(
+						   'itemValue' => 'meta-date',
+						   'itemLabel' => __( 'Date' ),
+					   ),
+					   array(
+						   'itemValue' => 'meta-category',
+						   'itemLabel' => __( 'Category' ),
+					   ),
+					   array(
+						   'itemValue' => 'meta-comment',
+						   'itemLabel' => __( 'Comments' ),
+					   ),
+				   ),
+			   ),
+			   'pOnFPTitle'           => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pFPTitleTag'          => array(
+				   'type'    => 'string',
+				   'default' => 'h3',
+			   ),
+			   'pOnFPDesc'            => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pFPExcerptLen'        => array(
+				   'type'    => 'number',
+				   'default' => 100,
+			   ),
+			   'pFPExcerptLenInWords'            => array(
+				   'type'    => 'boolean',
+				   'default' => false,
+			   ),
+			   'pOnFPMeta1'           => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pOnFPMeta2'           => array(
+				   'type'    => 'boolean',
+				   'default' => false,
+			   ),
+			   'pOnFPAuthorMeta1'     => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pOnFPAuthorMeta2'     => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pOnFPDateMeta1'       => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pOnFPDateMeta2'       => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pOnFPCatMeta1'        => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pOnFPCatMeta2'        => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pOnFPCommentMeta1'    => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pOnFPCommentMeta2'    => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'categories'         => array(
+				   'type'    => 'string',
+				   'default' => '',
+			   ),
+			   'pOnFPFImg'            => array(
+				   'type'    => 'boolean',
+				   'default' => true,
+			   ),
+			   'pOnFPBtn'             => array(
+				   'type'    => 'boolean',
+				   'default' => false,
+			   ),
+			   'pFPBtnIconOpt'        => array(
+				   'type'    => 'object',
+				   'default' => array(
+					   'position' => '',
+					   'size'     => '',
+				   ),
+			   ),
+			   'pFPBtnIcon'           => array(
+				   'type'    => 'object',
+				   'default' => array(
+					   'label' => 'fa-book',
+					   'value' => '',
+					   'code'  => '',
+				   ),
+			   ),
+			   'pFPBtnLink'           => array(
+				   'type'    => 'object',
+				   'default' => array(
+					   'openInNewTab' => '',
+					   'rel'          => '',
+				   ),
+			   ),
+			   'pFPBtnText'           => array(
+				   'type'    => 'string',
+				   'default' => __( 'Read More' ),
+			   ),
+			   'pFPImgOnLink'         => array(
+				   'type'    => 'boolean',
+				   'default' => false,
+			   ),
+			   'pFPImgOpenNewTab'     => array(
+				   'type'    => 'boolean',
+				   'default' => false,
+			   ),
+			   'pFPImgLinkRel'        => array(
+				   'type'    => 'string',
+				   'default' => 'noopener noreferrer',
+			   ),
+			   'pFPFImgOColor'        => array(
+				   'type'    => 'object',
+				   'default' => array(
+					   'enable' => false,
+					   'normal' => '',
+					   'hover'  => '',
+				   ),
+			   ),
+			   'pFPImgBgOpt'          => array(
+				   'type'    => 'object',
+				   'default' => array(
+					   'backgroundImage'      => '',
+					   'desktopHeight'        => '',
+					   'tabletHeight'         => '',
+					   'mobileHeight'         => '',
+					   'type'                 => 'px',
+					   'backgroundSize'       => '',
+					   'backgroundPosition'   => '',
+					   'backgroundRepeat'     => '',
+					   'backgroundAttachment' => '',
+				   ),
+			   ),
+			   'pOnFPImgDisplayOpt'   => array(
+				   'type'    => 'boolean',
+				   'default' => false,
+			   ),
+			   'pFPImgDisplayOpt'     => array(
+				   'type'    => 'string',
+				   'default' => 'normal-image',
+			   ),
+			   'pOnFPFeaturedCat'     => array(
+				   'type'    => 'boolean',
+				   'default' => false,
+			   ),
+			   'pFPCatPos'        => array(
+				   'type'    => 'string',
+				   'default' => 'gutentor-fp-cat-pos-img-top-left',
+			   ),
+			   'pOnFPPostFormatOpt'   => array(
+				   'type'    => 'boolean',
+				   'default' => false,
+			   ),
+			   'pFPPostFormatOpt'     => array(
+				   'type'    => 'string',
+				   'default' => 'gutentor-fp-pf-pos-img-top-right',
+			   ),
+			   'pFPFImgSize'            => array(
+				   'type'    => 'string',
+				   'default' =>'full'
+			   ),
+			   /*column*/
+			   'pFPBxAlign'                => array(
+				   'type'    => 'object',
+				   'default' => array(
+					   'desktop' => '',
+					   'tablet'  => '',
+					   'mobile'  => '',
+				   ),
+			   ),
+		   );
+	   }
 
 		/**
 		 * Gutentor Common Attr Default Value

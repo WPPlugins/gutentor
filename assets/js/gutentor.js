@@ -296,7 +296,8 @@
         return gP4Loader;
     }
     function gApi(gAB, gParam, gAppend = false) {
-        gParam.blockId = gAB.find('.gutentor-post-module-p1').data('gbid');
+        gParam.innerBlockType = gAB.data('i-b');
+        gParam.blockId = gAB.find('.gutentor-post-module').data('gbid');
         gParam.postId = gAB.data('gpid');
 
         /*Globally Add Tax and Term Data*/
@@ -322,14 +323,14 @@
                 gAB.addClass(gAB.data('l-ani'));
                 xhr.setRequestHeader('X-WP-Nonce', gutentorLS.restNonce);
                 gAB.removeClass('gutentor-loaded');
-                gAB.find('.gutentor-post-module-p1 .grid-container').append(gP4GetLoader(gAB.data('l-ani')));
+                gAB.find('.gutentor-post-module .grid-container').append(gP4GetLoader(gAB.data('l-ani')));
             },
         }).done (function ( data ) {
             if( !gAppend){
-                gAB.find('.gutentor-post-module-p1').replaceWith(data.p1Blog);
+                gAB.find('.gutentor-post-module').replaceWith(data.pBlog);
             }
             else{
-                gAB.find('.gutentor-post-module-p1 .grid-container .grid-row').append($(data.p1Blog).find('.grid-container .grid-row').html());
+                gAB.find('.gutentor-post-module .grid-container .grid-row').append($(data.pBlog).find('.grid-container .grid-row').html());
                 
             }
             gAB.find('.gutentor-pagination')
@@ -371,7 +372,7 @@
         }).always(function () {
             gAB.removeClass(gAB.data('l-ani'));
             gAB.addClass('gutentor-loaded');
-            gAB.find('.gutentor-post-module-p1 .grid-container').find('.gutentor-loading-wrap').remove();
+            gAB.find('.gutentor-post-module .grid-container').find('.gutentor-loading-wrap').remove();
 
         });
 
@@ -546,10 +547,27 @@
                 accordion_grand_parent = gThis.closest('.gutentor-module-accordion'),
                 accordion_parent = gThis.closest('.gutentor-module-accordion-item'),
                 accordion_panel = gThis.closest('.gutentor-module-accordion-panel');
-            accordion_panel.toggleClass('gutentor-module-accordion-active');
+                accordion_panel.toggleClass('gutentor-module-accordion-active');
+            accordion_icon_wrap = gThis.find('.gutentor-module-accordion-icon');
+            accordion_icon_wrap.toggleClass('gutentor-module-accordion-icon-active');
             if(accordion_grand_parent.hasClass('gutentor-module-accordion-enable-toggle') && accordion_panel.hasClass('gutentor-module-accordion-active')){
                 accordion_parent.siblings().find('.gutentor-module-accordion-panel').removeClass('gutentor-module-accordion-active');
+                accordion_icon_wrap.removeClass('gutentor-module-accordion-active');
             }
+            e.preventDefault();
+        });
+
+       /* Module Tab*/
+        $('.gutentor-module-tabs-item').on('click', function (e) {
+            let gThis = $(this);
+            var gThisIndex = gThis.index();
+            if(gThis.hasClass('gutentor-tabs-nav-active')){
+                return;
+            }
+            gThis.addClass('gutentor-tabs-nav-active');
+            gThis.siblings().removeClass('gutentor-tabs-nav-active');
+            gThis.closest('.gutentor-module-tabs-wrap').find('.gutentor-module-tabs-content.gutentor-tabs-content-active').removeClass('gutentor-tabs-content-active');
+            gThis.closest('.gutentor-module-tabs-wrap').find('.gutentor-module-tabs-content').eq(gThisIndex).addClass('gutentor-tabs-content-active');
             e.preventDefault();
         });
 
@@ -693,7 +711,7 @@
     });
 
     /*Window Load*/
-    gWindow.load(function () {
+    gWindow.on('load',function () {
         //Gutentor Gallery Box
         let galleryWrapper = $('.gutentor-gallery-wrapper');
         galleryWrapper.each(function () {
@@ -738,8 +756,8 @@
             currentFilter = masonryBoxes.attr('data-filter-number');
             let gThis = $(this);
             // get group key
-            let $buttonGroup = gThis.parents('.gutentor-filter-group');
-            let filterGroup = $buttonGroup.attr('data-filter-group');
+            let $buttonGroup = gThis.parents('.gutentor-filter-group'),
+                filterGroup = $buttonGroup.attr('data-filter-group');
 
             // set filter for group
             if (buttonFilters[currentFilter] === undefined) {
