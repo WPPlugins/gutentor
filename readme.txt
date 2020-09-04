@@ -4,9 +4,9 @@ Contributors: gutentor, acmeit, addonspress, codersantosh
 Donate link: https://www.gutentor.com/
 Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts
 Requires at least: 5.0
-Tested up to: 5.4.2
+Tested up to: 5.5
 Requires PHP: 5.6.20
-Stable tag: 2.1.7.1
+Stable tag: 2.1.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,8 @@ Gutentor Blocks are categorized on 4 different types:
 * Slider
 * Accordion
 * Tabs
+* Icon Group
+* Form Wrapper
 
 === 3. GUTENTOR POSTS ===
 
@@ -184,6 +186,10 @@ Gutentor modules are designed and developed in such a way that you can construct
 - **Accordion:** Accordion Module lets you design Accordion ( Collapse ) Items and pin any Gutentor Elements on Accordion Body. Accordion Panel ( Heading ) is created with Texts and Icons with various design options. Create beautiful FAQ, Accordion, and collapsible items using Accordion Module.
 
 - **Tabs:** Create beautiful and advanced tabs and add any Gutentor Element in the Tab Body. Tab Title is created using Texts and Icons with various design options. You can create both vertical and horizontal tabs.
+
+- ** Icon Group:** Insert multiple icons in the Icon Group and create beautiful social profile links and icon designs using icons.
+
+- *** Form Wrapper:** Form Wrapper is specially designed and developed to use Contact Form shortcode. You can design Form Input Field, Text Area and Button according to your need.
 
 We have the plan to develop more gutentor elements and gutentor module on the coming version. Gutenberg Blocks in Gutentor elements and Gutentor modules are designed and developed on the concept of Atomic Design with better UX and speedy design.
 
@@ -312,10 +318,16 @@ Yes We provide Free Support via WordPress Support Forum https://wordpress.org/su
 
 == Upgrade Notice ==
 
-= 2.1.7 =
-Added: New Block => Tabs Module and Duplex Post Module and Added Various New Features
+= 2.1.8 =
+WordPress 5.5 compatibility and Added: New Block => Icon Group and Form Wrapper
 
 == Changelog ==
+
+= 2.1.8 - 2020-08-12 =
+
+* Added : New Block => Icon Group ( Module )
+* Added : New Block => Form Wrapper ( Module )
+* Updated : WordPress 5.5 compatibility
 
 = 2.1.7.1 - 2020-08-07 =
 

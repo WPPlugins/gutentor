@@ -14,7 +14,7 @@
         this_column.addClass('single-item-active');
         this_column.closest('.gutentor-section').addClass('hide-gutentor-controls-actions');
         //$('.edit-post-layout__content').css('overflow-y','visible');
-        $('.block-editor-editor-skeleton__sidebar').css({
+        $('.block-editor-editor-skeleton__sidebar, .interface-interface-skeleton__sidebar').css({
             'z-index': '-1',
         });
 
@@ -36,7 +36,7 @@
         this_column.removeClass('single-item-active');
         this_column.closest('.gutentor-section').removeClass('hide-gutentor-controls-actions');
         //$('.edit-post-layout__content').css('overflow-y','');
-        $('.block-editor-editor-skeleton__sidebar').css({
+        $('.block-editor-editor-skeleton__sidebar, .interface-interface-skeleton__sidebar').css({
             'z-index': '',
         });
     });
@@ -52,7 +52,7 @@
         $('.gutentor-section').removeClass('hide-gutentor-controls-actions');
         this_column.addClass('single-item-active');
         this_column.closest('.gutentor-section').addClass('hide-gutentor-controls-actions');
-        $('.block-editor-editor-skeleton__sidebar').css({
+        $('.block-editor-editor-skeleton__sidebar, .interface-interface-skeleton__sidebar').css({
             'z-index': '-1',
         });
         $('.edit-post-sidebar-header').css({
@@ -75,7 +75,7 @@
         this_column.addClass('social-single-item-active');
         this_column.closest('.gutentor-section').addClass('hide-gutentor-controls-actions');
         //$('.edit-post-layout__content').css('overflow-y','visible');
-        $('.block-editor-editor-skeleton__sidebar').css({
+        $('.block-editor-editor-skeleton__sidebar, .interface-interface-skeleton__sidebar').css({
             'z-index': '-1',
         });
     });
@@ -90,7 +90,7 @@
         this_column.removeClass('social-single-item-active');
         this_column.closest('.gutentor-section').removeClass('hide-gutentor-controls-actions');
         //$('.edit-post-layout__content').css('overflow-y','');
-        $('.block-editor-editor-skeleton__sidebar').css({
+        $('.block-editor-editor-skeleton__sidebar, .interface-interface-skeleton__sidebar').css({
             'z-index': '',
         });
     });

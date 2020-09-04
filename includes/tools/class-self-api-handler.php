@@ -78,6 +78,7 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 								'sanitize_callback' => 'sanitize_text_field',
 							),
 						),
+                        'permission_callback' => '__return_true',
 					),
 				)
 			);

@@ -987,6 +987,7 @@ class Gutentor_Hooks {
 				'gutentorSvg'                     => GUTENTOR_URL . 'assets/img/gutentor.svg',
 				'gutentorWhiteSvg'                => GUTENTOR_URL . 'assets/img/gutentor-white-logo.svg',
 				'm6Svg'                           => GUTENTOR_URL . 'assets/img/block-icons/accordion-module.svg',
+				'm9Svg'                           => GUTENTOR_URL . 'assets/img/block-icons/shortcode.svg',
 				'fontAwesomeVersion'              => gutentor_get_options( 'gutentor_font_awesome_version' ),
 				'checkPostFormatSupport'          => gutentor_check_post_format_support_enable(),
 				'postFormatsIcons'                => gutentor_get_all_post_format_icons(),
