@@ -149,7 +149,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 
 			$local_data       = '';
 			$elementAnimation = isset( $attributes['eAnimation'] ) ? $attributes['eAnimation'] : '';
-			$animation_class  = ( $elementAnimation && array_key_exists( 'Animation', $attributes['eAnimation']['Animation'] ) && $attributes['eAnimation']['Animation'] && 'none' != $attributes['eAnimation']['Animation'] ) ? gutentor_concat_space( 'wow animated ', $attributes['eAnimation']['Animation'] ) : '';
+			$animation_class  = ( $elementAnimation && array_key_exists( 'Animation', $attributes['eAnimation']) && $attributes['eAnimation']['Animation'] && 'none' != $attributes['eAnimation']['Animation'] ) ? gutentor_concat_space( 'wow animated ', $attributes['eAnimation']['Animation'] ) : '';
 			$local_data       = gutentor_concat_space( $local_data, $animation_class );
 
 			/*Section Enable Position*/
@@ -211,7 +211,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			$local_data = gutentor_concat_space( $local_data, $overlay );
 
 			/*Shape Top select classes*/
-			$blockShapeTopSelect = ( isset( $attributes['blockShapeTopSelect'] ) ) ? true : false;
+			$blockShapeTopSelect = ( isset( $attributes['blockShapeTopSelect'] ) ) ? $attributes['blockShapeTopSelect'] : false;
 			if ( $blockShapeTopSelect ) {
 				$blockShapeTopSelectClass = $blockShapeTopSelect ? 'has-gutentor-block-shape-top' : '';
 				$local_data               = gutentor_concat_space( $local_data, $blockShapeTopSelectClass );
@@ -255,26 +255,41 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			}
 
 			/*Shape Bottom select classes*/
-			$blockShapeBottomSelect = ( isset( $attributes['blockShapeBottomSelect'] ) ) ? true : false;
+			$blockShapeBottomSelect = ( isset( $attributes['blockShapeBottomSelect'] ) ) ? $attributes['blockShapeBottomSelect']   : false;
 			if ( $blockShapeBottomSelect ) {
 				$blockShapeBottomSelectClass = $blockShapeBottomSelect ? 'has-gutentor-block-shape-bottom' : '';
 				$local_data                  = gutentor_concat_space( $local_data, $blockShapeBottomSelectClass );
 			}
 
 			/*Section Desktop Display*/
-			$section_desktop = ( $attributes['blockComponentDesktopDisplayMode'] ) ? $attributes['blockComponentDesktopDisplayMode'] : false;
-			$section_desktop = $section_desktop ? 'd-lg-none' : '';
-			$local_data      = gutentor_concat_space( $local_data, $section_desktop );
+            $is_d_hide = ( $attributes['blockComponentDesktopDisplayMode'] ) ? $attributes['blockComponentDesktopDisplayMode'] : false;
 
 			/*Section Tablet Display*/
-			$section_tablet = ( $attributes['blockComponentTabletDisplayMode'] ) ? $attributes['blockComponentTabletDisplayMode'] : false;
-			$section_tablet = $section_tablet ? 'd-md-none d-lg-block' : '';
-			$local_data     = gutentor_concat_space( $local_data, $section_tablet );
+            $is_t_hide = ( $attributes['blockComponentTabletDisplayMode'] ) ? $attributes['blockComponentTabletDisplayMode'] : false;
 
 			/*Section Mobile Display*/
-			$section_mobile = ( $attributes['blockComponentMobileDisplayMode'] ) ? $attributes['blockComponentMobileDisplayMode'] : false;
-			$section_mobile = $section_mobile ? 'd-none d-sm-block' : '';
-			$local_data     = gutentor_concat_space( $local_data, $section_mobile );
+            $is_m_hide = ( $attributes['blockComponentMobileDisplayMode'] ) ? $attributes['blockComponentMobileDisplayMode'] : false;
+
+            $device_class = '';
+            if ( $is_d_hide ) {
+                $device_class = 'd-lg-none';
+            }
+            if ( $is_t_hide ) {
+                $device_class .= ' d-md-none';
+                if ( ! $is_d_hide ) {
+                    $device_class .= ' d-lg-block';
+                }
+            }
+            if ( $is_m_hide ) {
+                $device_class .= ' d-none';
+                if ( ! $is_t_hide ) {
+                    $device_class .= ' d-sm-block';
+                }
+                if ( ! $device_class && ! strpos( $device_class, 'd-lg-block' ) ) {
+                    $device_class .= ' d-lg-block';
+                }
+            }
+            $local_data = gutentor_concat_space( $local_data, $device_class );
 
 			/*Section Enable Position*/
 			$enable_position = ( $attributes['blockComponentEnablePosition'] ) ? $attributes['blockComponentEnablePosition'] : false;
@@ -634,8 +649,15 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 		 * @return string
 		 */
 		public function addButtonLinkAttr( $output, $buttonLink, $buttonLinkOptions ) {
-			$target     = $buttonLinkOptions['openInNewTab'] ? '_blank' : '';
-			$rel        = ( $buttonLinkOptions['rel'] ) ? $buttonLinkOptions['rel'] : '';
+			$target = $rel  ='';
+			$buttonOptions    = ( $buttonLinkOptions && array_key_exists( 'openInNewTab', $buttonLinkOptions ) ) ? $buttonLinkOptions['openInNewTab'] : false;
+			if($buttonOptions){
+				$target     = $buttonOptions['openInNewTab'] ? '_blank' : '';
+			}
+			$relOptions    = ( $buttonLinkOptions && array_key_exists( 'rel', $buttonLinkOptions ) ) ? $buttonLinkOptions['rel'] : false;
+			if($relOptions){
+				$rel        = ( $buttonLinkOptions['rel'] ) ? $buttonLinkOptions['rel'] : '';
+			}
 			$a_href     = ( $buttonLink ) ? 'href="' . $buttonLink . '"' : '';
 			$a_target   = ( $target ) ? 'target="' . $target . '" ' : '';
 			$local_data = gutentor_concat_space( $a_href, $a_target );

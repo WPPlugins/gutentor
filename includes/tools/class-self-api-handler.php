@@ -609,7 +609,7 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 			$context = ! empty( $request['context'] ) ? $request['context'] : 'view';
 			$data    = $this->add_additional_fields_to_object( $data, $request );
 			$data    = $this->filter_response_by_context( $data, $context );
-
+			$data    = apply_filters( "gutentor_rest_prepare_data_{$post_type}", $data, $post, $request );
 			// Wrap the data in a response object.
 			$response = rest_ensure_response( $data );
 			$links    = $this->prepare_links( $post );
@@ -638,6 +638,7 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 		 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 		 */
 		public function get_posts( \WP_REST_Request $request ) {
+			
 			$query_args = array(
 				'posts_per_page'      => $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 6,
 				'post_type'           => $request->get_param( 'post_type' ) ? $request->get_param( 'post_type' ) : 'post',

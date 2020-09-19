@@ -253,4 +253,20 @@
             }
         }, 300);
     });
+
+    $('body').on('DOMSubtreeModified', '.g-html-preview ', function(){
+        let elem = $(this)[ 0 ];
+        if( elem.children && elem.children[0] && elem.children[0].offsetHeight ){
+            let cHeight = elem.children[0].offsetHeight,
+                pHeight = elem.offsetHeight;
+            elem.classList.remove('g-child-greater-height', 'g-child-smaller-height');
+
+            if(cHeight > pHeight ){
+                elem.classList.add('g-child-greater-height');
+            }
+            else{
+                elem.classList.add('g-child-smaller-height');
+            }
+        }
+    });
 })(jQuery);

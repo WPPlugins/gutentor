@@ -57,7 +57,8 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 		 */
 		public function load_dependencies() {
 
-			require_once GUTENTOR_PATH . 'includes/block-templates/class-p1-blog-templates.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p1/class-p1-blog-templates.php';
+			require_once GUTENTOR_PATH . 'includes/block-templates/p1/woo-template/class-p1-woo-template1.php';
 		}
 
 		/**
@@ -185,6 +186,8 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 			$template                = $attributes['p1Temp'] ? $attributes['p1Temp'] : '';
 			$align                   = isset( $attributes['align'] ) ? 'align' . $attributes['align'] : '';
 			$blockComponentAnimation = isset( $attributes['mAnimation'] ) ? $attributes['mAnimation'] : '';
+			$post_type 				= isset( $attributes['pPostType'] ) ? $attributes['pPostType'] : '';
+			$thumb_class             = '';
 
 			/*query args*/
 			$query_args = array(
@@ -245,7 +248,10 @@ if ( ! class_exists( 'Gutentor_P1_Blog' ) ) {
 				$output .= "<div class='" . apply_filters( 'gutentor_post_module_grid_row_class', 'grid-row', $attributes ) . "' " . gutentor_get_html_attr( apply_filters( 'gutentor_post_module_attr', array(), $attributes ) ) . '>';
 				while ( $the_query->have_posts() ) :
 					$the_query->the_post();
-					$thumb_class = has_post_thumbnail() ? '' : 'gutentor-post-no-thumb';
+					if($post_type != 'product'){
+						$thumb_class = has_post_thumbnail() ? '' : 'gutentor-post-no-thumb';
+
+					}
 					$output     .= "<article class='" . apply_filters( 'gutentor_post_module_grid_column_class', gutentor_concat_space( 'gutentor-post', $thumb_class ), $attributes ) . "'>";
 					$output     .= '<div class="gutentor-post-item">';
 					$output     .= apply_filters( 'gutentor_post_module_p1_template_data', '', get_post(), $attributes );

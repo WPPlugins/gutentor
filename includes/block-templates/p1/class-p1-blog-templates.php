@@ -353,6 +353,11 @@ if ( ! class_exists( 'Gutentor_P1_Blog_Templates' ) ) {
 
 			$output   = $data;
 			$template = ( isset( $attributes['p1Temp'] ) ) ? $attributes['p1Temp'] : '';
+			$post_type = ( isset( $attributes['pPostType'] ) ) ? $attributes['pPostType'] : 'post';
+			
+			if($post_type === 'product'){
+				return $output;
+			}
 			if ( method_exists( $this, $template ) ) {
 				$output = $this->$template( $data, $post, $attributes );
 			} else {

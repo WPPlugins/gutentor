@@ -125,17 +125,17 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 				array(
 					'handler'  => 'magnific-popup',
 					'absolute' => true,
-					'style'    => GUTENTOR_URL . '/assets/library/magnific-popup/magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.css',
+					'style'    => GUTENTOR_URL . 'assets/library/magnific-popup/magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.css',
 				),
 				array(
 					'handler'  => 'gutentor-admin-css',
 					'absolute' => true,
-					'style'    => GUTENTOR_URL . '/dist/blocks.admin.build.css',
+					'style'    => GUTENTOR_URL . 'dist/blocks.admin.build.css',
 				),
 				array(
 					'handler'  => 'magnific-popup',
 					'absolute' => true,
-					'script'   => GUTENTOR_URL . '/assets/library/magnific-popup/jquery.magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.js',
+					'script'   => GUTENTOR_URL . 'assets/library/magnific-popup/jquery.magnific-popup' . GUTENTOR_SCRIPT_PREFIX . '.js',
 				),
 				array(
 					'handler'  => 'gutentor-admin-js',
@@ -411,6 +411,10 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 
 			$gutentor_modules = array(
 
+				'm6' => array(
+					'title'       => esc_html__( 'Accordion ', 'gutentor' ),
+					'description' => esc_html__( 'Design collapsable items and pin any Gutentor Elements in Accordion Body.', 'gutentor' ),
+				),
 				'm4' => array(
 					'title'       => esc_html__( 'Advanced Columns', 'gutentor' ),
 					'description' => esc_html__( 'Insert advanced columns to create customizable columns within the page. ', 'gutentor' ),
@@ -431,9 +435,21 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 					'title'       => esc_html__( 'Dynamic Columns', 'gutentor' ),
 					'description' => esc_html__( 'Insert dynamic columns to insert unlimited predefined columns ', 'gutentor' ),
 				),
+				'm9' => array(
+					'title'       => esc_html__( 'Form Wrapper', 'gutentor' ),
+					'description' => esc_html__( 'Use (contact form) shortcode and design form input field, text area and button according to your need.', 'gutentor' ),
+				),
+				'm8' => array(
+					'title'       => esc_html__( 'Icon Group ', 'gutentor' ),
+					'description' => esc_html__( 'Insert multiple icons in the Icon Group and create beautiful social profile links and icon designs.', 'gutentor' ),
+				),
 				'm5' => array(
 					'title'       => esc_html__( 'Slider ', 'gutentor' ),
 					'description' => esc_html__( 'Insert slider container and add elements within the container.', 'gutentor' ),
+				),
+				'm7' => array(
+					'title'       => esc_html__( 'Tabs ', 'gutentor' ),
+					'description' => esc_html__( 'Add tab items with tab title and content, allowed to add any gutentor element inside it.', 'gutentor' ),
 				),
 
 			);
@@ -445,13 +461,29 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 
 			$gutentor_posts = array(
 
-				'p1' => array(
-					'title'       => esc_html__( 'Post Module', 'gutentor' ),
-					'description' => esc_html__( 'Display Blog post with list and grid view from post module.', 'gutentor' ),
+				'p4' => array(
+					'title'       => esc_html__( 'Advanced Post Module', 'gutentor' ),
+					'description' => esc_html__( 'Combination of multiple blocks like Post Module, Post Header, Post Footer.', 'gutentor' ),
+				),
+				'p6' => array(
+					'title'       => esc_html__( 'Duplex Post Module', 'gutentor' ),
+					'description' => esc_html__( 'Design post in two different ways – Feature Post and Normal Post, post design will be more beautiful.', 'gutentor' ),
+				),
+				'p5' => array(
+					'title'       => esc_html__( 'News Ticker', 'gutentor' ),
+					'description' => esc_html__( 'Display Marquee, Vertical, Horizontal or Typewriter News Ticker from post or post type.', 'gutentor' ),
+				),
+				'p3' => array(
+					'title'       => esc_html__( 'Post Carousel', 'gutentor' ),
+					'description' => esc_html__( 'Display post or post type in carousel mode.', 'gutentor' ),
 				),
 				'p2' => array(
 					'title'       => esc_html__( 'Post Feature Module', 'gutentor' ),
-					'description' => esc_html__( 'Display post with news and magazine style', 'gutentor' ),
+					'description' => esc_html__( 'Display post with news and magazine style.', 'gutentor' ),
+				),
+				'p1' => array(
+					'title'       => esc_html__( 'Post Module', 'gutentor' ),
+					'description' => esc_html__( 'Display Blog post with list and grid view from post module.', 'gutentor' ),
 				),
 			);
 			return apply_filters( 'gutentor_posts_in_admin_page', $gutentor_posts );
@@ -489,7 +521,7 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 					'description' => esc_html__( 'Content Box block is useful to preset plain title, content and button without image and icon.', 'gutentor' ),
 				),
 				'count-down'         => array(
-					'title'       => esc_html__( 'Count Down', 'gutentor' ),
+					'title'       => esc_html__( 'Countdown', 'gutentor' ),
 					'description' => esc_html__( 'This block is useful for setting a countdown feature on your website. It is extremely helpful for any event show related website.', 'gutentor' ),
 				),
 				'counter-box'        => array(

@@ -30,6 +30,7 @@ if ( ! class_exists( 'Gutentor_Advanced_Import_Server' ) ) {
 		 */
 		public function run() {
 			add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+			add_action( 'gutentor_get_template_library', array( $this, 'add_dynamic_library' ) );
 		}
 
 		/**
@@ -157,6 +158,8 @@ if ( ! class_exists( 'Gutentor_Advanced_Import_Server' ) ) {
 				}
 
 				/*Store on transient*/
+				$templates_list = apply_filters( 'gutentor_get_template_library', $templates_list );
+
 				set_transient( 'gutentor_get_template_library', $templates_list, DAY_IN_SECONDS );
 			}
 
@@ -209,6 +212,70 @@ if ( ! class_exists( 'Gutentor_Advanced_Import_Server' ) ) {
 				return rest_ensure_response( $block_json );
 			}
 			return false;
+		}
+
+		/**
+		 * Add Dynamic template
+		 * Reusable blocks
+		 *
+		 * @access public
+		 * @since 2.1.9
+		 * @return array
+		 */
+		public function add_dynamic_library( $templates_list ) {
+
+			$d_list = array();
+
+			/*Reusable*/
+			$args      = array(
+				'post_type'      => 'wp_block',
+				'posts_per_page' => 100,
+			);
+			$the_query = new WP_Query( gutentor_get_query( $args ) );
+			if ( $the_query->have_posts() ) :
+
+				while ( $the_query->have_posts() ) :
+					$the_query->the_post();
+
+					$q_list                   = array();
+					$q_list['title']          = get_the_title();
+					$q_list['post_content']   = get_the_content();
+					$q_list['type']           = 'reusable';
+					$q_list['keywords']       = explode( ' ', get_the_title() );
+					$q_list['categories']     = array( 'reusable' );
+					$q_list['template_url']   = '';
+					$q_list['screenshot_url'] = '';
+					$q_list['demo_url']       = esc_url( get_edit_post_link() );
+
+					$d_list[] = $q_list;
+
+				endwhile;
+			endif;
+			wp_reset_postdata();
+
+			/*Patterns*/
+            if( class_exists('WP_Block_Patterns_Registry')){
+                $p_lists = WP_Block_Patterns_Registry::get_instance()->get_all_registered();
+                if( $p_lists  && is_array( $p_lists)){
+                    foreach ( $p_lists as $p_list ){
+                        $q_list                   = array();
+                        $q_list['title']          = $p_list['title']?$p_list['title']:__( 'Untitled','gutentor' );
+                        $q_list['post_content']   = $p_list['content']?$p_list['content']:'';
+                        $q_list['type']           = 'pattern';
+                        $q_list['keywords']       = explode( ' ', $q_list['title']  );
+                        $q_list['categories']     = $p_list['categories']?$p_list['categories']:array();
+                        $q_list['template_url']   = '';
+                        $q_list['screenshot_url'] = '';
+                        $q_list['demo_url']       = '';
+
+                        $d_list[] = $q_list;
+                    }
+                }
+            }
+
+
+			return array_merge_recursive( $templates_list, $d_list );
+
 		}
 
 		/**

@@ -232,10 +232,11 @@ if ( ! function_exists( 'GutentorButtonOptionsClasses' ) ) {
 		if ( $button === null || empty( $button ) ) {
 			return false;
 		}
+		$output = '';
 		$position = isset( $button['position'] ) ? $button['position'] : '';
-		$size     = isset( $button['size'] ) ? $button['size'] : '';
-		$position = 'gutentor-icon-' . $position;
-		$output   = gutentor_concat_space( $position, $size );
+		if($position){
+			$output = 'gutentor-icon-' . $position;
+		}
 		return $output;
 	}
 }
@@ -287,10 +288,11 @@ if ( ! function_exists( 'GutentorBackgroundVideoOutput' ) ) {
 		}
 		$backgroundVideo_src = ( array_key_exists( 'url', $backgroundVideo ) ) ? $backgroundVideo['url'] : false;
 		if ( 'video' === $backgroundType && $backgroundVideo_src ) {
+			$muted = $backgroundVideoMuted ? "muted" : '';
 			$video_container = '<video 
             autoPlay="true"
                 loop="' . $backgroundVideoLoop . '"
-                muted="' . $backgroundVideoMuted . '"
+                ' . $muted . '
                 class="gutentor-bg-video"
                 >
 				<source
@@ -918,4 +920,14 @@ function gutentor_is_array_empty( $array ) {
 		}
 	}
 	return true;
+}
+
+/**
+ * check if WooCommerce activated
+ */
+if ( !function_exists( 'gutentor_is_woocommerce_active' ) ) {
+
+	function gutentor_is_woocommerce_active() {
+		return class_exists( 'WooCommerce' ) ? true : false;
+	}
 }

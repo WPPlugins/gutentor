@@ -299,6 +299,47 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 
 		}
 
+		
+		/**
+		 * Primary Meta Tags
+		 *
+		 * @static
+		 * @access public
+		 * @since 2.0.5
+		 * @param {array} $post
+		 * @param {array} $attributes
+		 * @return string
+		 */
+		public function get_primary_meta_tags_data( $post, $attributes ) {
+			$output = '';
+			$get_postType = isset( $attributes['pPostType'] ) ? $attributes['pPostType'] : 'post';
+			$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+			if ( isset( $attributes['pOnTagMeta1'] ) && $attributes['pOnTagMeta1'] ) {
+				if($get_postType === 'product'){
+					$terms = wp_get_post_terms( $post->ID, 'product_tag' );
+					if( count($terms) > 0 ){
+					$tag_output = array();
+					$output             .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>';
+					foreach ( $terms as $term ) {
+						$tag_output[]             = '<a href="'.get_tag_link( $term->term_id ).'" rel="tag">'.$term->name.'</a>';
+					}
+					$output .= implode( ', ', $tag_output );
+					$output             .= '</div>';
+					}
+
+				}
+				else{
+					$tags_list = get_the_tag_list( esc_html__( ', ', 'gutentor' ) );
+					if ( $tags_list ) {
+						$output             .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $tags_list . '</div>';
+					}
+				}
+
+			}
+			return $output;
+
+		}
+
 		/**
 		 * Secondary Categories
 		 *
@@ -317,6 +358,46 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
 					$output             .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $categories_list . '</div>';
 				}
+			}
+			return $output;
+
+		}
+
+		/**
+		 * Secondary Tags
+		 *
+		 * @static
+		 * @access public
+		 * @since 2.0.5
+		 * @param {array} $post
+		 * @param {array} $attributes
+		 * @return string
+		 */
+		public function get_secondary_meta_tag_data( $post, $attributes ) {
+			$output = '';
+			$get_postType = isset( $attributes['pPostType'] ) ? $attributes['pPostType'] : 'post';
+			$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+			if ( isset( $attributes['pOnTagMeta2'] ) && $attributes['pOnTagMeta2'] ) {
+				if($get_postType === 'product'){
+					$terms = wp_get_post_terms( $post->ID, 'product_tag' );
+					if( count($terms) > 0 ){
+					$tag_output = array();
+					$output             .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>';
+					foreach ( $terms as $term ) {
+						$tag_output[]             = '<a href="'.get_tag_link( $term->term_id ).'" rel="tag">'.$term->name.'</a>';
+					}
+					$output .= implode( ', ', $tag_output );
+					$output             .= '</div>';
+					}
+
+				}
+				else{
+					$tags_list = get_the_tag_list( esc_html__( ', ', 'gutentor' ) );
+					if ( $tags_list ) {
+						$output             .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $tags_list . '</div>';
+					}
+				}
+
 			}
 			return $output;
 
@@ -352,6 +433,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 						break;
 					case 'meta-category':
 						$output .= $this->get_primary_meta_categories_data( $post, $attributes );
+						break;
+					case 'meta-tag':
+						$output .= $this->get_primary_meta_tags_data( $post, $attributes );
 						break;
 					case 'meta-comment':
 						$output .= $this->get_primary_meta_comment_data( $post, $attributes );
@@ -396,6 +480,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 						break;
 					case 'meta-category':
 						$output .= $this->get_secondary_meta_category_data( $post, $attributes );
+						break;
+					case 'meta-tag':
+						$output .= $this->get_secondary_meta_tag_data( $post, $attributes );
 						break;
 					case 'meta-comment':
 						$output .= $this->get_secondary_meta_comment_data( $post, $attributes );
@@ -1434,7 +1521,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 
 		}
 
-				/**
+		/**
 		 * Get Single block
 		 *
 		 * @param {string} $data
@@ -1545,6 +1632,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			return $output;
 
 		}
+
+		
 	}
 }
 

@@ -88,10 +88,10 @@ class Gutentor_Hooks {
 	 * @return void
 	 */
 	function customize_controls_enqueue_scripts() {
-		wp_enqueue_style( 'gutentor-custom-control', GUTENTOR_URL . '/includes/customizer/custom-controls/assets/custom-controls.css' );
+		wp_enqueue_style( 'gutentor-custom-control', GUTENTOR_URL . 'includes/customizer/custom-controls/assets/custom-controls.css' );
 		wp_style_add_data( 'gutentor-custom-control', 'rtl', 'replace' );
 
-		wp_enqueue_script( 'gutentor-custom-control', GUTENTOR_URL . '/includes/customizer/custom-controls/assets/custom-controls.js', array( 'jquery', 'wp-color-picker', 'customize-base', 'jquery-ui-core', 'jquery-ui-slider', 'jquery-ui-sortable', 'jquery-ui-draggable' ), false, true );
+		wp_enqueue_script( 'gutentor-custom-control', GUTENTOR_URL . 'includes/customizer/custom-controls/assets/custom-controls.js', array( 'jquery', 'wp-color-picker', 'customize-base', 'jquery-ui-core', 'jquery-ui-slider', 'jquery-ui-sortable', 'jquery-ui-draggable' ), false, true );
 
 		wp_localize_script(
 			'gutentor-custom-control',
@@ -508,7 +508,7 @@ class Gutentor_Hooks {
 		/*Animate CSS*/
 		wp_register_style(
 			'animate',
-			GUTENTOR_URL . '/assets/library/animatecss/animate.min.css',
+			GUTENTOR_URL . 'assets/library/animatecss/animate.min.css',
 			array(),
 			'3.7.2'
 		);
@@ -516,7 +516,7 @@ class Gutentor_Hooks {
 		/*CountUP JS*/
 		wp_register_script(
 			'countUp', // Handle.
-			GUTENTOR_URL . '/assets/library/countUp/countUp.min.js',
+			GUTENTOR_URL . 'assets/library/countUp/countUp.min.js',
 			array( 'jquery' ), // Dependencies.
 			'1.9.3', // Version.
 			true // Enqueue the script in the footer.
@@ -525,7 +525,7 @@ class Gutentor_Hooks {
 		/*flexMenu*/
 		wp_register_script(
 			'flexMenu', // Handle.
-			GUTENTOR_URL . '/assets/library/flexMenu/flexmenu.min.js',
+			GUTENTOR_URL . 'assets/library/flexMenu/flexmenu.min.js',
 			array( 'jquery' ), // Dependencies
 			'1.6.2', // Version: File modification time.
 			true // Enqueue the script in the footer.
@@ -535,14 +535,14 @@ class Gutentor_Hooks {
 		if ( 4 == gutentor_get_options( 'gutentor_font_awesome_version' ) ) {
 			wp_register_style(
 				'fontawesome', // Handle.
-				GUTENTOR_URL . '/assets/library/font-awesome-4.7.0/css/font-awesome.min.css',
+				GUTENTOR_URL . 'assets/library/font-awesome-4.7.0/css/font-awesome.min.css',
 				array(),
 				'4'
 			);
 		} else {
 			wp_register_style(
 				'fontawesome', // Handle.
-				GUTENTOR_URL . '/assets/library/fontawesome/css/all.min.css',
+				GUTENTOR_URL . 'assets/library/fontawesome/css/all.min.css',
 				array(),
 				'5.12.0'
 			);
@@ -551,7 +551,7 @@ class Gutentor_Hooks {
 		/*Isotope Js*/
 		wp_register_script(
 			'isotope', // Handle.
-			GUTENTOR_URL . '/assets/library/isotope/isotope.pkgd.min.js',
+			GUTENTOR_URL . 'assets/library/isotope/isotope.pkgd.min.js',
 			array( 'jquery' ), // Dependencies, defined above.
 			'3.0.6', // Version: File modification time.
 			true // Enqueue the script in the footer.
@@ -560,7 +560,7 @@ class Gutentor_Hooks {
 		/*jquery-easypiechart Js*/
 		wp_register_script(
 			'jquery-easypiechart', // Handle.
-			GUTENTOR_URL . '/assets/library/jquery-easypiechart/jquery.easypiechart.min.js',
+			GUTENTOR_URL . 'assets/library/jquery-easypiechart/jquery.easypiechart.min.js',
 			array( 'jquery' ), // Dependencies, defined above.
 			'2.1.7', // Version: File modification time.
 			true // Enqueue the script in the footer.
@@ -569,14 +569,14 @@ class Gutentor_Hooks {
 		/*Magnific Popup CSS*/
 		wp_register_style(
 			'magnific-popup',
-			GUTENTOR_URL . '/assets/library/magnific-popup/magnific-popup.min.css',
+			GUTENTOR_URL . 'assets/library/magnific-popup/magnific-popup.min.css',
 			array(),
 			'1.8.0'
 		);
 		/*Magnific Popup JS*/
 		wp_register_script(
 			'magnific-popup', // Handle.
-			GUTENTOR_URL . '/assets/library/magnific-popup/jquery.magnific-popup.min.js',
+			GUTENTOR_URL . 'assets/library/magnific-popup/jquery.magnific-popup.min.js',
 			array( 'jquery' ), // Dependencies, defined above.
 			'1.1.0', // Version: File modification time.
 			true // Enqueue the script in the footer.
@@ -585,7 +585,7 @@ class Gutentor_Hooks {
 		/*Slick CSS*/
 		wp_register_style(
 			'slick',
-			GUTENTOR_URL . '/assets/library/slick/slick.min.css',
+			GUTENTOR_URL . 'assets/library/slick/slick.min.css',
 			array(),
 			'1.7.1'
 		);
@@ -593,7 +593,7 @@ class Gutentor_Hooks {
 		/*Slick JS*/
 		wp_register_script(
 			'slick', // Handle.
-			GUTENTOR_URL . '/assets/library/slick/slick.min.js',
+			GUTENTOR_URL . 'assets/library/slick/slick.min.js',
 			array( 'jquery' ), // Dependencies, defined above.
 			'1.7.1', // Version: File modification time.
 			true // Enqueue the script in the footer.
@@ -602,7 +602,7 @@ class Gutentor_Hooks {
 		/*sticky sidebar*/
 		wp_register_script(
 			'theia-sticky-sidebar', // Handle.
-			GUTENTOR_URL . '/assets/library/theia-sticky-sidebar/theia-sticky-sidebar.min.js',
+			GUTENTOR_URL . 'assets/library/theia-sticky-sidebar/theia-sticky-sidebar.min.js',
 			array( 'jquery' ), // Dependencies
 			'4.0.1', // Version
 			true // Enqueue the script in the footer.
@@ -611,7 +611,7 @@ class Gutentor_Hooks {
 		/*Waypoints JS*/
 		wp_register_script(
 			'waypoints', // Handle.
-			GUTENTOR_URL . '/assets/library/waypoints/jquery.waypoints.min.js',
+			GUTENTOR_URL . 'assets/library/waypoints/jquery.waypoints.min.js',
 			array( 'jquery' ), // Dependencies
 			'4.0.1', // Version
 			true // Enqueue the script in the footer.
@@ -619,7 +619,7 @@ class Gutentor_Hooks {
 		/*Wow js*/
 		wp_register_script(
 			'wow', // Handle.
-			GUTENTOR_URL . '/assets/library/wow/wow.min.js',
+			GUTENTOR_URL . 'assets/library/wow/wow.min.js',
 			array( 'jquery' ), // Dependencies
 			'1.2.1', // Version: File modification time.
 			true // Enqueue the script in the footer.
@@ -628,7 +628,7 @@ class Gutentor_Hooks {
 		/*AcmeTicker*/
 		wp_register_script(
 			'acmeticker', // Handle.
-			GUTENTOR_URL . '/assets/library/acmeticker/acmeticker.min.js',
+			GUTENTOR_URL . 'assets/library/acmeticker/acmeticker.min.js',
 			array( 'jquery' ), // Dependencies
 			'1.0.0', // Version
 			true // Enqueue the script in the footer.
@@ -636,20 +636,27 @@ class Gutentor_Hooks {
 		/* Wpness Grid Styles*/
 		wp_register_style(
 			'wpness-grid',
-			GUTENTOR_URL . '/assets/library/wpness-grid/wpness-grid' . GUTENTOR_SCRIPT_PREFIX . '.css',
+			GUTENTOR_URL . 'assets/library/wpness-grid/wpness-grid' . GUTENTOR_SCRIPT_PREFIX . '.css',
 			array(),
 			'1.0.0'
 		);
 		/*Gutentor Specific CSS/JS*/
 		wp_register_style(
 			'gutentor-css', // Handle.
-			GUTENTOR_URL . '/dist/blocks.style.build.css',
+			GUTENTOR_URL . 'dist/blocks.style.build.css',
+			array( 'wp-editor' ), // Dependency to include the CSS after it.
+			GUTENTOR_VERSION // Version: File modification time.
+		);
+		/*Gutentor Woo CSS/JS*/
+		wp_register_style(
+			'gutentor-woo-css', // Handle.
+			GUTENTOR_URL . 'dist/gutentor-woocommerce.css',
 			array( 'wp-editor' ), // Dependency to include the CSS after it.
 			GUTENTOR_VERSION // Version: File modification time.
 		);
 		wp_register_script(
 			'gutentor-block', // Handle.
-			GUTENTOR_URL . '/assets/js/gutentor' . GUTENTOR_SCRIPT_PREFIX . '.js',
+			GUTENTOR_URL . 'assets/js/gutentor' . GUTENTOR_SCRIPT_PREFIX . '.js',
 			array( 'jquery' ), // Dependencies, defined above.
 			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
@@ -660,7 +667,7 @@ class Gutentor_Hooks {
 		if ( in_array( $current_template, $templates ) ) {
 			wp_register_style(
 				'gutentor-theme-' . esc_attr( $current_template ), // Handle.
-				GUTENTOR_URL . '/dist/gutentor-' . esc_attr( $current_template ) . '.css',
+				GUTENTOR_URL . 'dist/gutentor-' . esc_attr( $current_template ) . '.css',
 				array(), // Dependency to include the CSS after it.
 				GUTENTOR_VERSION // Version: File modification time.
 			);
@@ -847,7 +854,7 @@ class Gutentor_Hooks {
 
 				wp_enqueue_script(
 					'gutentor-google-maps',
-					GUTENTOR_URL . '/assets/js/google-map-loader' . GUTENTOR_SCRIPT_PREFIX . '.js',
+					GUTENTOR_URL . 'assets/js/google-map-loader' . GUTENTOR_SCRIPT_PREFIX . '.js',
 					array( 'jquery' ), // Dependencies, defined above.
 					'1.0.0',
 					true
@@ -907,7 +914,13 @@ class Gutentor_Hooks {
 		}
 		/*Gutentor Specific CSS/JS*/
 		wp_enqueue_style( 'gutentor-css' );
-		wp_style_add_data( 'gutentor-css', 'rtl', 'replace' );
+        wp_style_add_data( 'gutentor-css', 'rtl', 'replace' );
+
+        /*For WooCommerce*/
+        if( gutentor_is_woocommerce_active()){
+            wp_enqueue_style( 'gutentor-woo-css' );
+            wp_style_add_data( 'gutentor-woo-css', 'rtl', 'replace' );
+        }
 
 		wp_enqueue_script( 'gutentor-block' );
 		wp_localize_script(
@@ -944,7 +957,7 @@ class Gutentor_Hooks {
 		// Scripts.
 		wp_enqueue_script(
 			'gutentor-js', // Handle.
-			GUTENTOR_URL . '/dist/blocks.build.js', // Block.build.js: We register the block here. Built with Webpack.
+			GUTENTOR_URL . 'dist/blocks.build.js', // Block.build.js: We register the block here. Built with Webpack.
 			array( 'jquery', 'lodash', 'wp-api', 'wp-i18n', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-keycodes', 'wp-plugins', 'wp-rich-text', 'wp-viewport' ), // Dependencies, defined above.
 			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
@@ -982,7 +995,7 @@ class Gutentor_Hooks {
 				'newsTickerSvg'                   => GUTENTOR_URL . 'assets/img/block-icons/news-ticker.svg',
 				'postFeaturedModuleSvg'           => GUTENTOR_URL . 'assets/img/block-icons/post-feature-module.svg',
 				'postModuleSvg'                   => GUTENTOR_URL . 'assets/img/block-icons/post-module.svg',
-			    'duplexPostModuleSvg'            => GUTENTOR_URL . 'assets/img/block-icons/duplex-post-module.svg',
+			    'duplexPostModuleSvg'             => GUTENTOR_URL . 'assets/img/block-icons/duplex-post-module.svg',
 				'defaultImage'                    => GUTENTOR_URL . 'assets/img/default-image.jpg',
 				'gutentorSvg'                     => GUTENTOR_URL . 'assets/img/gutentor.svg',
 				'gutentorWhiteSvg'                => GUTENTOR_URL . 'assets/img/gutentor-white-logo.svg',
@@ -994,6 +1007,7 @@ class Gutentor_Hooks {
 				'postFormatsColors'               => gutentor_post_format_colors(),
 				'postFeaturedFormatsColors'       => gutentor_post_featured_format_colors(),
 				'postTypeList'                    => gutentor_get_post_types(),
+				'is_woocommerce_active'           => gutentor_is_woocommerce_active(),
 				'disableImportExportBlockBtn'     => ( gutentor_get_options( 'gutentor_import_and_export_block_control' ) ) ? 'true' : 'false',
 				'gActiveProTemplates'             => apply_filters('gutentor_is_pro_active', array(
 				    'Gutentor' => false,
@@ -1005,7 +1019,7 @@ class Gutentor_Hooks {
 		// Scripts.
 		wp_enqueue_script(
 			'gutentor-editor-block-js', // Handle.
-			GUTENTOR_URL . '/assets/js/block-editor' . GUTENTOR_SCRIPT_PREFIX . '.js',
+			GUTENTOR_URL . 'assets/js/block-editor' . GUTENTOR_SCRIPT_PREFIX . '.js',
 			array( 'jquery' ), // Dependencies, defined above.
 			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
@@ -1014,33 +1028,11 @@ class Gutentor_Hooks {
 		// Styles.
 		wp_enqueue_style(
 			'gutentor-editor-css', // Handle.
-			GUTENTOR_URL . '/dist/blocks.editor.build.css',
+			GUTENTOR_URL . 'dist/blocks.editor.build.css',
 			array( 'wp-edit-blocks' ), // Dependency to include the CSS after it.
 			GUTENTOR_VERSION // Version: File modification time.
 		);
 		wp_style_add_data( 'gutentor-editor-css', 'rtl', 'replace' );
-
-		/*
-		if woo is active and woocomkmerce plugin is activated*/
-		// Scripts.
-		/*
-		wp_enqueue_script(
-			'gutentor-woo-js', // Handle.
-			GUTENTOR_URL . '/dist/gutentor-woocommerce.js',//gutentor-woocommerce.js: We register the block here. Built with Webpack.
-			array('gutentor-js', ), // Dependencies, defined above.
-			GUTENTOR_VERSION, // Version: File modification time.
-			true // Enqueue the script in the footer.
-		);
-		wp_set_script_translations( 'gutentor-woo-js', 'gutentor' );
-
-		wp_localize_script( 'gutentor-woo-js', 'gutentor_woo', array(
-			'dirUrl' => GUTENTOR_URL,
-			'defaultImage' => GUTENTOR_URL.'assets/img/default-image.jpg',
-			'gutentorWooSvg' => GUTENTOR_URL.'assets/img/gutentor.svg',
-			'gutentorWooWhiteSvg' => GUTENTOR_URL.'assets/img/gutentor-white-logo.svg',
-			'fontAwesomeVersion' => gutentor_get_options('gutentor_font_awesome_version'),
-			'nonce' => wp_create_nonce( 'gutentorNonce' )
-		) );*/
 
 	}
 

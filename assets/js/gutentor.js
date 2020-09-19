@@ -5,6 +5,7 @@
         counter_block = $('.gutentor-counter'),
         counter_element = $('.gutentor-element-counter'),
         gWindow = $(window),
+        gBody = $('body'),
         gWindowWidth = gWindow.width();
 
     /*Gutentor Slick*/
@@ -101,6 +102,10 @@
         /*Arrow Position*/
         if (gThis[0].hasAttribute('data-arrowspositiondesktop') && 'gutentor-slick-a-default-desktop' !== gThis.data('arrowspositiondesktop')) {
             gss.appendArrows = gThis.siblings('.gutentor-slick-arrows');
+        }
+        /*RTL*/
+        if( gBody.hasClass('rtl')){
+            gss.rtl = true;
         }
         /*Finally call Slick*/
         gThis.slick(gss);
@@ -558,17 +563,22 @@
         });
 
        /* Module Tab*/
-        $('.gutentor-module-tabs-item').on('click', function (e) {
-            let gThis = $(this);
-            var gThisIndex = gThis.index();
-            if(gThis.hasClass('gutentor-tabs-nav-active')){
-                return;
-            }
-            gThis.addClass('gutentor-tabs-nav-active');
-            gThis.siblings().removeClass('gutentor-tabs-nav-active');
-            gThis.closest('.gutentor-module-tabs-wrap').find('.gutentor-module-tabs-content.gutentor-tabs-content-active').removeClass('gutentor-tabs-content-active');
-            gThis.closest('.gutentor-module-tabs-wrap').find('.gutentor-module-tabs-content').eq(gThisIndex).addClass('gutentor-tabs-content-active');
-            e.preventDefault();
+       $('.gutentor-module-tabs-item').each(function () {
+            $(this).on('click', function (e) {
+                let gThis = $(this),
+                gThisIndex = gThis.index(),
+                gThisWrap = gThis.closest('.gutentor-module-tabs-wrap'),
+                gThisWrapID = gThisWrap.data('id'),
+                gThisContentID = '.gm-tc-'+gThisWrapID;
+                if(gThis.hasClass('gutentor-tabs-nav-active')){
+                    return;
+                }
+                gThis.addClass('gutentor-tabs-nav-active');
+                gThis.siblings().removeClass('gutentor-tabs-nav-active');
+                gThisWrap.find(gThisContentID).eq(gThisIndex).siblings().removeClass('gutentor-tabs-content-active');
+                gThisWrap.find(gThisContentID).eq(gThisIndex).addClass('gutentor-tabs-content-active');
+                e.preventDefault();
+            });
         });
 
         /*Counter*/
@@ -835,5 +845,9 @@
                 });
             });
         }
+
+        $( document.body ).on( 'added_to_cart',function(e,button){
+            $('.gutentor-woo-add-to-cart .added_to_cart.wc-forward').addClass('gutentor-button button gutentor-post-button');
+        } );
     });
 })(jQuery);

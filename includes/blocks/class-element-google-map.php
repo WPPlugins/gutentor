@@ -198,16 +198,15 @@ if ( ! class_exists( 'Gutentor_Element_Google_Map' ) ) {
 			$local_attr['streetViewControl'] = $attributes['e4StreetViewCtrl'];
 			$local_attr['markers']           = $attributes['e4Markers'];
 
-			$blockComponentAnimation = isset( $attributes['blockComponentAnimation'] ) ? $attributes['blockComponentAnimation'] : '';
-			$blockItemsWrapAnimation = isset( $attributes['blockItemsWrapAnimation'] ) ? $attributes['blockItemsWrapAnimation'] : '';
+			$block_animation_attrs = isset( $attributes['eAnimation'] ) ? $attributes['eAnimation'] : '';
 
 			$map_section_class = gutentor_concat_space( 'gutentor-element gutentor-element-google-map', $align );
 			$map_section_id    = 'section-' . $blockID;
 			$map_section_class = gutentor_concat_space( $map_section_class, $map_section_id );
 			$class             = gutentor_concat_space( $class, $id );
 
-			$output  = '<' . $tag . ' class="' . apply_filters( 'gutentor_save_element_class', $map_section_class, $attributes ) . '" id="section-' . esc_attr( $blockID ) . '"   ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
-			$output .= '<div class="' . apply_filters( 'gutentor_save_grid_row_class', gutentor_concat_space( esc_attr( $class ), 'gutentor-grid-item-wrap' ), $attributes ) . '" id="' . esc_attr( $id ) . '" ' . GutentorAnimationOptionsDataAttr( $blockItemsWrapAnimation ) . '></div>' . "\n";
+			$output  = '<' . $tag . ' class="' . apply_filters( 'gutentor_save_element_class', $map_section_class, $attributes ) . '" id="section-' . esc_attr( $blockID ) . '"   ' . GutentorAnimationOptionsDataAttr( $block_animation_attrs ) . '>' . "\n";
+			$output .= '<div class="' . apply_filters( 'gutentor_save_grid_row_class', gutentor_concat_space( esc_attr( $class ), 'gutentor-grid-item-wrap' ), $attributes ) . '" id="' . esc_attr( $id ) . '"></div>' . "\n";
 			$output .= '</' . $tag . '>' . "\n";
 			$output .= '<script type="text/javascript">' . "\n";
 			$output .= '	/* <![CDATA[ */' . "\n";

@@ -1981,6 +1981,14 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'string',
 					'default' => 'normal-image',
 				),
+				'mBGVideoLoop'     => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'mBGVideoMute'     => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
 				/*top shape*/
 				'mTShape'        => array(
 					'type' => 'string',
@@ -2177,6 +2185,14 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'boolean',
 					'default' => true,
 				),
+				'pOnTagMeta1'        => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'pOnTagMeta2'        => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
 				'pOnCommentMeta1'    => array(
 					'type'    => 'boolean',
 					'default' => true,
@@ -2293,7 +2309,15 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
                         'tablet'  => '',
                         'mobile'  => '',
                     ),
-                ),
+				),
+				'wooOnRating'   => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),			
+				'wooOnPrice'   => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
 			);
 		}
 
