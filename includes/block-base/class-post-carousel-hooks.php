@@ -202,8 +202,14 @@ if ( ! class_exists( 'Gutentor_Post_Carousel_Hooks' ) ) {
 			if ( isset( $p1CarouselOpt['infinite'] ) ) {
 				$local_data['data-infinite'] = ( $p1CarouselOpt['infinite'] );
 			}
+            if ( isset( $p1CarouselOpt['speed'] ) ) {
+                $local_data['data-speed'] = $p1CarouselOpt['speed'];
+            }
 			if ( isset( $p1CarouselOpt['autoplay'] ) ) {
 				$local_data['data-autoplay'] = ( $p1CarouselOpt['autoplay'] );
+                if ( isset( $p1CarouselOpt['autoplaySpeed'] ) ) {
+                    $local_data['data-autoplayspeed'] = $p1CarouselOpt['autoplaySpeed'];
+                }
 			}
 			if ( isset( $p1CarouselOpt['slideitem']['desktop'] ) ) {
 				$local_data['data-slideitemdesktop'] = $p1CarouselOpt['slideitem']['desktop'];
@@ -223,7 +229,7 @@ if ( ! class_exists( 'Gutentor_Post_Carousel_Hooks' ) ) {
 			if ( isset( $p1CarouselOpt['slidescroll']['mobile'] ) ) {
 				$local_data['data-slidescroll-mobile'] = $p1CarouselOpt['slidescroll']['mobile'];
 			}
-			return $local_data;
+            return $local_data;
 
 		}
 

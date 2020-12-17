@@ -9,25 +9,31 @@
         gWindowWidth = gWindow.width();
 
     /*Gutentor Slick*/
+    function gBooleanVal(val){
+        if (typeof val === 'boolean'){
+            return val;
+        }
+        return (val === 'true');
+    }
     function gSlick(gThis) {
         let gss = {};/*Slick Setting*/
         if (gThis[0].hasAttribute('data-dots')) {
-            gss.dots = Boolean(gThis.data('dots'));
+            gss.dots = gBooleanVal(gThis.data('dots'));
         }
         if (gThis[0].hasAttribute('data-arrows')) {
-            gss.arrows = Boolean(gThis.data('arrows'));
+            gss.arrows = gBooleanVal(gThis.data('arrows'));
         }
         if (gThis[0].hasAttribute('data-infinite')) {
-            gss.infinite = Boolean(gThis.data('infinite'));
+            gss.infinite = gBooleanVal(gThis.data('infinite'));
         }
         if (gThis[0].hasAttribute('data-speed')) {
-            gss.speed = gThis.data('speed');
+            gss.speed = parseInt(gThis.data('speed'));
         }
         if (gThis[0].hasAttribute('data-slideitemdesktop')) {
-            gss.slidesToShow = gThis.data('slideitemdesktop');
+            gss.slidesToShow = parseInt(gThis.data('slideitemdesktop'));
         }
         if (gThis[0].hasAttribute('data-slidescroll-desktop')) {
-            gss.slidesToScroll = gThis.data('slidescroll-desktop');
+            gss.slidesToScroll = parseInt(gThis.data('slidescroll-desktop'));
         }
         if (gThis[0].hasAttribute('data-nextarrow')) {
             gss.nextArrow = '<span class="slick-next"><i class="' + gThis.data('nextarrow') + '"></i></span>';
@@ -42,16 +48,19 @@
             gss.prevArrow = '<span class="slick-prev"><i class="fas fa-angle-left"></i></span>';
         }
         if (gThis[0].hasAttribute('data-autoplay')) {
-            gss.autoplay = gThis.data('autoplay');
-        }
-        if (gThis[0].hasAttribute('data-autoplayspeed')) {
-            gss.autoplaySpeed = gThis.data('autoplayspeed');
+            gss.autoplay = gBooleanVal(gThis.data('autoplay'));
+            if (gThis[0].hasAttribute('data-autoplayspeed')) {
+                gss.autoplaySpeed = parseInt(gThis.data('autoplayspeed'));
+            }
         }
         if (gThis[0].hasAttribute('data-fade')) {
-            gss.fade = gThis.data('fade');
+            gss.fade = gBooleanVal(gThis.data('fade'));
+        }
+        if (gThis[0].hasAttribute('data-blockimagesliderfade')) {
+            gss.fade = gBooleanVal(gThis.data('blockimagesliderfade'));
         }
         if (gThis[0].hasAttribute('data-mode-center')) {
-            gss.centerMode = gThis.data('mode-center');
+            gss.centerMode = gBooleanVal(gThis.data('mode-center'));
         }
         if (gThis[0].hasAttribute('data-mode-center-padding')) {
             gss.centerPadding = gThis.data('mode-center-padding');
@@ -61,30 +70,28 @@
         let rTgss = {},
             rMgss = {};
         if (gThis[0].hasAttribute('data-slideitemtablet')) {
-            rTgss.slidesToShow = gThis.data('slideitemtablet');
+            rTgss.slidesToShow = parseInt(gThis.data('slideitemtablet'));
         }
         if (gThis[0].hasAttribute('data-slidescroll-tablet')) {
-            rTgss.slidesToScroll = gThis.data('slidescroll-tablet');
+            rTgss.slidesToScroll = parseInt(gThis.data('slidescroll-tablet'));
         }
         if (gThis[0].hasAttribute('data-dotstablet')) {
-            rTgss.dots = Boolean(gThis.data('dotstablet'));
+            rTgss.dots = gBooleanVal(gThis.data('dotstablet'));
         }
         if (gThis[0].hasAttribute('data-arrowstablet')) {
-            rTgss.arrows = Boolean(gThis.data('arrowstablet'));
+            rTgss.arrows = gBooleanVal(gThis.data('arrowstablet'));
         }
-
-
         if (gThis[0].hasAttribute('data-slideitemmobile')) {
-            rMgss.slidesToShow = gThis.data('slideitemmobile');
+            rMgss.slidesToShow = parseInt(gThis.data('slideitemmobile'));
         }
         if (gThis[0].hasAttribute('data-slidescroll-mobile')) {
-            rMgss.slidesToScroll = gThis.data('slidescroll-mobile');
+            rMgss.slidesToScroll = parseInt(gThis.data('slidescroll-mobile'));
         }
         if (gThis[0].hasAttribute('data-dotsmobile')) {
-            rMgss.dots = Boolean(gThis.data('dotsmobile'));
+            rMgss.dots = gBooleanVal(gThis.data('dotsmobile'));
         }
         if (gThis[0].hasAttribute('data-arrowsmobile')) {
-            rMgss.arrows = Boolean(gThis.data('arrowsmobile'));
+            rMgss.arrows = gBooleanVal(gThis.data('arrowsmobile'));
         }
         let rTSettings = {
                 breakpoint: 1024,
@@ -317,9 +324,6 @@
         if( !gParam.paged){
             gParam.paged = 1;
         }
-        if( parseInt(gAB.attr('data-maxnumpages')) < parseInt( gParam.paged) ){
-            return false;
-        }
         $.ajax({
             type: 'GET',
             url: gutentorLS.restUrl+'gutentor-self-api/v1/gadvancedb',
@@ -421,6 +425,9 @@
         let gParam = {
             paged:gThis.attr('data-gpage'),
         };
+        if( parseInt(gAB.attr('data-maxnumpages')) < parseInt( gParam.paged) ){
+            return false;
+        }
         gApi(
             gAB,
             gParam

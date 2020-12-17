@@ -2,11 +2,11 @@
 
 Contributors: gutentor, acmeit, addonspress, codersantosh
 Donate link: https://www.gutentor.com/
-Tags: blocks, block, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg, gutenberg-blocks, gutenberg editor, page-builder, visual editor, wysiwyg, design, google fonts, patterns, reusable
+Tags: gutenberg, block, blocks, gutenberg blocks, editor, page-builder, visual editor, wysiwyg, design, google fonts, patterns, reusable, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg-blocks, gutenberg editor
 Requires at least: 5.0
 Tested up to: 5.5.1
 Requires PHP: 5.6.20
-Stable tag: 2.1.9.1
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Advanced yet easy, Gutenberg editor page builder blocks. Create a masterpiece, p
 
 https://www.youtube.com/watch?v=bGMi7L78hVk
 
-=== You might be surprised by all the features on board at first. but once you get used to them you won't be able to live without them. ===
+=== You might be surprised by all the features onboard at first. but once you get used to them you won't be able to live without them. ===
 
 It’s time for [Gutentor - Page Builder for Gutenberg](https://www.gutentor.com/). Try it now, Its Free!!!
 
@@ -49,8 +49,8 @@ While you use Template Library features of Gutentor, Gutentor fetches screenshot
 
 === What Makes Gutentor Different? ===
 
-* Dynamic Column
-* Advanced Column
+* Dynamic Columns
+* Advanced Columns
 * Gutentor Elements
 * Gutentor Modules
 * Gutentor Posts
@@ -94,7 +94,7 @@ Gutentor Blocks are categorized on 4 different types:
 * Icon Group
 * Form Wrapper
 
-=== 3. GUTENTOR POSTS ===
+=== 3. GUTENTOR POSTS (POST TYPES) ===
 
 * Post (Type)
 * Post (Type) Feature
@@ -194,17 +194,12 @@ Gutentor modules are designed and developed in such a way that you can construct
 
 We have the plan to develop more gutentor elements and gutentor module on the coming version. Gutenberg Blocks in Gutentor elements and Gutentor modules are designed and developed on the concept of Atomic Design with better UX and speedy design.
 
-=== 3. GUTENTOR POSTS ===
+=== 3. GUTENTOR POSTS (POST TYPES) ===
 
 Gutentor posts category is collections of blocks related to WordPress posts and post types. We have developed post blocks in such a way that you can create almost every possible design from post and post types for FREE!!!
 
 - Perfect to create Blog, News and Magazine Sites
-
-Upcoming Features:
-
-- WooCommerce Cart Support
-- EDD Cart Support
-- Suggest us [here](https://wordpress.org/support/plugin/gutentor/)
+- Perfect to create WooCommerce Shop, your Online Store
 
 Gutenberg Block in Gutentor Post
 
@@ -327,29 +322,51 @@ Yes, We provide Free Support via WordPress Support Forum https://wordpress.org/s
 
 == Changelog ==
 
+= 2.2.0 - 2020-09-19 =
+
+MAJOR UPDATE on POST MODULES WOOCOMMERCE
+You can now design your WooCommerce Store with Gutentor
+
+* Added: WooCommerce functionalities and elements in the Duplex Post (Type)
+* Added: WooCommerce functionalities and elements in the Post (Type) Feature
+* Added: WooCommerce templates on Post Modules
+* Added : [Fade Effect](https://wordpress.org/support/topic/i-have-two-separate-questions-slider-and-page-viewer/) on Widget and Module Slider
+* Added: Autoplay Speed, Speed and Arrow Position on Module Slider
+* Added: Image and Custom SVG on Block Shape
+* Added: Responsive icon size on Button Element
+* Added: Autoplay Speed and Speed on Post (Type) Carousel and Module Carousel
+* Added: Block Icons Image
+* Added: Label design options on Form Wrapper Module
+* Updated: WooCommerce functionalities and elements in the Post (Type)
+* Updated: WooCommerce Sale tag
+* Updated: Popup Video Widget height
+* Updated: Icon Group allowed on Dynamic Columns
+* Updated: Slick carousel to 1.8.1
+* Updated: Widgets inspector
+* Fixed: Term Filter on Advanced Post (Type)
+* Fixed: Pagination on Advanced Post (Type)
+
 = 2.1.9.1 - 2020-09-05 =
-* Fixed : WooCommerce Checkout page notice
+* Fixed: WooCommerce Checkout page notice
 
 = 2.1.9 - 2020-09-04 =
 
-MAJOR UPDATE on POST MODULES
-You can now design your WooCommerce Store with Gutentor
-
-* Added : WooCommerce functionalities and elements in the Post (Type)
+* Added: WooCommerce functionalities and elements in the Post (Type)
 * Added : JavaScript language [translation](https://wordpress.org/support/topic/not-translating-correctly/) i18n support
 * Added : [Tags]( https://wordpress.org/support/topic/post-module-and-tags/) Support for Gutentor Posts
-* Added : Image size options
-* Updated : Template library support reusable and patterns
-* Updated : Form Wrapper module
+* Added: Image size options
+* Updated: Template library support reusable and patterns
+* Updated: Form Wrapper module
 * Updated : Optimization
-* Updated : RTL Slick carousel
-* Updated : Progress bar element
-* Updated : Renamed various block in Gutentor Post and Gutentor Widgets
-* Fixed : Post Carousel arrow position
-* Fixed : Module and Post Position
+* Updated: RTL Slick carousel
+* Updated: Progress bar element
+* Updated: Renamed various block in Gutentor Post and Gutentor Widgets
+* Fixed: Post Carousel arrow position
+* Fixed: Module and Post Position
 * Fixed : [Device Visibility]( https://wordpress.org/support/topic/hide-on-desktop-not-working/ )
-* Fixed : Divider CSS
-* Fixed : Google Map animation and placeholder
+* Fixed: Divider CSS
+* Fixed: Google Map animation and placeholder
+* Fixed: Double slash URL
 
 = 2.1.8 - 2020-08-12 =
 
@@ -359,7 +376,7 @@ You can now design your WooCommerce Store with Gutentor
 
 = 2.1.7.1 - 2020-08-07 =
 
-* Updated : Removed word-break from advanced text
+* Updated: Removed word-break from advanced text
 
 = 2.1.7 - 2020-08-06 =
 

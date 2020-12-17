@@ -84,11 +84,17 @@ if ( ! class_exists( 'Gutentor_P2_Post1_Template1' ) ) {
 			if ( ! $this->conformation( $attributes ) ) {
 				return $output;
 			}
+            $post_type = ( isset( $attributes['pPostType'] ) ) ? $attributes['pPostType'] : 'post';
 			$index = 0;
 			while ( $the_query->have_posts() ) :
 				$the_query->the_post();
 				$output .= "<div class='" . apply_filters( 'gutentor_post_module_p2_grid_class', 'grid-12', $attributes ) . "'>";
-				$output .= $this->p2_single_article( get_post(), $attributes, $index );
+                if($post_type === 'product'){
+                    $output .= $this->p2_woo_single_article( get_post(), $attributes, $index );
+                }
+                else{
+                    $output .= $this->p2_single_article( get_post(), $attributes, $index );
+                }
 				$output .= '</div>';
 				$index++;
 			endwhile;

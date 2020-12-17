@@ -230,13 +230,30 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
                     }
 
 					/*
-					max num of pages*/
+					max num of pages
+					taken from class p1
+					*/
 					// the query
-					$query_args = array(
-						'posts_per_page' => $final_attrs['postsToShow'],
-						'orderby'        => $final_attrs['orderBy'],
-						'order'          => $final_attrs['order'],
-					);
+                    $query_args = array(
+                        'posts_per_page'      => isset( $final_attrs['postsToShow'] ) ? $final_attrs['postsToShow'] : 6,
+                        'post_type'           => isset( $final_attrs['pPostType'] ) ? $final_attrs['pPostType'] : 'post',
+                        'orderby'             => isset( $final_attrs['orderBy'] ) ? $final_attrs['orderBy'] : 'date',
+                        'order'               => isset( $final_attrs['order'] ) ? $final_attrs['order'] : 'desc',
+                        'paged'               => isset( $final_attrs['paged'] ) ? $final_attrs['paged'] : 1,
+                        'ignore_sticky_posts' => true,
+                        'post_status'         => 'publish',
+                    );
+
+                    if ( isset( $final_attrs['offset'] ) && ! empty( $query_args['paged'] > 1 ) ) {
+                        $query_args['offset'] = $final_attrs['offset'];
+                    }
+                    if ( isset( $final_attrs['pIncludePosts'] ) && ! empty( $final_attrs['pIncludePosts'] ) ) {
+                        $query_args['post__in'] = $final_attrs['pIncludePosts'];
+                    }
+                    if ( isset( $final_attrs['pExcludePosts'] ) && ! empty( $final_attrs['pExcludePosts'] ) ) {
+                        $query_args['post__not_in'] = $final_attrs['pExcludePosts'];
+                    }
+
 					if ( isset( $final_attrs['pTaxType'] ) && ! empty( $final_attrs['pTaxType'] ) &&
 						isset( $final_attrs['pTaxTerm'] ) && ! empty( $final_attrs['pTaxTerm'] ) ) {
 

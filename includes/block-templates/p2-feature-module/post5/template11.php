@@ -83,17 +83,28 @@ if ( ! class_exists( 'Gutentor_P2_Post5_Template11' ) ) {
 			if ( ! $this->conformation( $attributes ) ) {
 				return $output;
 			}
-			$index = 0;
+            $post_type = ( isset( $attributes['pPostType'] ) ) ? $attributes['pPostType'] : 'post';
+            $index = 0;
 			while ( $the_query->have_posts() ) :
 				$the_query->the_post();
 				if ( $index === 3 ) {
 					$output .= "<div class='" . apply_filters( 'gutentor_post_module_p2_grid_class', 'grid-lg-8 grid-md-8 grid-12', $attributes ) . "'>";
-					$output .= $this->p2_single_article( get_post(), $attributes, $index );
+                    if($post_type === 'product'){
+                        $output .= $this->p2_woo_single_article( get_post(), $attributes, $index );
+                    }
+                    else{
+                        $output .= $this->p2_single_article( get_post(), $attributes, $index );
+                    }
 					$output .= '</div>';
 				}
 				if ( $index === 0 || $index === 1 || $index === 2 || $index === 4 ) {
 					$output .= "<div class='" . apply_filters( 'gutentor_post_module_p2_grid_class', 'grid-lg-4 grid-md-4 grid-12', $attributes ) . "'>";
-					$output .= $this->p2_single_article( get_post(), $attributes, $index );
+                    if($post_type === 'product'){
+                        $output .= $this->p2_woo_single_article( get_post(), $attributes, $index );
+                    }
+                    else{
+                        $output .= $this->p2_single_article( get_post(), $attributes, $index );
+                    }
 					$output .= '</div>';
 				}
 				$index++;

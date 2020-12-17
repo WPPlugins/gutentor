@@ -158,6 +158,22 @@ if ( ! class_exists( 'Gutentor_P6' ) ) {
 					'type'    => 'boolean',
 					'default' => false,
 				),
+            	'fpWooOnPrice' => array(
+                'type'    => 'boolean',
+                'default' => true,
+                ),
+                'fpWooOnRating' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+                'pOnFPTagMeta1' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
+                'pOnFPTagMeta2' => array(
+                    'type'    => 'boolean',
+                    'default' => true,
+                ),
 			);
 			$blog_partial_attrs = array_merge_recursive( $blog_post_attr, $this->get_module_common_attrs() );
 			$blog_partial_attrs = array_merge_recursive( $blog_partial_attrs, $this->get_module_query_elements_common_attrs() );
@@ -238,9 +254,10 @@ if ( ! class_exists( 'Gutentor_P6' ) ) {
 			}
 
 			$the_query = new WP_Query( gutentor_get_query( $query_args ) );
+            $single_post_class = $the_query->post_count === 1 ? 'gutentor-single-post' : '';
 
-			if ( $the_query->have_posts() ) :
-				$output .= '<' . $tag . ' class="' . apply_filters( 'gutentor_post_module_main_wrap_class', gutentor_concat_space('section-' . $gID,'gutentor-post-module','gutentor-post-module-p6', $template, $align ), $attributes ) . '" id="' . esc_attr( $blockID ) . '" data-gbid="' . esc_attr( $gID ) . '" ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
+            if ( $the_query->have_posts() ) :
+				$output .= '<' . $tag . ' class="' . apply_filters( 'gutentor_post_module_main_wrap_class', gutentor_concat_space('section-' . $gID,'gutentor-post-module','gutentor-post-module-p6',$single_post_class, $template, $align ), $attributes ) . '" id="' . esc_attr( $blockID ) . '" data-gbid="' . esc_attr( $gID ) . '" ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
 				$output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
 				$output .= "<div class='" . apply_filters( 'gutentor_post_module_container_class', 'grid-container', $attributes ) . "'>";
 				$output .= apply_filters( 'gutentor_post_module_before_block_items', '', $attributes );

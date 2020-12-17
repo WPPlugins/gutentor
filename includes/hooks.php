@@ -587,7 +587,7 @@ class Gutentor_Hooks {
 			'slick',
 			GUTENTOR_URL . 'assets/library/slick/slick.min.css',
 			array(),
-			'1.7.1'
+			'1.8.1'
 		);
 
 		/*Slick JS*/
@@ -595,7 +595,7 @@ class Gutentor_Hooks {
 			'slick', // Handle.
 			GUTENTOR_URL . 'assets/library/slick/slick.min.js',
 			array( 'jquery' ), // Dependencies, defined above.
-			'1.7.1', // Version: File modification time.
+			'1.8.1', // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
 
@@ -996,11 +996,31 @@ class Gutentor_Hooks {
 				'postFeaturedModuleSvg'           => GUTENTOR_URL . 'assets/img/block-icons/post-feature-module.svg',
 				'postModuleSvg'                   => GUTENTOR_URL . 'assets/img/block-icons/post-module.svg',
 			    'duplexPostModuleSvg'             => GUTENTOR_URL . 'assets/img/block-icons/duplex-post-module.svg',
+				/*widget blocks*/
+                'aboutSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/about.svg',
+                'authorSvgW'                        => GUTENTOR_URL . 'assets/img/block-icons/author.svg',
+                'calltoactionSvgW'                  => GUTENTOR_URL . 'assets/img/block-icons/calltoaction.svg',
+                'countdownSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/countdown.svg',
+                'dividerSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/divider.svg',
+                'gallerySvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/gallery.svg',
+                'imageSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/image.svg',
+                'listSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/list.svg',
+                'mapSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/map.svg',
+                'restaurantmenuSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/restaurantmenu.svg',
+                'progressbarSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/progressbar.svg',
+                'ratingSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/rating.svg',
+                'showmoreSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/showmore.svg',
+                'socialSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/social.svg',
+                'teamSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/team.svg',
+                'testimonialsSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/testimonial.svg',
+                'timelineSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/timeline.svg',
+                'videoSvgW'                         => GUTENTOR_URL . 'assets/img/block-icons/video.svg',
 				'defaultImage'                    => GUTENTOR_URL . 'assets/img/default-image.jpg',
 				'gutentorSvg'                     => GUTENTOR_URL . 'assets/img/gutentor.svg',
 				'gutentorWhiteSvg'                => GUTENTOR_URL . 'assets/img/gutentor-white-logo.svg',
 				'm6Svg'                           => GUTENTOR_URL . 'assets/img/block-icons/accordion-module.svg',
 				'm9Svg'                           => GUTENTOR_URL . 'assets/img/block-icons/shortcode.svg',
+				'templateLibrarySvg'                           => GUTENTOR_URL . 'assets/img/block-icons/template-library.svg',
 				'fontAwesomeVersion'              => gutentor_get_options( 'gutentor_font_awesome_version' ),
 				'checkPostFormatSupport'          => gutentor_check_post_format_support_enable(),
 				'postFormatsIcons'                => gutentor_get_all_post_format_icons(),
