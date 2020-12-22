@@ -11,7 +11,6 @@ do_action( 'gutentor_template_before_loop' );
 /* Start the Loop */
 while ( have_posts() ) :
 	the_post();
-
 	the_content();
 
 	// If comments are open or we have at least one comment, load up the comment template.

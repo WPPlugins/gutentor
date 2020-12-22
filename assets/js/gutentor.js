@@ -119,15 +119,12 @@
     }
 
     /*Magnific Popup*/
-    function gMagnificPopup(gThis, isI = false) {
+    function gMagnificPopup(gThis, isI = false, isG = false) {
         let gma ={};
         if (isI) {
             gma = {
                 type: 'image',
                 closeBtnInside: false,
-                gallery: {
-                    enabled: true
-                },
                 fixedContentPos: false
             };
         }
@@ -140,6 +137,24 @@
                 preloader: false,
                 fixedContentPos: false,
             };
+        }
+        if( isG){
+            gma.gallery = {
+                enabled: true,
+                navigateByImgClick: true,
+                preload: [0,1] // Will preload 0 - before current, and 1 after the current image
+            };
+            gma.callbacks = {
+                elementParse: function(item) {
+
+                    if(item.el[0].getAttribute("data-media-type") === 'g-popup-video') {
+                        item.type = 'iframe';
+                    } else {
+                        item.type = 'image';
+                    }
+
+                }
+            }
         }
         gThis.magnificPopup(gma);
 
@@ -503,6 +518,7 @@
             gMagnificPopup($(this))
         });
 
+
         /*Slick*/
         if (typeof $.fn.slick !== 'undefined') {
             $('.gutentor-slider-wrapper').each(function () {
@@ -560,8 +576,8 @@
                 accordion_parent = gThis.closest('.gutentor-module-accordion-item'),
                 accordion_panel = gThis.closest('.gutentor-module-accordion-panel');
                 accordion_panel.toggleClass('gutentor-module-accordion-active');
-            accordion_icon_wrap = gThis.find('.gutentor-module-accordion-icon');
-            accordion_icon_wrap.toggleClass('gutentor-module-accordion-icon-active');
+                accordion_icon_wrap = gThis.find('.gutentor-module-accordion-icon');
+                accordion_icon_wrap.toggleClass('gutentor-module-accordion-icon-active');
             if(accordion_grand_parent.hasClass('gutentor-module-accordion-enable-toggle') && accordion_panel.hasClass('gutentor-module-accordion-active')){
                 accordion_parent.siblings().find('.gutentor-module-accordion-panel').removeClass('gutentor-module-accordion-active');
                 accordion_icon_wrap.removeClass('gutentor-module-accordion-active');
@@ -725,7 +741,124 @@
         /*Tabs*/
         gTabs();
 
+        /*edd add to cart*/
+        // Gutentor Countdown
+        $('.g-edd-cart').each(function () {
+            let icon = $(this).attr('data-icon'),
+                button_class = $(this).find('.gutentor-button');
+            if(button_class.hasClass('gutentor-icon-before')){
+                button_class.prepend( '<i class="gutentor-button-icon '+icon+'" ></i>' );
+            }
+            if(button_class.hasClass('gutentor-icon-after')){
+                button_class.append( '<i class="gutentor-button-icon '+icon+'" ></i>' );
+            }
+        });
     });
+
+    /*Filter Module*/
+    function gM11(){
+        let buttonM11Filters = {},
+            buttonM11Filter = {},
+            m11Regex = {},
+            m11FilWrap = $('.g-fm-module'),
+            currentFilter;
+        if (m11FilWrap.length) {
+            m11FilWrap.find('.g-gm-item-wrap').isotope({
+                itemSelector: '.g-gm-col',
+                layoutMode: 'fitRows',
+                filter: function () {
+                    let gThis = $(this),
+                        searchResult = currentFilter && m11Regex[currentFilter] ? gThis.text().match(m11Regex[currentFilter]) : true,
+                        buttonResult = currentFilter && buttonM11Filter[currentFilter] ? gThis.is(buttonM11Filter[currentFilter]) : true;
+
+                    return searchResult && buttonResult;
+                },
+            });
+        }
+        $('.g-fm-fis').on('click', '.g-fm-fi', function () {
+            $(this).siblings().removeClass('g-fm-active');
+            $(this).addClass('g-fm-active');
+
+            let masonryBoxes = $(this).closest('.g-fm-module');
+            currentFilter = masonryBoxes.attr('data-filter-number');
+            let gThis = $(this);
+            // get group key
+            let btnGroup = gThis.parents('.g-fm-fis'),
+                filterGroup = btnGroup.attr('data-filter');
+
+            // set filter for group
+            if (buttonM11Filters[currentFilter] === undefined) {
+                buttonM11Filters[currentFilter] = {};
+            }
+            buttonM11Filters[currentFilter][filterGroup] = gThis.attr('data-filter');
+            // combine filters
+            if (buttonM11Filter[currentFilter] === undefined) {
+                buttonM11Filter[currentFilter] = {};
+            }
+            buttonM11Filter[currentFilter] = gConcatValues(buttonM11Filters[currentFilter]);
+            // Isotope arrange
+            let this_grid_wrapper = gThis.closest('.g-fm-module').find('.g-gm-item-wrap');
+            this_grid_wrapper.isotope();
+        });
+        /* use value of search field to filter*/
+        $('.g-fm-search').keyup(gDebounce(function () {
+            let masonryBoxes = $(this).closest('.g-fm-module');
+            currentFilter = masonryBoxes.attr('data-filter-number');
+            m11Regex[currentFilter] = new RegExp($(this).val(), 'gi');
+            let this_grid_wrapper = $(this).closest('.g-fm-module').find('.g-gm-item-wrap');
+
+            this_grid_wrapper.isotope();
+        }));
+
+        // flatten object by concatting values
+        function gConcatValues(obj) {
+            let value = '';
+            for (let prop in obj) {
+                value += obj[prop];
+            }
+            return value;
+        }
+
+        // gDebounce so filtering doesn't happen every millisecond
+        function gDebounce(fn, threshold) {
+            let timeout;
+            threshold = threshold || 100;
+            return function gDebounced() {
+                clearTimeout(timeout);
+                let args = arguments;
+                let _this = this;
+
+                function delayed() {
+                    fn.apply(_this, args);
+                }
+                timeout = setTimeout(delayed, threshold);
+            };
+        }
+
+        gDocument.find('.g-fm-module').each(function (i, item) {
+            let thisFilterWrap = $(this);
+            thisFilterWrap.attr('data-filter-number', i);
+        });
+        gDocument.find('.g-gm-module').each(function (i, item) {
+            let thisFilterWrap = $(this);
+            if (thisFilterWrap.hasClass('g-on-masonry')) {
+                let container = thisFilterWrap.find('.g-gm-item-wrap');
+                container.isotope({layoutMode: 'masonry'})
+            }
+            let thisFilterWrapPopup = $(this);
+            if (thisFilterWrapPopup.hasClass('g-on-popup' )) {
+                let container = thisFilterWrapPopup.find('.g-gm-item-wrap');
+                container.imagesLoaded(function () {
+                    thisFilterWrapPopup.fadeIn('slow');
+                    container.masonry({
+                        itemSelector: '.g-gm-col ',
+                    });
+                });
+            }
+            let popupIcon= thisFilterWrapPopup.find('.g-gm-popup');
+            gMagnificPopup(popupIcon,('g-popup-img' === popupIcon.attr('data-media-type')),true );
+        });
+    }
 
     /*Window Load*/
     gWindow.on('load',function () {
@@ -744,7 +877,7 @@
                 });
 
             }
-            gMagnificPopup(masonryBoxes.find('.image-gallery'), true);
+            gMagnificPopup(masonryBoxes.find('.image-gallery'), true,true);
         });
 
         //Gutentor filter Box
@@ -828,7 +961,7 @@
         gDocument.find('.gutentor-filter-wrapper').each(function (i, item) {
             let thisFilterWrap = $(this);
             thisFilterWrap.attr('data-filter-number', i);
-            gMagnificPopup(thisFilterWrap.find('.image-gallery'), true);
+            gMagnificPopup(thisFilterWrap.find('.image-gallery'), true,true);
 
             let container = thisFilterWrap.find('.gutentor-filter-item-wrap');
 
@@ -853,8 +986,32 @@
             });
         }
 
+        /*WooCommerce added cart*/
         $( document.body ).on( 'added_to_cart',function(e,button){
             $('.gutentor-woo-add-to-cart .added_to_cart.wc-forward').addClass('gutentor-button button gutentor-post-button');
         } );
+
+        if( typeof $.fn.isotope !== 'undefined' ){
+            /*m11 filter*/
+            gM11();
+        }
+
+        /*Video Autoplay*/
+        function gVideoAutoplay(){
+            let videos = document.getElementsByClassName("gutentor-bg-video"),
+                i;
+            for (i = 0; i < videos.length; i++) {
+                if( videos[i].hasAttribute("autoplay")){
+                    if( !videos[i].playing){
+                        if( !videos[i].hasAttribute("muted")){
+                            videos[i].muted = true;
+                        }
+                        videos[i].play();
+                    }
+                }
+
+            }
+        }
+        gVideoAutoplay();
     });
 })(jQuery);

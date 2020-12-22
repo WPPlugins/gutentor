@@ -16,10 +16,10 @@
 						<span id="gutentor-admin-element-tab" class="tablist-item tablist-item-active"><?php esc_html_e( 'Elements', 'gutentor' ); ?></span>
 						<span id="gutentor-admin-module-tab" class="tablist-item"><?php esc_html_e( 'Modules', 'gutentor' ); ?></span>
 						<span id="gutentor-admin-post-tab" class="tablist-item"><?php esc_html_e( 'Posts', 'gutentor' ); ?></span>
+						<span id="gutentor-admin-term-tab" class="tablist-item"><?php esc_html_e( 'Terms', 'gutentor' ); ?></span>
 						<span id="gutentor-admin-widget-tab" class="tablist-item"><?php esc_html_e( 'Widgets', 'gutentor' ); ?></span>
 					</div>
 				</div>
-				
 			</div> 
 		</div>
 		<div class="gutentor-tab-wrapper">
@@ -134,6 +134,43 @@
 					</div>
 				</div>
 			</section>
+            <section class="gutentor-tab-content gutentor-admin-term-content">
+                <div class="gutentor-container">
+                    <div class="gutentor-row">
+                        <?php
+                        $contents = Gutentor_Admin::terms();
+                        foreach ( $contents as $block_id => $content ) :
+                            ?>
+                            <div class="col">
+                                <div class="plugin-box">
+                                    <h3><?php echo $content['title']; ?></h3>
+                                    <p>
+                                        <?php echo $content['description']; ?>
+                                    </p>
+                                    <div class="onoffswitch">
+                                        <?php
+                                        $status = Gutentor_Admin::is_block_active( $block_id );
+                                        $cls    = $status ? 'enabled' : 'disabled';
+                                        ?>
+                                        <input
+                                                name="onoffswitch"
+                                                id="myonoffswitch3"
+                                                type="checkbox"
+                                                data-action="<?php echo esc_attr( $block_id ); ?>"
+                                                class="onoffswitch-checkbox cb-toggler <?php echo esc_attr( $cls ); ?>"
+                                            <?php checked( $status, true ); ?>
+                                        >
+                                        <label class="onoffswitch-label" for="myonoffswitch">
+                                            <span class="onoffswitch-inner"></span>
+                                            <span class="onoffswitch-switch"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </section>
 			<section class="gutentor-tab-content gutentor-admin-widget-content">
 				<div class="gutentor-container">
 					<div class="gutentor-row">
@@ -171,10 +208,6 @@
 					</div>
 				</div>
 			</section>
-			
 		</div>
-		
 	</div>
-
-
 </div>

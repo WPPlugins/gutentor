@@ -4,9 +4,9 @@ Contributors: gutentor, acmeit, addonspress, codersantosh
 Donate link: https://www.gutentor.com/
 Tags: gutenberg, block, blocks, gutenberg blocks, editor, page-builder, visual editor, wysiwyg, design, google fonts, patterns, reusable, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg-blocks, gutenberg editor
 Requires at least: 5.0
-Tested up to: 5.5.1
+Tested up to: 5.6
 Requires PHP: 5.6.20
-Stable tag: 2.2.0
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +54,7 @@ While you use Template Library features of Gutentor, Gutentor fetches screenshot
 * Gutentor Elements
 * Gutentor Modules
 * Gutentor Posts
+* Gutentor Terms (New)
 * Gutentor Widgets
 * 100+ ready-made Templates and Blocks to free import
 * Impressive slider and carousel
@@ -93,6 +94,8 @@ Gutentor Blocks are categorized on 4 different types:
 * Tabs
 * Icon Group
 * Form Wrapper
+* Gallery
+* Filter
 
 === 3. GUTENTOR POSTS (POST TYPES) ===
 
@@ -103,7 +106,12 @@ Gutentor Blocks are categorized on 4 different types:
 * Post (Type) News Ticker
 * Duplex Post (Type)
 
-=== 4. GUTENTOR WIDGETS ===
+=== 4. GUTENTOR TERMS ( CATEGORY AND CUSTOM TAXONOMY ) ===
+* Term (Category)
+* Term (Category) Feature
+* Term (Category) Carousel
+
+=== 5. GUTENTOR WIDGETS ===
 
 * About Block
 * Accordion Block
@@ -192,6 +200,10 @@ Gutentor modules are designed and developed in such a way that you can construct
 
 - **Form Wrapper:** Form Wrapper is specially designed and developed to use Contact Form shortcode. You can design Form Input Field, Text Area and Button according to your need.
 
+- **Gallery:** Advanced gallery block which let you add any Gutentor Elements as gallery content. The Module Gallery Block also allows customizing the popup content as image and video.
+
+- **Filter:** Filter block has module gallery all features with added primary/secondary filters items and searches filter. Filter block uses Module Gallery block as an inner block.
+
 We have the plan to develop more gutentor elements and gutentor module on the coming version. Gutenberg Blocks in Gutentor elements and Gutentor modules are designed and developed on the concept of Atomic Design with better UX and speedy design.
 
 === 3. GUTENTOR POSTS (POST TYPES) ===
@@ -215,7 +227,15 @@ Gutenberg Block in Gutentor Post
 
 - **Duplex Post (Type):** - This module allows you to design your post in two different ways - Feature Post and Normal Post. You can use Feature Post design in one way and Normal Post in another way; post design will be more beautiful with this Duplex Post (Type).
 
-=== 4. GUTENTOR WIDGETS ===
+=== 4. GUTENTOR TERMS ( CATEGORY AND CUSTOM TAXONOMY ) ===
+
+- **Term (Category):** Similar like Post (Type) block but in Term (Category) you can customize any term with beautiful design.
+
+- **Term (Category) Feature:** - 38 unique and lovely templates to showcase your Category and Term similar to Post (Type) Feature. Very useful to Blog, Magazine and E-commerce sites.
+
+- **Term (Category) Carousel:** - Term (Category) Carousel Block use Term (Category) as an inner block. You will find almost every options to customize your Term (Category) Carousel.
+
+=== 5. GUTENTOR WIDGETS ===
 
 Gutentor widgets are independent blocks, a very simple way to create your site section and blocks. The main difference between Gutentor Module and Gutentor Modules is Gutentor widgets have already predefined elements, you will not be able to add new elements whereas on Gutentor Modules you have to add individual Gutentor Elements as you want.
 
@@ -279,6 +299,10 @@ Gutentor widgets are independent blocks, a very simple way to create your site s
 
 Yes, Gutentor is a free WordPress Page Building Block Plugin.
 
+=  How can you say Gutentor makes the site faster? =
+
+It is not Marketing words. Gutentor creates a single CSS file for only used Gutentor blocks in the editor, in most of the cases it is less than 50kb. Less CSS ∝ Faster Loading Sites.
+
 = Can I use Gutentor with any WordPress theme? =
 
 Yes, It can be used with any WordPress theme. Since Gutentor has its page templates. It will be easier to use Gutentor in any theme.
@@ -321,6 +345,41 @@ Yes, We provide Free Support via WordPress Support Forum https://wordpress.org/s
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 3.0.0 - 2020-12-17 =
+
+MAJOR UPDATE
+
+* Added: New Block => Gallery Module Block
+* Added: New Block => Filter Module Block
+* Added: New Block => Term (Category) Block
+* Added: New Block => Term (Category) Feature Block
+* Added: New Block => Term Category Carousel Block
+* Added: Template Kits on Template Library
+* Added: Gutentor Global Settings
+* Added: Assets (CSS/JS) Optimization, only one CSS file per post/page
+* Added: Gradient Background Color
+* Added: Easy Digital Downloads Support on Post(Type)
+* Updated: Transferred  global options from Customizer to Editor
+* Updated: Single Item Link
+* Updated: Tab Module Block
+* Updated: Button Element
+* Updated: Form Module
+* Updated: Post Modules
+* Updated: Taxonomy Meta
+* Updated: Missing rgba
+* Updated: Post(Type) Query
+* Updated: Optimization of Code
+* Updated: Rest API
+* Updated: Block Text to Widget
+* Updated: EDD/WooCommerce functionalities/design
+* Updated: Color picker in Color Palettes
+* Updated: Module Slider
+* Updated: Selected Image
+* Fixed: Excerpt length
+* Fixed: Shape Divider
+* Fixed: Google map height
+* Fixed: Position
 
 = 2.2.0 - 2020-09-19 =
 

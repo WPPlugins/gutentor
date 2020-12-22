@@ -71,7 +71,6 @@
 							<li><?php esc_html_e( 'Type Block name in search bar, if you already know the block name.', 'gutentor' ); ?></li>
 							<li><?php esc_html_e( 'OR Scroll down and navigate to Gutentor section and Add New Block.', 'gutentor' ); ?></li>
 						</ul>
-						
 					</div>
 				</div>
 			</div>
@@ -80,7 +79,7 @@
 		<section>
 			<div class="container">
 				<div class="col col-image">
-					<img src="<?php echo GUTENTOR_URL . 'assets/img/admin/start-designing.png'; ?>">
+					<img src="<?php echo GUTENTOR_URL . 'assets/img/admin/start-designing.png'; ?>" />
 				</div>
 				<div class="col">
 					<div class="gutentor-get-started-content">
@@ -103,12 +102,10 @@
 							</li>
 							<li><strong><?php esc_html_e( 'Advanced: ', 'gutentor' ); ?></strong><?php esc_html_e( 'It consists of set of Advanced Setting which effect whole Block Section.', 'gutentor' ); ?></li>
 						</ul>
-						
 					</div>
 				</div>
 			</div>
 		</section>
-		
 	</article>
 
 	<footer class="gutentor-get-started-footer">

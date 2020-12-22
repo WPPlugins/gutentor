@@ -229,7 +229,8 @@
 
             if ('google' === gutentorFontType) {
                 let gutentorFontFamilyWrap = thisTypography.find('.gutentor-google-font'),
-                    gutentorFontFamilyVal = gutentorFontFamilyWrap.find('select').val() ? gutentorFontFamilyWrap.find('select').val() : 'Acme',
+                    gutentorIsFontFamily = gutentorFontFamilyWrap.find('select').val() ? gutentorFontFamilyWrap.find('select').val() : 'Acme',
+                    gutentorFontFamilyVal = gutentorIsFontFamily === 'default'?'Acme':gutentorIsFontFamily,
                     gutentorFontFamily = gutentorFontFamilyVal.replace(' ', '+'),
                     gutentorFontWeightWrap = thisTypography.find('.gutentor-font-weight'),
                     gutentorFontWeight = gutentorFontWeightWrap.find('select').val();
@@ -268,5 +269,9 @@
                 elem.classList.add('g-child-smaller-height');
             }
         }
+    });
+    // filter module
+    gutentorDocument.on('click', '.g-filter-col-inspectors .css-10nd86i', function () {
+        $(this).closest(".g-filter-col-inspectors").toggleClass("g-filter-selected");
     });
 })(jQuery);

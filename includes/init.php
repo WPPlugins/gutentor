@@ -152,71 +152,59 @@ class Gutentor {
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once GUTENTOR_PATH . 'includes/customizer/sanitize.php';
+		require_once GUTENTOR_PATH . 'includes/functions/sanitize.php';
 
-		require_once GUTENTOR_PATH . 'includes/functions.php';
+		require_once GUTENTOR_PATH . 'includes/functions/functions.php';
 		require_once GUTENTOR_PATH . 'includes/hooks.php';
 
 		/* admin */
-		require_once GUTENTOR_PATH . 'includes/admin/class-helper.php';
-		require_once GUTENTOR_PATH . 'includes/admin/class-admin.php';
+		require_once GUTENTOR_PATH . 'includes/admin/class-gutentor-helper.php';
+		require_once GUTENTOR_PATH . 'includes/admin/class-gutentor-admin.php';
 
-		/*
-		Blocks*/
-		/*block-base*/
-		require_once GUTENTOR_PATH . 'includes/block-base/class-block-base.php';
-		require_once GUTENTOR_PATH . 'includes/block-base/class-post-query-elements.php';
-		require_once GUTENTOR_PATH . 'includes/block-base/class-block-hooks.php';
-		require_once GUTENTOR_PATH . 'includes/block-base/class-post-module-hooks.php';
-		require_once GUTENTOR_PATH . 'includes/block-base/class-post-carousel-hooks.php';
+		/*Widget*/
+		require_once GUTENTOR_PATH . 'includes/sidebar-widget/class-gutentor-wp-block-widget.php';
+
+		/*Meta*/
+		require_once GUTENTOR_PATH . 'includes/metabox/meta-box.php';
 
 		/*Blocks*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-about-block.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-accordion.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-advanced-columns.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-author-profile.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-blog-post.php';/* ***Do not remove required for PHP BLOCK*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-call-to-action.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-content-box.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-count-down.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-counter-box.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-divider.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-featured-block.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-gallery.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-google-map.php';/* ***Do not remove required for PHP BLOCK*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-element-google-map.php';/* ***Do not remove required for PHP BLOCK*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-icon-box.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-image-box.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-image-slider.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-list.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-notification.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-opening-hours.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-pricing.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-progress-bar.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-restaurant-menu.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-show-more.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-single-column.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-social.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-tabs.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-team.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-testimonial.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-timeline.php';
-		require_once GUTENTOR_PATH . 'includes/blocks/class-video-popup.php';
-		require_once GUTENTOR_PATH . 'includes/sidebar-widget/class-reusable-block-widget.php';
+		/*block-base*/
+		require_once GUTENTOR_PATH . 'includes/block-base/class-gutentor-block-base.php';
+		require_once GUTENTOR_PATH . 'includes/block-base/class-gutentor-query-elements.php';
+		require_once GUTENTOR_PATH . 'includes/block-base/class-gutentor-block-hooks.php';
+		require_once GUTENTOR_PATH . 'includes/block-base/class-gutentor-post-modules-hooks.php';
+		require_once GUTENTOR_PATH . 'includes/block-base/class-gutentor-term-modules-hooks.php';
+
+		/*Block Templates*/
+		require_once GUTENTOR_PATH . 'includes/block-templates/featured/featured.php';
+
+
+        /*Elements*/
+        require_once GUTENTOR_PATH . 'includes/blocks/elements/class-gutentor-e4.php';/* ***Do not remove required for PHP BLOCK*/
+
+        /*Widgets*/
+        require_once GUTENTOR_PATH . 'includes/blocks/widgets/class-gutentor-blog-post.php';/* ***Do not remove required for PHP BLOCK*/
+        require_once GUTENTOR_PATH . 'includes/blocks/widgets/class-gutentor-google-map.php';/* ***Do not remove required for PHP BLOCK*/
 
 		/*Post Modules*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-p1-blog.php';/* ***Do not remove required for PHP BLOCK*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-p2-feature-module.php';/* ***Do not remove required for PHP BLOCK*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-p5-news-ticker.php';/* ***Do not remove required for PHP BLOCK*/
-		require_once GUTENTOR_PATH . 'includes/blocks/class-p6.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/modules/class-gutentor-p1.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/modules/class-gutentor-p3.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/modules/class-gutentor-p2.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/modules/class-gutentor-p5.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/modules/class-gutentor-p6.php';/* ***Do not remove required for PHP BLOCK*/
+
+		/*Term Modules*/
+		require_once GUTENTOR_PATH . 'includes/blocks/modules/class-gutentor-t1.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/modules/class-gutentor-t2.php';/* ***Do not remove required for PHP BLOCK*/
+		require_once GUTENTOR_PATH . 'includes/blocks/modules/class-gutentor-t3.php';/* ***Do not remove required for PHP BLOCK*/
 
 		/*Rest API*/
-		require_once GUTENTOR_PATH . 'includes/tools/class-self-api-handler.php';
+		require_once GUTENTOR_PATH . 'includes/tools/class-gutentor-self-api-handler.php';
 
 		require_once GUTENTOR_PATH . 'includes/tools/class-gutentor-extend-api.php';
 
 		/*Advanced Import*/
-		require_once GUTENTOR_PATH . 'includes/tools/class-advanced-import.php';
+		require_once GUTENTOR_PATH . 'includes/tools/class-gutentor-advanced-import.php';
 
 		/*Dynamic CSS*/
 		require_once GUTENTOR_PATH . 'includes/dynamic-css.php';
@@ -265,10 +253,13 @@ class Gutentor {
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_hooks, 'load_last_scripts', 99 );
 
 		/*Hook: Editor assets.*/
-		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_hooks, 'block_editor_assets' );
+		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_hooks, 'block_editor_assets', 999 );
 
 		/*Hook: Google Map Setting.*/
 		$this->loader->add_action( 'init', $plugin_hooks, 'register_gmap_settings' );
+
+        /*Hook: Adding Gutentor Color palatte.*/
+        $this->loader->add_action( 'after_setup_theme', $plugin_hooks, 'add_color_palette',99999 );
 
 		/*Hook Adding Block Categories*/
 		$this->loader->add_filter( 'block_categories', $plugin_hooks, 'add_block_categories', 99999 );
@@ -334,5 +325,4 @@ class Gutentor {
 	public function get_version() {
 		return $this->version;
 	}
-
 }
