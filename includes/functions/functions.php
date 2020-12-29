@@ -402,7 +402,7 @@ if ( ! function_exists( 'gutentor_get_default_options' ) ) :
 			'gutentor_force_load_block_assets' => false,
 			'gutentor_tax_term_color'          => false,
 			'gutentor_tax_term_image'          => false,
-			'gutentor_load_optimized_css'      => true,
+			'gutentor_load_optimized_css'      => false,
 			'gutentor_dynamic_style_location'  => 'head',
 			'gutentor_gt_apply_options'        => 'global',
 			'gutentor_font_awesome_version'    => 5,

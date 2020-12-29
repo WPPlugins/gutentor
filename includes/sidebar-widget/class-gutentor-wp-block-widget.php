@@ -234,6 +234,15 @@ if ( ! class_exists( 'Gutentor_WP_Block_Widget' ) ) {
 		 * @return void
 		 */
 		public function add_missing_assets() {
+
+            $css_info = get_post_meta( get_the_ID(), 'gutentor_css_info', true );
+
+            /*Missing CSS is only needed if optimized css is loaded*/
+            if ( ! gutentor_get_options( 'gutentor_load_optimized_css' ) ) {
+                return;
+            }
+
+
 			$diff_blocks     = array_diff( self::$unique_blocks, gutentor_dynamic_css()->get_unique_blocks() );
 			$block_css_files = array();
 			if ( is_array( $diff_blocks ) && ! empty( $diff_blocks ) ) {

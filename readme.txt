@@ -6,7 +6,7 @@ Tags: gutenberg, block, blocks, gutenberg blocks, editor, page-builder, visual e
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 5.6.20
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -345,6 +345,14 @@ Yes, We provide Free Support via WordPress Support Forum https://wordpress.org/s
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 3.0.1 - 2020-12-22 =
+
+* Added: Global => Optimization Options
+* Fixed: Reusable block dynamic CSS
+* Fixed: URLInput removed from editor [Unable to convert reusable blocks to normal blocks](https://wordpress.org/support/topic/unable-to-convert-reusable-blocks-to-normal-blocks/)
+* Fixed: Duplex Post (Type) CSS
+* Fixed: EDD purchase button on ajax load
 
 = 3.0.0 - 2020-12-17 =
 

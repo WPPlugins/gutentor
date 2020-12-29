@@ -394,6 +394,8 @@
         }).fail(function (jqXHR, textStatus, errorThrown) {
             console.log(jqXHR + " :: " + textStatus + " :: " + errorThrown);
         }).always(function () {
+            $('.g-edd-cart .edd-no-js').hide();
+            $('.g-edd-cart .edd-add-to-cart').addClass('edd-has-js');
             gAB.removeClass(gAB.data('l-ani'));
             gAB.addClass('gutentor-loaded');
             gAB.find('.gutentor-post-module .grid-container').find('.gutentor-loading-wrap').remove();
@@ -848,12 +850,14 @@
             let thisFilterWrapPopup = $(this);
             if (thisFilterWrapPopup.hasClass('g-on-popup' )) {
                 let container = thisFilterWrapPopup.find('.g-gm-item-wrap');
-                container.imagesLoaded(function () {
-                    thisFilterWrapPopup.fadeIn('slow');
-                    container.masonry({
-                        itemSelector: '.g-gm-col ',
+                if( typeof $.fn.imagesLoaded !== 'undefined' ){
+                    container.imagesLoaded(function () {
+                        thisFilterWrapPopup.fadeIn('slow');
+                        container.masonry({
+                            itemSelector: '.g-gm-col ',
+                        });
                     });
-                });
+                }
             }
             let popupIcon= thisFilterWrapPopup.find('.g-gm-popup');
             gMagnificPopup(popupIcon,('g-popup-img' === popupIcon.attr('data-media-type')),true );
@@ -863,22 +867,25 @@
     /*Window Load*/
     gWindow.on('load',function () {
         //Gutentor Gallery Box
-        let galleryWrapper = $('.gutentor-gallery-wrapper');
-        galleryWrapper.each(function () {
-            let masonryBoxes = $(this);
-            if (masonryBoxes.hasClass('enable-masonry')) {
-                let container = masonryBoxes.find('.full-width-row');
+        if( typeof $.fn.imagesLoaded !== 'undefined' ){
+            let galleryWrapper = $('.gutentor-gallery-wrapper');
+            galleryWrapper.each(function () {
+                let masonryBoxes = $(this);
+                if (masonryBoxes.hasClass('enable-masonry')) {
+                    let container = masonryBoxes.find('.full-width-row');
 
-                container.imagesLoaded(function () {
-                    masonryBoxes.fadeIn('slow');
-                    container.masonry({
-                        itemSelector: '.gutentor-gallery-item',
+                    container.imagesLoaded(function () {
+                        masonryBoxes.fadeIn('slow');
+                        container.masonry({
+                            itemSelector: '.gutentor-gallery-item',
+                        });
                     });
-                });
 
-            }
-            gMagnificPopup(masonryBoxes.find('.image-gallery'), true,true);
-        });
+                }
+                gMagnificPopup(masonryBoxes.find('.image-gallery'), true,true);
+            });
+        }
+
 
         //Gutentor filter Box
         let buttonFilters = {},
