@@ -161,6 +161,34 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 				)
 			);
 
+            register_rest_route(
+                $namespace,
+                '/set_gutentor_settings',
+                array(
+                    array(
+                        'methods'             => 'POST',
+                        'callback'            => array( $this, 'set_gutentor_settings' ),
+                        'permission_callback' => function () {
+                            return current_user_can( 'edit_posts' );
+                        },
+                        'args'                => array(),
+                    ),
+                )
+            );
+
+            register_rest_route(
+                $namespace,
+                '/get_gutentor_settings',
+                array(
+                    array(
+                        'methods'             => \WP_REST_Server::READABLE,
+                        'callback'            => array( $this, 'get_gutentor_settings' ),
+                        'permission_callback' => '__return_true',
+
+                    ),
+                )
+            );
+
 		}
 
 		/**
@@ -984,6 +1012,83 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 
 			return $response;
 		}
+
+        /**
+         * Function to fetch gutentor all options.
+         *
+         * @since 3.0.2
+         * @param WP_REST_Request $request Full details about the request.
+         * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+         */
+        public function set_gutentor_settings( \WP_REST_Request $request ) {
+            $params  = $request->get_params();
+            if( isset($params['settings'])){
+                $settings = $params['settings'];
+                gutentor_delete_options();
+                foreach ( $settings as $key=>$value){
+                   if('gutentor_map_api' == $key ){
+                       $value = sanitize_text_field($value);
+                   }
+                   elseif ('gutentor_force_load_block_assets' == $key){
+                       $value = gutentor_sanitize_checkbox($value);
+                   }
+                   elseif ('gutentor_tax_term_color' == $key){
+                       $value = gutentor_sanitize_checkbox($value);
+                   }
+                   elseif ('gutentor_tax_term_image' == $key){
+                       $value = gutentor_sanitize_checkbox($value);
+                   }
+                   elseif ('gutentor_load_optimized_css' == $key){
+                       $value = gutentor_sanitize_checkbox($value);
+                   }
+                   elseif ('gutentor_dynamic_style_location' == $key){
+                       $value = sanitize_text_field($value);
+                   }
+                   elseif ('gutentor_font_awesome_version' == $key){
+                       $value = sanitize_text_field($value);
+                   }
+                   elseif ('gutentor_gt_apply_options' == $key){
+                       $value = sanitize_text_field($value);
+                   }
+                   elseif ('gutentor_color_palatte_options' == $key){
+                       $value = sanitize_text_field($value);
+                   }
+                   elseif ('gutentor_color_palatte' == $key){
+                       $value = gutentor_sanitize_array($value);
+                   }
+                   elseif ( strpos( $key, 'gutentor-pf-' ) ) {
+                       $value = sanitize_text_field($value);
+                   }
+                   elseif ( strpos( $key, 'gutentor-gt-' ) ) {
+                       $value = sanitize_text_field($value);
+                   }
+                   elseif ( strpos( $key, 'gutentor-gw-' ) ) {
+                       $value = absint($value);
+                   }
+                   elseif ( strpos( $key, 'gutentor-gc-' ) ) {
+                       $value = sanitize_text_field($value);
+                   }
+                   else{
+                       $value = sanitize_text_field($value);
+                   }
+                    update_option( $key, $value );
+                }
+                return rest_ensure_response( gutentor_get_options() );
+            }
+            return rest_ensure_response( gutentor_get_options() );
+
+        }
+
+        /**
+         * Function to fetch gutentor all options.
+         *
+         * @since 3.0.2
+         * @param WP_REST_Request $request Full details about the request.
+         * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+         */
+        public function get_gutentor_settings( \WP_REST_Request $request ) {
+            return rest_ensure_response( gutentor_get_options() );
+        }
 
 		/**
 		 * Gets an instance of this object.

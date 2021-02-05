@@ -6,7 +6,7 @@ Tags: gutenberg, block, blocks, gutenberg blocks, editor, page-builder, visual e
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 5.6.20
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,40 +107,41 @@ Gutentor Blocks are categorized on 4 different types:
 * Duplex Post (Type)
 
 === 4. GUTENTOR TERMS ( CATEGORY AND CUSTOM TAXONOMY ) ===
+
 * Term (Category)
 * Term (Category) Feature
 * Term (Category) Carousel
 
 === 5. GUTENTOR WIDGETS ===
 
-* About Block
-* Accordion Block
-* Advanced Columns Block
-* Advanced List Block
-* Author Profile Block
-* Post Block
-* Call to Action Block
-* Content Block
-* Countdown Block
-* Counter Block
-* Featured Block
-* Gallery Block
-* Google Map Block
-* Icon Block
-* Image Block
-* Image Slider Block
-* Notification Block
-* Opening Hours Block
-* Pricing Block
-* Progress Bar Block
-* Restaurant Menu Block
-* Social Links Block
-* Show More Block
-* Tabs Block
-* Team Block
-* Testimonial Block
-* Timeline Block
-* Video Popup Block
+* About Widget
+* Accordion Widget
+* Advanced Columns Widget
+* Advanced List Widget
+* Author Profile Widget
+* Post Widget
+* Call to Action Widget
+* Content Widget
+* Countdown Widget
+* Counter Widget
+* Featured Widget
+* Gallery Widget
+* Google Map Widget
+* Icon Widget
+* Image Widget
+* Image Slider Widget
+* Notification Widget
+* Opening Hours Widget
+* Pricing Widget
+* Progress Bar Widget
+* Restaurant Menu Widget
+* Social Links Widget
+* Show More Widget
+* Tabs Widget
+* Team Widget
+* Testimonial Widget
+* Timeline Widget
+* Video Popup Widget
 
 Gutentor provides awesome and innovative Gutenberg blocks for enhancing your website at an advanced level.
 
@@ -212,6 +213,8 @@ Gutentor posts category is collections of blocks related to WordPress posts and 
 
 - Perfect to create Blog, News and Magazine Sites
 - Perfect to create WooCommerce Shop, your Online Store
+- Perfect to create Easy Digital Downloads Store
+- Create any Post or Post Type related Design
 
 Gutenberg Block in Gutentor Post
 
@@ -239,65 +242,65 @@ Gutenberg Block in Gutentor Post
 
 Gutentor widgets are independent blocks, a very simple way to create your site section and blocks. The main difference between Gutentor Module and Gutentor Modules is Gutentor widgets have already predefined elements, you will not be able to add new elements whereas on Gutentor Modules you have to add individual Gutentor Elements as you want.
 
-- **About Block:** Gutentor’s About block lets you add titles, photo, description and buttons to design the about section of your web page. You can choose the About Block design from 3 preset Template. Each individuals elements has its options for colour, margin-padding, typography, border and other necessary options.
+- **About Widget:** Gutentor’s About block lets you add titles, photo, description and buttons to design the about section of your web page. You can choose the About Block design from 3 preset Template. Each individuals elements has its options for colour, margin-padding, typography, border and other necessary options.
 
-- **Accordion Block:** It is designed to have collapsible rows to hide or open any content on the page. Generally, it is used for FAQs and other informative messages.
+- **Accordion Widget:** It is designed to have collapsible rows to hide or open any content on the page. Generally, it is used for FAQs and other informative messages.
 
-- **Advanced List Block:** The Advanced List Block helps to represent list item with default HTML list, icon, or image with column and other advanced options.
+- **Advanced List Widget:** The Advanced List Block helps to represent list item with default HTML list, icon, or image with column and other advanced options.
 
-- **Author Profile Block:** This block has been built especially for displaying the details description of certain authors.
+- **Author Profile Widget:** This block has been built especially for displaying the details description of certain authors.
 
-- **Post Block:** The Post block display collection of posts with different settings related to post items.
+- **Post Widget:** The Post block display collection of posts with different settings related to post items.
 
-- **Call to Action Block:** With this block, users can set a lovely form to make your website interactive and share information between the company and visitors.
+- **Call to Action Widget:** With this block, users can set a lovely form to make your website interactive and share information between the company and visitors.
 
-- **Content Block:** Content Block is useful to preset plain title, content and button without image and icon.
+- **Content Widget:** Content Block is useful to preset plain title, content and button without image and icon.
 
-- **Countdown Block:** This block is useful for setting a countdown feature on your website. It is extremely helpful for any event show related website.
+- **Countdown Widget:** This block is useful for setting a countdown feature on your website. It is extremely helpful for any event show related website.
 
-- **Counter Block:** Counter Block represents the facts and figures related to any product, item or any product with cool animation, features and many more fascinated templates.
+- **Counter Widget:** Counter Block represents the facts and figures related to any product, item or any product with cool animation, features and many more fascinated templates.
 
-- **Featured Block:** The Featured block displays large section with a photo, title, description, and button. Mainly, it is used in the header part of the site.
+- **Featured Widget:** The Featured block displays large section with a photo, title, description, and button. Mainly, it is used in the header part of the site.
 
-- **Gallery Block:** The Gallery Block allows a user to create a captivating gallery of image with a caption to showcase images of portfolio, services or products.
+- **Gallery Widget:** The Gallery Block allows a user to create a captivating gallery of image with a caption to showcase images of portfolio, services or products.
 
-- **Google Map Block:** Google Map Block facilitates user to display the location of organization, company or any place. You can let visitors know where your company is exactly positioned.
+- **Google Map Widget:** Google Map Block facilitates user to display the location of organization, company or any place. You can let visitors know where your company is exactly positioned.
 
-- **Icon Block:** Icon Block is useful to represent any icon of any sort of items on your website.
+- **Icon Widget:** Icon Block is useful to represent any icon of any sort of items on your website.
 
-- **Image Block:** The Image Block is generated to display information with an image in a standard and unique way. You can also add a title, description, and button along with the image.
+- **Image Widget:** The Image Block is generated to display information with an image in a standard and unique way. You can also add a title, description, and button along with the image.
 
-- **Image Slider Block:** The Image Slider Block display adorable slider with image, title, description, and a button which can be modified by available features and functionalities.
+- **Image Slider Widget:** The Image Slider Block display adorable slider with image, title, description, and a button which can be modified by available features and functionalities.
 
-- **Notification Block:** The Notification Block display different types of notification like Success, Error, Warning or Information notification with various options.
+- **Notification Widget:** The Notification Block display different types of notification like Success, Error, Warning or Information notification with various options.
 
-- **Opening Hours Block:** The Opening Hours Block describes the information related to the opening schedule of any organization or any place.
+- **Opening Hours Widget:** The Opening Hours Block describes the information related to the opening schedule of any organization or any place.
 
-- **Pricing Block:** The Pricing Block represents the pricing details of any item on your website. It can be anything whether products or services.
+- **Pricing Widget:** The Pricing Block represents the pricing details of any item on your website. It can be anything whether products or services.
 
-- **Progress Bar Block:** The progress bar block is designed to let the user create a customizable bar and/or circle progress counter to represent percentage values.
+- **Progress Bar Widget:** The progress bar block is designed to let the user create a customizable bar and/or circle progress counter to represent percentage values.
 
-- **Restaurant Menu Block:** The Restaurant Menu Block has been designed particularly for users building website on restaurants or cafes. It is used for preparing online menus.
+- **Restaurant Menu Widget:** The Restaurant Menu Block has been designed particularly for users building website on restaurants or cafes. It is used for preparing online menus.
 
-- **Social Links Block:** The Social Links Block displays the social networks page on a website with different templates and several features.
+- **Social Links Widget:** The Social Links Block displays the social networks page on a website with different templates and several features.
 
-- **Show More Block:** The Show More Block helps the user to display certain excerpt or less text of the content and after clicking show more button then it will display the full content.
+- **Show More Widget:** The Show More Block helps the user to display certain excerpt or less text of the content and after clicking show more button then it will display the full content.
 
-- **Tabs Block:** The Tabs Block facilitates user to display content in a fully tabbed UX which contains title, description and buttons with many templates.
+- **Tabs Widget:** The Tabs Block facilitates user to display content in a fully tabbed UX which contains title, description and buttons with many templates.
 
-- **Team Block:** With the Team Block users can create an attractive and sophisticated team section where they can represent the team members of their company professionally.
+- **Team Widget:** With the Team Block users can create an attractive and sophisticated team section where they can represent the team members of their company professionally.
 
-- **Testimonial Block:** The Testimonial Block is used to display the feedback or quotation given by your user which helps site visitors to trust in your product, services.
+- **Testimonial Widget:** The Testimonial Block is used to display the feedback or quotation given by your user which helps site visitors to trust in your product, services.
 
-- **Timeline Block:** The Timeline Block is one of the most significant blocks builds for your website. It is used to represent the user information or events in chronological order with different styles.
+- **Timeline Widget:** The Timeline Block is one of the most significant blocks builds for your website. It is used to represent the user information or events in chronological order with different styles.
 
-- **Video Popup Block:** The Video Popup Block display video from YouTube, Vimeo link or custom uploaded a video in popup mode with several styles. Advanced video control options are available.
+- **Video Popup Widget:** The Video Popup Block display video from YouTube, Vimeo link or custom uploaded a video in popup mode with several styles. Advanced video control options are available.
 
 == Frequently Asked Questions ==
 
 =  Is Gutentor free? =
 
-Yes, Gutentor is a free WordPress Page Building Block Plugin.
+Yes, Gutentor is a free WordPress Page Building Block Plugin. We can proudly say you will get more awesome features on Gutentor for Free than most of the Premium Plugin does not provide. Have any suggestions, create a new [Feature Request](https://wordpress.org/support/plugin/gutentor/)
 
 =  How can you say Gutentor makes the site faster? =
 
@@ -313,11 +316,15 @@ Please make sure you have installed WordPress 5.0 or later and Gutenberg editor 
 
 = Does Gutentor Post support custom post type? =
 
-Yes, Gutentor supports custom post type, but make sure it supports REST API
+Yes, Gutentor supports custom post type, but make sure it supports REST API.
 
 = Does Gutentor support WooCommerce? =
 
 Yes, check Gutentor Posts. WooCommerce Products, Price, Cart and Rating are full supported by Gutentor.
+
+= Does Gutentor support any other plugins? =
+
+Yes, Gutentor supports all plugins based on Post, Custom Post Types and Taxonomies. It extensively supports WooCommerce and Easy Digital Downloads.
 
 = Do I need to know to code to use Gutentor? =
 
@@ -325,7 +332,9 @@ Not! Gutentor is a full-fledged WordPress page builder, With simple click and dr
 
 = My theme uses Fontawesome 4. *, the icon shows just box, how to fix it? =
 
-By default, Gutentor use Fontawesome 5 Icons, But you can switch between Fontawesome 4 and Fontawesome 5, Go to `Appearance - Customize - Gutentor Options - Font Awesome Version`,
+By default, Gutentor uses Fontawesome 5 Icons, But you can switch between Fontawesome 4 and Fontawesome 5.
+
+Add/Edit any page/post, Go to [Gutentor Global Options](https://www.gutentor.com/documentation/article/global-options/) => General Options => Font Awesome Version,
 And Select appropriate Font Awesome Version.
 
 = Do you offer Support? =
@@ -346,6 +355,13 @@ Yes, We provide Free Support via WordPress Support Forum https://wordpress.org/s
 
 == Changelog ==
 
+= 3.0.2 - 2020-12-29 =
+
+* Updated: Readme [Gutentor FAQ](https://wordpress.org/plugins/gutentor/#faq)
+* Fixed: [Container inner width](https://wordpress.org/support/topic/container-inner-width/)
+* Fixed: [PHP Notice](https://wordpress.org/support/topic/php-notice-179/)
+* Fixed: Gutentor Global Settings
+
 = 3.0.1 - 2020-12-22 =
 
 * Added: Global => Optimization Options
@@ -357,6 +373,7 @@ Yes, We provide Free Support via WordPress Support Forum https://wordpress.org/s
 = 3.0.0 - 2020-12-17 =
 
 MAJOR UPDATE
+INTRODUCED GUTENTOR TERMS, ADDED SUPPORT FOR EASY DIGITAL DOWNLOADS, ADDED TEMPLATE KITS, GLOBAL SETTINGS and MANY MORE...
 
 * Added: New Block => Gallery Module Block
 * Added: New Block => Filter Module Block

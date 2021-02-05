@@ -112,7 +112,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 		 * @since 2.0.0
 		 */
 		public function run() {
-		    /*Block Specific PHP hooks*/
+			/*Block Specific PHP hooks*/
 			$this->add_filter( 'gutentor_save_element_class', $this, 'add_element_google_map_section_classes', 10, 2 );
 			$this->add_filter( 'gutentor_save_section_class', $this, 'add_section_classes', 10, 2 );
 			$this->add_filter( 'gutentor_save_section_class', $this, 'added_content_align_classes', 10, 2 );
@@ -590,9 +590,9 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 		 * @return string
 		 */
 		public function add_link_to_post_thumbnails( $output, $url, $attributes ) {
-		    $output_wrap  = '';
-			$target       = '';
-			$rel          = '';
+			$output_wrap = '';
+			$target      = '';
+			$rel         = '';
 			if ( empty( $output ) || $output == null ) {
 				return $output;
 			}
@@ -664,7 +664,7 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 		 * @return string
 		 */
 		public function addButtonLinkAttr( $output, $buttonLink, $buttonLinkOptions ) {
-		    $target       = $rel = '';
+			$target        = $rel = '';
 			$buttonOptions = ( $buttonLinkOptions && array_key_exists( 'openInNewTab', $buttonLinkOptions ) ) ? $buttonLinkOptions['openInNewTab'] : false;
 			if ( $buttonOptions ) {
 				$target = $buttonOptions ? '_blank' : '';
@@ -702,8 +702,10 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 				$section_title_align = ( $attributes['blockComponentTitleAlign'] ) ? $attributes['blockComponentTitleAlign'] : '';
 			}
 			if ( isset( $attributes['blockComponentTitleAnimation'] ) ) {
-				$section_title_animation       = ( $attributes['blockComponentTitleAnimation'] ) ? $attributes['blockComponentTitleAnimation'] : '';
-				$section_title_animation_class = ( $attributes['blockComponentTitleAnimation']['Animation'] && 'none' != $attributes['blockComponentTitleAnimation']['Animation'] ) ? 'wow animated ' . $attributes['blockComponentTitleAnimation']['Animation'] : '';
+				$section_title_animation = ( $attributes['blockComponentTitleAnimation'] ) ? $attributes['blockComponentTitleAnimation'] : '';
+				if ( isset( $attributes['blockComponentTitleAnimation']['Animation'] ) ) {
+					$section_title_animation_class = ( $attributes['blockComponentTitleAnimation']['Animation'] && 'none' != $attributes['blockComponentTitleAnimation']['Animation'] ) ? 'wow animated ' . $attributes['blockComponentTitleAnimation']['Animation'] : '';
+				}
 			}
 			if ( isset( $attributes['blockComponentTitleTag'] ) ) {
 				$block_title_tag = ( $attributes['blockComponentTitleTag'] ) ? $attributes['blockComponentTitleTag'] : '';

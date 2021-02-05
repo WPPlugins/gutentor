@@ -405,13 +405,33 @@ if ( ! function_exists( 'gutentor_get_default_options' ) ) :
 			'gutentor_load_optimized_css'      => false,
 			'gutentor_dynamic_style_location'  => 'head',
 			'gutentor_gt_apply_options'        => 'global',
-			'gutentor_font_awesome_version'    => 5,
+			'gutentor_font_awesome_version'    => '5',
 			'gutentor_color_palatte_options'   => 'both',
 		);
 
 		return apply_filters( 'gutentor_default_options', $default_theme_options );
 	}
 endif;
+
+
+/**
+ * Get post formats
+ *
+ * @return array || boolean
+ * @since    2.2.1
+ * @access   public
+ */
+if ( ! function_exists( 'gutentor_get_post_formats' ) ) {
+	function gutentor_get_post_formats() {
+		$post_formats = get_theme_support( 'post-formats' );
+		if ( is_array( $post_formats ) && ! empty( $post_formats ) && isset( $post_formats[0] ) ) {
+			$post_formats = $post_formats[0];
+			array_unshift( $post_formats, 'standard' );
+			return $post_formats;
+		}
+		return false;
+	}
+}
 
 /**
  * Get options
@@ -428,6 +448,144 @@ if ( ! function_exists( 'gutentor_get_options' ) ) :
 			$gutentor_default_options = gutentor_get_default_options();
 			$gutentor_get_options     = get_option( $key, isset( $gutentor_default_options[ $key ] ) ? $gutentor_default_options[ $key ] : '' );
 			return $gutentor_get_options;
+		} else {
+			$gutentor_get_options     = array();
+			$gutentor_default_options = gutentor_get_default_options();
+			foreach ( $gutentor_default_options as $key => $value ) {
+				$gutentor_get_options[ $key ] = gutentor_get_options( $key );
+			}
+
+			/*post format*/
+			$post_formats = gutentor_get_post_formats();
+			if ( $post_formats && is_array( $post_formats ) ) {
+				foreach ( $post_formats as $post_format ) {
+					$key                          = 'gutentor-pf-' . esc_attr( $post_format );
+					$gutentor_get_options[ $key ] = gutentor_get_options( $key );
+				}
+			}
+
+			$global_typography = array(
+				'h1',
+				'h2',
+				'h3',
+				'h4',
+				'h5',
+				'h6',
+				'body',
+				'button',
+			);
+			foreach ( $global_typography as $gt ) {
+				$key                          = 'gutentor-gt-' . esc_attr( $gt );
+				$gutentor_get_options[ $key ] = gutentor_get_options( $key );
+			}
+
+			/*Global Width*/
+			$global_width = array(
+				'mobile',
+				'tablet',
+				'desktop',
+				'large',
+			);
+			foreach ( $global_width as $gw ) {
+				$key                          = 'gutentor-gw-' . esc_attr( $gw );
+				$gutentor_get_options[ $key ] = gutentor_get_options( $key );
+			}
+
+			/*Global Color*/
+			$global_color = array(
+				'btn-txt',
+				'btn-bg',
+				'heading',
+				'body',
+				'link',
+			);
+			foreach ( $global_color as $gc ) {
+				$key                          = 'gutentor-gc-' . esc_attr( $gc );
+				$gutentor_get_options[ $key ] = gutentor_get_options( $key );
+			}
+
+			/*Gutentor color palatte*/
+			$gutentor_get_options['gutentor_color_palatte'] = gutentor_get_options( 'gutentor_color_palatte' );
+
+			return $gutentor_get_options;
+
+		}
+		return false;
+	}
+endif;
+
+
+/**
+ * Delete options
+ *
+ * @param null
+ * @return mixed gutentor_delete_options
+ *
+ * @since Gutentor 3.0.2
+ */
+if ( ! function_exists( 'gutentor_delete_options' ) ) :
+
+	function gutentor_delete_options( $key = '' ) {
+		if ( ! empty( $key ) ) {
+			delete_option( $key );
+		} else {
+			$gutentor_default_options = gutentor_get_default_options();
+			foreach ( $gutentor_default_options as $key => $value ) {
+				delete_option( $key );
+			}
+
+			/*post format*/
+			$post_formats = gutentor_get_post_formats();
+			if ( $post_formats && is_array( $post_formats ) ) {
+				foreach ( $post_formats as $post_format ) {
+					$key = 'gutentor-pf-' . esc_attr( $post_format );
+					delete_option( $key );
+				}
+			}
+
+			$global_typography = array(
+				'h1',
+				'h2',
+				'h3',
+				'h4',
+				'h5',
+				'h6',
+				'body',
+				'button',
+			);
+			foreach ( $global_typography as $gt ) {
+				$key = 'gutentor-gt-' . esc_attr( $gt );
+				delete_option( $key );
+			}
+
+			/*Global Width*/
+			$global_width = array(
+				'mobile',
+				'tablet',
+				'desktop',
+				'large',
+			);
+			foreach ( $global_width as $gw ) {
+				$key = 'gutentor-gw-' . esc_attr( $gw );
+                delete_option( $key );
+
+            }
+
+			/*Global Color*/
+			$global_color = array(
+				'btn-txt',
+				'btn-bg',
+				'heading',
+				'body',
+				'link',
+			);
+			foreach ( $global_color as $gc ) {
+				$key = 'gutentor-gc-' . esc_attr( $gc );
+                delete_option( $key );
+            }
+
+			/*Gutentor color palatte*/
+			delete_option( 'gutentor_color_palatte' );
 		}
 		return false;
 	}
@@ -556,24 +714,6 @@ if ( ! function_exists( 'gutentor_pm_post_categories_color' ) ) {
 	}
 }
 
-/**
- * Get post formats
- *
- * @return array || boolean
- * @since    2.2.1
- * @access   public
- */
-if ( ! function_exists( 'gutentor_get_post_formats' ) ) {
-	function gutentor_get_post_formats() {
-		$post_formats = get_theme_support( 'post-formats' );
-		if ( is_array( $post_formats ) && ! empty( $post_formats ) && isset( $post_formats[0] ) ) {
-			$post_formats = $post_formats[0];
-			array_unshift( $post_formats, 'standard' );
-			return $post_formats;
-		}
-		return false;
-	}
-}
 
 /**
  * Get post format colors
@@ -1177,9 +1317,9 @@ if ( ! function_exists( 'gutentor_is_edd_active' ) ) {
  */
 if ( ! function_exists( 'gutentor_is_edd_review_active' ) ) {
 
-    function gutentor_is_edd_review_active() {
-        return (class_exists( 'Easy_Digital_Downloads' ) && class_exists( 'EDD_Reviews' ) && function_exists( 'edd_reviews' ) );
-    }
+	function gutentor_is_edd_review_active() {
+		return ( class_exists( 'Easy_Digital_Downloads' ) && class_exists( 'EDD_Reviews' ) && function_exists( 'edd_reviews' ) );
+	}
 }
 
 /**
@@ -1187,18 +1327,18 @@ if ( ! function_exists( 'gutentor_is_edd_review_active' ) ) {
  */
 if ( ! function_exists( 'gutentor_is_edd_wishlist_active' ) ) {
 
-    function gutentor_is_edd_wishlist_active() {
-        return (class_exists( 'Easy_Digital_Downloads' ) && class_exists( 'EDD_Wish_Lists' ));
-    }
+	function gutentor_is_edd_wishlist_active() {
+		return ( class_exists( 'Easy_Digital_Downloads' ) && class_exists( 'EDD_Wish_Lists' ) );
+	}
 }
 /**
  * check if Edd Whishlist activated
  */
 if ( ! function_exists( 'gutentor_is_edd_favorites_active' ) ) {
 
-    function gutentor_is_edd_favorites_active() {
-        return (class_exists( 'Easy_Digital_Downloads' ) && class_exists( 'EDD_Wish_Lists' ) && class_exists( 'EDD_Favorites' ));
-    }
+	function gutentor_is_edd_favorites_active() {
+		return ( class_exists( 'Easy_Digital_Downloads' ) && class_exists( 'EDD_Wish_Lists' ) && class_exists( 'EDD_Favorites' ) );
+	}
 }
 
 /**

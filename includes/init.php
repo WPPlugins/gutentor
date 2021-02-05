@@ -255,9 +255,6 @@ class Gutentor {
 		/*Hook: Editor assets.*/
 		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_hooks, 'block_editor_assets', 999 );
 
-		/*Hook: Google Map Setting.*/
-		$this->loader->add_action( 'init', $plugin_hooks, 'register_gmap_settings' );
-
         /*Hook: Adding Gutentor Color palatte.*/
         $this->loader->add_action( 'after_setup_theme', $plugin_hooks, 'add_color_palette',99999 );
 
