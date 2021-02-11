@@ -287,7 +287,6 @@
 
 			/* Remove image */
 			$(document).on('click','.gutentor-clear-img',function (e) {
-				console.log('a')
 				e.preventDefault();
 				var image_wrapper = $(this).closest('.gutentor-fields'),
 					preview = image_wrapper.find('.gutentor-img-preview'),
@@ -298,6 +297,20 @@
 			});
 		};
 		FPIMAGEUPLOAD();
+
+		/*Gutentor Settings Page*/
+		/*Tab*/
+		/* Remove image */
+		$(document).on('click','.g-settings-wrap .nav-tab-wrapper a',function (e) {
+
+			e.preventDefault();
+			let childNum = $(this).index();
+			$(this).siblings().removeClass('nav-tab-active');
+			$(this).addClass('nav-tab-active');
+			$(".g-settings-form").find('table').hide();
+			$(".g-settings-form").children('table').eq(childNum).show();
+		});
+
 
 	});
 })( jQuery );

@@ -21,7 +21,7 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 			add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
 			add_action( 'enqueue_block_editor_assets', array( $this, 'admin_editor_scripts' ), '99' );
 
-			/*Category/Taxonomy Term Meta*/
+            /*Category/Taxonomy Term Meta*/
 			$taxonomies = apply_filters(
 				'gutentor_taxonomies_meta_image',
 				array(
@@ -121,6 +121,7 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 			);
 		}
 
+
 		/**
 		 * Enqueue styles & scripts for frontend & backend
 		 *
@@ -130,38 +131,38 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 		 * @since Gutentor 1.0.0
 		 */
 		public static function admin_scripts() {
-			$screen              = get_current_screen();
-			$admin_scripts_bases = array( 'toplevel_page_gutentor','gutentor_page_gutentor-blocks', 'term', 'edit-tags' );
-			if ( ! ( isset( $screen->base ) && in_array( $screen->base, $admin_scripts_bases ) ) ) {
-				return;
-			}
+            $screen              = get_current_screen();
+            $admin_scripts_bases = array( 'toplevel_page_gutentor', 'gutentor_page_gutentor-blocks', 'gutentor_page_gutentor-settings', 'term', 'edit-tags' );
+            if ( ! ( isset( $screen->base ) && in_array( $screen->base, $admin_scripts_bases ) ) ) {
+                return;
+            }
 			/*
 			---------------------------------------------*
 			* Register Style for Admin Page               *
 			*---------------------------------------------*/
 			$scripts = array(
-				array(
-					'handler'  => 'magnific-popup',
-					'absolute' => true,
-					'style'    => GUTENTOR_URL . 'assets/library/magnific-popup/magnific-popup' . '.min' . '.css',
-				),
-				array(
-					'handler'  => 'jquery-ui',
-					'absolute' => true,
-					'style'    => GUTENTOR_URL . 'assets/library/jquery-ui/jquery-ui' . '.min' . '.css',
-				),
-				array(
-					'handler'  => 'gutentor-admin-css',
-					'absolute' => true,
-					'style'    => GUTENTOR_URL . 'dist/blocks.admin.build.css',
-				),
+                array(
+                    'handler'  => 'magnific-popup',
+                    'absolute' => true,
+                    'style'    => GUTENTOR_URL . 'assets/library/magnific-popup/magnific-popup' . '.min' . '.css',
+                ),
+                array(
+                    'handler'  => 'jquery-ui',
+                    'absolute' => true,
+                    'style'    => GUTENTOR_URL . 'assets/library/jquery-ui/jquery-ui' . '.min' . '.css',
+                ),
+                array(
+                    'handler'  => 'gutentor-admin',
+                    'absolute' => true,
+                    'style'    => GUTENTOR_URL . 'dist/blocks.admin.build.css',
+                ),
 				array(
 					'handler'  => 'magnific-popup',
 					'absolute' => true,
 					'script'   => GUTENTOR_URL . 'assets/library/magnific-popup/jquery.magnific-popup' . '.min' . '.js',
 				),
 				array(
-					'handler'    => 'gutentor-admin-js',
+					'handler'    => 'gutentor-admin',
 					'absolute'   => true,
 					'script'     => GUTENTOR_URL . 'assets/js/admin-script' . GUTENTOR_SCRIPT_PREFIX . '.js',
 					'dependency' => array( 'wp-color-picker' ),
@@ -176,7 +177,7 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 				'ajax_url'   => admin_url( 'admin-ajax.php' ),
 				'ajax_nonce' => wp_create_nonce( 'gutentor-block-nonce' ),
 			);
-			wp_localize_script( 'gutentor-admin-js', 'GUTENTOR_SETTINGS', $localize );
+			wp_localize_script( 'gutentor-admin', 'GUTENTOR_SETTINGS', $localize );
 		}
 
 		/**
@@ -195,7 +196,7 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 			 *---------------------------------------------*/
 			$scripts = array(
 				array(
-					'handler'    => 'gutentor-block-deactivate-js',
+					'handler'    => 'gutentor-block-deactivate',
 					'absolute'   => true,
 					'script'     => GUTENTOR_URL . 'assets/js/blocks-deactivate' . GUTENTOR_SCRIPT_PREFIX . '.js',
 					'dependency' => array( 'wp-blocks' ),
@@ -203,11 +204,10 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 			);
 
 			self::enqueue( $scripts );
-
 			$localize = array(
 				'status' => self::block_action(),
 			);
-			wp_localize_script( 'gutentor-block-deactivate-js', 'GUTENTOR_BLOCKS', $localize );
+			wp_localize_script( 'gutentor-block-deactivate', 'GUTENTOR_BLOCKS', $localize );
 
 		}
 
@@ -227,6 +227,15 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 		 */
 		public static function gutentor_blocks_template() {
 			require_once GUTENTOR_PATH . 'includes/admin/templates/admin-page.php';
+		}
+
+		/**
+		 * Render Settings Template
+		 *
+		 * @since 1.0.0
+		 */
+		public static function gutentor_settings_template() {
+			require_once GUTENTOR_PATH . 'includes/admin/templates/settings.php';
 		}
 
 		/**
@@ -256,7 +265,6 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 
 		public static function is_block_active( $block_id ) {
 			$blocks = self::block_action();
-
 			if ( ! isset( $blocks[ $block_id ] ) || $blocks[ $block_id ] == $block_id ) {
 				return true;
 			} else {
@@ -437,51 +445,51 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 
 			$gutentor_modules = array(
 
-				'm6' => array(
+				'm6'  => array(
 					'title'       => esc_html__( 'Accordion ', 'gutentor' ),
 					'description' => esc_html__( 'Design collapsable items and pin any Gutentor Elements in Accordion Body.', 'gutentor' ),
 				),
-				'm4' => array(
+				'm4'  => array(
 					'title'       => esc_html__( 'Advanced Columns', 'gutentor' ),
 					'description' => esc_html__( 'Insert advanced columns to create customizable columns within the page. ', 'gutentor' ),
 				),
-				'm1' => array(
+				'm1'  => array(
 					'title'       => esc_html__( 'Button Group', 'gutentor' ),
 					'description' => esc_html__( ' Insert button group and it allows to added unlimited buttons.', 'gutentor' ),
 				),
-				'm0' => array(
+				'm0'  => array(
 					'title'       => esc_html__( 'Carousel', 'gutentor' ),
 					'description' => esc_html__( 'Insert carousel column and add element inside the columns. ', 'gutentor' ),
 				),
-				'm3' => array(
+				'm3'  => array(
 					'title'       => esc_html__( 'Container/Cover Block', 'gutentor' ),
 					'description' => esc_html__( 'Insert container and add any block, it facilitates as like wrapper.', 'gutentor' ),
 				),
-				'm2' => array(
+				'm2'  => array(
 					'title'       => esc_html__( 'Dynamic Columns', 'gutentor' ),
 					'description' => esc_html__( 'Insert dynamic columns to insert unlimited predefined columns ', 'gutentor' ),
 				),
-				'm9' => array(
+				'm9'  => array(
 					'title'       => esc_html__( 'Form Wrapper', 'gutentor' ),
 					'description' => esc_html__( 'Use (contact form) shortcode and design form input field, text area and button according to your need.', 'gutentor' ),
 				),
-                'm11' => array(
-                    'title'       => esc_html__( 'Filter', 'gutentor' ),
-                    'description' => esc_html__( 'Filter block has module gallery all features with added primary/secondary filters items and searches filter. Filter block uses Module Gallery block as an inner block. ', 'gutentor' ),
-                ),
-                'm10' => array(
-                    'title'       => esc_html__( 'Gallery', 'gutentor' ),
-                    'description' => esc_html__( 'Advanced gallery block which let you add any Gutentor Elements as gallery content. The Module Gallery Block also allows customizing the popup content as image and video.', 'gutentor' ),
-                ),
-				'm8' => array(
+				'm11' => array(
+					'title'       => esc_html__( 'Filter', 'gutentor' ),
+					'description' => esc_html__( 'Filter block has module gallery all features with added primary/secondary filters items and searches filter. Filter block uses Module Gallery block as an inner block. ', 'gutentor' ),
+				),
+				'm10' => array(
+					'title'       => esc_html__( 'Gallery', 'gutentor' ),
+					'description' => esc_html__( 'Advanced gallery block which let you add any Gutentor Elements as gallery content. The Module Gallery Block also allows customizing the popup content as image and video.', 'gutentor' ),
+				),
+				'm8'  => array(
 					'title'       => esc_html__( 'Icon Group ', 'gutentor' ),
 					'description' => esc_html__( 'Insert multiple icons in the Icon Group and create beautiful social profile links and icon designs.', 'gutentor' ),
 				),
-				'm5' => array(
+				'm5'  => array(
 					'title'       => esc_html__( 'Slider ', 'gutentor' ),
 					'description' => esc_html__( 'Insert slider container and add elements within the container.', 'gutentor' ),
 				),
-				'm7' => array(
+				'm7'  => array(
 					'title'       => esc_html__( 'Tabs ', 'gutentor' ),
 					'description' => esc_html__( 'Add tab items with tab title and content, allowed to add any gutentor element inside it.', 'gutentor' ),
 				),
@@ -523,25 +531,25 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 			return apply_filters( 'gutentor_posts_in_admin_page', $gutentor_posts );
 		}
 
-        public static function terms() {
+		public static function terms() {
 
-            $gutentor_terms = array(
+			$gutentor_terms = array(
 
-                't1' => array(
-                    'title'       => esc_html__( 'Term (Category)', 'gutentor' ),
-                    'description' => esc_html__( 'Similar like Post (Type) block but in Term (Category) you can customize any term with beautiful design.', 'gutentor' ),
-                ),
-                't2' => array(
-                    'title'       => esc_html__( 'Term (Category) Feature', 'gutentor' ),
-                    'description' => esc_html__( '38 unique and lovely templates to showcase your Category and Term similar to Post (Type) Feature. Very useful to Blog, Magazine and E-commerce sites.', 'gutentor' ),
-                ),
-                't3' => array(
-                    'title'       => esc_html__( 'Term Category Carousel', 'gutentor' ),
-                    'description' => esc_html__( 'Term (Category) Carousel Block use Term (Category) as an inner block. You will find almost every options to customize your Term (Category) Carousel.', 'gutentor' ),
-                ),
-            );
-            return apply_filters( 'gutentor_terms_in_admin_page', $gutentor_terms );
-        }
+				't1' => array(
+					'title'       => esc_html__( 'Term (Category)', 'gutentor' ),
+					'description' => esc_html__( 'Similar like Post (Type) block but in Term (Category) you can customize any term with beautiful design.', 'gutentor' ),
+				),
+				't2' => array(
+					'title'       => esc_html__( 'Term (Category) Feature', 'gutentor' ),
+					'description' => esc_html__( '38 unique and lovely templates to showcase your Category and Term similar to Post (Type) Feature. Very useful to Blog, Magazine and E-commerce sites.', 'gutentor' ),
+				),
+				't3' => array(
+					'title'       => esc_html__( 'Term Category Carousel', 'gutentor' ),
+					'description' => esc_html__( 'Term (Category) Carousel Block use Term (Category) as an inner block. You will find almost every options to customize your Term (Category) Carousel.', 'gutentor' ),
+				),
+			);
+			return apply_filters( 'gutentor_terms_in_admin_page', $gutentor_terms );
+		}
 
 		public static function content() {
 
@@ -653,7 +661,6 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 
 		/*Taxonomy Fields*/
 		public function taxonomy_edit_meta_field( $term ) {
-
 
 			$enabled_term_color = gutentor_get_options( 'gutentor_tax_term_color' );
 			$enabled_term_image = gutentor_get_options( 'gutentor_tax_term_image' );

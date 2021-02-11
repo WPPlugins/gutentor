@@ -1290,10 +1290,14 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$output = '';
 			if ( isset( $attributes['pOnFPBtn'] ) && $attributes['pOnFPBtn'] ) {
 				$default_class = gutentor_concat_space( 'gutentor-button', 'gutentor-post-featured-button' );
-				$icon          = ( isset( $attributes['pFPBtnIcon'] ) && $attributes['pFPBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['pFPBtnIcon']['value'] . '" ></i>' : '';
 				$icon_options  = ( isset( $attributes['pFPBtnIconOpt'] ) ) ? $attributes['pFPBtnIconOpt'] : '';
 				$link_options  = ( isset( $attributes['pFPBtnLink'] ) ) ? $attributes['pFPBtnLink'] : '';
-				$output       .= '<a class="' . gutentor_concat_space( $default_class, GutentorButtonOptionsClasses( $icon_options ) ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_permalink() ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['pFPBtnText'] ) . '</span></a>';
+                $icon_position_class = GutentorButtonOptionsClasses( $icon_options );
+                $icon = '';
+                if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
+                    $icon          = ( isset( $attributes['pFPBtnIcon'] ) && $attributes['pFPBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['pFPBtnIcon']['value'] . '" ></i>' : '';
+                }
+				$output       .= '<a class="' . gutentor_concat_space( $default_class,$icon_position_class ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_permalink() ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['pFPBtnText'] ) . '</span></a>';
 			}
 			return $output;
 

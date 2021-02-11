@@ -281,8 +281,8 @@ if ( ! class_exists( 'Gutentor_Duplex_P6_T2' ) ) {
 								if ( isset( $attributes['pOnFPBtn'] ) && $attributes['pOnFPBtn'] ) {
 									$output .= '<div class="gutentor-woo-add-to-cart wc-block-grid__product-add-to-cart">';
 									ob_start();
-									woocommerce_template_loop_add_to_cart( array( 'gutentor-attributes' => $attributes ) );
-									$output .= ob_get_clean();
+                                    woocommerce_template_loop_add_to_cart( array( 'gutentor-attributes' => $attributes,'gutentor-btn-type' => 'featured' ) );
+                                    $output .= ob_get_clean();
 									$output .= '</div>';
 								}
 								$output .= '</div>';
@@ -291,8 +291,8 @@ if ( ! class_exists( 'Gutentor_Duplex_P6_T2' ) ) {
 								if ( isset( $attributes['pOnFPBtn'] ) && $attributes['pOnFPBtn'] ) {
 									$output .= '<div class="gutentor-woo-add-to-cart wc-block-grid__product-add-to-cart">';
 									ob_start();
-									woocommerce_template_loop_add_to_cart( array( 'gutentor-attributes' => $attributes ) );
-									$output .= ob_get_clean();
+                                    woocommerce_template_loop_add_to_cart( array( 'gutentor-attributes' => $attributes,'gutentor-btn-type' => 'featured' ) );
+                                    $output .= ob_get_clean();
 									$output .= '</div>';
 								}
 							}

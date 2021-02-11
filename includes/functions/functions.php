@@ -567,9 +567,9 @@ if ( ! function_exists( 'gutentor_delete_options' ) ) :
 			);
 			foreach ( $global_width as $gw ) {
 				$key = 'gutentor-gw-' . esc_attr( $gw );
-                delete_option( $key );
+				delete_option( $key );
 
-            }
+			}
 
 			/*Global Color*/
 			$global_color = array(
@@ -581,8 +581,8 @@ if ( ! function_exists( 'gutentor_delete_options' ) ) :
 			);
 			foreach ( $global_color as $gc ) {
 				$key = 'gutentor-gc-' . esc_attr( $gc );
-                delete_option( $key );
-            }
+				delete_option( $key );
+			}
 
 			/*Gutentor color palatte*/
 			delete_option( 'gutentor_color_palatte' );
@@ -1283,6 +1283,43 @@ function gutentor_get_post_types() {
 	return $options;
 }
 
+/**
+ * Get Post Types.
+ *
+ * @since 2.1.0
+ */
+function gutentor_admin_get_post_types( $excludes = array(), $includes = array() ) {
+
+	$post_types = get_post_types(
+		array(
+			'public' => true,
+		),
+		'objects'
+	);
+	$exclude_pt = array(
+		'edd_wish_list',
+		'elementor_library',
+		'page',
+		'post',
+		'attachment',
+	);
+	$exclude_pt = array_unique( array_merge( $exclude_pt, $excludes ) );
+	$exclude_pt = array_diff( $exclude_pt, $includes );
+	$exclude_pt = apply_filters( 'gutentor_admin_get_post_types', $exclude_pt, $excludes, $includes );
+
+	$options = array();
+	foreach ( $post_types as $post_type ) {
+		if ( in_array( $post_type->name, $exclude_pt ) ) {
+			continue;
+		}
+		$options[] = array(
+			'value' => $post_type->name,
+			'label' => $post_type->label,
+		);
+	}
+	return $options;
+}
+
 function gutentor_is_array_empty( $array ) {
 	foreach ( $array as $key => $val ) {
 		if ( trim( $val ) !== '' ) {
@@ -1342,6 +1379,16 @@ if ( ! function_exists( 'gutentor_is_edd_favorites_active' ) ) {
 }
 
 /**
+ * check if TemplateBurg activated
+ */
+if ( ! function_exists( 'gutentor_is_templateburg_active' ) ) {
+
+	function gutentor_is_templateburg_active() {
+		return class_exists( 'Templateberg' ) ? true : false;
+	}
+}
+
+/**
  * Custom Edd Review
  */
 if ( ! function_exists( 'gutentor_custom_edd_review' ) ) {
@@ -1387,5 +1434,64 @@ if ( ! function_exists( 'gutentor_custom_edd_review' ) ) {
 		$output .= '</div>';
 		$output .= '</div>';
 		return $output;
+	}
+}
+
+/**
+ * Just to fix this
+ *  ERROR | Extension 'mysql_' is deprecated since PHP 5.5 and removed since PHP 7.0; Use mysqli instead
+ *  ERROR | Extension 'mysql_' is deprecated since PHP 5.5 and removed since PHP 7.0; Use mysqli instead
+ *
+ * function mysql_to_rfc3339 Copied from wp-includes\functions.php.
+ *
+ * @param string $date_string Date string to parse and format.
+ * @return string Date formatted for ISO8601 without time zone.
+ */
+if ( ! function_exists( 'gutentor_mysql_to_rfc3339' ) ) {
+	function gutentor_mysql_to_rfc3339( $date_string ) {
+		return mysql2date( 'Y-m-d\TH:i:s', $date_string, false );
+	}
+}
+
+/**
+ * Just to fix this
+ * has_block doesn't return true when a block is inside a reusable block #18272
+ * https://github.com/WordPress/gutenberg/issues/18272
+ *
+ * Alternative of wp-includes\blocks.php has_block line 296
+ *
+ * @param string                  $block_name Full Block type to look for.
+ * @param int|string|WP_Post|null $post Optional. Post content, post ID, or post object. Defaults to global $post.
+ *
+ * @return bool Whether the post content contains the specified block.
+ * @since 3.0.3
+ */
+if ( ! function_exists( 'gutentor_has_block' ) ) {
+	function gutentor_has_block( $block_name, $post = null ) {
+		$has_block = false;
+		if ( has_block( $block_name, $post ) ) {
+			$has_block = true;
+		} else {
+			if ( ! is_string( $post ) ) {
+				$wp_post = get_post( $post );
+				if ( $wp_post instanceof WP_Post ) {
+					$post = $wp_post->post_content;
+				}
+			}
+			$blocks = parse_blocks( $post );
+			if ( ! is_array( $blocks ) || empty( $blocks ) ) {
+				$has_block = false;
+			} else {
+				foreach ( $blocks as $block ) {
+					if ( $block['blockName'] === 'core/block' && ! empty( $block['attrs']['ref'] ) ) {
+						if ( has_block( $block_name, $block['attrs']['ref'] ) ) {
+							$has_block = true;
+							break;
+						}
+					}
+				}
+			}
+		}
+		return $has_block;
 	}
 }

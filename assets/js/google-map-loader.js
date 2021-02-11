@@ -1,7 +1,7 @@
 const initMapScript = () => {
-	let maps = [];
-	maps = window.gutentorGoogleMaps;
-	if( maps){
+    let maps = [];
+    maps = window.gutentorGoogleMaps;
+    if( maps){
         maps.forEach( map => {
             const googleMap = new google.maps.Map( document.getElementById( map.container ), {
                 center: {
@@ -35,7 +35,7 @@ const initMapScript = () => {
                 });
             }
 
-            if (  map.attributes.markers && 0 < map.attributes.markers.length ) {
+            if ( map.attributes.markers && 0 < map.attributes.markers.length ) {
                 map.attributes.markers.forEach( marker => {
                     const position = new google.maps.LatLng( marker.latitude, marker.longitude );
 
@@ -46,23 +46,25 @@ const initMapScript = () => {
                     });
 
                     if ( marker.title || marker.description ) {
-                        const contentString = `<div class="gutentor-map-overview"><h6 class="gutentor-map-overview-title">${ marker.title }</h6><div class="gutentor-map-overview-content">${ marker.description ? `<p>${ marker.description }</p>` : '' }</div></div>`;
-
-                        const infowindow = new google.maps.InfoWindow({
-                            content: contentString
-                        });
+                        if (!window.infoWindow) {
+                            window.infoWindow = new google.maps.InfoWindow();
+                        }
 
                         mark.addListener( 'click', () => {
-                            infowindow.open( googleMap, mark );
+                            if (!window.infoWindow) return;
+
+                            window.infoWindow.setContent( getInfoWindowContent( marker ) );
+                            window.infoWindow.open( googleMap, mark );
                         });
                     }
                 });
             }
         });
-
     }
 };
 
+function getInfoWindowContent( marker ) {
+    return `<div class="gutentor-map-overview"><h6 class="gutentor-map-overview-title">${ marker.title }</h6><div class="gutentor-map-overview-content">${ marker.description ? `<p>${ marker.description }</p>` : '' }</div></div>`;
+}
+
 window.initMapScript = initMapScript;
-
-

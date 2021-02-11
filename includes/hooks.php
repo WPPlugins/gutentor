@@ -355,7 +355,7 @@ class Gutentor_Hooks {
 						'slug'  => 'maroon',
 						'color' => '#800000',
 					),
-					
+
 				);
 			}
 
@@ -520,7 +520,7 @@ class Gutentor_Hooks {
 		/*
 		Gutentor Specific CSS/JS */
 		wp_register_style(
-			'gutentor-css', // Handle.
+			'gutentor', // Handle.
 			GUTENTOR_URL . 'dist/blocks.style.build.css',
 			array( 'wp-editor' ), // Dependency to include the CSS after it.
 			GUTENTOR_VERSION // Version: File modification time.
@@ -528,19 +528,19 @@ class Gutentor_Hooks {
 
 		/*Gutentor Woo CSS/JS*/
 		wp_register_style(
-			'gutentor-woo-css', // Handle.
+			'gutentor-woo', // Handle.
 			GUTENTOR_URL . 'dist/gutentor-woocommerce.css',
 			array( 'wp-editor' ), // Dependency to include the CSS after it.
 			GUTENTOR_VERSION // Version: File modification time.
 		);
 
-        /*Gutentor Edd CSS/JS*/
-        wp_register_style(
-            'gutentor-edd-css', // Handle.
-            GUTENTOR_URL . 'dist/gutentor-edd.css',
-            array( 'wp-editor' ), // Dependency to include the CSS after it.
-            GUTENTOR_VERSION // Version: File modification time.
-        );
+		/*Gutentor Edd CSS/JS*/
+		wp_register_style(
+			'gutentor-edd', // Handle.
+			GUTENTOR_URL . 'dist/gutentor-edd.css',
+			array( 'wp-editor' ), // Dependency to include the CSS after it.
+			GUTENTOR_VERSION // Version: File modification time.
+		);
 
 		wp_register_script(
 			'gutentor-block', // Handle.
@@ -599,8 +599,8 @@ class Gutentor_Hooks {
 			Load Frontend only
 			Used By: gutentor/counter-box and gutentor/e3
 			*/
-			if ( has_block( 'gutentor/counter-box' )
-				|| has_block( 'gutentor/e3' ) ) {
+			if ( gutentor_has_block( 'gutentor/counter-box' )
+				|| gutentor_has_block( 'gutentor/e3' ) ) {
 				wp_enqueue_script( 'countUp' );
 			}
 
@@ -609,8 +609,8 @@ class Gutentor_Hooks {
 			Load Frontend only
 			Used by: gutentor/filter
 			*/
-			if ( has_block( 'gutentor/filter' )
-				|| has_block( 'gutentor/m10' ) ) {
+			if ( gutentor_has_block( 'gutentor/filter' )
+				|| gutentor_has_block( 'gutentor/m10' ) ) {
 				/*isotope JS*/
 				wp_enqueue_script( 'isotope' );
 			}
@@ -620,8 +620,8 @@ class Gutentor_Hooks {
 			Load Frontend only
 			Used By: gutentor/progress-bar and gutentor/e9
 			*/
-			if ( has_block( 'gutentor/progress-bar' )
-				|| has_block( 'gutentor/e9' ) ) {
+			if ( gutentor_has_block( 'gutentor/progress-bar' )
+				|| gutentor_has_block( 'gutentor/e9' ) ) {
 				/*Easy Pie Chart Js*/
 				wp_enqueue_script( 'jquery-easypiechart' );
 			}
@@ -636,12 +636,12 @@ class Gutentor_Hooks {
 			gutentor/gallery and
 			gutentor/filter
 			*/
-			if ( has_block( 'gutentor/video-popup' )
-				|| has_block( 'gutentor/e11' )
-				|| has_block( 'gutentor/e2' )
-				|| has_block( 'gutentor/gallery' )
-				|| has_block( 'gutentor/filter' )
-				|| has_block( 'gutentor/m10' )
+			if ( gutentor_has_block( 'gutentor/video-popup' )
+				|| gutentor_has_block( 'gutentor/e11' )
+				|| gutentor_has_block( 'gutentor/e2' )
+				|| gutentor_has_block( 'gutentor/gallery' )
+				|| gutentor_has_block( 'gutentor/filter' )
+				|| gutentor_has_block( 'gutentor/m10' )
 			) {
 				/*Maginific popup*/
 				wp_enqueue_style( 'magnific-popup' );
@@ -661,11 +661,11 @@ class Gutentor_Hooks {
 			gutentor/p3
 			if pro installed
 			*/
-			if ( has_block( 'gutentor/image-slider' )
-				|| has_block( 'gutentor/m5' )
-				|| has_block( 'gutentor/m0' )
-				|| has_block( 'gutentor/p3' )
-				|| has_block( 'gutentor/t3' )
+			if ( gutentor_has_block( 'gutentor/image-slider' )
+				|| gutentor_has_block( 'gutentor/m5' )
+				|| gutentor_has_block( 'gutentor/m0' )
+				|| gutentor_has_block( 'gutentor/p3' )
+				|| gutentor_has_block( 'gutentor/t3' )
 				|| function_exists( 'gutentor_pro' )
 			) {
 				/*Slick*/
@@ -682,8 +682,8 @@ class Gutentor_Hooks {
 			gutentor/counter-box
 			gutentor/e3
 			*/
-			if ( has_block( 'gutentor/counter-box' ) || has_block( 'gutentor/e3' ) ||
-				has_block( 'gutentor/progress-bar' ) || has_block( 'gutentor/e9' ) ) {
+			if ( gutentor_has_block( 'gutentor/counter-box' ) || gutentor_has_block( 'gutentor/e3' ) ||
+				gutentor_has_block( 'gutentor/progress-bar' ) || gutentor_has_block( 'gutentor/e9' ) ) {
 				wp_enqueue_script( 'waypoints' );
 			}
 
@@ -693,8 +693,8 @@ class Gutentor_Hooks {
 			Used By:
 			gutentor/gallery
 			*/
-			if ( has_block( 'gutentor/gallery' )
-				|| has_block( 'gutentor/m10' ) ) {
+			if ( gutentor_has_block( 'gutentor/gallery' )
+				|| gutentor_has_block( 'gutentor/m10' ) ) {
 				wp_enqueue_script( 'masonry' );
 			}
 
@@ -704,7 +704,7 @@ class Gutentor_Hooks {
 			Used By:
 			gutentor/p4
 			*/
-			if ( has_block( 'gutentor/p4' ) ) {
+			if ( gutentor_has_block( 'gutentor/p4' ) ) {
 				wp_enqueue_script( 'flexMenu' );
 			}
 
@@ -712,7 +712,7 @@ class Gutentor_Hooks {
 			webticker js
 			Load Frontend only
 			/**/
-			if ( has_block( 'gutentor/p5' ) ) {
+			if ( gutentor_has_block( 'gutentor/p5' ) ) {
 				wp_enqueue_script( 'acmeticker' );
 			}
 
@@ -720,7 +720,7 @@ class Gutentor_Hooks {
 			theia-sticky-sidebar' js
 			Load Frontend only
 			*/
-			if ( has_block( 'gutentor/m4' ) ) {
+			if ( gutentor_has_block( 'gutentor/m4' ) ) {
 				wp_enqueue_script( 'theia-sticky-sidebar' );
 			}
 
@@ -731,8 +731,8 @@ class Gutentor_Hooks {
 			gutentor/google-map
 			gutentor/e4
 			*/
-			if ( has_block( 'gutentor/google-map' )
-				|| has_block( 'gutentor/e4' ) ) {
+			if ( gutentor_has_block( 'gutentor/google-map' )
+				|| gutentor_has_block( 'gutentor/e4' ) ) {
 
 				// Get the API key
 				if ( gutentor_get_options( 'gutentor_map_api' ) ) {
@@ -791,8 +791,34 @@ class Gutentor_Hooks {
 	}
 
 	/**
+	 * check if load optimizes css
+	 *
+	 * @since    3.0.3
+	 * @access   public
+	 *
+	 * @param null
+	 * @return boolean
+	 */
+	function is_load_optimized_css() {
+		if ( ! is_singular() ) {
+			return false;
+		}
+		$css_info = get_post_meta( get_the_ID(), 'gutentor_css_info', true );
+		if ( $css_info && isset( $css_info['load_optimized_css'] ) && $css_info['load_optimized_css'] ) {
+			return true;
+		}
+		if ( ! $css_info || ! isset( $css_info['version'] ) ||
+			! gutentor_get_options( 'gutentor_load_optimized_css' )  ||
+            ! isset( $css_info['load_optimized_css'] ) || ! $css_info['load_optimized_css']
+		) {
+			return false;
+		}
+		return true;
+	}
+
+	/**
 	 * Load gutentor scripts at last
-	 * Becuase it has lot of dependency
+	 * Because it has lot of dependency
 	 *
 	 * @since    2.1.2
 	 * @access   public
@@ -804,26 +830,24 @@ class Gutentor_Hooks {
 		if ( ! $this->library_loaded ) {
 			return false;
 		}
-		/*Gutentor Specific CSS/JS*/
-		$css_info = get_post_meta( get_the_ID(), 'gutentor_css_info', true );
 
 		/*Dont load on new version*/
-		if ( ! $css_info || ! isset( $css_info['version'] ) || ! gutentor_get_options( 'gutentor_load_optimized_css' ) ) {
-			wp_enqueue_style( 'gutentor-css' );
-			wp_style_add_data( 'gutentor-css', 'rtl', 'replace' );
+		if ( ! $this->is_load_optimized_css() ) {
+			wp_enqueue_style( 'gutentor' );
+			wp_style_add_data( 'gutentor', 'rtl', 'replace' );
 		}
 
 		/*For WooCommerce*/
 		if ( gutentor_is_woocommerce_active() ) {
-			wp_enqueue_style( 'gutentor-woo-css' );
-			wp_style_add_data( 'gutentor-woo-css', 'rtl', 'replace' );
+			wp_enqueue_style( 'gutentor-woo' );
+			wp_style_add_data( 'gutentor-woo', 'rtl', 'replace' );
 		}
 
-        /*For Edd*/
-        if ( gutentor_is_edd_active() ) {
-            wp_enqueue_style( 'gutentor-edd-css' );
-            wp_style_add_data( 'gutentor-edd-css', 'rtl', 'replace' );
-        }
+		/*For Edd*/
+		if ( gutentor_is_edd_active() ) {
+			wp_enqueue_style( 'gutentor-edd' );
+			wp_style_add_data( 'gutentor-edd', 'rtl', 'replace' );
+		}
 
 		wp_enqueue_script( 'gutentor-block' );
 		wp_localize_script(
@@ -857,25 +881,24 @@ class Gutentor_Hooks {
 	 */
 	public function block_editor_assets() { // phpcs:ignore
 
-	    //edd wishlist scripts loads in backend
-	    if(function_exists('edd_wl_print_scripts')){
-            edd_wl_print_scripts();
-        }
-
+		// edd wishlist scripts loads in backend
+		if ( function_exists( 'edd_wl_print_scripts' ) ) {
+			edd_wl_print_scripts();
+		}
 
 		// Scripts.
 		wp_enqueue_script(
-			'gutentor-js', // Handle.
+			'gutentor', // Handle.
 			GUTENTOR_URL . 'dist/blocks.build.js', // Block.build.js: We register the block here. Built with Webpack.
 			array( 'jquery', 'lodash', 'wp-api', 'wp-i18n', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-keycodes', 'wp-plugins', 'wp-rich-text', 'wp-viewport' ), // Dependencies, defined above.
 			GUTENTOR_VERSION, // Version: File modification time.
 			true // Enqueue the script in the footer.
 		);
 
-		wp_set_script_translations( 'gutentor-js', 'gutentor' );
+		wp_set_script_translations( 'gutentor', 'gutentor' );
 
 		wp_localize_script(
-			'gutentor-js',
+			'gutentor',
 			'gutentor',
 			array(
 				'currentTheme'                    => get_template(),
@@ -940,6 +963,7 @@ class Gutentor_Hooks {
 				'postFeaturedFormatsColors'       => gutentor_post_featured_format_colors(),
 				'postTypeList'                    => gutentor_get_post_types(),
 				'is_woocommerce_active'           => gutentor_is_woocommerce_active(),
+				'is_templateburg_active'          => gutentor_is_templateburg_active(),
 				'edd'                             => array(
 					'active'   => gutentor_is_edd_active(),
 					'review'   => gutentor_is_edd_review_active(),
@@ -962,7 +986,7 @@ class Gutentor_Hooks {
 
 		// Scripts.
 		wp_enqueue_script(
-			'gutentor-editor-block-js', // Handle.
+			'gutentor-editor-block', // Handle.
 			GUTENTOR_URL . 'assets/js/block-editor' . GUTENTOR_SCRIPT_PREFIX . '.js',
 			array( 'jquery' ), // Dependencies, defined above.
 			GUTENTOR_VERSION, // Version: File modification time.
@@ -970,17 +994,17 @@ class Gutentor_Hooks {
 		);
 
 		/*Frontend styles*/
-		wp_enqueue_style( 'gutentor-css' );
-		wp_style_add_data( 'gutentor-css', 'rtl', 'replace' );
+		wp_enqueue_style( 'gutentor' );
+		wp_style_add_data( 'gutentor', 'rtl', 'replace' );
 
 		// Backend only styles.
 		wp_enqueue_style(
-			'gutentor-editor-css', // Handle.
+			'gutentor-editor', // Handle.
 			GUTENTOR_URL . 'dist/blocks.editor.build.css',
 			array( 'wp-edit-blocks' ), // Dependency to include the CSS after it.
 			GUTENTOR_VERSION // Version: File modification time.
 		);
-		wp_style_add_data( 'gutentor-editor-css', 'rtl', 'replace' );
+		wp_style_add_data( 'gutentor-editor', 'rtl', 'replace' );
 
 	}
 
@@ -1041,12 +1065,17 @@ class Gutentor_Hooks {
 	function gutentor_redirect_page_template( $template ) {
 		$post          = get_post();
 		$page_template = get_post_meta( $post->ID, '_wp_page_template', true );
+		$g_template    = false;
 		if ( 'template-gutentor-full-width.php' == basename( $page_template ) ) {
-			$template = GUTENTOR_PATH . '/page-templates/template-gutentor-full-width.php';
-			return $template;
+			$g_template = true;
+			$template   = GUTENTOR_PATH . '/page-templates/template-gutentor-full-width.php';
 		} elseif ( 'template-gutentor-canvas.php' == basename( $page_template ) ) {
-			$template = GUTENTOR_PATH . '/page-templates/template-gutentor-canvas.php';
-			return $template;
+			$g_template = true;
+			$template   = GUTENTOR_PATH . '/page-templates/template-gutentor-canvas.php';
+		}
+		if ( $g_template ) {
+			remove_action( 'template_include', array( 'WC_Template_Loader', 'template_loader' ) );
+
 		}
 		return $template;
 	}

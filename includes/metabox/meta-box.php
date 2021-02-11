@@ -63,7 +63,7 @@ if ( ! class_exists( 'Gutentor_Custom_Meta_Box' ) ) :
 		 */
 		public function enqueue_meta_box_script() {
 			if ( gutentor_is_edit_page() && 'download' === get_post_type() ) {
-				wp_enqueue_style( 'gutentor-meta-box-css', GUTENTOR_URL . '/includes/metabox/meta-box.css', array(), '1.0.0' );
+				wp_enqueue_style( 'gutentor-meta-box', GUTENTOR_URL . '/includes/metabox/meta-box.css', array(), '1.0.0' );
 			}
 		}
 
@@ -71,8 +71,16 @@ if ( ! class_exists( 'Gutentor_Custom_Meta_Box' ) ) :
 		 * Meta box initialization.
 		 */
 		public function init_metabox() {
-			add_action( 'add_meta_boxes', array( $this, 'add_metabox' ) );
-			add_action( 'save_post', array( $this, 'save_metabox' ), 10, 2 );
+            $options = get_option( 'gutentor_settings_options' );
+            $value   = false;
+            if ( isset( $options['gutentor_enable_edd_demo_url'] ) && ! empty( $options['gutentor_enable_edd_demo_url'] ) ) {
+                $value = $options['gutentor_enable_edd_demo_url'];
+            }
+            if( $value){
+                add_action( 'add_meta_boxes', array( $this, 'add_metabox' ) );
+                add_action( 'save_post', array( $this, 'save_metabox' ), 10, 2 );
+            }
+
 		}
 
 		/**

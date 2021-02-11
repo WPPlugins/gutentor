@@ -582,7 +582,7 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 		protected function prepare_date_response( $date_gmt, $date = null ) {
 			// Use the date if passed.
 			if ( isset( $date ) ) {
-				return mysql_to_rfc3339( $date );
+				return gutentor_mysql_to_rfc3339( $date );
 			}
 
 			// Return null if $date_gmt is empty/zeros.
@@ -591,7 +591,7 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 			}
 
 			// Return the formatted datetime.
-			return mysql_to_rfc3339( $date_gmt );
+			return gutentor_mysql_to_rfc3339( $date_gmt );
 		}
 
 		/**
@@ -828,10 +828,14 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 			$data['term_id']          = $term->term_id;
 			$data['term_taxonomy_id'] = $term->term_taxonomy_id;
 
-			$taxonomy = $request->get_param( 'taxonomy' ) ? $request->get_param( 'taxonomy' ) : 'category';
+			$taxonomy               = $request->get_param( 'taxonomy' ) ? $request->get_param( 'taxonomy' ) : 'category';
+            /*custom thumbnail*/
+            $taxonomy_allow         = array( 'category','post_tag','product_tag','download_category','download_tag' );
+
 			if ( $taxonomy === 'product_cat' ) {
 				$thumbnail_id = get_term_meta( $term->term_id, 'thumbnail_id', true );
-			} elseif ( $taxonomy === 'category' || $taxonomy === 'post_tag' || $taxonomy === 'product_tag' ) {
+			}
+			elseif ( in_array( $taxonomy, $taxonomy_allow )  ) {
 				$gutentor_meta = get_term_meta( $term->term_id, 'gutentor_meta', true );
 				$thumbnail_id  = isset( $gutentor_meta['featured-image'] ) ? $gutentor_meta['featured-image'] : '';
 			}
@@ -885,6 +889,15 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 					$data['_embedded']['wp:featuredmedia'][] = $attach_data;
 
 				}
+				else{
+                    // Use the same method image_downsize() does.
+                    $image_src = wp_get_attachment_url( $thumbnail_id );
+                    if ( $image_src ) {
+                        $attach_data['source_url'] = $image_src;
+                    }
+
+                    $data['_embedded']['wp:featuredmedia'][] = $attach_data;
+                }
 			}
 
 			$data = apply_filters( "gutentor_rest_prepare_categories_data_{$term->taxonomy}", $data, $term, $request );

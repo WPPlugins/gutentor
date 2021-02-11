@@ -160,6 +160,7 @@ class Gutentor {
 		/* admin */
 		require_once GUTENTOR_PATH . 'includes/admin/class-gutentor-helper.php';
 		require_once GUTENTOR_PATH . 'includes/admin/class-gutentor-admin.php';
+		require_once GUTENTOR_PATH . 'includes/admin/settings/class-admin-settings.php';
 
 		/*Widget*/
 		require_once GUTENTOR_PATH . 'includes/sidebar-widget/class-gutentor-wp-block-widget.php';
@@ -267,9 +268,10 @@ class Gutentor {
 		/*Adding Admin Body Class*/
 		$this->loader->add_filter( 'admin_body_class', $plugin_hooks, 'add_admin_body_class' );
 
-		/*Adding page templates*/
-		$this->loader->add_filter( 'theme_page_templates', $plugin_hooks, 'gutentor_add_page_template' );
-		$this->loader->add_filter( 'page_template', $plugin_hooks, 'gutentor_redirect_page_template' );
+		/*Adding page templates
+		From 3.0.3 replaced by gutentor\includes\admin\settings\class-admin-settings.php*/
+//		$this->loader->add_filter( 'theme_page_templates', $plugin_hooks, 'gutentor_add_page_template' );
+//		$this->loader->add_filter( 'page_template', $plugin_hooks, 'gutentor_redirect_page_template' );
 
 		/*Adding style*/
 		$this->loader->add_filter( 'wp_kses_allowed_html', $plugin_hooks, 'allow_style_tags' );

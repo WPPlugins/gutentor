@@ -109,7 +109,7 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 		 * @since    3.0.0
 		 * @access   public
 		 *
-		 * @return array
+		 * @return void
 		 */
 		public function set_unique_blocks( $post_id ) {
 			$css_info = get_post_meta( $post_id, 'gutentor_css_info', true );
@@ -336,9 +336,9 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 			endswitch;
 
 			/*return file url*/
-			if( $is_file){
-			    return $file_url;
-            }
+			if ( $is_file ) {
+				return $file_url;
+			}
 
 			/*Get/Fetch CSS*/
 			if ( $file_url ) {
@@ -398,55 +398,55 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 				}
 
 				/*Post/Tax Type*/
-                $types = array(
-                    'gutentor/p1',
-                    'gutentor/p2',
-                    'gutentor/p3',
-                    'gutentor/p4',
-                    'gutentor/p5',
-                    'gutentor/p6',
-                    'gutentor/t1',
-                    'gutentor/t2',
-                    'gutentor/t3',
-                );
-                if ( ! empty( array_intersect( $blocks, $types ) ) ) {
-                    $block_css .= $this->get_static_css( 'global-type' );
-                }
+				$types = array(
+					'gutentor/p1',
+					'gutentor/p2',
+					'gutentor/p3',
+					'gutentor/p4',
+					'gutentor/p5',
+					'gutentor/p6',
+					'gutentor/t1',
+					'gutentor/t2',
+					'gutentor/t3',
+				);
+				if ( ! empty( array_intersect( $blocks, $types ) ) ) {
+					$block_css .= $this->get_static_css( 'global-type' );
+				}
 
 				/*Widget*/
-                $widgets = array(
-                    'gutentor/about-block',
-                    'gutentor/accordion',
-                    'gutentor/author-profile',
-                    'gutentor/blog-post',
-                    'gutentor/call-to-action',
-                    'gutentor/content-box',
-                    'gutentor/count-down',
-                    'gutentor/counter-box',
-                    'gutentor/divider',
-                    'gutentor/featured-block',
-                    'gutentor/gallery',
-                    'gutentor/google-map',
-                    'gutentor/icon-box',
-                    'gutentor/image-box',
-                    'gutentor/image-slider',
-                    'gutentor/list',
-                    'gutentor/notification',
-                    'gutentor/opening-hours',
-                    'gutentor/pricing',
-                    'gutentor/progress-bar',
-                    'gutentor/restaurant-menu',
-                    'gutentor/show-more',
-                    'gutentor/social',
-                    'gutentor/tabs',
-                    'gutentor/team',
-                    'gutentor/testimonial',
-                    'gutentor/timeline',
-                    'gutentor/video-popup',
-                );
-                if ( ! empty( array_intersect( $blocks, $widgets ) ) ) {
-                    $block_css .= $this->get_static_css( 'global-widget' );
-                }
+				$widgets = array(
+					'gutentor/about-block',
+					'gutentor/accordion',
+					'gutentor/author-profile',
+					'gutentor/blog-post',
+					'gutentor/call-to-action',
+					'gutentor/content-box',
+					'gutentor/count-down',
+					'gutentor/counter-box',
+					'gutentor/divider',
+					'gutentor/featured-block',
+					'gutentor/gallery',
+					'gutentor/google-map',
+					'gutentor/icon-box',
+					'gutentor/image-box',
+					'gutentor/image-slider',
+					'gutentor/list',
+					'gutentor/notification',
+					'gutentor/opening-hours',
+					'gutentor/pricing',
+					'gutentor/progress-bar',
+					'gutentor/restaurant-menu',
+					'gutentor/show-more',
+					'gutentor/social',
+					'gutentor/tabs',
+					'gutentor/team',
+					'gutentor/testimonial',
+					'gutentor/timeline',
+					'gutentor/video-popup',
+				);
+				if ( ! empty( array_intersect( $blocks, $widgets ) ) ) {
+					$block_css .= $this->get_static_css( 'global-widget' );
+				}
 
 				foreach ( $blocks as $block ) {
 					$block_css .= $this->get_static_css( $block );
@@ -492,10 +492,11 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 					update_post_meta( $post_id, 'gutentor_dynamic_css', $minified_css );
 					$prev_css_info = get_post_meta( $post_id, 'gutentor_css_info', true );
 					$css_info      = array(
-						'version'       => sanitize_text_field( GUTENTOR_VERSION ),
-						'saved_version' => isset( $prev_css_info['saved_version'] ) ? absint( $prev_css_info['saved_version'] + 1 ) : 1,
-						'is_rtl'        => is_rtl(),
-						'blocks'        => array_map( 'sanitize_text_field', $params['blocks'] ),
+						'version'            => sanitize_text_field( GUTENTOR_VERSION ),
+						'saved_version'      => isset( $prev_css_info['saved_version'] ) ? absint( $prev_css_info['saved_version'] + 1 ) : 1,
+						'is_rtl'             => is_rtl(),
+						'blocks'             => array_map( 'sanitize_text_field', $params['blocks'] ),
+						'load_optimized_css' => gutentor_get_options( 'gutentor_load_optimized_css' ),
 					);
 					update_post_meta( $post_id, 'gutentor_css_info', $css_info );
 					$message[] = __( 'Successfully saved gutentor dynamic css', 'gutentor' );
@@ -1012,11 +1013,10 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 				</style>
 				<?php
 			}
-			if ( has_block( 'gutentor/p1' )
-				|| has_block(
-					'gutentor/p2'
-					|| has_block( 'gutentor/p6' )
-				) ) {
+			if ( gutentor_has_block( 'gutentor/p1' ) ||
+				gutentor_has_block( 'gutentor/p2' ) ||
+				gutentor_has_block( 'gutentor/p6' )
+			) {
 				?>
 				<style type="text/css">
 					<?php
@@ -1026,7 +1026,7 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 				</style>
 				<?php
 			}
-			if ( has_block( 'gutentor/p6' ) ) {
+			if ( gutentor_has_block( 'gutentor/p6' ) ) {
 				?>
 				<style type="text/css">
 					<?php
@@ -1120,16 +1120,16 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 
 			if ( is_array( $blocks[1] ) ) {
 				/*global CSS*/
-				wp_enqueue_style( 'gutentor-global-css', GUTENTOR_URL . 'assets/css/global/global' . $is_rtl . '.css' );
+				wp_enqueue_style( 'gutentor-global', GUTENTOR_URL . 'assets/css/global/global' . $is_rtl . '.css' );
 
 				/*slick CSS*/
-				wp_enqueue_style( 'gutentor-slick-css', GUTENTOR_URL . 'assets/css/global/slick' . $is_rtl . '.css' );
+				wp_enqueue_style( 'gutentor-slick', GUTENTOR_URL . 'assets/css/global/slick' . $is_rtl . '.css' );
 
 				/*widget CSS*/
-				wp_enqueue_style( 'gutentor-widget-css', GUTENTOR_URL . 'assets/css/global/widget-global' . $is_rtl . '.css' );
+				wp_enqueue_style( 'gutentor-widget', GUTENTOR_URL . 'assets/css/global/widget-global' . $is_rtl . '.css' );
 
 				/*post CSS*/
-				wp_enqueue_style( 'gutentor-post-css', GUTENTOR_URL . 'assets/css/global/pg' . $is_rtl . '.css' );
+				wp_enqueue_style( 'gutentor-post', GUTENTOR_URL . 'assets/css/global/pg' . $is_rtl . '.css' );
 
 				foreach ( $blocks[1] as $key => $block_name ) {
 					switch ( $block_name ) {

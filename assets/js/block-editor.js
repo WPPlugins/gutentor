@@ -28,7 +28,7 @@
     });
 
     //close single Item data
-    gutentorDocument.on('click', '.gutentor-single-item-close-action', function () {
+    gutentorDocument.on('click', '.gutentor-single-item-close-action,.block-editor-block-contextual-toolbar-wrapper', function () {
         var this_button = $(this),
             this_column = this_button.closest('.gutentor-column-inside'),
             this_edit_actions = this_button.closest('.gutentor-single-item-edit-actions');

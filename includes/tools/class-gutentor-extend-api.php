@@ -255,34 +255,47 @@ if ( ! class_exists( 'Gutentor_Extend_Api' ) ) {
 
 		}
 
-		/**
-		 * Modify cart html if gutentor-attributes set
-		 *
-		 * @static
-		 * @access public
-		 * @since 2.1.9
-		 * @return string
-		 */
-		public function alter_cart_link( $output, $product, $args ) {
-			$attributes = isset( $args['gutentor-attributes'] ) ? $args['gutentor-attributes'] : false;
-			if ( ! $attributes ) {
-				return $output;
-			}
-			$icon              = '';
-			$btnClass          = isset( $attributes['pBtnCName'] ) ? $attributes['pBtnCName'] : '';
-			$default_class     = gutentor_concat_space( 'gutentor-button', 'gutentor-post-button', $btnClass );
-			$woo_class         = esc_attr( isset( $args['class'] ) ? $args['class'] : 'button' );
-			$icon_options      = ( isset( $attributes['pBtnIconOpt'] ) ) ? $attributes['pBtnIconOpt'] : '';
-			$icon_post_options = isset( $icon_options['position'] ) ? $icon_options['position'] : '';
-			if ( $icon_post_options == 'before' || $icon_post_options == 'after' ) {
-				$icon = ( isset( $attributes['pBtnIcon'] ) && $attributes['pBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['pBtnIcon']['value'] . '" ></i>' : '<i class="gutentor-button-icon fas fa-book" ></i>';
-			}
-			$output = '<a href="' . esc_url( $product->add_to_cart_url() ) . '" data-quantity="' . esc_attr( isset( $args['quantity'] ) ? $args['quantity'] : 1 ) . '" 
+        /**
+         * Modify cart html if gutentor-attributes set
+         *
+         * @static
+         * @access public
+         * @since 2.1.9
+         * @return string
+         */
+        public function alter_cart_link( $output, $product, $args ) {
+            $attributes = isset( $args['gutentor-attributes'] ) ? $args['gutentor-attributes'] : false;
+            $buttonType = isset( $args['gutentor-btn-type'] ) ? $args['gutentor-btn-type'] : false;
+            if ( ! $attributes ) {
+                return $output;
+            }
+            $icon = $default_class = $btnClass = $icon_position_class = '';
+            if($buttonType === 'featured') {
+                $btnClass            = isset( $attributes['pFPBtnCName'] ) ? $attributes['pFPBtnCName'] : '';
+                $default_class = gutentor_concat_space( 'gutentor-button', 'gutentor-post-featured-button',$btnClass );
+                $icon_options  = ( isset( $attributes['pFPBtnIconOpt'] ) ) ? $attributes['pFPBtnIconOpt'] : '';
+                $icon_position_class = GutentorButtonOptionsClasses( $icon_options );
+                if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
+                    $icon          = ( isset( $attributes['pFPBtnIcon'] ) && $attributes['pFPBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['pFPBtnIcon']['value'] . '" ></i>' : '';
+                }
+            }
+            else{
+                $btnClass          = isset( $attributes['pBtnCName'] ) ? $attributes['pBtnCName'] : '';
+                $default_class     = gutentor_concat_space( 'gutentor-button', 'gutentor-post-button', $btnClass );
+                $icon_options      = ( isset( $attributes['pBtnIconOpt'] ) ) ? $attributes['pBtnIconOpt'] : '';
+                $icon_position_class = GutentorButtonOptionsClasses( $icon_options );
+                if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
+                    $icon          = ( isset( $attributes['pBtnIcon'] ) && $attributes['pBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['pBtnIcon']['value'] . '" ></i>' : '';
+                }
+
+            }
+            $woo_class         = esc_attr( isset( $args['class'] ) ? $args['class'] : 'button' );
+            $output = '<a href="' . esc_url( $product->add_to_cart_url() ) . '" data-quantity="' . esc_attr( isset( $args['quantity'] ) ? $args['quantity'] : 1 ) . '" 
 			class="' . gutentor_concat_space( $default_class, $woo_class, GutentorButtonOptionsClasses( $icon_options ) ) . '" ' . ( isset( $args['attributes'] ) ? wc_implode_html_attributes( $args['attributes'] ) : '' ) . '>
 			' . $icon . '<span>' . esc_html( $product->add_to_cart_text() ) . '</span></a>';
-			return $output;
+            return $output;
 
-		}
+        }
 
 
 	}

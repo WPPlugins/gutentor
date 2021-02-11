@@ -4,9 +4,9 @@ Contributors: gutentor, acmeit, addonspress, codersantosh
 Donate link: https://www.gutentor.com/
 Tags: gutenberg, block, blocks, gutenberg blocks, editor, page-builder, visual editor, wysiwyg, design, google fonts, patterns, reusable, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg-blocks, gutenberg editor
 Requires at least: 5.0
-Tested up to: 5.6
+Tested up to: 5.6.1
 Requires PHP: 5.6.20
-Stable tag: 3.0.2
+Stable tag: 3.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -354,6 +354,22 @@ Yes, We provide Free Support via WordPress Support Forum https://wordpress.org/s
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 3.0.3 - 2021-02-05 =
+
+* Added: Gutentor Setting 0n WordPress Admin => Gutentor => Settings
+* Added: Enable Gutenberg Editor in Post Types on Gutentor Setting
+* Added: Enable Gutentor Page Templates in Post Types on Gutentor Setting
+* Updated: [Advanced List – Image Box](https://wordpress.org/support/topic/advanced-list-image-box/)
+* Updated: [Google Map Info Window](https://wordpress.org/support/topic/google-maps-bugs/)
+* Updated: Button Text hide for post type product and download
+* Updated: Removed css/js suffix from handler
+* Fixed: Duplicate CSS for Button for post type product and download
+* Fixed: [Reusable Block has_block](https://wordpress.org/support/topic/reusable-block-doesnt-work/)
+* Fixed: [Post Module – Load More Button](https://wordpress.org/support/topic/post-module-load-more-button/)
+* Fixed: Duplex Post (Type) button icon
+* Fixed: Gutentor Posts, view cart button for WooCommerce post type product
+* Fixed: Load Optimized CSS on some cases
 
 = 3.0.2 - 2020-12-29 =
 
