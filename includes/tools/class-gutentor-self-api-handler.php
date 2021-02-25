@@ -267,15 +267,22 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 					}
 					$final_attrs          = array_merge( $default_attr, $pBlock['attrs'] );
 					$final_attrs['paged'] = $paged;
-					if ( $term != 'default' ) {
+					if ( $term && $term != 'default' ) {
 						if ( $term != 'gAll' ) {
 							$final_attrs['pTaxType'] = $taxonomy;
 							$final_attrs['pTaxTerm'] = $term;
 						} else {
-							$final_attrs['pTaxType'] = '';
-							$final_attrs['pTaxTerm'] = '';
+						    if( $request->get_param( 'allOpt' ) && 'inherit' != $request->get_param( 'allOpt' )){
+						        $final_attrs['pTaxType'] = '';
+                                $final_attrs['pTaxTerm'] = '';
+                            }
 						}
 					}
+
+					/*Search Query*/
+                    if( $request->get_param( 's' )){
+                        $final_attrs['s'] = $request->get_param( 's' );
+                    }
 
 					$response = array();
 
@@ -325,7 +332,13 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 							$query_args['term'] = $final_attrs['pTaxTerm'];
 						}
 					}
+					/*Search query*/
+                    if ( isset( $final_attrs['s'] ) && ! empty( $final_attrs['s'] ) ) {
+                        $query_args['s'] = $final_attrs['s'];
+                    }
+
 					$the_query = new WP_Query( gutentor_get_query( $query_args ) );
+
 					wp_reset_postdata();
 					$max_num_pages             = $the_query->max_num_pages;
 					$response['max_num_pages'] = $max_num_pages;

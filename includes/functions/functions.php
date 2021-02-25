@@ -147,12 +147,12 @@ if ( ! function_exists( 'gutentor_generate_css' ) ) {
  * @return string
  */
 if ( ! function_exists( 'gutentor_text_length' ) ) {
-	function gutentor_text_length( $the_excerpt, $excerpt_length = 200, $in_words = false ) {
-		if ( ! $the_excerpt ) {
+	function gutentor_text_length( $original_excerpt, $excerpt_length = 200, $in_words = false ) {
+		if ( ! $original_excerpt ) {
 			return '';
 		}
 		/*remove style tags*/
-		$the_excerpt = preg_replace( '`\[[^\]]*\]`', '', $the_excerpt );
+		$the_excerpt = preg_replace( '`\[[^\]]*\]`', '', $original_excerpt );
 		$the_excerpt = strip_shortcodes( $the_excerpt );
 		$the_excerpt = wp_strip_all_tags( $the_excerpt );
 		if ( $in_words ) {
@@ -165,7 +165,7 @@ if ( ! function_exists( 'gutentor_text_length' ) ) {
 				$the_excerpt = $the_excerpt ? substr( $the_excerpt, 0, (int) $excerpt_length ) . '&hellip;' : '';
 			}
 		}
-		return $the_excerpt;
+		return apply_filters( 'gutentor_text_length', $the_excerpt, $original_excerpt, $excerpt_length, $in_words );
 	}
 }
 /**
@@ -182,7 +182,8 @@ if ( ! function_exists( 'gutentor_get_excerpt_by_id' ) ) {
 		if ( ! $the_excerpt ) {
 			$the_excerpt = $the_post->post_content;
 		}
-		return gutentor_text_length( $the_excerpt, $length, $in_words_con );
+		$the_excerpt = gutentor_text_length( $the_excerpt, $length, $in_words_con );
+		return apply_filters( 'gutentor_get_excerpt_by_id', $the_excerpt, $post_id, $excerpt_length, $in_words_con );
 	}
 }
 
@@ -198,7 +199,9 @@ if ( ! function_exists( 'gutentor_get_term_description' ) ) {
 		$the_excerpt    = $term->description;
 		$in_words_con   = ( $in_words ) ? $in_words : false;
 		$excerpt_length = ( $length ) ? $length : 200;
-		return gutentor_text_length( $the_excerpt, $excerpt_length, $in_words_con );
+		$the_excerpt    = gutentor_text_length( $the_excerpt, $excerpt_length, $in_words_con );
+		return apply_filters( 'gutentor_get_term_description', $the_excerpt, $term, $excerpt_length, $in_words_con );
+
 	}
 }
 
@@ -1152,7 +1155,7 @@ function gutentor_get_query( $attr ) {
 		$query_args       = gutentor_set_product_order_order_by( $product_order_by, $product_order, $query_args );
 
 	} else {
-		$query_args['orderby'] = isset( $attr['orderBy'] ) ? $attr['orderBy'] : 'date';
+		$query_args['orderby'] = isset( $attr['orderby'] ) ? $attr['orderby'] : 'date';
 		$query_args['order']   = isset( $attr['order'] ) ? $attr['order'] : 'desc';
 	}
 
@@ -1174,6 +1177,9 @@ function gutentor_get_query( $attr ) {
 	}
 	if ( isset( $attr['post__not_in'] ) && $attr['post__not_in'] ) {
 		$query_args['post__not_in'] = explode( ',', $attr['post__not_in'] );
+	}
+	if ( isset( $attr['s'] ) && $attr['s'] ) {
+		$query_args['s'] = $attr['s'];
 	}
 	return $query_args;
 }

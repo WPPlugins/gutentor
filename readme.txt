@@ -6,7 +6,7 @@ Tags: gutenberg, block, blocks, gutenberg blocks, editor, page-builder, visual e
 Requires at least: 5.0
 Tested up to: 5.6.1
 Requires PHP: 5.6.20
-Stable tag: 3.0.3
+Stable tag: 3.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,11 +14,13 @@ Advanced yet easy, Gutenberg editor page builder blocks. Create a masterpiece, p
 
 == Description ==
 
+[Gutentor Home](https://www.gutentor.com/) | [Documentation](https://www.gutentor.com/documentation/) | [Video Tutorials](https://www.youtube.com/watch?v=noppoc1zLIk&list=PLDLpZS3H6SMnpUnrU84LwFs9AAzTYcbmA) | [Demo 1](https://www.demo.gutentor.com/) | [Demo 2](https://www.demo.cosmoswp.com/)
+
 https://www.youtube.com/watch?v=bGMi7L78hVk
 
 === You might be surprised by all the features onboard at first. but once you get used to them you won't be able to live without them. ===
 
-It’s time for [Gutentor - Page Builder for Gutenberg](https://www.gutentor.com/). Try it now, Its Free!!!
+It’s time for [Gutentor - Page Builder for Gutenberg](https://www.gutentor.com/). Try it now, It's Free!!!
 
 Gutentor is a WordPress Page Building Gutenberg Blocks collections with unlimited possibilities to design a webpage. Building professional elegant websites using new WordPress editor Gutenberg with very ease and with no absolute codes is what Gutentor is designed for. A page builder experience that brings advanced capabilities and graceful design never seen before on any Page Builder. Work with any theme, create any design.
 
@@ -296,6 +298,19 @@ Gutentor widgets are independent blocks, a very simple way to create your site s
 
 - **Video Popup Widget:** The Video Popup Block display video from YouTube, Vimeo link or custom uploaded a video in popup mode with several styles. Advanced video control options are available.
 
+== Technical background for page speed ==
+
+Gutentor just does not help you to create your site more beautiful and quickly but it made your page speed much faster. Here are some technical reasons behind it.
+
+* Develop keeping in mind for Page Speed.
+* Gutentor creates a single minified CSS file for only used Gutentor blocks in the editor, for normal to advanced landing pages it is less than 50kb, for a simple page design 20kb or even less.
+* Unnecessary resources CSS/JS never loaded on your page.
+* Proper utilization of transients API.
+* Dynamic content loading whenever needed.
+* Google fonts load only if it is being used and unique font family/weight with a single request.
+* In build Optimization options on [Gutentor Global Options](https://www.gutentor.com/documentation/article/global-options/).
+* Compatible with Optimization/Cache Plugins.
+
 == Frequently Asked Questions ==
 
 =  Is Gutentor free? =
@@ -304,7 +319,7 @@ Yes, Gutentor is a free WordPress Page Building Block Plugin. We can proudly say
 
 =  How can you say Gutentor makes the site faster? =
 
-It is not Marketing words. Gutentor creates a single CSS file for only used Gutentor blocks in the editor, in most of the cases it is less than 50kb. Less CSS ∝ Faster Loading Sites.
+It is not Marketing words. Gutentor creates a single minified CSS file for only used Gutentor blocks in the editor, for normal to advanced landing pages it is less than 50kb, for a simple page it is less than 20kb. Less CSS ∝ Faster Loading Sites.
 
 = Can I use Gutentor with any WordPress theme? =
 
@@ -339,7 +354,13 @@ And Select appropriate Font Awesome Version.
 
 = Do you offer Support? =
 
-Yes, We provide Free Support via WordPress Support Forum https://wordpress.org/support/plugin/gutentor/
+Yes, We provide Free Support via [WordPress Support Forum](https://wordpress.org/support/plugin/gutentor/) and [Facebook Group](https://www.facebook.com/groups/gutentor).
+
+== Enjoying Gutentor? ==
+- Join our [Facebook Group](https://www.facebook.com/groups/gutentor).
+- Join our [Twitter @gutentor](https://twitter.com/gutentor).
+- Learn from our tutorials on [YouTube Videos](https://www.youtube.com/watch?v=noppoc1zLIk&list=PLDLpZS3H6SMnpUnrU84LwFs9AAzTYcbmA).
+- Or rate us on [WordPress](https://wordpress.org/support/plugin/gutentor/reviews/?filter=5/#new-post) :)
 
 == Screenshots ==
 
@@ -354,6 +375,22 @@ Yes, We provide Free Support via WordPress Support Forum https://wordpress.org/s
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 3.0.4 - 2021-02-11 =
+
+* Added: Filter hooks : gutentor_text_length, gutentor_get_excerpt_by_id and gutentor_get_term_description
+* Added: Advanced Post (Type) => Term Filter => All options, either to show from All posts or from query post
+* Added: Advanced Post (Type) => Term Filter, [flex menu should close when click outside of it](https://wordpress.org/support/topic/post-module-header-term-filter/)
+* Added: [Gutentor Modules => Accordion Animation](https://wordpress.org/support/topic/accordion-widget-module/)
+* Added: [Advanced Post (Type) => Header – Search](https://wordpress.org/support/topic/suggestion-post-module-search-bar/)
+* Added: Alignment Options on Search of Advanced Post Type and Filter
+* Added: Nothing Found section for Gutentor Posts => Post (Type) and Gutentor Posts =>Duplex Post (Type)
+* Fixed: [Order and order by](https://wordpress.org/support/topic/elements-sorting-order-by-does-not-work-for-me/)
+* Fixed: [Post Module – Load More Button](https://wordpress.org/support/topic/post-module-load-more-button/)
+* Fixed: [Google font not deleting when it is empty](https://wordpress.org/support/topic/noto-serif-font/)
+* Fixed: Icon Picker focus out close minor issue
+* Fixed: Global CSS multiple times loading
+* Fixed: Post Modules Categories Color
 
 = 3.0.3 - 2021-02-05 =
 

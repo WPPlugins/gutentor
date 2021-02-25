@@ -150,7 +150,7 @@ if ( ! class_exists( 'Gutentor_WP_Block_Widget' ) ) {
 						}
                         if ( get_post_meta( get_the_ID(), 'gutentor_gfont_url', true ) ) {
                             $fonts_url = get_post_meta( get_the_ID(), 'gutentor_gfont_url', true );
-                            echo '<link id="gutentor-google-fonts" href="' . esc_url( $fonts_url ) . '" rel="stylesheet" />';
+                            echo '<link id="gutentor-google-fonts-'.esc_attr($this->number).'" href="' . esc_url( $fonts_url ) . '" rel="stylesheet" />';
                         }
 						echo "<!-- Dynamic CSS -->\n<style type=\"text/css\">\n" . wp_strip_all_tags( $style ) . "\n</style>";
 						the_content();

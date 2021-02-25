@@ -86,7 +86,7 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 			add_filter( 'wp_head', array( $this, 'dynamic_css' ), 99 );
 			add_action( 'wp_enqueue_scripts', array( $this, 'dynamic_css_enqueue' ), 9999 );
 
-			add_filter( 'wp_head', array( $this, 'enqueue_google_fonts' ), 100 );
+			add_filter( 'wp_enqueue_scripts', array( $this, 'enqueue_google_fonts' ), 9998 );
 			add_filter( 'admin_head', array( $this, 'admin_enqueue_google_fonts' ), 100 );
 
 		}
@@ -478,8 +478,15 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 						update_post_meta( $post_id, 'gutentor_gfont_url', esc_url_raw( $google_font_url ) );
 						$message[] = __( 'Successfully saved google fonts url', 'gutentor' );
 					} else {
+						$fonts_url = get_post_meta( $post_id, 'gutentor_gfont_url', true );
+						delete_post_meta( $post_id, 'gutentor_gfont_url', $fonts_url );
+
 						$message[] = __( 'Fail to get google fonts url', 'gutentor' );
 					}
+				} else {
+					$fonts_url = get_post_meta( $post_id, 'gutentor_gfont_url', true );
+					delete_post_meta( $post_id, 'gutentor_gfont_url', $fonts_url );
+					$message[] = __( 'Google fonts is empty', 'gutentor' );
 				}
 				// We will probably need to load this file
 				if ( $css ) {
@@ -693,7 +700,7 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 						$this->google_block_typography_prep( $block );
 					}
 				}
-				$this->enqueue_google_fonts();
+				$this->enqueue_google_fonts(true);
 			}
 		}
 
@@ -728,9 +735,9 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 		 *
 		 * @param string $block_content
 		 * @param array  $block
-		 * @return Mixed
+		 * @return void|boolean
 		 */
-		public function enqueue_google_fonts() {
+		public function enqueue_google_fonts($head = false) {
 
 			/*font family wp_enqueue_style*/
 			if ( get_post_meta( get_the_ID(), 'gutentor_gfont_url', true ) ) {
@@ -743,9 +750,14 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 				}
 				$fonts_url = $this->get_google_font_url( $all_google_fonts );
 			}
-
+			$fonts_url = apply_filters( 'gutentor_google_fonts', $fonts_url );
 			if ( $fonts_url ) {
-				echo '<link id="gutentor-google-fonts" href="' . esc_url( $fonts_url ) . '" rel="stylesheet" />';
+			    if( $head){
+                    echo '<link id="gutentor-google-fonts" href="' . esc_url( $fonts_url ) . '" rel="stylesheet" />';
+                }
+			    else{
+                    wp_enqueue_style( 'gutentor-google-fonts', esc_url( $fonts_url ) );
+                }
 			}
 		}
 
@@ -989,9 +1001,9 @@ if ( ! class_exists( 'Gutentor_Dynamic_CSS' ) ) :
 		 * @return void
 		 */
 		public function backward_dynamic_css() {
-			if ( is_singular() ) {
-				return;
-			}
+            if ( !is_singular() ) {
+                return;
+            }
 			$css_info = get_post_meta( get_the_ID(), 'gutentor_css_info', true );
 			/*
 			 * If new version, just return
