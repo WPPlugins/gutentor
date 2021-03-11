@@ -110,6 +110,9 @@ if ( ! class_exists( 'Gutentor_P5' ) ) {
 				'pExcludePosts'                   => array(
 					'type' => 'string',
 				),
+				'pOffsetPosts'                    => array(
+					'type' => 'number',
+				),
 				'gStyle'                          => array(
 					'type'    => 'string',
 					'default' => 'gutentor-blog-grid',
@@ -211,12 +214,24 @@ if ( ! class_exists( 'Gutentor_P5' ) ) {
 					$args['term'] = $attributes['pTaxTerm'];
 				}
 			}
+            if ( isset( $attributes['pAuthor'] ) && ! empty( $attributes['pAuthor'] ) ) {
+                if ( is_array( $attributes['pAuthor'] ) ) {
+                    $author_list = array();
+                    foreach ( $attributes['pAuthor'] as $data ) {
+                        $author_list[] = $data['value'];
+                    }
+                    $args['author__in'] = $author_list;
+                }
+            }
 
 			if ( isset( $attributes['pIncludePosts'] ) && ! empty( $attributes['pIncludePosts'] ) ) {
 				$args['post__in'] = $attributes['pIncludePosts'];
 			}
 			if ( isset( $attributes['pExcludePosts'] ) && ! empty( $attributes['pExcludePosts'] ) ) {
 				$args['post__not_in'] = $attributes['pExcludePosts'];
+			}
+			if ( isset( $attributes['pOffsetPosts'] ) && $attributes['pOffsetPosts'] ) {
+				$args['offset'] = $attributes['pOffsetPosts'];
 			}
 			$tag                     = $attributes['mTag'] ? $attributes['mTag'] : 'div';
 			$news_ticker_header      = $attributes['p5NewsTxt'] ? $attributes['p5NewsTxt'] : '';
@@ -255,11 +270,11 @@ if ( ! class_exists( 'Gutentor_P5' ) ) {
 				if ( $attributes['p5OnControl'] ) {
 					$output .= "<div class='gutentor-news-ticker-controls" . $hor . "'>";/*.ul*/
 					if ( $attributes['p5Type'] !== 'marquee' ) {
-						$output .= '<span class="gutentor-news-ticker-arrow gutentor-news-ticker-prev"></span>';
+						$output .= '<Button type="button" class="gutentor-news-ticker-arrow gutentor-news-ticker-prev"></Button>';
 					}
-					$output .= '<span class="gutentor-news-ticker-action gutentor-news-ticker-pause"></span>';
+					$output .= '<Button type="button" class="gutentor-news-ticker-action gutentor-news-ticker-pause"></Button>';
 					if ( $attributes['p5Type'] !== 'marquee' ) {
-						$output .= '<span class="gutentor-news-ticker-arrow gutentor-news-ticker-next"></span>';
+						$output .= '<Button type="button" class="gutentor-news-ticker-arrow gutentor-news-ticker-next"></Button>';
 					}
 					$output .= '</div>';/*.gutentor-news-ticker-controls*/
 				}

@@ -2259,11 +2259,11 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 				),
 				'pBtnIcon'           => array(
 					'type'    => 'object',
-                    'default' => array(
-                        'label' => 'fa-book',
-                        'value' => (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-book' : 'fas fa-book',
-                        'code'  => 'f108',
-                    ),
+					'default' => array(
+						'label' => 'fa-book',
+						'value' => (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-book' : 'fas fa-book',
+						'code'  => 'f108',
+					),
 				),
 				'pBtnLink'           => array(
 					'type'    => 'object',
@@ -2276,10 +2276,10 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'string',
 					'default' => __( 'Read More' ),
 				),
-                'pBtnCName'           => array(
-                    'type'    => 'string',
-                    'default' => '',
-                ),
+				'pBtnCName'          => array(
+					'type'    => 'string',
+					'default' => '',
+				),
 				'pImgOnLink'         => array(
 					'type'    => 'boolean',
 					'default' => false,
@@ -2312,6 +2312,10 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'boolean',
 					'default' => false,
 				),
+				'pBadgeType'         => array(
+					'type'    => 'string',
+					'default' => 'category',
+				),
 				'pPostCatPos'        => array(
 					'type'    => 'string',
 					'default' => 'gutentor-cat-pos-img-top-left',
@@ -2328,40 +2332,40 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'string',
 					'default' => 'full',
 				),
-                'q1OnBtn'             => array(
-                    'type'    => 'boolean',
-                    'default' => false,
-                ),
-                'q1BtnIconOpt'        => array(
-                    'type'    => 'object',
-                    'default' => array(
-                        'position' => '',
-                        'size'     => '',
-                    ),
-                ),
-                'q1BtnIcon'           => array(
-                    'type'    => 'object',
-                    'default' => array(
-                        'label' => 'fa-book',
-                        'value' => (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-book' : 'fas fa-book',
-                        'code'  => 'f108',
-                    ),
-                ),
-                'q1BtnLink'           => array(
-                    'type'    => 'object',
-                    'default' => array(
-                        'openInNewTab' => '',
-                        'rel'          => '',
-                    ),
-                ),
-                'q1BtnTxt'           => array(
-                    'type'    => 'string',
-                    'default' => __( 'Preview' ),
-                ),
-                'q1BtnCName'           => array(
-                    'type'    => 'string',
-                    'default' => '',
-                ),
+				'q1OnBtn'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'q1BtnIconOpt'       => array(
+					'type'    => 'object',
+					'default' => array(
+						'position' => '',
+						'size'     => '',
+					),
+				),
+				'q1BtnIcon'          => array(
+					'type'    => 'object',
+					'default' => array(
+						'label' => 'fa-book',
+						'value' => (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-book' : 'fas fa-book',
+						'code'  => 'f108',
+					),
+				),
+				'q1BtnLink'          => array(
+					'type'    => 'object',
+					'default' => array(
+						'openInNewTab' => '',
+						'rel'          => '',
+					),
+				),
+				'q1BtnTxt'           => array(
+					'type'    => 'string',
+					'default' => __( 'Preview' ),
+				),
+				'q1BtnCName'         => array(
+					'type'    => 'string',
+					'default' => '',
+				),
 				/*column*/
 				'pBxAlign'           => array(
 					'type'    => 'object',
@@ -2379,10 +2383,46 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'boolean',
 					'default' => true,
 				),
-                'eOnWl'         => array(
+				'wooOnFreeTxt'       => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'wooFreeTxt'         => array(
+					'type'    => 'string',
+					'default' => __( 'Free' ),
+				),
+				'eOnWl'              => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+                'pAccessAvatar'          => array(
                     'type'    => 'boolean',
                     'default' => true,
                 ),
+				'pOnAvatar'          => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'pAvatarPos'         => array(
+					'type'    => 'string',
+					'default' => 'g-avatar-b-title-l',
+				),
+				'pAvatarSize'        => array(
+					'type'    => 'string',
+					'default' => '48',
+				),
+				'pAvatarOColor'      => array(
+					'type'    => 'object',
+					'default' => array(
+						'enable' => false,
+						'normal' => '',
+						'hover'  => '',
+					),
+				),
+				'pOnByAuthor'        => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
 			);
 		}
 
@@ -2556,7 +2596,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'object',
 					'default' => array(
 						'label' => 'fa-book',
-                        'value' => (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-book' : 'fas fa-book',
+						'value' => (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-book' : 'fas fa-book',
 						'code'  => '',
 					),
 				),
@@ -2670,19 +2710,19 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type' => 'object',
 				),
 				/*count*/
-                'tOnCount'           => array(
-                    'type'    => 'boolean',
-                    'default' => true,
+				'tOnCount'           => array(
+					'type'    => 'boolean',
+					'default' => true,
 
-                ),
-                'tCountOpt'          => array(
-                    'type'    => 'object',
-                    'default' => array(
-                        'display'      => 'bottom',
-                        'prefix'        => '',
-                        'suffix'         => __('Items','gutentor'),
-                    ),
-                ),
+				),
+				'tCountOpt'          => array(
+					'type'    => 'object',
+					'default' => array(
+						'display' => 'bottom',
+						'prefix'  => '',
+						'suffix'  => __( 'Items', 'gutentor' ),
+					),
+				),
 				/*Desc*/
 				'tOnDesc'            => array(
 					'type'    => 'boolean',
@@ -2716,7 +2756,7 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 					'type'    => 'string',
 					'default' => 'full',
 				),
-				'tFImgOC'        => array(
+				'tFImgOC'            => array(
 					'type' => 'object',
 				),
 				'tOnImgWidth'        => array(
@@ -2801,12 +2841,12 @@ if ( ! class_exists( 'Gutentor_Block_Base' ) ) {
 				'tBtnIcon'           => array(
 					'type'    => 'object',
 					'default' => array(
-                        'label' => 'fa-book',
-                        'value' => (int)gutentor_get_options('gutentor_font_awesome_version') === 4 ? 'fa fa-book' : 'fas fa-book',
-                        'code'  => 'f108',
+						'label' => 'fa-book',
+						'value' => (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-book' : 'fas fa-book',
+						'code'  => 'f108',
 					),
 				),
-				'tBtnTxt'           => array(
+				'tBtnTxt'            => array(
 					'type'    => 'string',
 					'default' => __( 'Read More' ),
 				),

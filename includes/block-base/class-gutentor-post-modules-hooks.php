@@ -113,6 +113,7 @@ if ( ! class_exists( 'Gutentor_Post_Modules_Hooks' ) ) {
 		public function run() {
 		    /*Block Specific PHP hooks*/
 			$this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_main_wrap_classes', 10, 2 );
+			$this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_avatar_position_class', 10, 2 );
 			$this->add_filter( 'gutentor_term_module_main_wrap_class', $this, 'add_main_wrap_classes', 10, 2 );
 			$this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_featured_post_main_wrap_classes', 10, 2 );
 			$this->add_filter( 'gutentor_post_module_main_wrap_class', $this, 'add_main_wrap_additional_classes', 10, 2 );
@@ -943,7 +944,6 @@ if ( ! class_exists( 'Gutentor_Post_Modules_Hooks' ) ) {
 			return gutentor_concat_space( $output, 'gutentor-reverse-list' );
 		}
 
-
 		/**
 		 * Remove Column Class in Blog post
 		 *
@@ -1025,6 +1025,30 @@ if ( ! class_exists( 'Gutentor_Post_Modules_Hooks' ) ) {
                 $args['class'] = gutentor_concat_space($args['class'],'g-edd-wl');
             }
             return $args;
+        }
+
+        /**
+         * Adding Avatar Classes
+         *
+         * @param {array} output
+         * @param {object} props
+         * @return string
+         */
+        public function add_avatar_position_class( $output, $attributes ) {
+
+            $gutentorBlockName = ( isset( $attributes['gName'] ) ) ? $attributes['gName'] : '';
+            $block_list        = array( 'gutentor/p1' );
+            if ( ! in_array( $gutentorBlockName, $block_list ) ) {
+                return $output;
+            }
+            $local_data = '';
+            if ( isset( $attributes['pOnAvatar'] ) && $attributes['pOnAvatar'] ) {
+                $avatar_position = ( isset( $attributes['pAvatarPos'] ) && $attributes['pAvatarPos'] ) ? $attributes['pAvatarPos'] : '';
+                $local_data      = $avatar_position ? gutentor_concat_space( $local_data, $avatar_position ) : '';
+            }
+            $local_data = gutentor_concat_space( $output, $local_data );
+            return $local_data;
+
         }
 
 	}

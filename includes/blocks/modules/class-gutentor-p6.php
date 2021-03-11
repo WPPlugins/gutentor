@@ -126,6 +126,9 @@ if ( ! class_exists( 'Gutentor_P6' ) ) {
 				'pExcludePosts'                   => array(
 					'type' => 'string',
 				),
+				'pOffsetPosts'                    => array(
+					'type' => 'number',
+				),
 				'postsToShow'                     => array(
 					'type'    => 'number',
 					'default' => 6,
@@ -154,6 +157,10 @@ if ( ! class_exists( 'Gutentor_P6' ) ) {
 					'type'    => 'boolean',
 					'default' => false,
 				),
+				'pNoFoundTxt'                     => array(
+					'type'    => 'string',
+					'default' => 'Nothing Found',
+				),
 				'gutentorBlogPostImageLinkNewTab' => array(
 					'type'    => 'boolean',
 					'default' => false,
@@ -161,6 +168,14 @@ if ( ! class_exists( 'Gutentor_P6' ) ) {
 				'fpWooOnPrice'                    => array(
 					'type'    => 'boolean',
 					'default' => true,
+				),
+				'fpWooOnFreeTxt'                  => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'fpWooFreeTxt'                    => array(
+					'type'    => 'string',
+					'default' => __( 'Free', 'gutentor' ),
 				),
 				'fpWooOnRating'                   => array(
 					'type'    => 'boolean',
@@ -206,6 +221,7 @@ if ( ! class_exists( 'Gutentor_P6' ) ) {
 			$template                = $attributes['p6Temp'] ? $attributes['p6Temp'] : '';
 			$align                   = isset( $attributes['align'] ) ? 'align' . $attributes['align'] : '';
 			$blockComponentAnimation = isset( $attributes['mAnimation'] ) ? $attributes['mAnimation'] : '';
+			$nothing_found_text      = isset( $attributes['pNoFoundTxt'] ) ? $attributes['pNoFoundTxt'] : '';
 
 			/*query args*/
 			$query_args = array(
@@ -246,6 +262,16 @@ if ( ! class_exists( 'Gutentor_P6' ) ) {
 				}
 			}
 
+            if ( isset( $attributes['pAuthor'] ) && ! empty( $attributes['pAuthor'] ) ) {
+                if ( is_array( $attributes['pAuthor'] ) ) {
+                    $author_list = array();
+                    foreach ( $attributes['pAuthor'] as $data ) {
+                        $author_list[] = $data['value'];
+                    }
+                    $query_args['author__in'] = $author_list;
+                }
+            }
+
 			if ( isset( $attributes['offset'] ) && ! empty( $query_args['paged'] > 1 ) ) {
 				$query_args['offset'] = $attributes['offset'];
 			}
@@ -255,31 +281,34 @@ if ( ! class_exists( 'Gutentor_P6' ) ) {
 			if ( isset( $attributes['pExcludePosts'] ) && ! empty( $attributes['pExcludePosts'] ) ) {
 				$query_args['post__not_in'] = $attributes['pExcludePosts'];
 			}
-            /*Search query*/
-            if ( isset( $attributes['s'] ) && ! empty( $attributes['s'] ) ) {
-                $query_args['s'] = $attributes['s'];
-            }
+			if ( isset( $attributes['pOffsetPosts'] ) && $attributes['pOffsetPosts'] ) {
+				$query_args['offset'] = $attributes['pOffsetPosts'];
+			}
+			/*Search query*/
+			if ( isset( $attributes['s'] ) && ! empty( $attributes['s'] ) ) {
+				$query_args['s'] = $attributes['s'];
+			}
 
 			$the_query         = new WP_Query( gutentor_get_query( $query_args ) );
 			$single_post_class = $the_query->post_count === 1 ? 'gutentor-single-post' : '';
 
-            $output .= '<' . $tag . ' class="' . apply_filters( 'gutentor_post_module_main_wrap_class', gutentor_concat_space( 'section-' . $gID, 'gutentor-post-module', 'gutentor-post-module-p6', $single_post_class, $template, $align ), $attributes ) . '" id="' . esc_attr( $blockID ) . '" data-gbid="' . esc_attr( $gID ) . '" ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
-            $output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
-            $output .= "<div class='" . apply_filters( 'gutentor_post_module_container_class', 'grid-container', $attributes ) . "'>";
-            $output .= apply_filters( 'gutentor_post_module_before_block_items', '', $attributes );
-            $output .= "<div class='" . apply_filters( 'gutentor_post_module_grid_row_class', 'grid-row', $attributes ) . "' " . gutentor_get_html_attr( apply_filters( 'gutentor_post_module_attr', array(), $attributes ) ) . '>';
+			$output .= '<' . $tag . ' class="' . apply_filters( 'gutentor_post_module_main_wrap_class', gutentor_concat_space( 'section-' . $gID, 'gutentor-post-module', 'gutentor-post-module-p6', $single_post_class, $template, $align ), $attributes ) . '" id="' . esc_attr( $blockID ) . '" data-gbid="' . esc_attr( $gID ) . '" ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
+			$output .= apply_filters( 'gutentor_post_module_before_container', '', $attributes );
+			$output .= "<div class='" . apply_filters( 'gutentor_post_module_container_class', 'grid-container', $attributes ) . "'>";
+			$output .= apply_filters( 'gutentor_post_module_before_block_items', '', $attributes );
+			$output .= "<div class='" . apply_filters( 'gutentor_post_module_grid_row_class', 'grid-row', $attributes ) . "' " . gutentor_get_html_attr( apply_filters( 'gutentor_post_module_attr', array(), $attributes ) ) . '>';
 
-            if ( $the_query->have_posts() ) :
+			if ( $the_query->have_posts() ) :
 				$output .= apply_filters( 'gutentor_p6_post_module_template_data', '', $the_query, $attributes );
-            else :
-                $output .= '<header class="g-n-f-t-1"><h2 class="g-n-f-title">'.esc_html__( 'Nothing Found', 'gutentor' ).'</h2></header>';
+			else :
+				$output .= '<header class="g-n-f-t-1"><h2 class="g-n-f-title">' . esc_html( $nothing_found_text ) . '</h2></header>';
 			endif;
 
-            $output .= '</div>';/*.grid-row*/
-            $output .= apply_filters( 'gutentor_post_module_after_block_items', '', $attributes );
-            $output .= '</div>';/*.grid-container*/
-            $output .= apply_filters( 'gutentor_post_module_after_container', '', $attributes );
-            $output .= '</' . $tag . '>';/*.gutentor-blog-post-wrapper*/
+			$output .= '</div>';/*.grid-row*/
+			$output .= apply_filters( 'gutentor_post_module_after_block_items', '', $attributes );
+			$output .= '</div>';/*.grid-container*/
+			$output .= apply_filters( 'gutentor_post_module_after_container', '', $attributes );
+			$output .= '</' . $tag . '>';/*.gutentor-blog-post-wrapper*/
 
 			// Restore original Post Data
 			wp_reset_postdata();

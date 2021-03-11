@@ -95,6 +95,9 @@ if ( ! class_exists( 'Gutentor_P2' ) ) {
 				'pExcludePosts'                   => array(
 					'type' => 'string',
 				),
+				'pOffsetPosts'                    => array(
+					'type' => 'number',
+				),
 				'postsToShow'                     => array(
 					'type'    => 'number',
 					'default' => 6,
@@ -208,6 +211,16 @@ if ( ! class_exists( 'Gutentor_P2' ) ) {
 				}
 			}
 
+            if ( isset( $attributes['pAuthor'] ) && ! empty( $attributes['pAuthor'] ) ) {
+                if ( is_array( $attributes['pAuthor'] ) ) {
+                    $author_list = array();
+                    foreach ( $attributes['pAuthor'] as $data ) {
+                        $author_list[] = $data['value'];
+                    }
+                    $query_args['author__in'] = $author_list;
+                }
+            }
+
 			if ( isset( $attributes['offset'] ) && ! empty( $query_args['paged'] > 1 ) ) {
 				$query_args['offset'] = $attributes['offset'];
 			}
@@ -216,6 +229,9 @@ if ( ! class_exists( 'Gutentor_P2' ) ) {
 			}
 			if ( isset( $attributes['pExcludePosts'] ) && ! empty( $attributes['pExcludePosts'] ) ) {
 				$query_args['post__not_in'] = $attributes['pExcludePosts'];
+			}
+			if ( isset( $attributes['pOffsetPosts'] ) && $attributes['pOffsetPosts'] ) {
+				$query_args['offset'] = $attributes['pOffsetPosts'];
 			}
 
 			$gutentor_p2_news_the_query = new WP_Query( gutentor_get_query( $query_args ) );

@@ -130,6 +130,47 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		}
 
 		/**
+		 * Avatar Date
+		 *
+		 * @static
+		 * @access public
+		 * @param {array} $post
+		 * @param {array} $attributes
+		 * @return string
+		 * @since 2.0.5
+		 */
+		public function get_avatar_data( $post, $attributes ) {
+			$output           = '';
+			$enable_by_author = ( isset( $attributes['pAccessAvatar'] ) ) ? $attributes['pAccessAvatar'] : false;
+			if(!$enable_by_author){
+			    return $output;
+            }
+			$enable_by_author = ( isset( $attributes['pOnByAuthor'] ) ) ? $attributes['pOnByAuthor'] : false;
+			$avatar_size      = ( isset( $attributes['pAvatarSize'] ) ) ? $attributes['pAvatarSize'] : false;
+			$avatar_url       = $avatar_size ? get_avatar_url( $post->post_author, $avatar_size ) : false;
+			$author_name      = get_the_author_meta( 'display_name', $post->post_author );
+
+			if ( isset( $attributes['pOnAvatar'] ) && $attributes['pOnAvatar'] ) {
+				$overlay_obj    = ( isset( $attributes['pAvatarOColor'] ) ) ? $attributes['pAvatarOColor'] : false;
+				$overlay_enable = ( $overlay_obj && array_key_exists( 'enable', $overlay_obj ) ) ? $attributes['pAvatarOColor']['enable'] : false;
+				$overlay_class  = ( $overlay_enable ) ? 'gutentor-overlay' : '';
+				if ( $avatar_url ) {
+					$output .= '<div class="g-avatar-wrap">';
+					$output .= '<div class="' . gutentor_concat_space( 'gutentor-avatar', $overlay_class ) . '">';
+					$output .= '<img class="gutentor-avatar-img" src="' . $avatar_url . '"/>';
+					$output .= '</div>';
+					if ( $enable_by_author && $author_name ) {
+						$output .= '<div class="g-avatar-by-author">';
+						$output .= esc_html__( 'By', 'gutentor' ) . ucwords( $author_name );
+						$output .= '</div>';
+					}
+					$output .= '</div>';
+				}
+			}
+			return $output;
+		}
+
+		/**
 		 * Primary Meta Date
 		 *
 		 * @static
@@ -275,6 +316,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			return $output;
 
 		}
+
 
 		/**
 		 * Primary Meta Categories
@@ -580,15 +622,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * @since 2.0.1
 		 */
 		public function get_preview_button( $post, $attributes ) {
-			$output = $icon = '';
-            $post_type = ( isset( $attributes['pPostType'] ) ) ? $attributes['pPostType'] : 'post';
-            $demo_url = get_permalink($post->ID);
-            if($post_type === 'download'){
-                $demo_url = get_post_meta( $post->ID, 'gutentor_edd_demo_url', true );
-                $demo_url = empty($demo_url) ? get_permalink($post->ID) : $demo_url;
-            }
+			$output    = $icon = '';
+			$post_type = ( isset( $attributes['pPostType'] ) ) ? $attributes['pPostType'] : 'post';
+			$demo_url  = get_permalink( $post->ID );
+			if ( $post_type === 'download' ) {
+				$demo_url = get_post_meta( $post->ID, 'gutentor_edd_demo_url', true );
+				$demo_url = empty( $demo_url ) ? get_permalink( $post->ID ) : $demo_url;
+			}
 
-            if ( isset( $attributes['q1OnBtn'] ) && $attributes['q1OnBtn'] ) {
+			if ( isset( $attributes['q1OnBtn'] ) && $attributes['q1OnBtn'] ) {
 				$default_class       = gutentor_concat_space( 'gutentor-button', 'gutentor-preview-button' );
 				$icon_options        = ( isset( $attributes['q1BtnIconOpt'] ) ) ? $attributes['q1BtnIconOpt'] : '';
 				$icon_position_class = GutentorButtonOptionsClasses( $icon_options );
@@ -609,20 +651,28 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * @param {mix} $post_id
 		 * @return string
 		 */
-		function get_post_module_categories_data( $post_id = false ) {
+		function get_post_module_badge_data( $post_id = false, $badge_type = 'category' ) {
 			global $wp_rewrite;
-			$categories = get_the_category( $post_id );
-			$rel        = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
-			$i          = 0;
-			$cat_list   = '';
-
-			foreach ( $categories as $category ) {
-				if ( 0 <= $i ) {
-					$cat_list .= '<a href="' . get_category_link( $category->term_id ) . ' " class="post-category gutentor-cat-' . $category->slug . '" ' . $rel . '>' . $category->name . '</a>';
-				}
-				$cat_list .= ' ';
-				++$i;
+			$badges = array();
+			if ( $badge_type === 'post_tag' ) {
+				$badges = get_the_tags( $post_id );
+			} elseif ( $badge_type === 'category' ) {
+				$badges = get_the_category( $post_id );
 			}
+
+			$rel      = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
+			$i        = 0;
+			$cat_list = '';
+			if ( ! empty( $badges ) ) {
+				foreach ( $badges as $badge ) {
+					if ( 0 <= $i ) {
+						$cat_list .= '<a href="' . get_category_link( $badge->term_id ) . ' " class="post-category gutentor-cat-' . $badge->slug . '" ' . $rel . '>' . $badge->name . '</a>';
+					}
+					$cat_list .= ' ';
+					++$i;
+				}
+			}
+
 			return $cat_list;
 		}
 
@@ -656,11 +706,17 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * @param {mix} $post_id
 		 * @return string
 		 */
-		function get_post_module_categories_collection( $post, $attributes ) {
-			$output          = '';
-			$categories_list = get_the_category_list( esc_html__( ' ', 'gutentor' ) );
-			if ( $categories_list ) {
-				$output = '<div class="gutentor-categories">' . $this->get_post_module_categories_data( $post->ID ) . '</div>';
+		function get_post_module_badges_collection( $post, $attributes ) {
+
+			$badge_type = 'category';
+			if ( isset( $attributes['pBadgeType'] ) ) {
+				$badge_type = $attributes['pBadgeType'];
+			}
+
+			$output = $badges_list = '';
+
+			if ( $badge_type != -1 && $this->get_post_module_badge_data( $post->ID, $badge_type ) ) {
+				$output = '<div class="gutentor-categories">' . $this->get_post_module_badge_data( $post->ID, $badge_type ) . '</div>';
 			}
 			return $output;
 		}
@@ -760,6 +816,47 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			return false;
 		}
 
+		/**
+		 * Avatar On Image
+		 *
+		 * @param {string} condition
+		 * @return {boolean}
+		 */
+		function avatar_on_image_condition( $condition ) {
+			if ( ! $condition ) {
+				return false;
+			}
+			$match_condition = array(
+				'g-avatar-img-t-l',
+				'g-avatar-img-t-r',
+				'g-avatar-img-b-l',
+				'g-avatar-img-b-r',
+			);
+			if ( in_array( $condition, $match_condition ) ) {
+				return true;
+			}
+			return false;
+		}
+
+		/**
+		 * Avatar On Image
+		 *
+		 * @param {string} condition
+		 * @return {boolean}
+		 */
+		function avatar_on_title_condition( $condition ) {
+			if ( ! $condition ) {
+				return false;
+			}
+			$match_condition = array(
+				'g-avatar-b-title-l',
+				'g-avatar-b-title-r',
+			);
+			if ( in_array( $condition, $match_condition ) ) {
+				return true;
+			}
+			return false;
+		}
 
 		/**
 		 * Post Format On Image
@@ -1289,15 +1386,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		public function get_featured_post_button( $post, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['pOnFPBtn'] ) && $attributes['pOnFPBtn'] ) {
-				$default_class = gutentor_concat_space( 'gutentor-button', 'gutentor-post-featured-button' );
-				$icon_options  = ( isset( $attributes['pFPBtnIconOpt'] ) ) ? $attributes['pFPBtnIconOpt'] : '';
-				$link_options  = ( isset( $attributes['pFPBtnLink'] ) ) ? $attributes['pFPBtnLink'] : '';
-                $icon_position_class = GutentorButtonOptionsClasses( $icon_options );
-                $icon = '';
-                if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
-                    $icon          = ( isset( $attributes['pFPBtnIcon'] ) && $attributes['pFPBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['pFPBtnIcon']['value'] . '" ></i>' : '';
-                }
-				$output       .= '<a class="' . gutentor_concat_space( $default_class,$icon_position_class ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_permalink() ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['pFPBtnText'] ) . '</span></a>';
+				$default_class       = gutentor_concat_space( 'gutentor-button', 'gutentor-post-featured-button' );
+				$icon_options        = ( isset( $attributes['pFPBtnIconOpt'] ) ) ? $attributes['pFPBtnIconOpt'] : '';
+				$link_options        = ( isset( $attributes['pFPBtnLink'] ) ) ? $attributes['pFPBtnLink'] : '';
+				$icon_position_class = GutentorButtonOptionsClasses( $icon_options );
+				$icon                = '';
+				if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
+					$icon = ( isset( $attributes['pFPBtnIcon'] ) && $attributes['pFPBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['pFPBtnIcon']['value'] . '" ></i>' : '';
+				}
+				$output .= '<a class="' . gutentor_concat_space( $default_class, $icon_position_class ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_permalink() ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['pFPBtnText'] ) . '</span></a>';
 			}
 			return $output;
 
@@ -1575,7 +1672,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					$output .= $this->get_post_format_data( $post, $attributes );
 				}
 				if ( $enable_featured_cat && $this->categories_on_image_condition( $cat_pos ) ) {
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= '</div>';
 			}
@@ -1595,7 +1692,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-title' ) {
 
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= $this->get_title( $post, $attributes );
 								$output .= '</div>';
@@ -1619,7 +1716,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-ct-box' ) {
 
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= $this->get_description( $post, $attributes );
 								$output .= '</div>';
@@ -1637,7 +1734,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-button' ) {
 
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= $this->get_button( $post, $attributes );
 								$output .= '</div>';
@@ -1728,13 +1825,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 							$output .= $this->get_secondary_meta( $post, $attributes );
 							break;
 						case 'price':
-							if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-								if ( $product->get_price_html() ) {
-									$output .= '<div class="gutentor-wc-price">';
-									$output .= $product->get_price_html();
-									$output .= '</div>';
-								}
-							}
+							$output .= $this->updated_wc_price( $post, $product, $attributes );
 							break;
 						case 'rating':
 							if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
@@ -1860,16 +1951,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 							$output .= $this->get_secondary_meta( $post, $attributes );
 							break;
 						case 'price':
-							if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-								$output .= '<div class="gutentor-wc-price">';
-								if ( edd_has_variable_prices( $post->ID ) ) {
-									$output .= edd_price_range( $post->ID );
-								} else {
-									$output .= edd_price( $post->ID, false );
-
-								}
-								$output .= '</div>';
-							}
+							$output .= $this->updated_edd_price( $post, $attributes );
 							break;
 						case 'rating':
 							if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
@@ -1952,6 +2034,72 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			if ( $product->is_on_sale() ) {
 				$output = '<div class="gutentor-categories gutentor-featured-post-categories"><div class="post-featured-category gutentor-wc-on-sale-wrap">' . apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'gutentor' ) . '</span>', $post, $product ) . '</div></div>';
 
+			}
+			return $output;
+		}
+
+		/**
+		 * Get updated Woo price
+		 * updated_wc_price
+		 *
+		 * @param {array} $post
+		 * @param {array} $product
+		 * @param {array} $attributes
+		 * @return string
+		 */
+		function updated_wc_price( $post, $product, $attributes ) {
+			$output = '';
+			if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
+				if ( $product->get_price_html() && $product->get_price() ) {
+					$output .= '<div class="gutentor-wc-price">';
+					$output .= $product->get_price_html();
+					$output .= '</div>';
+				} else {
+					if ( isset( $attributes['wooOnFreeTxt'] ) && $attributes['wooOnFreeTxt'] ) {
+						$output .= '<div class="gutentor-wc-price">';
+						$output .= '<span class="woocommerce-Price-currencySymbol">';
+						$output .= isset( $attributes['wooFreeTxt'] ) ? $attributes['wooFreeTxt'] : '';
+						$output .= '</span>';
+						$output .= '</div>';
+					} else {
+						$output .= '<div class="gutentor-wc-price">';
+						$output .= wc_price( '0.00' );
+						$output .= '</div>';
+					}
+				}
+			}
+			return $output;
+		}
+
+		/**
+		 * Get Featured Woo price
+		 * p6_featured_wc_price
+		 *
+		 * @param {array} $post
+		 * @param {array} $product
+		 * @param {array} $attributes
+		 * @return string
+		 */
+		function p6_featured_wc_price( $post, $product, $attributes ) {
+			$output = '';
+			if ( isset( $attributes['fpWooOnPrice'] ) && $attributes['fpWooOnPrice'] ) {
+				if ( $product->get_price_html() && $product->get_price() ) {
+					$output .= '<div class="gutentor-fp-wc-price">';
+					$output .= $product->get_price_html();
+					$output .= '</div>';
+				} else {
+					if ( isset( $attributes['fpWooOnFreeTxt'] ) && $attributes['fpWooOnFreeTxt'] ) {
+						$output .= '<div class="gutentor-fp-wc-price">';
+						$output .= '<span class="woocommerce-Price-currencySymbol">';
+						$output .= isset( $attributes['fpWooFreeTxt'] ) ? $attributes['fpWooFreeTxt'] : '';
+						$output .= '</span>';
+						$output .= '</div>';
+					} else {
+						$output .= '<div class="gutentor-fp-wc-price">';
+						$output .= wc_price( '0.00' );
+						$output .= '</div>';
+					}
+				}
 			}
 			return $output;
 		}
@@ -2052,7 +2200,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * @since 2.0.1
 		 */
 		public function get_woo_product_thumbnail( $post, $product, $attributes ) {
-		    $image_output     = $target = $rel = $link_class = '';
+			$image_output      = $target = $rel = $link_class = '';
 			$image_link_enable = false;
 			if ( array_key_exists( 'pImgOnLink', $attributes ) ) {
 				$linkInImage       = ( isset( $attributes['pImgOnLink'] ) ) ? $attributes['pImgOnLink'] : false;
@@ -2710,6 +2858,72 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			}
 			return $image_output;
 
+		}
+
+		/**
+		 * Get updated Edd price
+		 * updated_wc_price
+		 *
+		 * @param {array} $post
+		 * @param {array} $product
+		 * @param {array} $attributes
+		 * @return string
+		 */
+		function updated_edd_price( $post, $attributes ) {
+			$output = '';
+			if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
+				$output .= '<div class="gutentor-edd-price">';
+				if ( edd_has_variable_prices( $post->ID ) ) {
+					$output .= edd_price_range( $post->ID );
+				} else {
+					if ( edd_get_download_price( $post->ID ) == 0 ) {
+						if ( isset( $attributes['wooOnFreeTxt'] ) && $attributes['wooOnFreeTxt'] ) {
+							$output .= '<div class="edd_price">';
+							$output .= isset( $attributes['wooFreeTxt'] ) ? $attributes['wooFreeTxt'] : '';
+							$output .= '</div>';
+						} else {
+							$output .= edd_price( $post->ID, false );
+						}
+					} else {
+						$output .= edd_price( $post->ID, false );
+					}
+				}
+				$output .= '</div>';
+			}
+			return $output;
+		}
+
+		/**
+		 * Get Featured Edd price
+		 * updated_wc_price
+		 *
+		 * @param {array} $post
+		 * @param {array} $product
+		 * @param {array} $attributes
+		 * @return string
+		 */
+		function p6_featured_edd_price( $post, $attributes ) {
+			$output = '';
+			if ( isset( $attributes['fpWooOnPrice'] ) && $attributes['fpWooOnPrice'] ) {
+				$output .= '<div class="gutentor-fp-edd-price">';
+				if ( edd_has_variable_prices( $post->ID ) ) {
+					$output .= edd_price_range( $post->ID );
+				} else {
+					if ( edd_get_download_price( $post->ID ) == 0 ) {
+						if ( isset( $attributes['fpWooOnFreeTxt'] ) && $attributes['fpWooOnFreeTxt'] ) {
+							$output .= '<div class="edd_price">';
+							$output .= isset( $attributes['fpWooFreeTxt'] ) ? $attributes['fpWooFreeTxt'] : '';
+							$output .= '</div>';
+						} else {
+							$output .= edd_price( $post->ID, false );
+						}
+					} else {
+						$output .= edd_price( $post->ID, false );
+					}
+				}
+				$output .= '</div>';
+			}
+			return $output;
 		}
 
 	}

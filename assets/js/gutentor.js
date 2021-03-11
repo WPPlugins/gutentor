@@ -117,7 +117,11 @@
         gThis.slick(gss);
     }
 
-    /*Magnific Popup*/
+    /*Magnific Popup
+    * gThis
+    * isI => is image
+    * isG => is gallery
+    * */
     function gMagnificPopup(gThis, isI = false, isG = false) {
         let gma = {};
         if (isI) {
@@ -128,7 +132,6 @@
             };
         } else {
             gma = {
-                disableOn: 700,
                 type: 'iframe',
                 mainClass: 'mfp-fade',
                 removalDelay: 160,
@@ -563,7 +566,7 @@
             new WOW().init();
         }
         /*Magnific Popup*/
-        /* video popupand button link popup */
+        /* video popup and button link popup */
         $('.gutentor-video-popup-holder').each(function() {
             gMagnificPopup($(this))
         });
@@ -946,10 +949,24 @@
                     });
                 }
             }
-            let popupIcon = thisFilterWrapPopup.find('.g-gm-popup');
-            gMagnificPopup(popupIcon, ('g-popup-img' === popupIcon.attr('data-media-type')), true);
+            let popupIcon = thisFilterWrapPopup.find('.g-gm-popup'),
+                popupMediaType = popupIcon.attr('data-media-type');
+            if(popupMediaType === 'g-popup-img'){
+                gMagnificPopup(popupIcon,true, true);
+            }
         });
     }
+
+    /*popup link */
+    gDocument.on('click', '.g-gm-popup', function(e) {
+        e.preventDefault();
+        let gThis = $(this),
+            hasLink = gThis.attr('href'),
+            popupMediaType = gThis.attr('data-media-type');
+        if(hasLink && popupMediaType === 'g-popup-link'){
+            gMagnificPopup(gThis);
+        }
+    });
 
     /*Window Load*/
     gWindow.on('load', function() {

@@ -86,6 +86,20 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 
 			register_rest_route(
 				$namespace,
+				'/get_authors',
+				array(
+					array(
+						'methods'             => \WP_REST_Server::READABLE,
+						'callback'            => array( $this, 'get_authors' ),
+						'permission_callback' => function () {
+							return current_user_can( 'edit_posts' );
+						},
+					),
+				)
+			);
+
+			register_rest_route(
+				$namespace,
 				'/tax',
 				array(
 					array(
@@ -161,33 +175,33 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 				)
 			);
 
-            register_rest_route(
-                $namespace,
-                '/set_gutentor_settings',
-                array(
-                    array(
-                        'methods'             => 'POST',
-                        'callback'            => array( $this, 'set_gutentor_settings' ),
-                        'permission_callback' => function () {
-                            return current_user_can( 'edit_posts' );
-                        },
-                        'args'                => array(),
-                    ),
-                )
-            );
+			register_rest_route(
+				$namespace,
+				'/set_gutentor_settings',
+				array(
+					array(
+						'methods'             => 'POST',
+						'callback'            => array( $this, 'set_gutentor_settings' ),
+						'permission_callback' => function () {
+							return current_user_can( 'edit_posts' );
+						},
+						'args'                => array(),
+					),
+				)
+			);
 
-            register_rest_route(
-                $namespace,
-                '/get_gutentor_settings',
-                array(
-                    array(
-                        'methods'             => \WP_REST_Server::READABLE,
-                        'callback'            => array( $this, 'get_gutentor_settings' ),
-                        'permission_callback' => '__return_true',
+			register_rest_route(
+				$namespace,
+				'/get_gutentor_settings',
+				array(
+					array(
+						'methods'             => \WP_REST_Server::READABLE,
+						'callback'            => array( $this, 'get_gutentor_settings' ),
+						'permission_callback' => '__return_true',
 
-                    ),
-                )
-            );
+					),
+				)
+			);
 
 		}
 
@@ -272,17 +286,17 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 							$final_attrs['pTaxType'] = $taxonomy;
 							$final_attrs['pTaxTerm'] = $term;
 						} else {
-						    if( $request->get_param( 'allOpt' ) && 'inherit' != $request->get_param( 'allOpt' )){
-						        $final_attrs['pTaxType'] = '';
-                                $final_attrs['pTaxTerm'] = '';
-                            }
+							if ( $request->get_param( 'allOpt' ) && 'inherit' != $request->get_param( 'allOpt' ) ) {
+								$final_attrs['pTaxType'] = '';
+								$final_attrs['pTaxTerm'] = '';
+							}
 						}
 					}
 
 					/*Search Query*/
-                    if( $request->get_param( 's' )){
-                        $final_attrs['s'] = $request->get_param( 's' );
-                    }
+					if ( $request->get_param( 's' ) ) {
+						$final_attrs['s'] = $request->get_param( 's' );
+					}
 
 					$response = array();
 
@@ -333,9 +347,9 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 						}
 					}
 					/*Search query*/
-                    if ( isset( $final_attrs['s'] ) && ! empty( $final_attrs['s'] ) ) {
-                        $query_args['s'] = $final_attrs['s'];
-                    }
+					if ( isset( $final_attrs['s'] ) && ! empty( $final_attrs['s'] ) ) {
+						$query_args['s'] = $final_attrs['s'];
+					}
 
 					$the_query = new WP_Query( gutentor_get_query( $query_args ) );
 
@@ -347,6 +361,41 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 					return rest_ensure_response( $response );
 				}
 			}
+		}
+
+		/**
+		 * Function to fetch authors.
+         *
+         * T
+		 */
+		public function get_authors( \WP_REST_Request $request ) {
+			$post_type = $request->get_param( 'post_type' );
+            global $wpdb;
+
+            $all_authors = $wpdb->get_results(
+                "
+                select
+    A.*, COUNT(*) as post_count
+from
+    $wpdb->users A
+inner join $wpdb->posts B
+    on A.ID = B.post_author
+WHERE ( ( B.post_type = '$post_type' AND ( B.post_status = 'publish' OR B.post_status = 'private' ) ) )
+GROUP BY A.ID
+ORDER BY post_count DESC"
+            );
+
+			$final_data = array();
+			if ( $all_authors ) {
+				foreach ( $all_authors as $data ) {
+                    $final_data[] = array(
+                        'label' => ucwords( $data->display_name ),
+                        'value' => $data->ID,
+                    );
+				}
+			}
+
+			return rest_ensure_response( $final_data );
 		}
 
 		/**
@@ -841,14 +890,13 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 			$data['term_id']          = $term->term_id;
 			$data['term_taxonomy_id'] = $term->term_taxonomy_id;
 
-			$taxonomy               = $request->get_param( 'taxonomy' ) ? $request->get_param( 'taxonomy' ) : 'category';
-            /*custom thumbnail*/
-            $taxonomy_allow         = array( 'category','post_tag','product_tag','download_category','download_tag' );
+			$taxonomy = $request->get_param( 'taxonomy' ) ? $request->get_param( 'taxonomy' ) : 'category';
+			/*custom thumbnail*/
+			$taxonomy_allow = array( 'category', 'post_tag', 'product_tag', 'download_category', 'download_tag' );
 
 			if ( $taxonomy === 'product_cat' ) {
 				$thumbnail_id = get_term_meta( $term->term_id, 'thumbnail_id', true );
-			}
-			elseif ( in_array( $taxonomy, $taxonomy_allow )  ) {
+			} elseif ( in_array( $taxonomy, $taxonomy_allow ) ) {
 				$gutentor_meta = get_term_meta( $term->term_id, 'gutentor_meta', true );
 				$thumbnail_id  = isset( $gutentor_meta['featured-image'] ) ? $gutentor_meta['featured-image'] : '';
 			}
@@ -901,16 +949,15 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 
 					$data['_embedded']['wp:featuredmedia'][] = $attach_data;
 
-				}
-				else{
-                    // Use the same method image_downsize() does.
-                    $image_src = wp_get_attachment_url( $thumbnail_id );
-                    if ( $image_src ) {
-                        $attach_data['source_url'] = $image_src;
-                    }
+				} else {
+					// Use the same method image_downsize() does.
+					$image_src = wp_get_attachment_url( $thumbnail_id );
+					if ( $image_src ) {
+						$attach_data['source_url'] = $image_src;
+					}
 
-                    $data['_embedded']['wp:featuredmedia'][] = $attach_data;
-                }
+					$data['_embedded']['wp:featuredmedia'][] = $attach_data;
+				}
 			}
 
 			$data = apply_filters( "gutentor_rest_prepare_categories_data_{$term->taxonomy}", $data, $term, $request );
@@ -940,6 +987,7 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 		 */
 		public function get_posts( \WP_REST_Request $request ) {
 			$post_type  = $request->get_param( 'post_type' ) ? $request->get_param( 'post_type' ) : 'post';
+			$author__in = $request->get_param( 'author__in' ) ? $request->get_param( 'author__in' ) : false;
 			$query_args = array(
 				'posts_per_page'      => $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 6,
 				'post_type'           => $request->get_param( 'post_type' ) ? $request->get_param( 'post_type' ) : 'post',
@@ -947,7 +995,6 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 				'ignore_sticky_posts' => true,
 				'post_status'         => 'publish',
 			);
-
 			if ( $post_type === 'product' ) {
 				$product_order_by    = $request->get_param( 'orderby' ) ? $request->get_param( 'orderby' ) : 'date';
 				$product_order       = $request->get_param( 'order' ) ? $request->get_param( 'order' ) : 'desc';
@@ -976,6 +1023,9 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 			}
 			if ( $request->get_param( 'post__not_in' ) ) {
 				$query_args['post__not_in'] = explode( ',', $request->get_param( 'post__not_in' ) );
+			}
+			if ( $author__in ) {
+				$query_args['author__in'] = explode( ',', $request->get_param( 'author__in' ) );
 			}
 
 			$posts_query  = new WP_Query();
@@ -1039,82 +1089,68 @@ if ( ! class_exists( 'Gutentor_Self_Api_Handler' ) ) {
 			return $response;
 		}
 
-        /**
-         * Function to fetch gutentor all options.
-         *
-         * @since 3.0.2
-         * @param WP_REST_Request $request Full details about the request.
-         * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
-         */
-        public function set_gutentor_settings( \WP_REST_Request $request ) {
-            $params  = $request->get_params();
-            if( isset($params['settings'])){
-                $settings = $params['settings'];
-                gutentor_delete_options();
-                foreach ( $settings as $key=>$value){
-                   if('gutentor_map_api' == $key ){
-                       $value = sanitize_text_field($value);
-                   }
-                   elseif ('gutentor_force_load_block_assets' == $key){
-                       $value = gutentor_sanitize_checkbox($value);
-                   }
-                   elseif ('gutentor_tax_term_color' == $key){
-                       $value = gutentor_sanitize_checkbox($value);
-                   }
-                   elseif ('gutentor_tax_term_image' == $key){
-                       $value = gutentor_sanitize_checkbox($value);
-                   }
-                   elseif ('gutentor_load_optimized_css' == $key){
-                       $value = gutentor_sanitize_checkbox($value);
-                   }
-                   elseif ('gutentor_dynamic_style_location' == $key){
-                       $value = sanitize_text_field($value);
-                   }
-                   elseif ('gutentor_font_awesome_version' == $key){
-                       $value = sanitize_text_field($value);
-                   }
-                   elseif ('gutentor_gt_apply_options' == $key){
-                       $value = sanitize_text_field($value);
-                   }
-                   elseif ('gutentor_color_palatte_options' == $key){
-                       $value = sanitize_text_field($value);
-                   }
-                   elseif ('gutentor_color_palatte' == $key){
-                       $value = gutentor_sanitize_array($value);
-                   }
-                   elseif ( strpos( $key, 'gutentor-pf-' ) ) {
-                       $value = sanitize_text_field($value);
-                   }
-                   elseif ( strpos( $key, 'gutentor-gt-' ) ) {
-                       $value = sanitize_text_field($value);
-                   }
-                   elseif ( strpos( $key, 'gutentor-gw-' ) ) {
-                       $value = absint($value);
-                   }
-                   elseif ( strpos( $key, 'gutentor-gc-' ) ) {
-                       $value = sanitize_text_field($value);
-                   }
-                   else{
-                       $value = sanitize_text_field($value);
-                   }
-                    update_option( $key, $value );
-                }
-                return rest_ensure_response( gutentor_get_options() );
-            }
-            return rest_ensure_response( gutentor_get_options() );
+		/**
+		 * Function to fetch gutentor all options.
+		 *
+		 * @since 3.0.2
+		 * @param WP_REST_Request $request Full details about the request.
+		 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+		 */
+		public function set_gutentor_settings( \WP_REST_Request $request ) {
+			$params = $request->get_params();
+			if ( isset( $params['settings'] ) ) {
+				$settings = $params['settings'];
+				gutentor_delete_options();
+				foreach ( $settings as $key => $value ) {
+					if ( 'gutentor_map_api' == $key ) {
+						$value = sanitize_text_field( $value );
+					} elseif ( 'gutentor_force_load_block_assets' == $key ) {
+						$value = gutentor_sanitize_checkbox( $value );
+					} elseif ( 'gutentor_tax_term_color' == $key ) {
+						$value = gutentor_sanitize_checkbox( $value );
+					} elseif ( 'gutentor_tax_term_image' == $key ) {
+						$value = gutentor_sanitize_checkbox( $value );
+					} elseif ( 'gutentor_load_optimized_css' == $key ) {
+						$value = gutentor_sanitize_checkbox( $value );
+					} elseif ( 'gutentor_dynamic_style_location' == $key ) {
+						$value = sanitize_text_field( $value );
+					} elseif ( 'gutentor_font_awesome_version' == $key ) {
+						$value = sanitize_text_field( $value );
+					} elseif ( 'gutentor_gt_apply_options' == $key ) {
+						$value = sanitize_text_field( $value );
+					} elseif ( 'gutentor_color_palatte_options' == $key ) {
+						$value = sanitize_text_field( $value );
+					} elseif ( 'gutentor_color_palatte' == $key ) {
+						$value = gutentor_sanitize_array( $value );
+					} elseif ( strpos( $key, 'gutentor-pf-' ) ) {
+						$value = sanitize_text_field( $value );
+					} elseif ( strpos( $key, 'gutentor-gt-' ) ) {
+						$value = sanitize_text_field( $value );
+					} elseif ( strpos( $key, 'gutentor-gw-' ) ) {
+						$value = absint( $value );
+					} elseif ( strpos( $key, 'gutentor-gc-' ) ) {
+						$value = sanitize_text_field( $value );
+					} else {
+						$value = sanitize_text_field( $value );
+					}
+					update_option( $key, $value );
+				}
+				return rest_ensure_response( gutentor_get_options() );
+			}
+			return rest_ensure_response( gutentor_get_options() );
 
-        }
+		}
 
-        /**
-         * Function to fetch gutentor all options.
-         *
-         * @since 3.0.2
-         * @param WP_REST_Request $request Full details about the request.
-         * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
-         */
-        public function get_gutentor_settings( \WP_REST_Request $request ) {
-            return rest_ensure_response( gutentor_get_options() );
-        }
+		/**
+		 * Function to fetch gutentor all options.
+		 *
+		 * @since 3.0.2
+		 * @param WP_REST_Request $request Full details about the request.
+		 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+		 */
+		public function get_gutentor_settings( \WP_REST_Request $request ) {
+			return rest_ensure_response( gutentor_get_options() );
+		}
 
 		/**
 		 * Gets an instance of this object.

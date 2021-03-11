@@ -4,9 +4,9 @@ Contributors: gutentor, acmeit, addonspress, codersantosh
 Donate link: https://www.gutentor.com/
 Tags: gutenberg, block, blocks, gutenberg blocks, editor, page-builder, visual editor, wysiwyg, design, google fonts, patterns, reusable, block editor, drag-and-drop, landing page, website builder, landing page builder, guten, gutentor, editor, gutenberg-blocks, gutenberg editor
 Requires at least: 5.0
-Tested up to: 5.6.1
+Tested up to: 5.6.2
 Requires PHP: 5.6.20
-Stable tag: 3.0.4
+Stable tag: 3.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -375,6 +375,29 @@ Yes, We provide Free Support via [WordPress Support Forum](https://wordpress.org
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 3.0.5 - 2021-02-25 =
+
+* Added: Text Color of Post Module – Search Bar
+* Added: [Post Module Header Full Width Column](https://wordpress.org/support/topic/suggestion-post-module-search-bar/) options for desktop and tablet
+* Added: [Post Module Nothing Found (Text)](https://wordpress.org/support/topic/suggestion-post-module-search-bar/)
+* Added: [Link options on various Popup Options](https://wordpress.org/support/topic/does-gutentor-have-a-modal-popup-block/)
+* Added: [Tabs Deleted UI and Delete Confirmation](https://wordpress.org/support/topic/bagged-tabs/)
+* Added: [Popup Link hidden issue on mobile](https://wordpress.org/support/topic/does-gutentor-have-a-modal-popup-block/#post-14040317)
+* Added: [Offset on Query](https://wordpress.org/support/topic/offset-posts-9/)
+* Added: Author on Query
+* Added: Post (Type) Author Avatar Options and Design on Templates
+* Added: Preview button text on Post (Type) Block When Download Post type
+* Added: Price Free Text when the price is 0 for WooCommerce and EDD
+* Added: Advanced Post (Type) => Post Module Header, Template 11 and Template 12
+* Updated: Single Item Options Design
+* Updated: Post Format Default Color
+* Updated: Featured Category to Badge Options
+* Fixed: Duplex Post(Type) : post type => download => template 1 => featured post, button missing designs
+* Fixed: Post (Type) News Ticker play/pause button
+* Fixed: Post (Type) News Ticker button from span to button
+* Fixed: Double px on font size on WordPress 5.6.2
+* Fixed: Background Attachment fixed with the scroll on iOS devices
 
 = 3.0.4 - 2021-02-11 =
 

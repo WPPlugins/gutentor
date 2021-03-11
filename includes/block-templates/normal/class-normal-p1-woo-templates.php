@@ -74,6 +74,8 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 			$cat_pos             = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
 			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 			if ( $query_sorting ) :
 				foreach ( $query_sorting as $element ) :
 					if ( ! ( array_key_exists( 'itemValue', $element ) ) ) {
@@ -84,6 +86,9 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 							if ( $enable_featured_img ) {
 								$output .= '<div class="gutentor-post-image-box">';
 								$output .= $this->get_woo_product_thumbnail( $post, $product, $attributes );
+                                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                                    $output .= $this->get_avatar_data( $post, $attributes );
+                                }
 								if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 									$output .= $this->new_badge_product( $post, $product );
 								}
@@ -94,8 +99,11 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 							}
 							break;
 						case 'title':
-							if ( $cat_pos === 'gutentor-cat-pos-before-title' || $post_format_pos === 'gutentor-pf-pos-before-title' ) {
+							if ( $cat_pos === 'gutentor-cat-pos-before-title' || $post_format_pos === 'gutentor-pf-pos-before-title' || $this->avatar_on_title_condition( $avatar_pos )) {
 								$output .= '<div class="gutentor-post-title-data-wrap">';
+                                if ( $enable_avatar && $enable_featured_img && $this->avatar_on_title_condition( $avatar_pos ) ) {
+                                    $output .= $this->get_avatar_data( $post, $attributes );
+                                }
 								if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 									$output .= $this->new_badge_product( $post, $product );
@@ -111,15 +119,12 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 								$output .= $this->get_title( $post, $attributes );
 							}
 							break;
-						case 'price':
-							if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-								if ( $product->get_price_html() ) {
-									$output .= '<div class="gutentor-wc-price">';
-									$output .= $product->get_price_html();
-									$output .= '</div>';
-								}
-							}
-							break;
+                        case 'avatar':
+                            $output .= $this->get_avatar_data( $post, $attributes );
+                            break;
+                        case 'price':
+                            $output .= $this->updated_wc_price( $post, $product, $attributes );
+                            break;
 						case 'rating':
 							if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
 								if ( $rating_html ) {
@@ -219,10 +224,15 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 			$cat_pos             = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
 			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 
 			if ( $enable_featured_img ) {
 				$output .= '<div class="gutentor-post-image-box">';
 				$output .= $this->get_woo_product_thumbnail( $post, $product, $attributes );
+                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                    $output .= $this->get_avatar_data( $post, $attributes );
+                }
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->new_badge_product( $post, $product );
 				}
@@ -239,8 +249,11 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 					}
 					switch ( $element['itemValue'] ) {
 						case 'title':
-							if ( $cat_pos === 'gutentor-cat-pos-before-title' || $post_format_pos === 'gutentor-pf-pos-before-title' ) {
+							if ( $cat_pos === 'gutentor-cat-pos-before-title' || $post_format_pos === 'gutentor-pf-pos-before-title' || $this->avatar_on_title_condition( $avatar_pos )) {
 								$output .= '<div class="gutentor-post-title-data-wrap">';
+                                if ( $enable_avatar && $enable_featured_img && $this->avatar_on_title_condition( $avatar_pos ) ) {
+                                    $output .= $this->get_avatar_data( $post, $attributes );
+                                }
 								if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 									$output .= $this->new_badge_product( $post, $product );
@@ -256,14 +269,11 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 								$output .= $this->get_title( $post, $attributes );
 							}
 							break;
+                        case 'avatar':
+                            $output .= $this->get_avatar_data( $post, $attributes );
+                            break;
 						case 'price':
-							if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-								if ( $product->get_price_html() ) {
-									$output .= '<div class="gutentor-wc-price">';
-									$output .= $product->get_price_html();
-									$output .= '</div>';
-								}
-							}
+                            $output .= $this->updated_wc_price( $post, $product, $attributes );
 							break;
 						case 'rating':
 							if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
@@ -385,9 +395,14 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 			$cat_pos             = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
 			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 			if ( $enable_featured_img ) {
 				$output .= '<div class="gutentor-post-image-box">';
 				$output .= $this->get_woo_product_thumbnail( $post, $product, $attributes );
+                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                    $output .= $this->get_avatar_data( $post, $attributes );
+                }
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->new_badge_product( $post, $product );
 				}
@@ -398,6 +413,10 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 				$output .= '</div>';/*.gutentor-post-image-box*/
 			}
 			$output .= '<div class="gutentor-post-content">';
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-title' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 				$output .= $this->new_badge_product( $post, $product );
@@ -408,13 +427,11 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 
 			}
 			$output .= $this->get_title( $post, $attributes );
-			if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-				if ( $product->get_price_html() ) {
-					$output .= '<div class="gutentor-wc-price">';
-					$output .= $product->get_price_html();
-					$output .= '</div>';
-				}
-			}
+            $output .= $this->updated_wc_price( $post, $product, $attributes );
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-content' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
 				if ( $rating_html ) {
 					$output .= '<div class="gutentor-wc-rating">';
@@ -433,6 +450,10 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Woo_Templates' ) ) {
 			}
 			$output .= $this->get_description( $post, $attributes );
 			$output .= $this->get_secondary_meta( $post, $attributes );
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-button' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-button' ) {
 
 				$output .= $this->new_badge_product( $post, $product );

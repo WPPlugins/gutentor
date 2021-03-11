@@ -2,25 +2,6 @@
     const gutentorDocument = $(document),
         gutentorHead = $('head');
 
-    //single item options show/hide
-    gutentorDocument.on('click', '.gutentor-section .gutentor-single-item-action-button', function () {
-
-        var this_button = $(this),
-            this_column = this_button.closest('.gutentor-column-inside'),
-            this_edit_actions = this_column.children('.gutentor-single-item-edit-actions');
-
-        $('.gutentor-column-inside').removeClass('single-item-active');
-        $('.gutentor-section').removeClass('hide-gutentor-controls-actions');
-        this_column.addClass('single-item-active');
-        this_column.closest('.gutentor-section').addClass('hide-gutentor-controls-actions');
-        //$('.edit-post-layout__content').css('overflow-y','visible');
-        $('.block-editor-editor-skeleton__sidebar, .interface-interface-skeleton__sidebar').css({
-            'z-index': '-1',
-        });
-
-    });
-
-
     // bind filter button click
     $('.gutentor-filter-group').on('click', '.gutentor-filter-inside', function () {
         var filterValue = $(this).attr('data-filter');
@@ -30,8 +11,7 @@
     //close single Item data
     gutentorDocument.on('click', '.gutentor-single-item-close-action,.block-editor-block-contextual-toolbar-wrapper', function () {
         var this_button = $(this),
-            this_column = this_button.closest('.gutentor-column-inside'),
-            this_edit_actions = this_button.closest('.gutentor-single-item-edit-actions');
+            this_column = this_button.closest('.gutentor-column-inside');
 
         this_column.removeClass('single-item-active');
         this_column.closest('.gutentor-section').removeClass('hide-gutentor-controls-actions');
@@ -41,23 +21,47 @@
         });
     });
 
+    gutentorDocument.click(function(e){
+        let popoverContent = $('.gutentor-single-item-edit-actions');
+
+        if (
+            !$(e.target).closest(".gutentor-single-item-edit-actions").length &&
+            popoverContent.is(":visible")
+        ) {
+            if(
+                !($(e.target).hasClass('dashicons-admin-generic') && $(e.target).parent().hasClass('gutentor-single-item-action-button')) &&
+                !($(e.target).hasClass('g-icon-picker-single-btn') || $(e.target).parent().hasClass('g-icon-picker-single-btn'))
+            ){
+                $('.gutentor-single-item-close-action').trigger('click');
+            }
+        }
+    });
+
     //Image Slider single item options show/hide
     gutentorDocument.on('click', '.gutentor-single-item-action-button', function () {
 
         var this_button = $(this),
             this_column = this_button.closest('.gutentor-column-inside'),
-            this_edit_actions = this_column.children('.gutentor-single-item-edit-actions');
+            popoverContent = this_column.find('.gutentor-single-item-edit-actions'),
+            leftPos  = this_button[0].getBoundingClientRect().left   + $(window)['scrollLeft']();
 
         $('.gutentor-column-inside').removeClass('single-item-active');
         $('.gutentor-section').removeClass('hide-gutentor-controls-actions');
+
+        /*Position Fixed*/
+        let css ={};
+        if( leftPos < 310){
+            css.right = ''
+            css.left = 0;
+            popoverContent.addClass('g-single-item-popup-left');
+        }
+        else{
+            popoverContent.removeClass('g-single-item-popup-left');
+        }
+        popoverContent.css(css);
+
         this_column.addClass('single-item-active');
         this_column.closest('.gutentor-section').addClass('hide-gutentor-controls-actions');
-        $('.block-editor-editor-skeleton__sidebar, .interface-interface-skeleton__sidebar').css({
-            'z-index': '-1',
-        });
-        $('.edit-post-sidebar-header').css({
-            'z-index': '-2',
-        });
 
     });
 

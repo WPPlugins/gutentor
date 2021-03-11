@@ -65,6 +65,8 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 			$enable_post_format  = ( isset( $attributes['pOnPostFormatOpt'] ) ) ? $attributes['pOnPostFormatOpt'] : false;
 			$post_format_pos     = ( isset( $attributes['pPostFormatPos'] ) ) ? $attributes['pPostFormatPos'] : false;
 			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 
 			$output = '';
 			if ( $query_sorting ) :
@@ -76,6 +78,9 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 						case 'featured-image':
 							if ( $enable_featured_img ) {
 								$output .= '<div class="gutentor-post-image-box">';
+                                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                                    $output .= $this->get_avatar_data( $post, $attributes );
+                                }
 								$output .= $this->get_edd_thumbnail( $post, $attributes );
 								if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 									$output .= $this->edd_new_badge_product( $post, $download );
@@ -84,8 +89,11 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 							}
 							break;
 						case 'title':
-							if ( $post_format_pos === 'gutentor-pf-pos-before-title' ) {
+							if ( $post_format_pos === 'gutentor-pf-pos-before-title' || $this->avatar_on_title_condition( $avatar_pos )) {
 								$output .= '<div class="gutentor-post-title-data-wrap">';
+                                if ( $enable_avatar && $enable_featured_img && $this->avatar_on_title_condition( $avatar_pos ) ) {
+                                    $output .= $this->get_avatar_data( $post, $attributes );
+                                }
 								if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 									$output .= $this->edd_new_badge_product( $post, $download );
@@ -97,17 +105,11 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 								$output .= $this->get_title( $post, $attributes );
 							}
 							break;
+                        case 'avatar':
+                            $output .= $this->get_avatar_data( $post, $attributes );
+                            break;
 						case 'price':
-							if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-								$output .= '<div class="gutentor-edd-price">';
-								if ( edd_has_variable_prices( $post->ID ) ) {
-									$output .= edd_price_range( $post->ID );
-								} else {
-									$output .= edd_price( $post->ID, false );
-
-								}
-								$output .= '</div>';
-							}
+                            $output .= $this->updated_edd_price( $post, $attributes );
 							break;
 						case 'rating':
 							if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
@@ -181,10 +183,15 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 			$enable_post_format  = ( isset( $attributes['pOnPostFormatOpt'] ) ) ? $attributes['pOnPostFormatOpt'] : false;
 			$post_format_pos     = ( isset( $attributes['pPostFormatPos'] ) ) ? $attributes['pPostFormatPos'] : false;
 			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 
 			$output = '';
 			if ( $enable_featured_img ) {
 				$output .= '<div class="gutentor-post-image-box">';
+                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                    $output .= $this->get_avatar_data( $post, $attributes );
+                }
 				$output .= $this->get_edd_thumbnail( $post, $attributes );
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->edd_new_badge_product( $post, $download );
@@ -199,8 +206,11 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 					}
 					switch ( $element['itemValue'] ) {
 						case 'title':
-							if ( $post_format_pos === 'gutentor-pf-pos-before-title' ) {
+							if ( $post_format_pos === 'gutentor-pf-pos-before-title' || $this->avatar_on_title_condition( $avatar_pos )) {
 								$output .= '<div class="gutentor-post-title-data-wrap">';
+                                if ( $enable_avatar && $enable_featured_img && $this->avatar_on_title_condition( $avatar_pos ) ) {
+                                    $output .= $this->get_avatar_data( $post, $attributes );
+                                }
 								if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 									$output .= $this->edd_new_badge_product( $post, $download );
@@ -212,17 +222,12 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 								$output .= $this->get_title( $post, $attributes );
 							}
 							break;
+                        case 'avatar':
+                            $output .= $this->get_avatar_data( $post, $attributes );
+                            break;
 						case 'price':
-							if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-								$output .= '<div class="gutentor-edd-price">';
-								if ( edd_has_variable_prices( $post->ID ) ) {
-									$output .= edd_price_range( $post->ID );
-								} else {
-									$output .= edd_price( $post->ID, false );
 
-								}
-								$output .= '</div>';
-							}
+                            $output .= $this->updated_edd_price( $post, $attributes );
 							break;
 						case 'rating':
 							if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
@@ -318,9 +323,14 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 			$enable_post_format  = ( isset( $attributes['pOnPostFormatOpt'] ) ) ? $attributes['pOnPostFormatOpt'] : false;
 			$post_format_pos     = ( isset( $attributes['pPostFormatPos'] ) ) ? $attributes['pPostFormatPos'] : false;
 			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 			$output              = '';
 			if ( $enable_featured_img ) {
 				$output .= '<div class="gutentor-post-image-box">';
+                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                    $output .= $this->get_avatar_data( $post, $attributes );
+                }
 				$output .= $this->get_edd_thumbnail( $post, $attributes );
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->edd_new_badge_product( $post, $download );
@@ -329,21 +339,17 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 				$output .= '</div>';/*.gutentor-post-image-box*/
 			}
 			$output .= '<div class="gutentor-post-content">';
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-title' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 				$output .= $this->edd_new_badge_product( $post, $download );
 			}
 			$output .= $this->get_title( $post, $attributes );
-			if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-				$output .= '<div class="gutentor-edd-price">';
-				if ( edd_has_variable_prices( $post->ID ) ) {
-					$output .= edd_price_range( $post->ID );
-				} else {
-					$output .= edd_price( $post->ID, false );
 
-				}
-				$output .= '</div>';
-			}
+            $output .= $this->updated_edd_price( $post, $attributes );
 			if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
 				if ( gutentor_custom_edd_review( $post->ID ) ) {
 					$output .= '<div class="gutentor-edd-rating">';
@@ -355,8 +361,16 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 
 				$output .= $this->edd_new_badge_product( $post, $download );
 			}
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-content' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			$output .= $this->get_description( $post, $attributes );
 			$output .= $this->get_secondary_meta( $post, $attributes );
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-button' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-button' ) {
 
 				$output .= $this->edd_new_badge_product( $post, $download );
@@ -384,9 +398,14 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 			$enable_post_format  = ( isset( $attributes['pOnPostFormatOpt'] ) ) ? $attributes['pOnPostFormatOpt'] : false;
 			$post_format_pos     = ( isset( $attributes['pPostFormatPos'] ) ) ? $attributes['pPostFormatPos'] : false;
 			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 			$output              = '';
 			if ( $enable_featured_img ) {
 				$output .= '<div class="gutentor-post-image-box">';
+                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                    $output .= $this->get_avatar_data( $post, $attributes );
+                }
 				$output .= $this->get_edd_thumbnail( $post, $attributes );
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->edd_new_badge_product( $post, $download );
@@ -394,12 +413,20 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 				$output .= '</div>';/*.gutentor-post-image-box*/
 			}
 			$output .= '<div class="gutentor-post-content">';
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-title' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 				$output .= $this->edd_new_badge_product( $post, $download );
 			}
 			$output .= $this->get_title( $post, $attributes );
 			$output .= $this->get_primary_meta( $post, $attributes );
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-content' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
 				if ( gutentor_custom_edd_review( $post->ID ) ) {
 					$output .= '<div class="gutentor-edd-rating">';
@@ -418,19 +445,14 @@ if ( ! class_exists( 'Gutentor_Normal_P1_EDD_Templates' ) ) {
 				$output .= $this->edd_new_badge_product( $post, $download );
 			}
 			$output .= '<div class="gutentor-post-f">';
-			if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-				$output .= '<div class="gutentor-edd-price">';
-				if ( edd_has_variable_prices( $post->ID ) ) {
-					$output .= edd_price_range( $post->ID );
-				} else {
-					$output .= edd_price( $post->ID, false );
-
-				}
-				$output .= '</div>';
-			}
+            $output .= $this->updated_edd_price( $post, $attributes );
 			$output .= '<div class="gutentor-post-btn-grp">';
 			$output .= $this->get_preview_button( $post, $attributes );
 			$output .= $this->get_edd_wish_list( $post, $attributes );
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-button' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			$output .= $this->get_edd_button( $post, $attributes );
 			$output .= '</div>';/*.gutentor-post-btn-grp*/
 			$output .= '</div>';/*.gutentor-post-content*/

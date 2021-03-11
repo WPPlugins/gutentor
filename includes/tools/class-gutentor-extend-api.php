@@ -184,7 +184,8 @@ if ( ! class_exists( 'Gutentor_Extend_Api' ) ) {
 			}
 			$data['product_regular_price']   = $product->get_regular_price();
 			$data['product_sale_price']      = wc_format_sale_price( wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price() ) ), wc_get_price_to_display( $product ) ) . $product->get_price_suffix();
-			$data['product_price']           = $product->get_price_html();
+            $data['product_price']           = ($product->get_price()) ?  $product->get_price_html() : 'price-empty';
+            $data['product_price_empty']     = ($product->get_price()) ? 'price-not-empty' : wc_price('0.00');
 			$data['product_cart_label']      = $product->add_to_cart_text();
 			$data['product_rating_html']     = wc_get_rating_html( $rating, $count );
 			$data['product_new_badge']       = $this->new_badge_product( $product_new_badge, $post, $product );
@@ -241,6 +242,7 @@ if ( ! class_exists( 'Gutentor_Extend_Api' ) ) {
 
 			$data['download_cart_label']      = edd_get_option( 'add_to_cart_text', esc_html__( 'Purchase', 'gutentor' ) );
 			$data['download_price']           = edd_has_variable_prices( $post->ID ) ? edd_price_range( $post->ID ) : edd_price( $post->ID, false );
+			$data['download_price_is_empty']  = gutentor_is_edd_has_price($post->ID);
 			$data['download_rating_html']     = $this->gutentor_edd_review( $post->ID );
 			$data['download_wish_list']       = $output_favourite;
 			$data['download_fp_wish_list']    = $output_fp_favourite;

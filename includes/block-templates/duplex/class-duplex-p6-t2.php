@@ -230,13 +230,7 @@ if ( ! class_exists( 'Gutentor_Duplex_P6_T2' ) ) {
 							$output .= $this->get_featured_post_secondary_meta( $post, $attributes );
 							break;
 						case 'price':
-							if ( isset( $attributes['fpWooOnPrice'] ) && $attributes['fpWooOnPrice'] ) {
-								if ( $product->get_price_html() ) {
-									$output .= '<div class="gutentor-fp-wc-price">';
-									$output .= $product->get_price_html();
-									$output .= '</div>';
-								}
-							}
+                            $output .= $this->p6_featured_wc_price( $post, $product, $attributes );
 							break;
 						case 'rating':
 							if ( isset( $attributes['fpWooOnRating'] ) && $attributes['fpWooOnRating'] ) {
@@ -367,16 +361,7 @@ if ( ! class_exists( 'Gutentor_Duplex_P6_T2' ) ) {
 							$output .= $this->get_featured_post_secondary_meta( $post, $attributes );
 							break;
 						case 'price':
-							if ( isset( $attributes['fpWooOnPrice'] ) && $attributes['fpWooOnPrice'] ) {
-								$output .= '<div class="gutentor-fp-edd-price">';
-								if ( edd_has_variable_prices( $post->ID ) ) {
-									$output .= edd_price_range( $post->ID );
-								} else {
-									$output .= edd_price( $post->ID, false );
-
-								}
-								$output .= '</div>';
-							}
+                            $output .= $this->p6_featured_edd_price( $post, $attributes );
 							break;
 						case 'rating':
 							if ( isset( $attributes['fpWooOnRating'] ) && $attributes['fpWooOnRating'] ) {

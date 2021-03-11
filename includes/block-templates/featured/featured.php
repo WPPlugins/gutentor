@@ -186,7 +186,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 					$output .= $this->get_post_format_data( $post, $attributes );
 				}
 				if ( $enable_featured_cat && $this->categories_on_image_condition( $cat_pos ) ) {
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= '<div class="gutentor-post-content gtf-content">';/*gutentor-post-content for bc*/
 				$output .= $this->get_primary_meta( $post, $attributes );
@@ -196,7 +196,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 				}
 				if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-title' ) {
 
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= $this->get_title( $post, $attributes );
 				if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-ct-box' ) {
@@ -205,7 +205,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 				}
 				if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-ct-box' ) {
 
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= $this->get_description( $post, $attributes );
 				$output .= $this->get_secondary_meta( $post, $attributes );
@@ -215,7 +215,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 				}
 				if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-button' ) {
 
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= $this->get_button( $post, $attributes );
 				$output .= '</div>';/*.gtf-content*/
@@ -226,7 +226,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 					$output .= $this->get_post_format_data( $post, $attributes );
 				}
 				if ( $enable_featured_cat && $this->categories_on_image_condition( $cat_pos ) ) {
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= '<div class="gutentor-post-content gtf-content">';/*gutentor-post-content for bc*/
 				$output .= $this->get_primary_meta( $post, $attributes );
@@ -236,7 +236,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 				}
 				if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-title' ) {
 
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= $this->get_title( $post, $attributes );
 				if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-ct-box' ) {
@@ -245,7 +245,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 				}
 				if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-ct-box' ) {
 
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= $this->get_description( $post, $attributes );
 				$output .= $this->get_secondary_meta( $post, $attributes );
@@ -255,7 +255,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 				}
 				if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-button' ) {
 
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= $this->get_button( $post, $attributes );
 				$output .= '</div>';/*.gtf-content*/
@@ -320,13 +320,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 
 			}
 			$output .= $this->get_title( $post, $attributes );
-			if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-				if ( $product->get_price_html() ) {
-					$output .= '<div class="gutentor-wc-price">';
-					$output .= $product->get_price_html();
-					$output .= '</div>';
-				}
-			}
+            $output .= $this->updated_wc_price( $post, $product, $attributes );
 			if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
 				if ( $rating_html ) {
 					$output .= '<div class="gutentor-wc-rating">';
@@ -406,16 +400,7 @@ if ( ! class_exists( 'Gutentor_Featured' ) ) {
 				$output .= $this->edd_new_badge_product( $post, $download );
 			}
 			$output .= $this->get_title( $post, $attributes );
-			if ( isset( $attributes['wooOnPrice'] ) && $attributes['wooOnPrice'] ) {
-				$output .= '<div class="gutentor-wc-price">';
-				if ( edd_has_variable_prices( $post->ID ) ) {
-					$output .= edd_price_range( $post->ID );
-				} else {
-					$output .= edd_price( $post->ID, false );
-
-				}
-				$output .= '</div>';
-			}
+            $output .= $this->updated_edd_price( $post, $attributes );
 			if ( isset( $attributes['wooOnRating'] ) && $attributes['wooOnRating'] ) {
 				if ( gutentor_custom_edd_review( $post->ID ) ) {
 					$output .= '<div class="gutentor-edd-rating">';

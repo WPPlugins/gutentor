@@ -1170,7 +1170,7 @@ function gutentor_get_query( $attr ) {
 		);
 	}
 	if ( isset( $attr['offset'] ) && $attr['offset'] && ! ( $query_args['paged'] > 1 ) ) {
-		$query_args['offset'] = isset( $attr['offset'] ) ? $attr['offset'] : 0;
+		$query_args['offset'] = $attr['offset'];
 	}
 	if ( isset( $attr['post__in'] ) && $attr['post__in'] ) {
 		$query_args['post__in'] = explode( ',', $attr['post__in'] );
@@ -1181,6 +1181,9 @@ function gutentor_get_query( $attr ) {
 	if ( isset( $attr['s'] ) && $attr['s'] ) {
 		$query_args['s'] = $attr['s'];
 	}
+    if ( isset( $attr['author__in'] ) && $attr['author__in'] ) {
+        $query_args['author__in'] = $attr['author__in'];
+    }
 	return $query_args;
 }
 
@@ -1500,4 +1503,24 @@ if ( ! function_exists( 'gutentor_has_block' ) ) {
 		}
 		return $has_block;
 	}
+}
+
+/**
+ * check if Edd Whishlist activated
+ */
+if ( ! function_exists( 'gutentor_is_edd_has_price' ) ) {
+
+    function gutentor_is_edd_has_price($id) {
+        if(edd_has_variable_prices( $id )){
+            return 'price-not-empty';
+        }
+        else{
+            if(( edd_get_download_price( $id ) == 0 ) ){
+                return 'price-empty';
+            }
+            else{
+                return 'price-not-empty';
+            }
+        }
+    }
 }

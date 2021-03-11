@@ -64,7 +64,8 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 			$cat_pos             = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
 			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
-
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 			$output = '';
 			if ( $query_sorting ) :
 				foreach ( $query_sorting as $element ) :
@@ -75,26 +76,32 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 						case 'featured-image':
 							if ( $enable_featured_img && has_post_thumbnail( $post->ID ) ) {
 								$output .= '<div class="gutentor-post-image-box">';
+                                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                                    $output .= $this->get_avatar_data( $post, $attributes );
+                                }
 								$output .= $this->get_featured_image( $post, $attributes );
 								if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
-									$output .= $this->get_post_format_data( $post, $attributes );
+                                    $output .= $this->get_post_format_data( $post, $attributes );
 								}
 								if ( $enable_featured_cat && $this->categories_on_image_condition( $cat_pos ) ) {
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= '</div>';
 							}
 							break;
 						case 'title':
-							if ( $cat_pos === 'gutentor-cat-pos-before-title' || $post_format_pos === 'gutentor-pf-pos-before-title' ) {
+							if ( $cat_pos === 'gutentor-cat-pos-before-title' || $post_format_pos === 'gutentor-pf-pos-before-title' || $this->avatar_on_title_condition( $avatar_pos )) {
 								$output .= '<div class="gutentor-post-title-data-wrap">';
+                                if ( $enable_avatar && has_post_thumbnail( $post->ID ) && $this->avatar_on_title_condition( $avatar_pos ) ) {
+                                    $output .= $this->get_avatar_data( $post, $attributes );
+                                }
 								if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 									$output .= $this->get_post_format_data( $post, $attributes );
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-title' ) {
 
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= $this->get_title( $post, $attributes );
 								$output .= '</div>';
@@ -103,6 +110,9 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 								$output .= $this->get_title( $post, $attributes );
 							}
 							break;
+                        case 'avatar':
+                            $output .= $this->get_avatar_data( $post, $attributes );
+                            break;
 						case 'primary-entry-meta':
 							$output .= $this->get_primary_meta( $post, $attributes );
 							break;
@@ -118,7 +128,7 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-ct-box' ) {
 
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= $this->get_description( $post, $attributes );
 								$output .= '</div>';
@@ -136,7 +146,7 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-button' ) {
 
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= $this->get_button( $post, $attributes );
 								$output .= '</div>';
@@ -170,16 +180,21 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 			$cat_pos             = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
 			$enable_featured_img = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 
 			$output = '';
 			if ( $enable_featured_img && has_post_thumbnail( $post->ID ) ) {
 				$output .= '<div class="gutentor-post-image-box">';
+                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                    $output .= $this->get_avatar_data( $post, $attributes );
+                }
 				$output .= $this->get_featured_image( $post, $attributes );
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->get_post_format_data( $post, $attributes );
 				}
 				if ( $enable_featured_cat && $this->categories_on_image_condition( $cat_pos ) ) {
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= '</div>';
 			}
@@ -191,15 +206,18 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 					}
 					switch ( $element['itemValue'] ) {
 						case 'title':
-							if ( $cat_pos === 'gutentor-cat-pos-before-title' || $post_format_pos === 'gutentor-pf-pos-before-title' ) {
+							if ( $cat_pos === 'gutentor-cat-pos-before-title' || $post_format_pos === 'gutentor-pf-pos-before-title' || $this->avatar_on_title_condition( $avatar_pos )) {
 								$output .= '<div class="gutentor-post-title-data-wrap">';
+                                if ( $enable_avatar && has_post_thumbnail( $post->ID ) && $this->avatar_on_title_condition( $avatar_pos ) ) {
+                                    $output .= $this->get_avatar_data( $post, $attributes );
+                                }
 								if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 									$output .= $this->get_post_format_data( $post, $attributes );
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-title' ) {
 
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= $this->get_title( $post, $attributes );
 								$output .= '</div>';
@@ -208,6 +226,9 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 								$output .= $this->get_title( $post, $attributes );
 							}
 							break;
+                        case 'avatar':
+                            $output .= $this->get_avatar_data( $post, $attributes );
+                            break;
 						case 'primary-entry-meta':
 							$output .= $this->get_primary_meta( $post, $attributes );
 							break;
@@ -223,7 +244,7 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-ct-box' ) {
 
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= $this->get_description( $post, $attributes );
 								$output .= '</div>';
@@ -241,7 +262,7 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-button' ) {
 
-									$output .= $this->get_post_module_categories_collection( $post, $attributes );
+									$output .= $this->get_post_module_badges_collection( $post, $attributes );
 								}
 								$output .= $this->get_button( $post, $attributes );
 								$output .= '</div>';
@@ -294,46 +315,63 @@ if ( ! class_exists( 'Gutentor_Normal_P1_Templates' ) ) {
 			$post_format_pos     = ( isset( $attributes['pPostFormatPos'] ) ) ? $attributes['pPostFormatPos'] : false;
 			$cat_pos             = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
+            $enable_avatar  = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+            $avatar_pos     = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 			$output              = '';
 			if ( has_post_thumbnail( $post->ID ) ) {
 				$output .= '<div class="gutentor-post-image-box">';
+                if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+                    $output .= $this->get_avatar_data( $post, $attributes );
+                }
 				$output .= $this->get_featured_image( $post, $attributes );
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->get_post_format_data( $post, $attributes );
 				}
 				if ( $enable_featured_cat && $this->categories_on_image_condition( $cat_pos ) ) {
-					$output .= $this->get_post_module_categories_collection( $post, $attributes );
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= $this->get_primary_meta( $post, $attributes );
 				$output .= '</div>';/*.gutentor-post-image-box*/
 			}
 			$output .= '<div class="gutentor-post-content">';
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-title' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-title' ) {
 
 				$output .= $this->get_post_format_data( $post, $attributes );
 			}
 			if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-title' ) {
 
-				$output .= $this->get_post_module_categories_collection( $post, $attributes );
+				$output .= $this->get_post_module_badges_collection( $post, $attributes );
 			}
 			$output .= $this->get_title( $post, $attributes );
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-content' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-ct-box' ) {
 
 				$output .= $this->get_post_format_data( $post, $attributes );
 			}
 			if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-ct-box' ) {
 
-				$output .= $this->get_post_module_categories_collection( $post, $attributes );
+				$output .= $this->get_post_module_badges_collection( $post, $attributes );
 			}
 			$output .= $this->get_description( $post, $attributes );
 			$output .= $this->get_secondary_meta( $post, $attributes );
+            if ( $enable_avatar && $avatar_pos === 'g-avatar-b-button' ) {
+
+                $output .= $this->get_avatar_data( $post, $attributes );
+            }
 			if ( $enable_post_format && $post_format_pos === 'gutentor-pf-pos-before-button' ) {
 
 				$output .= $this->get_post_format_data( $post, $attributes );
 			}
 			if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-button' ) {
 
-				$output .= $this->get_post_module_categories_collection( $post, $attributes );
+				$output .= $this->get_post_module_badges_collection( $post, $attributes );
 			}
 			$output .= $this->get_button( $post, $attributes );
 			$output .= '</div>';/*.gutentor-post-content*/
