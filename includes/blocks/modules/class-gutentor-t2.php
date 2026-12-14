@@ -34,97 +34,17 @@ if ( ! class_exists( 'Gutentor_T2' ) ) {
 		 */
 		public static function get_instance() {
 
-			// Store the instance locally to avoid private static replication
+			// Store the instance locally to avoid private static replication.
 			static $instance = null;
 
-			// Only run these methods if they haven't been ran previously
+			// Only run these methods if they haven't been ran previously.
 			if ( null === $instance ) {
 				$instance = new self();
 			}
 
-			// Always return the instance
+			// Always return the instance.
 			return $instance;
-
 		}
-
-		/**
-		 * Returns attributes for this Block
-		 *
-		 * @static
-		 * @access public
-		 * @since 1.0.1
-		 * @return array
-		 */
-		protected function get_attrs() {
-			$term_attr = array(
-				'gID'              => array(
-					'type'    => 'string',
-					'default' => '',
-				),
-				'gName'            => array(
-					'type'    => 'string',
-					'default' => 'gutentor/t2',
-				),
-				/*Query*/
-				't2Temp'           => array(
-					'type'    => 'number',
-					'default' => 1,
-				),
-				't2Taxonomy'       => array(
-					'type'    => 'string',
-					'default' => 'category',
-				),
-				't2Order'          => array(
-					'type'    => 'string',
-					'default' => 'desc',
-				),
-				't2OrderBy'        => array(
-					'type'    => 'string',
-					'default' => 'date',
-				),
-				't2IncludeTerms'   => array(
-					'type' => 'string',
-				),
-				't2ExcludeTerms'   => array(
-					'type' => 'string',
-				),
-				't2Number'         => array(
-					'type' => 'number',
-				),
-				't2HideEmpty'      => array(
-					'type'    => 'boolean',
-					'default' => 'true',
-				),
-				/*global*/
-				't2ContentMargin'  => array(
-					'type' => 'object',
-				),
-				't2ContentPadding' => array(
-					'type'    => 'object',
-					'default' => array(
-						'type'    => 'px',
-						'mTop'    => '15',
-						'mRight'  => '15',
-						'mBottom' => '15',
-						'mLeft'   => '15',
-					),
-				),
-				't2BgProps'        => array(
-					'type'    => 'object',
-					'default' => array(
-						'size'       => 'cover',
-						'pos'        => 'center',
-						'repeat'     => 'no-repeat',
-						'attachment' => 'scroll',
-					),
-				),
-
-			);
-			$term_partial_attr = array_merge_recursive( $term_attr, $this->get_module_common_attrs() );
-			$term_partial_attr = array_merge_recursive( $term_partial_attr, $this->get_term_common_attrs() );
-			return $term_partial_attr;
-		}
-
 
 		/**
 		 * Render Blog Post Data
@@ -138,12 +58,14 @@ if ( ! class_exists( 'Gutentor_T2' ) ) {
 		 */
 		public function render_callback( $attributes, $content ) {
 
-			$blockID = isset( $attributes['mID'] ) ? $attributes['mID'] : $attributes['gID'];
 			$gID     = isset( $attributes['gID'] ) ? $attributes['gID'] : '';
+			$blockID = isset( $attributes['mID'] ) ? $attributes['mID'] : $gID;
 			$output  = '';
 
-			$tag      = $attributes['mTag'] ? $attributes['mTag'] : 'section';
-			$template = $attributes['t2Temp'] ? $attributes['t2Temp'] : '';
+			$default_class = gutentor_block_add_default_classes( 'gutentor-t2', $attributes );
+
+			$tag      = isset( $attributes['mTag'] ) ? $attributes['mTag'] : 'section';
+			$template = isset( $attributes['t2Temp'] ) ? $attributes['t2Temp'] : '';
 
 			$align                   = isset( $attributes['align'] ) ? 'align' . $attributes['align'] : '';
 			$blockComponentAnimation = isset( $attributes['mAnimation'] ) ? $attributes['mAnimation'] : '';
@@ -159,21 +81,25 @@ if ( ! class_exists( 'Gutentor_T2' ) ) {
 			$exclude    = isset( $attributes['t2ExcludeTerms'] ) ? $attributes['t2ExcludeTerms'] : '';
 			$number     = isset( $attributes['t2Number'] ) ? $attributes['t2Number'] : 5;
 			$terms      = get_terms(
-				array(
-					'taxonomy'   => $taxonomy,
-					'orderby'    => $orderby,
-					'order'      => $order,
-					'hide_empty' => $hide_empty,
-					'include'    => $include,
-					'exclude'    => $exclude,
-					'number'     => $number,
+				gutentor_get_term_query(
+					array(
+						'taxonomy'   => $taxonomy,
+						'orderby'    => $orderby,
+						'order'      => $order,
+						'hide_empty' => $hide_empty,
+						'include'    => $include,
+						'exclude'    => $exclude,
+						'number'     => $number,
+					)
 				)
 			);
 			if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
-				$output .= '<' . $tag . ' id="' . esc_attr( $blockID ) . '" class="' . apply_filters( 'gutentor_term_module_main_wrap_class', gutentor_concat_space( 'section-' . $gID, 'gutentor-module', 'gtf-module', 'gutentor-term-module', 'gutentor-term-module-t2', $align, 'g-loop-' . $number, 'g-template-' . $template ), $attributes ) . '" id="' . esc_attr( $blockID ) . '" ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
+				$tag = gutentor_get_module_tag( $tag );
+
+				$output .= '<' . esc_attr( $tag ) . ' id="' . esc_attr( $blockID ) . '" class="' . esc_attr( apply_filters( 'gutentor_term_module_main_wrap_class', gutentor_concat_space( 'section-' . $gID, 'gutentor-module', 'gtf-module', 'gutentor-term-module', 'gutentor-term-module-t2', $align, 'g-loop-' . $number, 'g-template-' . $template, $default_class ), $attributes ) ) . '" ' . GutentorAnimationOptionsDataAttr( $blockComponentAnimation ) . '>' . "\n";
 				$output .= apply_filters( 'gutentor_term_module_before_container', '', $attributes );
-				$output .= "<div class='" . apply_filters( 'gutentor_term_module_container_class', 'grid-container', $attributes ) . "'>";
-				$output .= "<div class='" . apply_filters( 'gutentor_term_module_grid_row_class', 'grid-row', $attributes ) . "'>";
+				$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_term_module_container_class', 'grid-container', $attributes ) ) . "'>";
+				$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_term_module_grid_row_class', 'grid-row', $attributes ) ) . "'>";
 				$output .= apply_filters( 'gutentor_term_module_before_block_items', '', $attributes );
 
 				/*term query*/
@@ -183,7 +109,7 @@ if ( ! class_exists( 'Gutentor_T2' ) ) {
 				$output .= '</div>';/*.grid-row*/
 				$output .= '</div>';/*.grid-container*/
 				$output .= apply_filters( 'gutentor_term_module_after_container', '', $attributes );
-				$output .= '</' . $tag . '>';/*.gutentor-blog-term-wrapper*/
+				$output .= '</' . esc_attr( $tag ) . '>';/*.gutentor-blog-term-wrapper*/
 			}
 
 			return $output;

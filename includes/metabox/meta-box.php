@@ -1,5 +1,4 @@
 <?php
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -26,15 +25,15 @@ if ( ! class_exists( 'Gutentor_Custom_Meta_Box' ) ) :
 		 */
 		public static function instance() {
 
-			// Store the instance locally to avoid private static replication
+			// Store the instance locally to avoid private static replication.
 			static $instance = null;
 
-			// Only run these methods if they haven't been ran previously
+			// Only run these methods if they haven't been ran previously.
 			if ( null === $instance ) {
 				$instance = new Gutentor_Custom_Meta_Box();
 			}
 
-			// Always return the instance
+			// Always return the instance.
 			return $instance;
 		}
 
@@ -54,7 +53,6 @@ if ( ! class_exists( 'Gutentor_Custom_Meta_Box' ) ) :
 			}
 
 			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_meta_box_script' ) );
-
 		}
 
 		/**
@@ -71,16 +69,15 @@ if ( ! class_exists( 'Gutentor_Custom_Meta_Box' ) ) :
 		 * Meta box initialization.
 		 */
 		public function init_metabox() {
-            $options = get_option( 'gutentor_settings_options' );
-            $value   = false;
-            if ( isset( $options['gutentor_enable_edd_demo_url'] ) && ! empty( $options['gutentor_enable_edd_demo_url'] ) ) {
-                $value = $options['gutentor_enable_edd_demo_url'];
-            }
-            if( $value){
-                add_action( 'add_meta_boxes', array( $this, 'add_metabox' ) );
-                add_action( 'save_post', array( $this, 'save_metabox' ), 10, 2 );
-            }
-
+			$options = gutentor_get_options();
+			$value   = false;
+			if ( isset( $options['edd-demo-url'] ) && ! empty( $options['edd-demo-url'] ) ) {
+				$value = $options['edd-demo-url'];
+			}
+			if ( $value ) {
+				add_action( 'add_meta_boxes', array( $this, 'add_metabox' ) );
+				add_action( 'save_post', array( $this, 'save_metabox' ), 10, 2 );
+			}
 		}
 
 		/**
@@ -103,12 +100,12 @@ if ( ! class_exists( 'Gutentor_Custom_Meta_Box' ) ) :
 		public function render_metabox( $post ) {
 
 			$gutentor_edd_demo_url_value = get_post_meta( $post->ID, 'gutentor_edd_demo_url', true );
-			// true ensures you get just one value instead of an array
+			// true ensures you get just one value instead of an array.
 			wp_nonce_field( basename( __FILE__ ), 'gutentor_meta_nonce' );
 			?>  
 			<div class="gutentor-custom-meta components-base-control">
 				<div class="components-base-control__field">
-					<label class="components-base-control__label"><?php echo esc_html__( 'Demo URL', 'gutentor' ); ?></label>
+					<label class="components-base-control__label" for="gutentor_edd_demo_url"><?php echo esc_html__( 'Demo URL', 'gutentor' ); ?></label>
 					<input name="gutentor_edd_demo_url" value="<?php echo esc_attr( $gutentor_edd_demo_url_value ); ?>" id="gutentor_edd_demo_url" class="components-select-control__input" />
 				</div>
 			</div>
@@ -125,19 +122,20 @@ if ( ! class_exists( 'Gutentor_Custom_Meta_Box' ) ) :
 		public function save_metabox( $post_id, $post ) {
 
 			/*
-			  * A Guide to Writing Secure Themes – Part 4: Securing Post Meta
-			  *https://make.wordpress.org/themes/2015/06/09/a-guide-to-writing-secure-themes-part-4-securing-post-meta/
-			  * */
+			 * A Guide to Writing Secure Themes – Part 4: Securing Post Meta
+			 *https://make.wordpress.org/themes/2015/06/09/a-guide-to-writing-secure-themes-part-4-securing-post-meta/
+			 * */
 			if (
 				! isset( $_POST['gutentor_meta_nonce'] ) ||
-				! wp_verify_nonce( $_POST['gutentor_meta_nonce'], basename( __FILE__ ) ) || /*Protecting against unwanted requests*/
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce value passed directly to wp_verify_nonce which handles its own sanitization.
+				! wp_verify_nonce( wp_unslash( $_POST['gutentor_meta_nonce'] ), basename( __FILE__ ) ) || /*Protecting against unwanted requests*/
 				( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || /*Dealing with autosaves*/
 				! current_user_can( 'edit_post', $post_id )/*Verifying access rights*/
 			) {
 				return;
 			}
 
-			if ( 'download' != $_POST['post_type'] ) {
+			if ( isset( $_POST['post_type'] ) && 'download' != sanitize_text_field( wp_unslash( $_POST['post_type'] ) ) ) {
 				return $post_id;
 			}
 			if ( ! current_user_can( 'edit_post', $post_id ) ) {
@@ -145,10 +143,10 @@ if ( ! class_exists( 'Gutentor_Custom_Meta_Box' ) ) :
 			}
 
 			// Execute this saving function
-			// site layout
+			// site layout.
 			if ( isset( $_POST['gutentor_edd_demo_url'] ) ) {
 				$old = get_post_meta( $post_id, 'gutentor_edd_demo_url', true );
-				$new = esc_attr( $_POST['gutentor_edd_demo_url'] );
+				$new = esc_url_raw( wp_unslash( $_POST['gutentor_edd_demo_url'] ) );
 				if ( $new && $new != $old ) {
 					update_post_meta( $post_id, 'gutentor_edd_demo_url', $new );
 				} elseif ( '' == $new && $old ) {
@@ -163,12 +161,9 @@ endif;
 /**
  * Create Instance for Gutentor_Custom_Meta_Box
  *
+ * @return Gutentor_Custom_Meta_Box
  * @since    3.0.0
  * @access   public
- *
- * @param
- *
- * @return object
  */
 if ( ! function_exists( 'gutentor_custom_meta_box' ) ) {
 

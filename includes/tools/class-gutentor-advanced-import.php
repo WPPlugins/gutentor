@@ -14,14 +14,14 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 		/**
 		 * Rest route namespace.
 		 *
-		 * @var Gutentor_Advanced_Import
+		 * @var string
 		 */
 		public $namespace = 'gutentor-advanced-import/';
 
 		/**
 		 * Rest route version.
 		 *
-		 * @var Gutentor_Advanced_Import
+		 * @var string
 		 */
 		public $version = 'v1';
 
@@ -51,9 +51,11 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 						},
 						'args'                => array(
 							'reset' => array(
-								'type'        => 'boolean',
-								'required'    => false,
-								'description' => __( 'Reset True or False', 'gutentor' ),
+								'type'              => 'boolean',
+								'required'          => false,
+								'description'       => __( 'Reset True or False', 'gutentor' ),
+								'sanitize_callback' => array( $this, 'sanitize_boolean_param' ),
+								'validate_callback' => array( $this, 'validate_boolean_param' ),
 							),
 						),
 
@@ -73,14 +75,152 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 						},
 						'args'                => array(
 							'url' => array(
-								'type'        => 'string',
-								'required'    => true,
-								'description' => __( 'URL of the JSON file.', 'gutentor' ),
+								'type'              => 'string',
+								'required'          => true,
+								'description'       => __( 'URL of the JSON file.', 'gutentor' ),
+								'sanitize_callback' => array( $this, 'sanitize_url_param' ),
+								'validate_callback' => array( $this, 'validate_import_url_param' ),
+							),
+							'import_request' => array(
+								'type'              => 'string',
+								'required'          => false,
+								'description'       => __( 'Correlation id for this import request.', 'gutentor' ),
+								'sanitize_callback' => array( 'Gutentor_Import_Media', 'sanitize_request_id' ),
 							),
 						),
 					),
 				)
 			);
+
+			/*
+			 * Additive companion to /import_template. The primary response keeps
+			 * its existing shape so current consumers are unaffected; the editor
+			 * asks here for the outcome of the import it just performed.
+			 */
+			register_rest_route(
+				$namespace,
+				'/import_media_report',
+				array(
+					array(
+						'methods'             => \WP_REST_Server::READABLE,
+						'callback'            => array( $this, 'import_media_report' ),
+						'permission_callback' => function () {
+							return current_user_can( 'edit_posts' );
+						},
+						'args'                => array(
+							'import_request' => array(
+								'type'              => 'string',
+								'required'          => true,
+								'description'       => __( 'Correlation id for this import request.', 'gutentor' ),
+								'sanitize_callback' => array( 'Gutentor_Import_Media', 'sanitize_request_id' ),
+							),
+						),
+					),
+				)
+			);
+		}
+
+		/**
+		 * Return the media-localization outcome for one import request.
+		 *
+		 * @param \WP_REST_Request $request Request.
+		 * @return \WP_REST_Response
+		 */
+		public function import_media_report( \WP_REST_Request $request ) {
+			if ( ! current_user_can( 'edit_posts' ) ) {
+				return rest_ensure_response( false );
+			}
+
+			$report = Gutentor_Import_Media::take_request_report( $request->get_param( 'import_request' ) );
+			$images = array();
+			if ( ! empty( $report['failed'] ) ) {
+				foreach ( $report['failed'] as $failure ) {
+					$images[] = array(
+						'url'     => isset( $failure['url'] ) ? $failure['url'] : '',
+						'message' => isset( $failure['message'] ) ? $failure['message'] : '',
+					);
+				}
+			}
+
+			return rest_ensure_response(
+				array(
+					'failed'    => count( $images ),
+					'images'    => $images,
+					'reused'    => isset( $report['reused'] ) ? (int) $report['reused'] : 0,
+					'localized' => isset( $report['localized'] ) ? (int) $report['localized'] : 0,
+					'status'    => empty( $images ) ? 'clean' : 'partial',
+				)
+			);
+		}
+
+		/**
+		 * Sanitize boolean param.
+		 *
+		 * @since 3.5.6
+		 * @param mixed $value Request value.
+		 * @param ?\WP_REST_Request $request
+		 * @param string $param
+		 * @return bool
+		 */
+		public function sanitize_boolean_param( $value, ?\WP_REST_Request $request = null, $param = '' ) {
+			return rest_sanitize_boolean( $value );
+		}
+
+		/**
+		 * Validate boolean param.
+		 *
+		 * @since 3.5.6
+		 * @param mixed $value Request value.
+		 * @param ?\WP_REST_Request $request
+		 * @param string $param
+		 * @return bool
+		 */
+		public function validate_boolean_param( $value, ?\WP_REST_Request $request = null, $param = '' ) {
+			return rest_is_boolean( $value );
+		}
+
+		/**
+		 * Sanitize URL param.
+		 *
+		 * @since 3.5.6
+		 * @param mixed $value Request value.
+		 * @param ?\WP_REST_Request $request
+		 * @param string $param
+		 * @return string
+		 */
+		public function sanitize_url_param( $value, ?\WP_REST_Request $request = null, $param = '' ) {
+			return esc_url_raw( (string) $value );
+		}
+
+		/**
+		 * Validate import URL against unsafe targets.
+		 *
+		 * @since 3.5.6
+		 * @param mixed $value Request value.
+		 * @param ?\WP_REST_Request $request
+		 * @param string $param
+		 * @return bool
+		 */
+		public function validate_import_url_param( $value, ?\WP_REST_Request $request = null, $param = '' ) {
+			if ( ! is_string( $value ) || ! gutentor_is_valid_url( $value ) ) {
+				return false;
+			}
+
+			$host = wp_parse_url( $value, PHP_URL_HOST );
+			if ( empty( $host ) ) {
+				return false;
+			}
+
+			$host = strtolower( $host );
+			if ( in_array( $host, array( 'localhost', '127.0.0.1', '::1' ), true ) ) {
+				return false;
+			}
+
+			if ( filter_var( $host, FILTER_VALIDATE_IP ) && ! filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+				return false;
+			}
+
+			return true;
 		}
 
 		/**
@@ -95,6 +235,7 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 
 			/*Delete Block Json Transient*/
 			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Hardcoded query with no user input; direct query needed to find transient names for cleanup.
 			$transients = $wpdb->get_col( "SELECT option_name FROM $wpdb->options WHERE option_name LIKE '_transient_gutentor_get_block_json_%'" );
 
 			if ( $transients ) {
@@ -108,6 +249,7 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 		/**
 		 * Function to fetch templates.
 		 *
+		 * @param \WP_REST_Request $request
 		 * @return array|bool|\WP_Error
 		 */
 		public function fetch_templates( \WP_REST_Request $request ) {
@@ -148,6 +290,8 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 								$templates_list = $demo_server;
 							}
 						}
+					} else {
+						return rest_ensure_response( $raw_json->get_error_message() );
 					}
 				} else {
 					/*
@@ -171,6 +315,7 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 		/**
 		 * Function to fetch template JSON.
 		 *
+		 * @param \WP_REST_Request $request
 		 * @return array|bool|\WP_Error
 		 */
 		public function import_template( $request ) {
@@ -181,9 +326,8 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 			$url = $request->get_param( 'url' );
 
 			$url_array  = explode( '/', $url );
-			$block_id   = $url_array[ count( $url_array ) - 2 ];
+			$block_id   = $url_array[ count( $url_array ) - 5 ] . '-' . $url_array[ count( $url_array ) - 2 ];
 			$block_json = get_transient( 'gutentor_get_block_json_' . $block_id );
-
 			/*Get/Fetch templates*/
 			if ( empty( $block_json ) ) {
 				if ( $url ) {
@@ -211,7 +355,11 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 				}
 			}
 			if ( $block_json ) {
-				return rest_ensure_response( $block_json );
+				/*Images must be local before the editor inserts these blocks.*/
+				$localized = Gutentor_Import_Media::localize( $block_json );
+				Gutentor_Import_Media::report( $localized['report'], $request->get_param( 'import_request' ) );
+
+				return rest_ensure_response( $localized['data'] );
 			}
 			return false;
 		}
@@ -220,9 +368,10 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 		 * Add Dynamic template
 		 * Reusable blocks
 		 *
+		 * @param array $templates_list
+		 * @return array
 		 * @access public
 		 * @since 2.1.9
-		 * @return array
 		 */
 		public function add_dynamic_library( $templates_list ) {
 
@@ -265,7 +414,7 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 						$q_list['post_content']   = $p_list['content'] ? $p_list['content'] : '';
 						$q_list['type']           = 'pattern';
 						$q_list['keywords']       = explode( ' ', $q_list['title'] );
-						$q_list['categories']     = $p_list['categories'] ? $p_list['categories'] : array();
+						$q_list['categories']     = isset( $p_list['categories'] ) ? $p_list['categories'] : array();
 						$q_list['template_url']   = '';
 						$q_list['screenshot_url'] = '';
 						$q_list['demo_url']       = '';
@@ -275,8 +424,10 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 				}
 			}
 
-			return array_merge_recursive( $templates_list, $d_list );
-
+			if ( is_array( $templates_list ) ) {
+				return array_merge_recursive( $templates_list, $d_list );
+			}
+			return $d_list;
 		}
 
 		/**
@@ -289,15 +440,15 @@ if ( ! class_exists( 'Gutentor_Advanced_Import' ) ) {
 		 * @return object
 		 */
 		public static function get_instance() {
-			// Store the instance locally to avoid private static replication
+			// Store the instance locally to avoid private static replication.
 			static $instance = null;
 
-			// Only run these methods if they haven't been ran previously
+			// Only run these methods if they haven't been ran previously.
 			if ( null === $instance ) {
 				$instance = new self();
 			}
 
-			// Always return the instance
+			// Always return the instance.
 			return $instance;
 		}
 

@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Register all actions and filters for the plugin
  *
@@ -47,7 +50,6 @@ class Gutentor_Loader {
 
 		$this->actions = array();
 		$this->filters = array();
-
 	}
 
 	/**
@@ -103,7 +105,6 @@ class Gutentor_Loader {
 		);
 
 		return $hooks;
-
 	}
 
 	/**

@@ -13,7 +13,6 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 	 */
 	class Gutentor_Query_Elements {
 
-
 		/**
 		 * Gets an instance of this object.
 		 * Prevents duplicate instances which avoid artefacts and improves performance.
@@ -24,17 +23,16 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * @since 1.0.1
 		 */
 		public static function get_base_instance() {
-			// Store the instance locally to avoid private static replication
+			// Store the instance locally to avoid private static replication.
 			static $instance = null;
 
-			// Only run these methods if they haven't been ran previously
+			// Only run these methods if they haven't been ran previously.
 			if ( null === $instance ) {
 				$instance = new self();
 			}
 
-			// Always return the instance
+			// Always return the instance.
 			return $instance;
-
 		}
 
 		/**
@@ -42,23 +40,94 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
 		public function get_title( $post, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['pOnTitle'] ) && $attributes['pOnTitle'] ) {
-				$title_tag = $attributes['pTitleTag'];
-				$output   .= '<' . $title_tag . ' class="gutentor-post-title">';
+				$title_tag = gutentor_get_title_tag( $attributes['pTitleTag'] );
+				$output   .= '<' . esc_attr( $title_tag ) . ' class="gutentor-post-title">';
 				$output   .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">';
 				$output   .= get_the_title();
 				$output   .= '</a>';
-				$output   .= '</' . $title_tag . '>';
+				$output   .= '</' . esc_attr( $title_tag ) . '>';
 			}
 			return $output;
+		}
 
+		/**
+		 * Title
+		 *
+		 * @static
+		 * @access public
+		 * @param array $element
+		 * @param object $post
+		 * @param array $attributes
+		 * @return string
+		 * @since 2.0.1
+		 */
+		public function get_dynamic_element( $element, $post, $attributes ) {
+			$output  = '';
+			$on      = ( isset( $element['on'] ) && $element['on'] );
+			$itemVal = ( isset( $element['itemValue'] ) && $element['itemValue'] ) ? $element['itemValue'] : false;
+			if ( $on && $itemVal ) {
+				$terms    = gutentor_get_dynamic_element( $post );
+				$selector = str_replace( '/', '-', $itemVal );
+				if ( strpos( $itemVal, 'tax/' ) !== false ) {
+					$terms = is_array( $terms ) && array_key_exists( $itemVal, $terms ) ? $terms[ $itemVal ] : false;
+					if ( $terms && ! is_wp_error( $terms ) ) :
+						global $wp_rewrite;
+						$rel     = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
+						$i       = 0;
+						$output .= '<div class="g-dynamic-el gutentor-categories ' . esc_attr( $selector ) . '">';
+						foreach ( $terms as $term ) {
+							if ( 0 <= $i ) {
+								$output .= '<a href="' . get_term_link( $term->term_id ) . ' " class="post-category gutentor-cat-' . esc_attr( $term->slug ) . '" ' . esc_attr( $rel ) . '>' . esc_html( $term->name ) . '</a>';
+							}
+							$output .= ' ';
+							++$i;
+						}
+						$output .= '</div>';
+					endif;
+				}
+				if ( strpos( $itemVal, 'meta/' ) !== false ) {
+					$output .= '<div class="g-dynamic-el ' . esc_attr( $selector ) . '">';
+					$output .= is_array( $terms ) && array_key_exists( $itemVal, $terms ) ? wp_kses_post( $terms[ $itemVal ] ) : '';
+					$output .= '</div>';
+				}
+			}
+			return $output;
+		}
+
+
+		/**
+		 * get_term_dynamic_element
+		 *
+		 * @static
+		 * @access public
+		 * @param array $element
+		 * @param object $post
+		 * @param array $attributes
+		 * @return string
+		 * @since 2.0.1
+		 */
+		public function get_term_dynamic_element( $element, $post, $attributes ) {
+			$output   = '';
+			$on       = ( isset( $element['on'] ) && $element['on'] );
+			$itemVal  = ( isset( $element['itemValue'] ) && $element['itemValue'] ) ? $element['itemValue'] : false;
+			$selector = 'g-' . str_replace( '/', '-', $itemVal );
+			if ( $on && $itemVal ) {
+				$terms = gutentor_get_term_dynamic_element( $post );
+				if ( strpos( $itemVal, 'meta/' ) !== false ) {
+					$output .= '<div class="g-dynamic-el ' . esc_attr( $selector ) . '">';
+					$output .= is_array( $terms ) && array_key_exists( $itemVal, $terms ) ? wp_kses_post( $terms[ $itemVal ] ) : '';
+					$output .= '</div>';
+				}
+			}
+			return $output;
 		}
 
 
@@ -67,24 +136,23 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
 		public function get_description( $post, $attributes ) {
-			 $output = '';
+			$output = '';
 			if ( ! isset( $attributes['PExcerptLen'] ) || ! isset( $attributes['pOnDesc'] ) ) {
 				return $output;
 			}
 			if ( $attributes['PExcerptLen'] > 0 && $attributes['pOnDesc'] ) {
 				$in_words = ( isset( $attributes['pExcerptLenInWords'] ) && $attributes['pExcerptLenInWords'] );
 				$output  .= '<div class="gutentor-post-desc">';
-				$output  .= gutentor_get_excerpt_by_id( $post->ID, $attributes['PExcerptLen'], $in_words );
+				$output  .= wp_kses_post( gutentor_get_excerpt_by_id( $post->ID, $attributes['PExcerptLen'], $in_words ) );
 				$output  .= '</div>';
 			}
 			return $output;
-
 		}
 
 		/**
@@ -92,8 +160,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -102,7 +170,6 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$overlay_obj    = ( isset( $attributes['pFImgOColor'] ) ) ? $attributes['pFImgOColor'] : false;
 			$overlay_enable = ( $overlay_obj && array_key_exists( 'enable', $overlay_obj ) ) ? $attributes['pFImgOColor']['enable'] : false;
 
-			$overlay              = ( $overlay_enable ) ? "<div class='overlay'></div>" : '';
 			$overlay              = ( $overlay_enable ) ? 'gutentor-overlay' : '';
 			$enable_image_display = isset( $attributes['pOnImgDisplayOpt'] ) ? $attributes['pOnImgDisplayOpt'] : false;
 			$image_display        = isset( $attributes['pImgDisplayOpt'] ) ? $attributes['pImgDisplayOpt'] : false;
@@ -112,21 +179,19 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					if ( 'bg-image' == $image_display && $enable_image_display ) {
 						$url = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), $attributes['pFImgSize'] );
 						if ( $url ) {
-							$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-bg-image', $overlay ) . '" style="background-image:url(' . esc_url( $url[0] ) . ')">';
-							$image_output .= $overlay;
+							$image_output .= '<div class="' . esc_attr( gutentor_concat_space( 'gutentor-bg-image', $overlay ) ) . '" style="background-image:url(' . esc_url( $url[0] ) . ')">';
 							$image_output .= '</div>';
 						}
 					} else {
-						$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-image-thumb', $overlay ) . '">';
+						$image_output .= '<div class="' . esc_attr( gutentor_concat_space( 'gutentor-image-thumb', $overlay ) ) . '">';
 						$image_output .= get_the_post_thumbnail( $post->ID, $attributes['pFImgSize'], '' );
-						$image_output .= $overlay;
 						$image_output .= '</div>';
 					}
 					$output .= apply_filters( 'gutentor_save_item_image_display_data', $image_output, get_permalink(), $attributes );
 				}
 			}
+			$output = apply_filters( 'gutentor_save_post_module_featured_image_data', $output, $post, $attributes );
 			return $output;
-
 		}
 
 		/**
@@ -134,17 +199,17 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function get_avatar_data( $post, $attributes ) {
 			$output           = '';
 			$enable_by_author = ( isset( $attributes['pAccessAvatar'] ) ) ? $attributes['pAccessAvatar'] : false;
-			if(!$enable_by_author){
-			    return $output;
-            }
+			if ( ! $enable_by_author ) {
+				return $output;
+			}
 			$enable_by_author = ( isset( $attributes['pOnByAuthor'] ) ) ? $attributes['pOnByAuthor'] : false;
 			$avatar_size      = ( isset( $attributes['pAvatarSize'] ) ) ? $attributes['pAvatarSize'] : false;
 			$avatar_url       = $avatar_size ? get_avatar_url( $post->post_author, $avatar_size ) : false;
@@ -156,12 +221,53 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$overlay_class  = ( $overlay_enable ) ? 'gutentor-overlay' : '';
 				if ( $avatar_url ) {
 					$output .= '<div class="g-avatar-wrap">';
-					$output .= '<div class="' . gutentor_concat_space( 'gutentor-avatar', $overlay_class ) . '">';
-					$output .= '<img class="gutentor-avatar-img" src="' . $avatar_url . '"/>';
+					$output .= '<div class="' . esc_attr( gutentor_concat_space( 'gutentor-avatar', $overlay_class ) ) . '">';
+					$output .= '<img class="gutentor-avatar-img" src="' . esc_url( $avatar_url ) . '"/>';
 					$output .= '</div>';
 					if ( $enable_by_author && $author_name ) {
 						$output .= '<div class="g-avatar-by-author">';
-						$output .= esc_html__( 'By', 'gutentor' ) . ucwords( $author_name );
+						$output .= esc_html__( 'By', 'gutentor' ) . ' ' . esc_html( ucwords( $author_name ) );
+						$output .= '</div>';
+					}
+					$output .= '</div>';
+				}
+			}
+			return $output;
+		}
+
+		/**
+		 * Avatar Image
+		 *
+		 * @static
+		 * @access public
+		 * @param object $post
+		 * @param array $attributes
+		 * @return string
+		 * @since 2.0.5
+		 */
+		public function get_fp_avatar_data( $post, $attributes ) {
+			$output           = '';
+			$enable_by_author = ( isset( $attributes['pAccessAvatar'] ) ) ? $attributes['pAccessAvatar'] : false;
+			if ( ! $enable_by_author ) {
+				return $output;
+			}
+			$enable_by_author = ( isset( $attributes['pFPOnByAuthor'] ) ) ? $attributes['pFPOnByAuthor'] : false;
+			$avatar_size      = ( isset( $attributes['pFPAvatarSize'] ) ) ? $attributes['pFPAvatarSize'] : false;
+			$avatar_url       = $avatar_size ? get_avatar_url( $post->post_author, $avatar_size ) : false;
+			$author_name      = get_the_author_meta( 'display_name', $post->post_author );
+
+			if ( isset( $attributes['pFPOnAvatar'] ) && $attributes['pFPOnAvatar'] ) {
+				$overlay_obj    = ( isset( $attributes['pFPAvatarOColor'] ) ) ? $attributes['pFPAvatarOColor'] : false;
+				$overlay_enable = ( $overlay_obj && array_key_exists( 'enable', $overlay_obj ) ) ? $attributes['pFPAvatarOColor']['enable'] : false;
+				$overlay_class  = ( $overlay_enable ) ? 'gutentor-overlay' : '';
+				if ( $avatar_url ) {
+					$output .= '<div class="g-fp-avatar-wrap">';
+					$output .= '<div class="' . esc_attr( gutentor_concat_space( 'gutentor-fp-avatar', $overlay_class ) ) . '">';
+					$output .= '<img class="gutentor-fp-avatar-img" src="' . esc_url( $avatar_url ) . '"/>';
+					$output .= '</div>';
+					if ( $enable_by_author && $author_name ) {
+						$output .= '<div class="g-fp-avatar-by-author">';
+						$output .= esc_html__( 'By', 'gutentor' ) . esc_html( ucwords( $author_name ) );
 						$output .= '</div>';
 					}
 					$output .= '</div>';
@@ -175,18 +281,21 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function get_primary_meta_date_data( $post, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['pOnDateMeta1'] ) && $attributes['pOnDateMeta1'] ) {
-				$dateFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
-				$output              .= '<div class="posted-on"><i class="' . $dateFontAwesomeClass . '"></i>';
-				$output              .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . get_the_date() . '</a>';
-				$output              .= '</div>';
+				$dateFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
+				$output              .= '<div class="posted-on">';
+				if ( isset( $attributes['pOnIconMeta1'] ) && $attributes['pOnIconMeta1'] ) {
+					$output .= '<i class="' . esc_attr( $dateFontAwesomeClass ) . '"></i>';
+				}
+				$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . esc_html( get_the_date() ) . '</a>';
+				$output .= '</div>';
 
 			}
 			return $output;
@@ -197,8 +306,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -206,14 +315,16 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$output = '';
 			if ( isset( $attributes['pOnDateMeta2'] ) && $attributes['pOnDateMeta2'] ) {
 
-				$dateFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
-				$output              .= '<div class="posted-on"><i class="' . $dateFontAwesomeClass . '"></i>';
-				$output              .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . get_the_date() . '</a>';
-				$output              .= '</div>';
+				$dateFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
+				$output              .= '<div class="posted-on">';
+				if ( isset( $attributes['pOnIconMeta2'] ) && $attributes['pOnIconMeta2'] ) {
+					$output .= '<i class="' . esc_attr( $dateFontAwesomeClass ) . '"></i>';
+				}
+				$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . esc_html( get_the_date() ) . '</a>';
+				$output .= '</div>';
 
 			}
 			return $output;
-
 		}
 
 		/**
@@ -221,8 +332,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -237,10 +348,13 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				return $output;
 			}
 			if ( isset( $attributes['pOnCommentMeta1'] ) && $attributes['pOnCommentMeta1'] ) {
-				$commentFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-comment' : 'fas fa-comment';
-				$output                 .= '<div class="comments-link"><i class="' . $commentFontAwesomeClass . '"></i>';
-				$output                 .= $comment_data->total_comments;
-				$output                 .= '</div>';
+				$commentFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-comment' : 'fas fa-comment';
+				$output                 .= '<div class="comments-link">';
+				if ( isset( $attributes['pOnIconMeta1'] ) && $attributes['pOnIconMeta1'] ) {
+					$output .= '<i class="' . esc_attr( $commentFontAwesomeClass ) . '"></i>';
+				}
+				$output .= esc_html( $comment_data->total_comments );
+				$output .= '</div>';
 
 			}
 			return $output;
@@ -251,8 +365,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -264,10 +378,13 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				return $output;
 			}
 			if ( isset( $attributes['pOnCommentMeta2'] ) && $attributes['pOnCommentMeta2'] ) {
-				$commentFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-comment' : 'fas fa-comment';
-				$output                 .= '<div class="comments-link"><i class="' . $commentFontAwesomeClass . '"></i>';
-				$output                 .= $comment_data->total_comments;
-				$output                 .= '</div>';
+				$commentFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-comment' : 'fas fa-comment';
+				$output                 .= '<div class="comments-link">';
+				if ( isset( $attributes['pOnIconMeta2'] ) && $attributes['pOnIconMeta2'] ) {
+					$output .= '<i class="' . esc_attr( $commentFontAwesomeClass ) . '"></i>';
+				}
+				$output .= esc_html( $comment_data->total_comments );
+				$output .= '</div>';
 
 			}
 			return $output;
@@ -278,21 +395,23 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function get_primary_meta_author_data( $post, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['pOnAuthorMeta1'] ) && $attributes['pOnAuthorMeta1'] ) {
-				$authorFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-user' : 'far fa-user';
-				$output                .= '<div class="author vcard"><i class="' . $authorFontAwesomeClass . '"></i>';
-				$output                .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . get_the_author() . '</a>';
-				$output                .= '</div>';
+				$authorFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-user' : 'far fa-user';
+				$output                .= '<div class="author vcard">';
+				if ( isset( $attributes['pOnIconMeta1'] ) && $attributes['pOnIconMeta1'] ) {
+					$output .= '<i class="' . esc_attr( $authorFontAwesomeClass ) . '"></i>';
+				}
+				$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . esc_html( get_the_author() ) . '</a>';
+				$output .= '</div>';
 			}
 			return $output;
-
 		}
 
 		/**
@@ -300,21 +419,23 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function get_secondary_meta_author_data( $post, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['pOnAuthorMeta2'] ) && $attributes['pOnAuthorMeta2'] ) {
-				$authorFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-user' : 'far fa-user';
-				$output                .= '<div class="author vcard"><i class="' . $authorFontAwesomeClass . '"></i>';
-				$output                .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . get_the_author() . '</a>';
-				$output                .= '</div>';
+				$authorFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-user' : 'far fa-user';
+				$output                .= '<div class="author vcard">';
+				if ( isset( $attributes['pOnIconMeta2'] ) && $attributes['pOnIconMeta2'] ) {
+					$output .= '<i class="' . esc_attr( $authorFontAwesomeClass ) . '"></i>';
+				}
+				$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . esc_html( get_the_author() ) . '</a>';
+				$output .= '</div>';
 			}
 			return $output;
-
 		}
 
 
@@ -323,8 +444,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -333,12 +454,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			if ( isset( $attributes['pOnCatMeta1'] ) && $attributes['pOnCatMeta1'] ) {
 				$categories_list = get_the_category_list( esc_html__( ', ', 'gutentor' ) );
 				if ( $categories_list ) {
-					$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
-					$output             .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $categories_list . '</div>';
+					$catFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+					$output             .= '<div class="gutentor-meta-categories">';
+					if ( isset( $attributes['pOnIconMeta1'] ) && $attributes['pOnIconMeta1'] ) {
+						$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+					}
+					$output .= $categories_list . '</div>';
 				}
 			}
 			return $output;
-
 		}
 
 
@@ -347,8 +471,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -356,7 +480,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 
 			$output              = '';
 			$get_postType        = isset( $attributes['pPostType'] ) ? $attributes['pPostType'] : 'post';
-			$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+			$catFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
 			if ( isset( $attributes['pOnTagMeta1'] ) && $attributes['pOnTagMeta1'] ) {
 				if ( $get_postType === 'product' || $get_postType === 'download' ) {
 					$terms = '';
@@ -366,21 +490,27 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 						$terms = wp_get_post_terms( $post->ID, 'download_tag' );
 					}
 					if ( is_object( $terms ) || is_array( $terms ) ) {
-						// var_dump($terms);
 						if ( count( $terms ) > 0 ) {
 							$tag_output = array();
-							$output    .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>';
+							$output    .= '<div class="gutentor-meta-categories">';
+							if ( isset( $attributes['pOnIconMeta1'] ) && $attributes['pOnIconMeta1'] ) {
+								$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+							}
 							foreach ( $terms as $term ) {
-								$tag_output[] = '<a href="' . get_tag_link( $term->term_id ) . '" rel="tag">' . $term->name . '</a>';
+								$tag_output[] = '<a href="' . get_term_link( $term->term_id ) . '" rel="tag">' . esc_html( $term->name ) . '</a>';
 							}
 							$output .= implode( ', ', $tag_output );
 							$output .= '</div>';
 						}
 					}
 				} else {
-					$tags_list = get_the_tag_list( '', ',' );
+					$tags_list = get_the_tag_list( '', ', ' );
 					if ( $tags_list ) {
-						$output .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $tags_list . '</div>';
+						$output .= '<div class="gutentor-meta-categories">';
+						if ( isset( $attributes['pOnIconMeta1'] ) && $attributes['pOnIconMeta1'] ) {
+							$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+						}
+						$output .= $tags_list . '</div>';
 					}
 				}
 			}
@@ -392,8 +522,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -402,12 +532,16 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			if ( isset( $attributes['pOnCatMeta2'] ) && $attributes['pOnCatMeta2'] ) {
 				$categories_list = get_the_category_list( esc_html__( ', ', 'gutentor' ) );
 				if ( $categories_list ) {
-					$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
-					$output             .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $categories_list . '</div>';
+					$catFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+					$output             .= '<div class="gutentor-meta-categories">';
+					if ( isset( $attributes['pOnIconMeta2'] ) && $attributes['pOnIconMeta2'] ) {
+						$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+					}
+					$output .= $categories_list . '</div>';
+
 				}
 			}
 			return $output;
-
 		}
 
 		/**
@@ -415,15 +549,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function get_secondary_meta_tag_data( $post, $attributes ) {
 			$output              = '';
 			$get_postType        = isset( $attributes['pPostType'] ) ? $attributes['pPostType'] : 'post';
-			$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+			$catFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
 			if ( isset( $attributes['pOnTagMeta2'] ) && $attributes['pOnTagMeta2'] ) {
 				if ( $get_postType === 'product' || $get_postType === 'download' ) {
 					$terms = '';
@@ -435,23 +569,29 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					if ( is_object( $terms ) || is_array( $terms ) ) {
 						if ( count( $terms ) > 0 ) {
 							$tag_output = array();
-							$output    .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>';
+							$output    .= '<div class="gutentor-meta-categories">';
+							if ( isset( $attributes['pOnIconMeta2'] ) && $attributes['pOnIconMeta2'] ) {
+								$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+							}
 							foreach ( $terms as $term ) {
-								$tag_output[] = '<a href="' . get_tag_link( $term->term_id ) . '" rel="tag">' . $term->name . '</a>';
+								$tag_output[] = '<a href="' . esc_url( get_term_link( $term->term_id ) ) . '" rel="tag">' . esc_html( $term->name ) . '</a>';
 							}
 							$output .= implode( ', ', $tag_output );
 							$output .= '</div>';
 						}
 					}
 				} else {
-					$tags_list = get_the_tag_list( '', ',' );
+					$tags_list = get_the_tag_list( '', ', ' );
 					if ( $tags_list ) {
-						$output .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $tags_list . '</div>';
+						$output .= '<div class="gutentor-meta-categories">';
+						if ( isset( $attributes['pOnIconMeta2'] ) && $attributes['pOnIconMeta2'] ) {
+							$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+						}
+						$output .= $tags_list . '</div>';
 					}
 				}
 			}
 			return $output;
-
 		}
 
 		/**
@@ -459,8 +599,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -492,13 +632,12 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 						$output .= $this->get_primary_meta_comment_data( $post, $attributes );
 						break;
 					default:
-						$output .= '';
+						$output .= $this->get_dynamic_element( $element, $post, $attributes );
 						break;
 				}
 			endforeach;
 			$output .= '</div>';/*.entry-meta*/
 			return $output;
-
 		}
 
 		/**
@@ -506,8 +645,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -539,13 +678,12 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 						$output .= $this->get_secondary_meta_comment_data( $post, $attributes );
 						break;
 					default:
-						$output .= '';
+						$output .= $this->get_dynamic_element( $element, $post, $attributes );
 						break;
 				}
 			endforeach;
 			$output .= '</div>';/*.entry-meta*/
 			return $output;
-
 		}
 
 		/**
@@ -553,8 +691,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -571,8 +709,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -589,8 +727,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -601,14 +739,14 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$icon_options        = ( isset( $attributes['pBtnIconOpt'] ) ) ? $attributes['pBtnIconOpt'] : '';
 				$icon_position_class = GutentorButtonOptionsClasses( $icon_options );
 				if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
-					$icon = ( isset( $attributes['pBtnIcon'] ) && $attributes['pBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['pBtnIcon']['value'] . '" ></i>' : '';
+					$icon = ( isset( $attributes['pBtnIcon'] ) && $attributes['pBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . esc_attr( $attributes['pBtnIcon']['value'] ) . '" ></i>' : '';
 				}
 				$custom_class = ( isset( $attributes['pBtnCName'] ) ) ? $attributes['pBtnCName'] : '';
 				$link_options = ( isset( $attributes['pBtnLink'] ) ) ? $attributes['pBtnLink'] : '';
-				$output      .= '<a class="' . gutentor_concat_space( $default_class, $custom_class, $icon_position_class ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_permalink() ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['pBtnText'] ) . '</span></a>';
+				$output      .= '<a class="' . esc_attr( gutentor_concat_space( $default_class, $custom_class, $icon_position_class ) ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_permalink() ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['pBtnText'] ) . '</span></a>';
 			}
+			$output = apply_filters( 'gutentor_edit_post_module_readmore_button_data', $output, $post, $attributes );
 			return $output;
-
 		}
 
 		/**
@@ -616,8 +754,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -629,81 +767,125 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$demo_url = get_post_meta( $post->ID, 'gutentor_edd_demo_url', true );
 				$demo_url = empty( $demo_url ) ? get_permalink( $post->ID ) : $demo_url;
 			}
-
+			$demo_url = apply_filters( 'gutentor_get_demo_url', $demo_url, $post, $attributes );
 			if ( isset( $attributes['q1OnBtn'] ) && $attributes['q1OnBtn'] ) {
 				$default_class       = gutentor_concat_space( 'gutentor-button', 'gutentor-preview-button' );
 				$icon_options        = ( isset( $attributes['q1BtnIconOpt'] ) ) ? $attributes['q1BtnIconOpt'] : '';
 				$icon_position_class = GutentorButtonOptionsClasses( $icon_options );
 				if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
-					$icon = ( isset( $attributes['q1BtnIcon'] ) && $attributes['q1BtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['q1BtnIcon']['value'] . '" ></i>' : '';
+					$icon = ( isset( $attributes['q1BtnIcon'] ) && $attributes['q1BtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . esc_attr( $attributes['q1BtnIcon']['value'] ) . '" ></i>' : '';
 				}
 				$custom_class = ( isset( $attributes['q1BtnCName'] ) ) ? $attributes['q1BtnCName'] : '';
 				$link_options = ( isset( $attributes['q1BtnLink'] ) ) ? $attributes['q1BtnLink'] : '';
-				$output      .= '<a class="' . gutentor_concat_space( $default_class, $custom_class, $icon_position_class ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( $demo_url ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['q1BtnTxt'] ) . '</span></a>';
+				$output      .= '<a class="' . esc_attr( gutentor_concat_space( $default_class, $custom_class, $icon_position_class ) ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( $demo_url ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['q1BtnTxt'] ) . '</span></a>';
 			}
 			return $output;
+		}
 
+		/**
+		 * Get Featured Post Categories Data
+		 *
+		 * @param int|false $post_id
+		 * @param string $badge_type
+		 * @return string
+		 */
+		function get_featured_post_module_badge_data( $post_id = false, $badge_type = 'category' ) {
+
+			$cat_list = '';
+			$terms    = get_the_terms( $post_id, $badge_type );
+			if ( $terms && ! is_wp_error( $terms ) ) :
+				global $wp_rewrite;
+				$rel = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
+				$i   = 0;
+				foreach ( $terms as $badge ) {
+					if ( 0 <= $i ) {
+						$cat_list .= '<a href="' . esc_url( get_term_link( $badge->term_id ) ) . ' " class="post-featured-category gutentor-cat-' . esc_attr( $badge->slug ) . '" ' . esc_attr( $rel ) . '>' . esc_html( $badge->name ) . '</a>';
+					}
+					$cat_list .= ' ';
+					++$i;
+				}
+			endif;
+			return $cat_list;
 		}
 
 		/**
 		 * Get Categories Data
 		 *
-		 * @param {mix} $post_id
+		 * @param int|false $post_id
+		 * @param string $badge_type
 		 * @return string
 		 */
 		function get_post_module_badge_data( $post_id = false, $badge_type = 'category' ) {
-			global $wp_rewrite;
-			$badges = array();
-			if ( $badge_type === 'post_tag' ) {
-				$badges = get_the_tags( $post_id );
-			} elseif ( $badge_type === 'category' ) {
-				$badges = get_the_category( $post_id );
-			}
-
-			$rel      = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
-			$i        = 0;
 			$cat_list = '';
-			if ( ! empty( $badges ) ) {
-				foreach ( $badges as $badge ) {
+			$terms    = get_the_terms( $post_id, $badge_type );
+			if ( $terms && ! is_wp_error( $terms ) ) :
+				global $wp_rewrite;
+				$rel = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
+				$i   = 0;
+				foreach ( $terms as $badge ) {
 					if ( 0 <= $i ) {
-						$cat_list .= '<a href="' . get_category_link( $badge->term_id ) . ' " class="post-category gutentor-cat-' . $badge->slug . '" ' . $rel . '>' . $badge->name . '</a>';
+						$cat_list .= '<a href="' . esc_url( get_term_link( $badge->term_id ) ) . ' " class="post-category gutentor-cat-' . esc_attr( $badge->slug ) . '" ' . esc_attr( $rel ) . '>' . esc_html( $badge->name ) . '</a>';
 					}
 					$cat_list .= ' ';
 					++$i;
 				}
-			}
-
+			endif;
 			return $cat_list;
 		}
 
 
 		/**
-		 * Get Categories Data
+		 * Get Product Data
 		 *
-		 * @param {mix} $post_id
+		 * @param int|false $post_id
+		 * @param string $badge_type
 		 * @return string
 		 */
-		function get_post_featured_module_categories_data( $post_id = false ) {
-			global $wp_rewrite;
-			$categories = get_the_category( $post_id );
-			$rel        = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
-			$i          = 0;
-			$cat_list   = '';
+		function get_product_module_badge_data( $post_id = false, $badge_type = 'product_cat' ) {
 
-			foreach ( $categories as $category ) {
-				if ( 0 <= $i ) {
-					$cat_list .= '<a href="' . get_category_link( $category->term_id ) . ' " class="post-featured-category gutentor-cat-' . $category->slug . '" ' . $rel . '>' . $category->name . '</a>';
+			$cat_list = '';
+			$terms    = get_the_terms( $post_id, $badge_type );
+			if ( $terms && ! is_wp_error( $terms ) ) :
+				global $wp_rewrite;
+				$rel = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
+				$i   = 0;
+				foreach ( $terms as $badge ) {
+					if ( 0 <= $i ) {
+						$cat_list .= '<a href="' . esc_url( get_term_link( $badge->term_id ) ) . ' " class="g-wc-badge gutentor-cat-' . esc_attr( $badge->slug ) . '" ' . esc_attr( $rel ) . '>' . esc_html( $badge->name ) . '</a>';
+					}
+					$cat_list .= ' ';
+					++$i;
 				}
-				$cat_list .= ' ';
-				++$i;
-			}
+			endif;
 			return $cat_list;
 		}
 
 		/**
 		 * Get Category Meta
 		 *
-		 * @param {mix} $post_id
+		 * @param object $post
+		 * @param array $attributes
+		 * @return string
+		 */
+		function get_featured_post_module_badges_collection( $post, $attributes ) {
+
+			$badge_type = 'category';
+			if ( isset( $attributes['pFPBadgeType'] ) ) {
+				$badge_type = $attributes['pFPBadgeType'];
+			}
+			$output = '';
+			$data   = $this->get_featured_post_module_badge_data( $post->ID, $badge_type );
+			if ( $badge_type != -1 && $data ) {
+				$output = '<div class="gutentor-categories gutentor-featured-post-categories">' . wp_kses_post( $data ) . '</div>';
+			}
+			return $output;
+		}
+
+		/**
+		 * Get Category Meta
+		 *
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 */
 		function get_post_module_badges_collection( $post, $attributes ) {
@@ -713,10 +895,11 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$badge_type = $attributes['pBadgeType'];
 			}
 
-			$output = $badges_list = '';
+			$output = '';
 
-			if ( $badge_type != -1 && $this->get_post_module_badge_data( $post->ID, $badge_type ) ) {
-				$output = '<div class="gutentor-categories">' . $this->get_post_module_badge_data( $post->ID, $badge_type ) . '</div>';
+			$data = $this->get_post_module_badge_data( $post->ID, $badge_type );
+			if ( $badge_type != -1 && $data ) {
+				$output = '<div class="gutentor-categories">' . wp_kses_post( $data ) . '</div>';
 			}
 			return $output;
 		}
@@ -724,7 +907,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Get post Format Data
 		 *
-		 * @param {mix} $post_id
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 */
 		function get_post_format_data( $post, $attributes ) {
@@ -746,15 +930,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$icon              = ( gettype( $icon ) === 'object' ) ? $decoded_icon->icon : $string_icon;
 			$icon              = $icon ? $icon : 'fas fa-file-alt';
 			$post_format_class = 'gutentor-post-format-' . $post_format;
-			$output           .= '<span class="' . gutentor_concat_space( 'gutentor-post-format', $post_format_class ) . '"><i class="' . $icon . '"></i></span>';
+			$output           .= '<div class="gutentor-post-format-wrap"><span class="' . esc_attr( gutentor_concat_space( 'gutentor-post-format', $post_format_class ) ) . '"><i class="' . esc_attr( $icon ) . '"></i></span></div>';
 			return $output;
 		}
 
 		/**
 		 * Categories On Image
 		 *
-		 * @param {string} condition
-		 * @return {boolean}
+		 * @param string $condition
+		 * @return bool
 		 */
 		function categories_on_image_condition( $condition ) {
 			if ( ! $condition ) {
@@ -775,8 +959,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Categories On Image
 		 *
-		 * @param {string} condition
-		 * @return {boolean}
+		 * @param string $condition
+		 * @return bool
 		 */
 		function featured_post_categories_on_image_condition( $condition ) {
 			if ( ! $condition ) {
@@ -797,8 +981,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Post Format On Image
 		 *
-		 * @param {string} condition
-		 * @return {boolean}
+		 * @param string $condition
+		 * @return bool
 		 */
 		function post_format_on_image_condition( $condition ) {
 			if ( ! $condition ) {
@@ -819,8 +1003,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Avatar On Image
 		 *
-		 * @param {string} condition
-		 * @return {boolean}
+		 * @param string $condition
+		 * @return bool
 		 */
 		function avatar_on_image_condition( $condition ) {
 			if ( ! $condition ) {
@@ -839,10 +1023,32 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		}
 
 		/**
+		 * Avatar On Image Featured Post
+		 *
+		 * @param string $condition
+		 * @return bool
+		 */
+		function avatar_fp_on_image_condition( $condition ) {
+			if ( ! $condition ) {
+				return false;
+			}
+			$match_condition = array(
+				'g-avatar-img-fp-t-l',
+				'g-avatar-img-fp-t-r',
+				'g-avatar-img-fp-b-l',
+				'g-avatar-img-fp-b-r',
+			);
+			if ( in_array( $condition, $match_condition ) ) {
+				return true;
+			}
+			return false;
+		}
+
+		/**
 		 * Avatar On Image
 		 *
-		 * @param {string} condition
-		 * @return {boolean}
+		 * @param string $condition
+		 * @return bool
 		 */
 		function avatar_on_title_condition( $condition ) {
 			if ( ! $condition ) {
@@ -861,8 +1067,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Post Format On Image
 		 *
-		 * @param {string} condition
-		 * @return {boolean}
+		 * @param string $condition
+		 * @return bool
 		 */
 		function featured_post_format_on_image_condition( $condition ) {
 			if ( ! $condition ) {
@@ -885,23 +1091,22 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
 		public function get_featured_post_title( $post, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['pOnFPTitle'] ) && $attributes['pOnFPTitle'] ) {
-				$title_tag = $attributes['pTitleTag'];
-				$output   .= '<' . $title_tag . ' class="gutentor-post-featured-title">';
+				$title_tag = gutentor_get_title_tag( $attributes['pTitleTag'] );
+				$output   .= '<' . esc_attr( $title_tag ) . ' class="gutentor-post-featured-title">';
 				$output   .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">';
 				$output   .= get_the_title();
 				$output   .= '</a>';
-				$output   .= '</' . $title_tag . '>';
+				$output   .= '</' . esc_attr( $title_tag ) . '>';
 			}
 			return $output;
-
 		}
 
 
@@ -910,8 +1115,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -923,11 +1128,10 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			if ( $attributes['pFPExcerptLen'] > 0 && $attributes['pOnFPDesc'] ) {
 				$in_words = ( isset( $attributes['pFPExcerptLenInWords'] ) && $attributes['pFPExcerptLenInWords'] );
 				$output  .= '<div class="gutentor-post-featured-desc">';
-				$output  .= gutentor_get_excerpt_by_id( $post->ID, $attributes['pFPExcerptLen'], $in_words );
+				$output  .= wp_kses_post( gutentor_get_excerpt_by_id( $post->ID, $attributes['pFPExcerptLen'], $in_words ) );
 				$output  .= '</div>';
 			}
 			return $output;
-
 		}
 
 
@@ -936,30 +1140,52 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
 		public function get_featured_post_featured_image( $post, $attributes ) {
-			$output         = '';
-			$overlay_obj    = ( isset( $attributes['pFPFImgOColor'] ) ) ? $attributes['pFPFImgOColor'] : false;
-			$overlay_enable = ( $overlay_obj && array_key_exists( 'enable', $overlay_obj ) ) ? $attributes['pFPFImgOColor']['enable'] : false;
+			$image_output      = $target = $rel = $link_class = '';
+			$overlay_obj       = ( isset( $attributes['pFPFImgOColor'] ) ) ? $attributes['pFPFImgOColor'] : false;
+			$overlay_enable    = ( $overlay_obj && array_key_exists( 'enable', $overlay_obj ) ) ? $attributes['pFPFImgOColor']['enable'] : false;
+			$image_link_enable = false;
+			if ( array_key_exists( 'pFPImgOnLink', $attributes ) ) {
+				$image_link_enable = ( isset( $attributes['pFPImgOnLink'] ) ) ? $attributes['pFPImgOnLink'] : false;
+			}
+			if ( array_key_exists( 'pFPImgOpenNewTab', $attributes ) ) {
+				$openNewTab = ( isset( $attributes['pFPImgOpenNewTab'] ) ) ? $attributes['pFPImgOpenNewTab'] : false;
+				$target     = ( $openNewTab ) ? 'target="_blank"' : '';
+			}
+			if ( array_key_exists( 'pFPImgLinkRel', $attributes ) ) {
+				$rel = ( $attributes['pFPImgLinkRel'] ) ? 'rel="' . esc_Attr( $attributes['pFPImgLinkRel'] ) . '"' : '';
 
+			}
+			if ( array_key_exists( 'pFPImgClass', $attributes ) ) {
+				$link_class = ( $attributes['pFPImgClass'] ) ? sanitize_html_class( $attributes['pFPImgClass'] ) : '';
+			}
 			$overlay = ( $overlay_enable ) ? "<div class='overlay'></div>" : '';
 			$overlay = ( $overlay_enable ) ? 'gutentor-overlay' : '';
 			if ( isset( $attributes['pOnFPFImg'] ) && $attributes['pOnFPFImg'] ) {
 				$image_output = '';
 				if ( has_post_thumbnail() ) {
-					$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-image-thumb', $overlay ) . '">';
-					$image_output .= get_the_post_thumbnail( $post->ID, $attributes['pFPFImgSize'], '' );
+					$image_output .= '<div class="' . esc_attr( gutentor_concat_space( 'gutentor-image-thumb', $overlay ) ) . '">';
+					$image_output .= get_the_post_thumbnail( $post->ID, $attributes['pFPFImgSize'], array( 'class' => 'normal-image' ) );
 					$image_output .= $overlay;
 					$image_output .= '</div>';
-					$output       .= apply_filters( 'gutentor_save_item_image_display_data', $image_output, get_permalink(), $attributes );
 				}
 			}
-			return $output;
 
+			if ( $image_link_enable ) {
+				$image_without_link = $image_output;
+				$image_output       = '';
+				$image_output      .= '<a href="' . esc_url( get_permalink( $post->ID ) ) . '" class="gutentor-post-image-link' . esc_attr( gutentor_concat_space( $link_class ) ) . '" ' . gutentor_concat_space( $target, $rel ) . '>';
+				$image_output      .= $image_without_link;
+				$image_output      .= '</a>';
+			}
+
+			$image_output = apply_filters( 'gutentor_p6_post_module_featured_image_data', $image_output, $post, $attributes );
+			return $image_output;
 		}
 
 		/**
@@ -967,18 +1193,21 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function get_featured_post_primary_meta_date_data( $post, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['pOnFPDateMeta1'] ) && $attributes['pOnFPDateMeta1'] ) {
-				$dateFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
-				$output              .= '<div class="posted-on"><i class="' . $dateFontAwesomeClass . '"></i>';
-				$output              .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . get_the_date() . '</a>';
-				$output              .= '</div>';
+				$dateFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
+				$output              .= '<div class="posted-on">';
+				if ( isset( $attributes['pOnFPIconMeta1'] ) && $attributes['pOnFPIconMeta1'] ) {
+					$output .= '<i class="' . esc_attr( $dateFontAwesomeClass ) . '"></i>';
+				}
+				$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . esc_html( get_the_date() ) . '</a>';
+				$output .= '</div>';
 
 			}
 			return $output;
@@ -989,8 +1218,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -998,14 +1227,16 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$output = '';
 			if ( isset( $attributes['pOnFPDateMeta2'] ) && $attributes['pOnFPDateMeta2'] ) {
 
-				$dateFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
-				$output              .= '<div class="posted-on"><i class="' . $dateFontAwesomeClass . '"></i>';
-				$output              .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . get_the_date() . '</a>';
-				$output              .= '</div>';
+				$dateFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-calendar' : 'far fa-calendar-alt';
+				$output              .= '<div class="posted-on">';
+				if ( isset( $attributes['pOnFPIconMeta2'] ) && $attributes['pOnFPIconMeta2'] ) {
+					$output .= '<i class="' . esc_attr( $dateFontAwesomeClass ) . '"></i>';
+				}
+				$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . esc_html( get_the_date() ) . '</a>';
+				$output .= '</div>';
 
 			}
 			return $output;
-
 		}
 
 		/**
@@ -1013,8 +1244,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -1029,10 +1260,13 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				return $output;
 			}
 			if ( isset( $attributes['pOnFPCommentMeta1'] ) && $attributes['pOnFPCommentMeta1'] ) {
-				$commentFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-comment' : 'fas fa-comment';
-				$output                 .= '<div class="comments-link"><i class="' . $commentFontAwesomeClass . '"></i>';
-				$output                 .= $comment_data->total_comments;
-				$output                 .= '</div>';
+				$commentFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-comment' : 'fas fa-comment';
+				$output                 .= '<div class="comments-link">';
+				if ( isset( $attributes['pOnFPIconMeta1'] ) && $attributes['pOnFPIconMeta1'] ) {
+					$output .= '<i class="' . esc_attr( $commentFontAwesomeClass ) . '"></i>';
+				}
+				$output .= esc_html( $comment_data->total_comments );
+				$output .= '</div>';
 
 			}
 			return $output;
@@ -1043,8 +1277,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -1056,10 +1290,13 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				return $output;
 			}
 			if ( isset( $attributes['pOnFPCommentMeta2'] ) && $attributes['pOnFPCommentMeta2'] ) {
-				$commentFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-comment' : 'fas fa-comment';
-				$output                 .= '<div class="comments-link"><i class="' . $commentFontAwesomeClass . '"></i>';
-				$output                 .= $comment_data->total_comments;
-				$output                 .= '</div>';
+				$commentFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-comment' : 'fas fa-comment';
+				$output                 .= '<div class="comments-link">';
+				if ( isset( $attributes['pOnFPIconMeta2'] ) && $attributes['pOnFPIconMeta2'] ) {
+					$output .= '<i class="' . esc_attr( $commentFontAwesomeClass ) . '"></i>';
+				}
+				$output .= esc_html( $comment_data->total_comments );
+				$output .= '</div>';
 
 			}
 			return $output;
@@ -1070,21 +1307,23 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function get_featured_post_primary_meta_author_data( $post, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['pOnFPAuthorMeta1'] ) && $attributes['pOnFPAuthorMeta1'] ) {
-				$authorFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-user' : 'far fa-user';
-				$output                .= '<div class="author vcard"><i class="' . $authorFontAwesomeClass . '"></i>';
-				$output                .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . get_the_author() . '</a>';
-				$output                .= '</div>';
+				$authorFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-user' : 'far fa-user';
+				$output                .= '<div class="author vcard">';
+				if ( isset( $attributes['pOnFPIconMeta1'] ) && $attributes['pOnFPIconMeta1'] ) {
+					$output .= '<i class="' . esc_attr( $authorFontAwesomeClass ) . '"></i>';
+				}
+				$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . esc_html( get_the_author() ) . '</a>';
+				$output .= '</div>';
 			}
 			return $output;
-
 		}
 
 		/**
@@ -1092,21 +1331,23 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function get_featured_post_secondary_meta_author_data( $post, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['pOnFPAuthorMeta2'] ) && $attributes['pOnFPAuthorMeta2'] ) {
-				$authorFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-user' : 'far fa-user';
-				$output                .= '<div class="author vcard"><i class="' . $authorFontAwesomeClass . '"></i>';
-				$output                .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . get_the_author() . '</a>';
-				$output                .= '</div>';
+				$authorFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-user' : 'far fa-user';
+				$output                .= '<div class="author vcard">';
+				if ( isset( $attributes['pOnFPIconMeta2'] ) && $attributes['pOnFPIconMeta2'] ) {
+					$output .= '<i class="' . esc_attr( $authorFontAwesomeClass ) . '"></i>';
+				}
+				$output .= '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark">' . esc_html( get_the_author() ) . '</a>';
+				$output .= '</div>';
 			}
 			return $output;
-
 		}
 
 		/**
@@ -1114,8 +1355,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -1124,12 +1365,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			if ( isset( $attributes['pOnFPCatMeta1'] ) && $attributes['pOnFPCatMeta1'] ) {
 				$categories_list = get_the_category_list( esc_html__( ', ', 'gutentor' ) );
 				if ( $categories_list ) {
-					$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
-					$output             .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $categories_list . '</div>';
+					$catFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+					$output             .= '<div class="gutentor-meta-categories">';
+					if ( isset( $attributes['pOnFPIconMeta1'] ) && $attributes['pOnFPIconMeta1'] ) {
+						$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+					}
+					$output .= $categories_list . '</div>';
 				}
 			}
 			return $output;
-
 		}
 
 		/**
@@ -1137,8 +1381,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
@@ -1147,12 +1391,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			if ( isset( $attributes['pOnFPCatMeta2'] ) && $attributes['pOnFPCatMeta2'] ) {
 				$categories_list = get_the_category_list( esc_html__( ', ', 'gutentor' ) );
 				if ( $categories_list ) {
-					$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
-					$output             .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $categories_list . '</div>';
+					$catFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+					$output             .= '<div class="gutentor-meta-categories">';
+					if ( isset( $attributes['pOnFPIconMeta2'] ) && $attributes['pOnFPIconMeta2'] ) {
+						$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+					}
+					$output .= $categories_list . '</div>';
 				}
 			}
 			return $output;
-
 		}
 
 		/**
@@ -1160,15 +1407,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function p6_get_featured_post_primary_meta_tags_data( $post, $attributes ) {
 			$output              = '';
 			$get_postType        = isset( $attributes['pPostType'] ) ? $attributes['pPostType'] : 'post';
-			$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+			$catFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
 			if ( isset( $attributes['pOnFPTagMeta1'] ) && $attributes['pOnFPTagMeta1'] ) {
 				if ( $get_postType === 'product' || $get_postType === 'download' ) {
 					$terms = '';
@@ -1180,23 +1427,29 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					if ( is_object( $terms ) || is_array( $terms ) ) {
 						if ( count( $terms ) > 0 ) {
 							$tag_output = array();
-							$output    .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>';
+							$output    .= '<div class="gutentor-meta-categories">';
+							if ( isset( $attributes['pOnFPIconMeta1'] ) && $attributes['pOnFPIconMeta1'] ) {
+								$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+							}
 							foreach ( $terms as $term ) {
-								$tag_output[] = '<a href="' . get_tag_link( $term->term_id ) . '" rel="tag">' . $term->name . '</a>';
+								$tag_output[] = '<a href="' . get_term_link( $term->term_id ) . '" rel="tag">' . esc_html( $term->name ) . '</a>';
 							}
 							$output .= implode( ', ', $tag_output );
 							$output .= '</div>';
 						}
 					}
 				} else {
-					$tags_list = get_the_tag_list( '', ',' );
+					$tags_list = get_the_tag_list( '', ', ' );
 					if ( $tags_list ) {
-						$output .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $tags_list . '</div>';
+						$output .= '<div class="gutentor-meta-categories">';
+						if ( isset( $attributes['pOnFPIconMeta1'] ) && $attributes['pOnFPIconMeta1'] ) {
+							$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+						}
+						$output .= $tags_list . '</div>';
 					}
 				}
 			}
 			return $output;
-
 		}
 
 		/**
@@ -1204,15 +1457,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.5
 		 */
 		public function p6_get_featured_post_secondary_meta_tags_data( $post, $attributes ) {
 			$output              = '';
 			$get_postType        = isset( $attributes['pPostType'] ) ? $attributes['pPostType'] : 'post';
-			$catFontAwesomeClass = (int) gutentor_get_options( 'gutentor_font_awesome_version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
+			$catFontAwesomeClass = (int) gutentor_get_options( 'fa-version' ) === 4 ? 'fa fa-tags' : 'fas fa-tags';
 			if ( isset( $attributes['pOnFPTagMeta2'] ) && $attributes['pOnFPTagMeta2'] ) {
 				if ( $get_postType === 'product' || $get_postType === 'download' ) {
 					$terms = '';
@@ -1224,23 +1477,29 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					if ( is_object( $terms ) || is_array( $terms ) ) {
 						if ( count( $terms ) > 0 ) {
 							$tag_output = array();
-							$output    .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>';
+							$output    .= '<div class="gutentor-meta-categories">';
+							if ( isset( $attributes['pOnFPIconMeta2'] ) && $attributes['pOnFPIconMeta2'] ) {
+								$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+							}
 							foreach ( $terms as $term ) {
-								$tag_output[] = '<a href="' . get_tag_link( $term->term_id ) . '" rel="tag">' . $term->name . '</a>';
+								$tag_output[] = '<a href="' . esc_url( get_term_link( $term->term_id ) ) . '" rel="tag">' . esc_html( $term->name ) . '</a>';
 							}
 							$output .= implode( ', ', $tag_output );
 							$output .= '</div>';
 						}
 					}
 				} else {
-					$tags_list = get_the_tag_list( '', ',' );
+					$tags_list = get_the_tag_list( '', ', ' );
 					if ( $tags_list ) {
-						$output .= '<div class="gutentor-meta-categories"><i class="' . $catFontAwesomeClass . '"></i>' . $tags_list . '</div>';
+						$output .= '<div class="gutentor-meta-categories">';
+						if ( isset( $attributes['pOnFPIconMeta2'] ) && $attributes['pOnFPIconMeta2'] ) {
+							$output .= '<i class="' . esc_attr( $catFontAwesomeClass ) . '"></i>';
+						}
+						$output .= $tags_list . '</div>';
 					}
 				}
 			}
 			return $output;
-
 		}
 
 		/**
@@ -1248,14 +1507,14 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
 		public function get_featured_post_primary_meta_sorting_data( $post, $attributes ) {
-			 $meta_sorting = array_key_exists( 'pFPMeta1Sorting', $attributes ) ? $attributes['pFPMeta1Sorting'] : false;
-			$output        = '';
+			$meta_sorting = array_key_exists( 'pFPMeta1Sorting', $attributes ) ? $attributes['pFPMeta1Sorting'] : false;
+			$output       = '';
 			if ( ! $meta_sorting ) {
 				return $output;
 			}
@@ -1287,7 +1546,6 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			endforeach;
 			$output .= '</div>';/*.entry-meta*/
 			return $output;
-
 		}
 
 		/**
@@ -1295,8 +1553,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -1334,7 +1592,6 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			endforeach;
 			$output .= '</div>';/*.entry-meta*/
 			return $output;
-
 		}
 
 		/**
@@ -1342,8 +1599,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -1360,8 +1617,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -1378,8 +1635,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -1392,26 +1649,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$icon_position_class = GutentorButtonOptionsClasses( $icon_options );
 				$icon                = '';
 				if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
-					$icon = ( isset( $attributes['pFPBtnIcon'] ) && $attributes['pFPBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . $attributes['pFPBtnIcon']['value'] . '" ></i>' : '';
+					$icon = ( isset( $attributes['pFPBtnIcon'] ) && $attributes['pFPBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . esc_attr( $attributes['pFPBtnIcon']['value'] ) . '" ></i>' : '';
 				}
-				$output .= '<a class="' . gutentor_concat_space( $default_class, $icon_position_class ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_permalink() ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['pFPBtnText'] ) . '</span></a>';
-			}
-			return $output;
-
-		}
-
-
-		/**
-		 * Get Category Meta
-		 *
-		 * @param {mix} $post_id
-		 * @return string
-		 */
-		function get_featured_post_categories_collection( $post, $attributes ) {
-			$output          = '';
-			$categories_list = get_the_category_list( esc_html__( ' ', 'gutentor' ) );
-			if ( $categories_list ) {
-				$output = '<div class="gutentor-categories gutentor-featured-post-categories">' . $this->get_post_featured_module_categories_data( $post->ID ) . '</div>';
+				$output .= '<a class="' . esc_attr( gutentor_concat_space( $default_class, $icon_position_class ) ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_permalink() ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['pFPBtnText'] ) . '</span></a>';
 			}
 			return $output;
 		}
@@ -1419,7 +1659,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Get post Format Data
 		 *
-		 * @param {mix} $post_id
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 */
 		function get_featured_post_format_data( $post, $attributes ) {
@@ -1441,30 +1682,31 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$icon              = ( gettype( $icon ) === 'object' ) ? $decoded_icon->icon : $string_icon;
 			$icon              = $icon ? $icon : 'fas fa-file-alt';
 			$post_format_class = 'gutentor-post-format-' . $post_format;
-			$output           .= '<span class="' . gutentor_concat_space( 'gutentor-post-featured-format', $post_format_class ) . '"><i class="' . $icon . '"></i></span>';
+			$output           .= '<span class="' . esc_attr( gutentor_concat_space( 'gutentor-post-featured-format', $post_format_class ) ) . '"><i class="' . esc_attr( $icon ) . '"></i></span>';
 			return $output;
 		}
 
 		/**
 		 * Get Featured Single item data
 		 *
-		 * @param {string} $data
-		 * @param {array}  $post
-		 * @param {array}  $attributes
-		 * @return {mix}
+		 * @param object $post
+		 * @param array $attributes
+		 * @param int $index
+		 * @return string
 		 */
 		public function p6_featured_single_article( $post, $attributes, $index ) {
-			$output                = '';
+			$output                = $thumb_class = '';
 			$query_sorting         = array_key_exists( 'blockFPSortableItems', $attributes ) ? $attributes['blockFPSortableItems'] : false;
 			$enable_featured_image = ( isset( $attributes['pOnFPFImg'] ) ) ? $attributes['pOnFPFImg'] : false;
-
-			$enable_post_format  = ( isset( $attributes['pOnFPPostFormatOpt'] ) ) ? $attributes['pOnFPPostFormatOpt'] : false;
-			$post_format_pos     = ( isset( $attributes['pFPPostFormatPos'] ) ) ? $attributes['pFPPostFormatPos'] : false;
-			$cat_pos             = ( isset( $attributes['pFPCatPos'] ) ) ? $attributes['pFPCatPos'] : false;
-			$enable_featured_cat = ( isset( $attributes['pOnFPFeaturedCat'] ) ) ? $attributes['pOnFPFeaturedCat'] : false;
-			$thumb_class         = ( has_post_thumbnail() && $enable_featured_image ) ? '' : 'gutentor-post-no-thumb';
-			$output             .= "<article class='" . apply_filters( 'gutentor_post_module_article_class', gutentor_concat_space( 'gutentor-post', 'gutentor-post-featured', $thumb_class, 'gutentor-post-item-' . $index ), $attributes ) . "'>";
-			$output             .= '<div class="gutentor-post-featured-item">';
+			$enable_avatar         = ( isset( $attributes['pFPOnAvatar'] ) ) ? $attributes['pFPOnAvatar'] : false;
+			$avatar_pos            = ( isset( $attributes['pFPAvatarPos'] ) ) ? $attributes['pFPAvatarPos'] : false;
+			$enable_post_format    = ( isset( $attributes['pOnFPPostFormatOpt'] ) ) ? $attributes['pOnFPPostFormatOpt'] : false;
+			$post_format_pos       = ( isset( $attributes['pFPPostFormatPos'] ) ) ? $attributes['pFPPostFormatPos'] : false;
+			$cat_pos               = ( isset( $attributes['pFPCatPos'] ) ) ? $attributes['pFPCatPos'] : false;
+			$enable_featured_cat   = ( isset( $attributes['pOnFPFeaturedCat'] ) ) ? $attributes['pOnFPFeaturedCat'] : false;
+			$thumb_class           = has_post_thumbnail() && $enable_featured_image ? '' : 'gutentor-post-no-thumb';
+			$output               .= "<article class='" . esc_attr( apply_filters( 'gutentor_post_module_article_class', gutentor_concat_space( 'gutentor-post', 'gutentor-post-featured', $thumb_class, 'gutentor-post-item-' . $index ), $attributes ) ) . "'>";
+			$output               .= "<div class='" . esc_attr( apply_filters( 'gutentor_p6_featured_post_post_item', 'gutentor-post-featured-item', $attributes ) ) . "'>";
 			if ( $enable_featured_image && has_post_thumbnail( $post->ID ) ) {
 				$enable_overlayImage = false;
 				$overlayImage        = ( isset( $attributes['pFPFImgOColor'] ) ) ? $attributes['pFPFImgOColor'] : false;
@@ -1473,13 +1715,17 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				}
 				$url     = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), $attributes['pFPFImgSize'] );
 				$overlay = $enable_overlayImage ? 'gutentor-overlay' : '';
-				$output .= '<div class="' . gutentor_concat_space( 'gutentor-post-featured-height', 'gutentor-bg-image', $overlay ) . '" style="background-image:url(' . esc_url( $url[0] ) . ')">';
+				$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_p6_featured_post_post_item_height', gutentor_concat_space( 'gutentor-post-featured-height', 'gutentor-bg-image', $overlay ), $attributes ) ) . "' style='background-image:url(" . esc_url( is_array( $url ) && ! empty( $url ) ? $url[0] : '' ) . ")'>";
+				if ( $enable_avatar && $this->avatar_fp_on_image_condition( $avatar_pos ) ) {
+					$output .= $this->get_fp_avatar_data( $post, $attributes );
+				}
 				if ( $enable_post_format && $this->featured_post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->get_featured_post_format_data( $post, $attributes );
 				}
 				if ( $enable_featured_cat && $this->featured_post_categories_on_image_condition( $cat_pos ) ) {
-					$output .= $this->get_featured_post_categories_collection( $post, $attributes );
+					$output .= $this->get_featured_post_module_badges_collection( $post, $attributes );
 				}
+				$output .= apply_filters( 'gutentor_p6_featured_image_popup_data', '', $post, $attributes );
 				$output .= '<div class="gutentor-post-content">';
 				if ( $query_sorting ) :
 					foreach ( $query_sorting as $element ) :
@@ -1496,7 +1742,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 									}
 									if ( $enable_featured_cat && $cat_pos === 'gutentor-fp-cat-pos-before-title' ) {
 
-										$output .= $this->get_featured_post_categories_collection( $post, $attributes );
+										$output .= $this->get_featured_post_module_badges_collection( $post, $attributes );
 									}
 									$output .= $this->get_featured_post_title( $post, $attributes );
 									$output .= '</div>';
@@ -1511,6 +1757,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 							case 'secondary-entry-meta':
 								$output .= $this->get_featured_post_secondary_meta( $post, $attributes );
 								break;
+							case 'avatar':
+								$output .= $this->get_fp_avatar_data( $post, $attributes );
+								break;
 							case 'description':
 								if ( $cat_pos === 'gutentor-fp-cat-pos-before-ct-box' || $post_format_pos === 'gutentor-fp-pf-pos-before-ct-box' ) {
 									$output .= '<div class="gutentor-post-desc-data-wrap">';
@@ -1520,7 +1769,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 									}
 									if ( $enable_featured_cat && $cat_pos === 'gutentor-fp-cat-pos-before-ct-box' ) {
 
-										$output .= $this->get_featured_post_categories_collection( $post, $attributes );
+										$output .= $this->get_featured_post_module_badges_collection( $post, $attributes );
 									}
 									$output .= $this->get_featured_post_description( $post, $attributes );
 									$output .= '</div>';
@@ -1538,7 +1787,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 									}
 									if ( $enable_featured_cat && $cat_pos === 'gutentor-fp-cat-pos-before-button' ) {
 
-										$output .= $this->get_featured_post_categories_collection( $post, $attributes );
+										$output .= $this->get_featured_post_module_badges_collection( $post, $attributes );
 									}
 									$output .= $this->get_featured_post_button( $post, $attributes );
 									$output .= '</div>';
@@ -1557,11 +1806,14 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$output .= '</div>';/*.gutentor-bg-image*/
 			} else {
 				$output .= '<div class="gutentor-post-featured-height">';
+				if ( $enable_avatar && $this->avatar_fp_on_image_condition( $avatar_pos ) ) {
+					$output .= $this->get_fp_avatar_data( $post, $attributes );
+				}
 				if ( $enable_post_format && $this->featured_post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->get_featured_post_format_data( $post, $attributes );
 				}
 				if ( $enable_featured_cat && $this->featured_post_categories_on_image_condition( $cat_pos ) ) {
-					$output .= $this->get_featured_post_categories_collection( $post, $attributes );
+					$output .= $this->get_featured_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= '<div class="gutentor-post-content">';
 				if ( $query_sorting ) :
@@ -1579,7 +1831,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 									}
 									if ( $enable_featured_cat && $cat_pos === 'gutentor-fp-cat-pos-before-title' ) {
 
-										$output .= $this->get_featured_post_categories_collection( $post, $attributes );
+										$output .= $this->get_featured_post_module_badges_collection( $post, $attributes );
 									}
 									$output .= $this->get_featured_post_title( $post, $attributes );
 									$output .= '</div>';
@@ -1594,6 +1846,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 							case 'secondary-entry-meta':
 								$output .= $this->get_featured_post_secondary_meta( $post, $attributes );
 								break;
+							case 'avatar':
+								$output .= $this->get_fp_avatar_data( $post, $attributes );
+								break;
 							case 'description':
 								if ( $cat_pos === 'gutentor-fp-cat-pos-before-ct-box' || $post_format_pos === 'gutentor-fp-pf-pos-before-ct-box' ) {
 									$output .= '<div class="gutentor-post-desc-data-wrap">';
@@ -1603,7 +1858,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 									}
 									if ( $enable_featured_cat && $cat_pos === 'gutentor-fp-cat-pos-before-ct-box' ) {
 
-										$output .= $this->get_featured_post_categories_collection( $post, $attributes );
+										$output .= $this->get_featured_post_module_badges_collection( $post, $attributes );
 									}
 									$output .= $this->get_featured_post_description( $post, $attributes );
 									$output .= '</div>';
@@ -1621,7 +1876,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 									}
 									if ( $enable_featured_cat && $cat_pos === 'gutentor-fp-cat-pos-before-button' ) {
 
-										$output .= $this->get_featured_post_categories_collection( $post, $attributes );
+										$output .= $this->get_featured_post_module_badges_collection( $post, $attributes );
 									}
 									$output .= $this->get_featured_post_button( $post, $attributes );
 									$output .= '</div>';
@@ -1642,32 +1897,43 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$output .= '</div>';/*.gutentor-post-featured-item*/
 			$output .= '</article>';/*.article*/
 			return $output;
-
 		}
 
 		/**
 		 * Get Single block
 		 *
-		 * @param {string} $data
-		 * @param {array}  $post
-		 * @param {array}  $attributes
-		 * @return {mix}
+		 * @param object $post
+		 * @param array $attributes
+		 * @param int $index
+		 * @return string
 		 */
 		public function p6_single_article( $post, $attributes, $index ) {
+			$output                = $thumb_class = '';
+			$access_no_thumbnail   = array( 'product', 'download' );
+			$video_url             = get_post_meta( $post->ID, 'gutentor_meta_video_url', true );
+			$video_id              = get_post_meta( $post->ID, 'gutentor_meta_video_id', true );
+			$pFType                = $attributes['pFType'] ? $attributes['pFType'] : '';
+			$post_type             = isset( $attributes['pPostType'] ) ? $attributes['pPostType'] : '';
+			$enable_avatar         = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+			$avatar_pos            = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 			$query_sorting         = array_key_exists( 'blockSortableItems', $attributes ) ? $attributes['blockSortableItems'] : false;
 			$enable_featured_image = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
 			$enable_post_format    = ( isset( $attributes['pOnPostFormatOpt'] ) ) ? $attributes['pOnPostFormatOpt'] : false;
 			$post_format_pos       = ( isset( $attributes['pPostFormatPos'] ) ) ? $attributes['pPostFormatPos'] : false;
 			$cat_pos               = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat   = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
-			$thumb_class           = ( has_post_thumbnail() && $enable_featured_image ) ? '' : 'gutentor-post-no-thumb';
-
-			$output  = '';
-			$output .= "<article class='" . apply_filters( 'gutentor_post_module_article_class', gutentor_concat_space( 'gutentor-post', 'gutentor-post-normal', $thumb_class, 'gutentor-post-item-' . $index ), $attributes ) . "'>";
+			if ( ! in_array( $post_type, $access_no_thumbnail ) ) {
+				$thumb_class = has_post_thumbnail() && $enable_featured_image ? '' : 'gutentor-post-no-thumb';
+				$thumb_class = ( ( $video_url || $video_id ) && gutentor_pro_active() && $pFType === 'video' ) ? '' : $thumb_class;
+			}
+			$output .= "<article class='" . esc_attr( apply_filters( 'gutentor_post_module_article_class', gutentor_concat_space( 'gutentor-post', 'gutentor-post-normal', $thumb_class, 'gutentor-post-item-' . $index ), $attributes ) ) . "'>";
 			$output .= '<div class="gutentor-post-item">';
-			if ( $enable_featured_image && has_post_thumbnail( $post->ID ) ) {
-				$output .= '<div class="gutentor-post-image-box">';
+			if ( $enable_featured_image && gutentor_has_post_featured( $post ) ) {
+				$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_post_module_post_image_box', 'gutentor-post-image-box', $post, $attributes ) ) . "'>";
 				$output .= $this->get_featured_image( $post, $attributes );
+				if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+					$output .= $this->get_avatar_data( $post, $attributes );
+				}
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->get_post_format_data( $post, $attributes );
 				}
@@ -1707,6 +1973,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 						case 'secondary-entry-meta':
 							$output .= $this->get_secondary_meta( $post, $attributes );
 							break;
+						case 'avatar':
+							$output .= $this->get_avatar_data( $post, $attributes );
+							break;
 						case 'description':
 							if ( $cat_pos === 'gutentor-cat-pos-before-ct-box' || $post_format_pos === 'gutentor-pf-pos-before-ct-box' ) {
 								$output .= '<div class="gutentor-post-desc-data-wrap">';
@@ -1753,27 +2022,30 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$output .= '</div>';/*.gutentor-post-item*/
 			$output .= '</article>';/*.article*/
 			return $output;
-
 		}
 
 		/**
 		 * Get Woo Single block
 		 *
-		 * @param {string} $data
-		 * @param {array}  $post
-		 * @param {array}  $attributes
-		 * @return {mix}
+		 * @param object $post
+		 * @param array $attributes
+		 * @param int $index
+		 * @return string
 		 */
 		public function p6_woo_single_article( $post, $attributes, $index ) {
 			$output = '';
 			if ( ! gutentor_is_woocommerce_active() ) {
 				return $output;
 			}
-			$product     = wc_get_product( $post->ID );
-			$rating      = $product->get_average_rating();
-			$count       = $product->get_rating_count();
-			$rating_html = wc_get_rating_html( $rating, $count );
-
+			$product               = wc_get_product( $post->ID );
+			if ( ! $product ) {
+				return $output;
+			}
+			$rating                = $product->get_average_rating();
+			$count                 = $product->get_rating_count();
+			$rating_html           = wc_get_rating_html( $rating, $count );
+			$enable_avatar         = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+			$avatar_pos            = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 			$query_sorting         = array_key_exists( 'blockSortableItems', $attributes ) ? $attributes['blockSortableItems'] : false;
 			$enable_featured_image = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
 			$enable_post_format    = ( isset( $attributes['pOnPostFormatOpt'] ) ) ? $attributes['pOnPostFormatOpt'] : false;
@@ -1781,16 +2053,19 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$cat_pos               = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$enable_featured_cat   = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
 
-			$output .= "<article class='" . apply_filters( 'gutentor_post_module_article_class', gutentor_concat_space( 'gutentor-post', 'gutentor-post-normal', 'gutentor-post-item-' . $index ), $attributes ) . "'>";
+			$output .= "<article class='" . esc_attr( apply_filters( 'gutentor_post_module_article_class', gutentor_concat_space( 'gutentor-post', 'gutentor-post-normal', 'gutentor-post-item-' . $index ), $attributes ) ) . "'>";
 			$output .= '<div class="gutentor-post-item">';
 			if ( $enable_featured_image ) {
-				$output .= '<div class="gutentor-post-image-box">';
+				$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_post_module_post_image_box', 'gutentor-post-image-box', $post, $attributes ) ) . "'>";
 				$output .= $this->get_woo_product_thumbnail( $post, $product, $attributes );
+				if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+					$output .= $this->get_avatar_data( $post, $attributes );
+				}
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->new_badge_product( $post, $product );
 				}
 				if ( $enable_featured_cat && $this->categories_on_image_condition( $cat_pos ) ) {
-					$output .= $this->get_woo_sales_text( $post, $product, $attributes );
+					$output .= $this->get_woo_badge( $post, $product, $attributes );
 				}
 				$output .= '</div>';
 			}
@@ -1809,12 +2084,11 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-title' ) {
 
-									$output .= $this->get_woo_sales_text( $post, $product, $attributes );
+									$output .= $this->get_woo_badge( $post, $product, $attributes );
 								}
 								$output .= $this->get_title( $post, $attributes );
 								$output .= '</div>';
 							} else {
-
 								$output .= $this->get_title( $post, $attributes );
 							}
 							break;
@@ -1836,6 +2110,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 								}
 							}
 							break;
+						case 'avatar':
+							$output .= $this->get_avatar_data( $post, $attributes );
+							break;
 						case 'description':
 							if ( $cat_pos === 'gutentor-cat-pos-before-ct-box' || $post_format_pos === 'gutentor-pf-pos-before-ct-box' ) {
 								$output .= '<div class="gutentor-post-desc-data-wrap">';
@@ -1844,7 +2121,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-ct-box' ) {
 
-									$output .= $this->get_woo_sales_text( $post, $product, $attributes );
+									$output .= $this->get_woo_badge( $post, $product, $attributes );
 								}
 								$output .= $this->get_description( $post, $attributes );
 								$output .= '</div>';
@@ -1862,25 +2139,23 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 								}
 								if ( $enable_featured_cat && $cat_pos === 'gutentor-cat-pos-before-button' ) {
 
-									$output .= $this->get_woo_sales_text( $post, $product, $attributes );
+									$output .= $this->get_woo_badge( $post, $product, $attributes );
 								}
 								if ( isset( $attributes['pOnBtn'] ) && $attributes['pOnBtn'] ) {
-									$output .= '<div class="gutentor-woo-add-to-cart wc-block-grid__product-add-to-cart">';
+									$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_post_module_product_button_class', 'gutentor-woo-add-to-cart wc-block-grid__product-add-to-cart', $post, $attributes ) ) . "'>";
 									ob_start();
 									woocommerce_template_loop_add_to_cart( array( 'gutentor-attributes' => $attributes ) );
 									$output .= ob_get_clean();
 									$output .= '</div>';
 								}
 								$output .= '</div>';
-							} else {
+							} elseif ( isset( $attributes['pOnBtn'] ) && $attributes['pOnBtn'] ) {
 
-								if ( isset( $attributes['pOnBtn'] ) && $attributes['pOnBtn'] ) {
-									$output .= '<div class="gutentor-woo-add-to-cart wc-block-grid__product-add-to-cart">';
+									$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_post_module_product_button_class', 'gutentor-woo-add-to-cart wc-block-grid__product-add-to-cart', $post, $attributes ) ) . "'>";
 									ob_start();
 									woocommerce_template_loop_add_to_cart( array( 'gutentor-attributes' => $attributes ) );
 									$output .= ob_get_clean();
 									$output .= '</div>';
-								}
 							}
 							break;
 						default:
@@ -1893,35 +2168,47 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$output .= '</div>';/*.gutentor-post-item*/
 			$output .= '</article>';/*.article*/
 			return $output;
-
 		}
 
 		/**
 		 * Get Woo Single block
 		 *
-		 * @param {string} $data
-		 * @param {array}  $post
-		 * @param {array}  $attributes
-		 * @return {mix}
+		 * @param object $post
+		 * @param array $attributes
+		 * @param int $index
+		 * @return string
 		 */
 		public function p6_edd_single_article( $post, $attributes, $index ) {
 			if ( ! gutentor_is_edd_active() ) {
 				return '';
 			}
 			$download              = edd_get_download( $post->ID );
+			if ( ! $download ) {
+				return '';
+			}
+			$enable_avatar         = ( isset( $attributes['pOnAvatar'] ) ) ? $attributes['pOnAvatar'] : false;
+			$avatar_pos            = ( isset( $attributes['pAvatarPos'] ) ) ? $attributes['pAvatarPos'] : false;
 			$query_sorting         = array_key_exists( 'blockSortableItems', $attributes ) ? $attributes['blockSortableItems'] : false;
 			$enable_featured_image = ( isset( $attributes['pOnFImg'] ) ) ? $attributes['pOnFImg'] : false;
 			$enable_post_format    = ( isset( $attributes['pOnPostFormatOpt'] ) ) ? $attributes['pOnPostFormatOpt'] : false;
+			$enable_featured_cat   = ( isset( $attributes['pOnFeaturedCat'] ) ) ? $attributes['pOnFeaturedCat'] : false;
+			$cat_pos               = ( isset( $attributes['pPostCatPos'] ) ) ? $attributes['pPostCatPos'] : false;
 			$post_format_pos       = ( isset( $attributes['pPostFormatPos'] ) ) ? $attributes['pPostFormatPos'] : false;
 
 			$output  = '';
-			$output .= "<article class='" . apply_filters( 'gutentor_post_module_article_class', gutentor_concat_space( 'gutentor-post', 'gutentor-post-normal', 'gutentor-post-item-' . $index ), $attributes ) . "'>";
+			$output .= "<article class='" . esc_attr( apply_filters( 'gutentor_post_module_article_class', gutentor_concat_space( 'gutentor-post', 'gutentor-post-normal', 'gutentor-post-item-' . $index ), $attributes ) ) . "'>";
 			$output .= '<div class="gutentor-post-item">';
 			if ( $enable_featured_image ) {
-				$output .= '<div class="gutentor-post-image-box">';
+				$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_post_module_post_image_box', 'gutentor-post-image-box', $post, $attributes ) ) . "'>";
 				$output .= $this->get_edd_thumbnail( $post, $attributes );
+				if ( $enable_avatar && $this->avatar_on_image_condition( $avatar_pos ) ) {
+					$output .= $this->get_avatar_data( $post, $attributes );
+				}
 				if ( $enable_post_format && $this->post_format_on_image_condition( $post_format_pos ) ) {
 					$output .= $this->edd_new_badge_product( $post, $download );
+				}
+				if ( $enable_featured_cat && $this->categories_on_image_condition( $cat_pos ) ) {
+					$output .= $this->get_post_module_badges_collection( $post, $attributes );
 				}
 				$output .= '</div>';
 			}
@@ -1962,6 +2249,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 								}
 							}
 							break;
+						case 'avatar':
+							$output .= $this->get_avatar_data( $post, $attributes );
+							break;
 						case 'description':
 							if ( $post_format_pos === 'gutentor-pf-pos-before-ct-box' ) {
 								$output .= '<div class="gutentor-post-desc-data-wrap">';
@@ -2001,39 +2291,53 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$output .= '</div>';/*.gutentor-post-item*/
 			$output .= '</article>';/*.article*/
 			return $output;
-
 		}
 
 		/**
-		 * Get get_woo_sales_text
+		 * Get get_woo_badge
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $product
+		 * @param array $attributes
 		 * @return string
 		 */
-		function get_woo_sales_text( $post, $product, $attributes ) {
-			$output = '';
-			if ( $product->is_on_sale() ) {
-				$output = '<div class="gutentor-categories"><div class="post-category gutentor-wc-on-sale-wrap">' . apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'gutentor' ) . '</span>', $post, $product ) . '</div></div>';
-
+		function get_woo_badge( $post, $product, $attributes ) {
+			$output    = '';
+			$badgeType = ( isset( $attributes['pBadgeType'] ) ) ? $attributes['pBadgeType'] : false;
+			if ( $product->is_on_sale() && $badgeType === 'product-sale' ) {
+				$output = '<div class="post-category gutentor-wc-on-sale-wrap">' . apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'gutentor' ) . '</span>', $post, $product ) . '</div>'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook invocation.
+			}
+			if ( $badgeType === 'product_type' && $this->get_product_module_badge_data( $post->ID, $badgeType ) ) {
+				$output = '<div class="gutentor-wc-badge-wrap">' . $this->get_product_module_badge_data( $post->ID, $badgeType ) . '</div>';
+			}
+			if ( $badgeType !== 'product_type' && $this->get_post_module_badge_data( $post->ID, $badgeType ) ) {
+				$output = $this->get_post_module_badge_data( $post->ID, $badgeType );
+			}
+			if ( $output ) {
+				$output = '<div class="gutentor-categories">' . $output . '</div>';
 			}
 			return $output;
 		}
 
 		/**
-		 * Get p6 get_woo_sales_text
+		 * Get p6 get_woo_badge
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $product
+		 * @param array $attributes
 		 * @return string
 		 */
-		function p6_fp_get_woo_sales_text( $post, $product, $attributes ) {
-			$output = '';
-			if ( $product->is_on_sale() ) {
-				$output = '<div class="gutentor-categories gutentor-featured-post-categories"><div class="post-featured-category gutentor-wc-on-sale-wrap">' . apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'gutentor' ) . '</span>', $post, $product ) . '</div></div>';
-
+		function p6_fp_get_woo_badge( $post, $product, $attributes ) {
+			$output    = '';
+			$badgeType = ( isset( $attributes['pFPBadgeType'] ) ) ? $attributes['pFPBadgeType'] : false;
+			if ( $product->is_on_sale() && $badgeType === 'product-sale' ) {
+				$output = '<div class="post-featured-category gutentor-wc-on-sale-wrap">' . apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'gutentor' ) . '</span>', $post, $product ) . '</div>'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook invocation.
+			}
+			if ( $badgeType != -1 && $this->get_product_module_badge_data( $post->ID, $badgeType ) ) {
+				$output = '<div class="gutentor-fp-wc-badge-wrap">' . $this->get_product_module_badge_data( $post->ID, $badgeType ) . '</div>';
+			}
+			if ( $output ) {
+				$output = '<div class="gutentor-categories gutentor-featured-post-categories">' . $output . '</div>';
 			}
 			return $output;
 		}
@@ -2042,9 +2346,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * Get updated Woo price
 		 * updated_wc_price
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $product
+		 * @param array $attributes
 		 * @return string
 		 */
 		function updated_wc_price( $post, $product, $attributes ) {
@@ -2054,18 +2358,16 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					$output .= '<div class="gutentor-wc-price">';
 					$output .= $product->get_price_html();
 					$output .= '</div>';
-				} else {
-					if ( isset( $attributes['wooOnFreeTxt'] ) && $attributes['wooOnFreeTxt'] ) {
+				} elseif ( isset( $attributes['wooOnFreeTxt'] ) && $attributes['wooOnFreeTxt'] ) {
 						$output .= '<div class="gutentor-wc-price">';
 						$output .= '<span class="woocommerce-Price-currencySymbol">';
-						$output .= isset( $attributes['wooFreeTxt'] ) ? $attributes['wooFreeTxt'] : '';
+						$output .= isset( $attributes['wooFreeTxt'] ) ? esc_html( $attributes['wooFreeTxt'] ) : '';
 						$output .= '</span>';
 						$output .= '</div>';
-					} else {
-						$output .= '<div class="gutentor-wc-price">';
-						$output .= wc_price( '0.00' );
-						$output .= '</div>';
-					}
+				} else {
+					$output .= '<div class="gutentor-wc-price">';
+					$output .= wc_price( '0.00' );
+					$output .= '</div>';
 				}
 			}
 			return $output;
@@ -2075,9 +2377,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * Get Featured Woo price
 		 * p6_featured_wc_price
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $product
+		 * @param array $attributes
 		 * @return string
 		 */
 		function p6_featured_wc_price( $post, $product, $attributes ) {
@@ -2087,18 +2389,16 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					$output .= '<div class="gutentor-fp-wc-price">';
 					$output .= $product->get_price_html();
 					$output .= '</div>';
-				} else {
-					if ( isset( $attributes['fpWooOnFreeTxt'] ) && $attributes['fpWooOnFreeTxt'] ) {
+				} elseif ( isset( $attributes['fpWooOnFreeTxt'] ) && $attributes['fpWooOnFreeTxt'] ) {
 						$output .= '<div class="gutentor-fp-wc-price">';
 						$output .= '<span class="woocommerce-Price-currencySymbol">';
-						$output .= isset( $attributes['fpWooFreeTxt'] ) ? $attributes['fpWooFreeTxt'] : '';
+						$output .= isset( $attributes['fpWooFreeTxt'] ) ? esc_html( $attributes['fpWooFreeTxt'] ) : '';
 						$output .= '</span>';
 						$output .= '</div>';
-					} else {
-						$output .= '<div class="gutentor-fp-wc-price">';
-						$output .= wc_price( '0.00' );
-						$output .= '</div>';
-					}
+				} else {
+					$output .= '<div class="gutentor-fp-wc-price">';
+					$output .= wc_price( '0.00' );
+					$output .= '</div>';
 				}
 			}
 			return $output;
@@ -2107,14 +2407,16 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Get new_badge_product Data
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $product
 		 * @return string
 		 */
 		function new_badge_product( $post, $product ) {
 			if ( ! $product ) {
 				global $product;
+			}
+			if ( ! $product ) {
+				return '';
 			}
 			$newness_days = 30;
 			$created      = strtotime( $product->get_date_created() );
@@ -2128,9 +2430,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Get Edd new_badge_product Data
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $download
 		 * @return string
 		 */
 		function edd_new_badge_product( $post, $download ) {
@@ -2149,14 +2450,16 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Get p6 new_badge_product Data
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $product
 		 * @return string
 		 */
 		function p6_fp_new_badge_product( $post, $product ) {
 			if ( ! $product ) {
 				global $product;
+			}
+			if ( ! $product ) {
+				return '';
 			}
 			$newness_days = 30;
 			$created      = strtotime( $product->get_date_created() );
@@ -2170,9 +2473,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Get p6 Edd new_badge_product Data
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $download
 		 * @return string
 		 */
 		function p6_fp_edd_new_badge_product( $post, $download ) {
@@ -2193,9 +2495,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $product
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -2211,7 +2513,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$target     = ( $openNewTab ) ? 'target="_blank"' : '';
 			}
 			if ( array_key_exists( 'pImgLinkRel', $attributes ) ) {
-				$rel = ( $attributes['pImgLinkRel'] ) ? 'rel="' . $attributes['pImgLinkRel'] . '"' : '';
+				$rel = ( $attributes['pImgLinkRel'] ) ? 'rel="' . esc_attr( $attributes['pImgLinkRel'] ) . '"' : '';
 
 			}
 			if ( array_key_exists( 'pImgClass', $attributes ) ) {
@@ -2224,20 +2526,20 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$overlay        = ( $overlay_enable ) ? 'gutentor-overlay' : '';
 			if ( isset( $attributes['pOnFImg'] ) && $attributes['pOnFImg'] ) {
 				$image_output  = '';
-				$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-image-thumb', $overlay ) . '">';
-				if ( $image_link_enable ) {
-					$link          = apply_filters( 'woocommerce_loop_product_link', get_the_permalink( $post->ID ), $product );
-					$image_output .= '<a href="' . esc_url( $link ) . '" class="woocommerce-LoopProduct-link woocommerce-loop-product__link ' . gutentor_concat_space( $link_class ) . '" ' . gutentor_concat_space( $target, $rel ) . '>';
-					$image_output .= woocommerce_get_product_thumbnail( $thumbnail_size );
-					$image_output .= '</a>';
-				} else {
-					$image_output .= woocommerce_get_product_thumbnail( $thumbnail_size );
-				}
-
+				$image_output .= '<div class="' . esc_attr( gutentor_concat_space( 'gutentor-image-thumb', $overlay ) ) . '">';
+				$image_output .= woocommerce_get_product_thumbnail( $thumbnail_size );
 				$image_output .= '</div>';
 			}
+			if ( $image_link_enable ) {
+				$link               = apply_filters( 'woocommerce_loop_product_link', get_the_permalink( $post->ID ), $product ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook invocation.
+				$image_without_link = $image_output;
+				$image_output       = '';
+				$image_output      .= '<a href="' . esc_url( $link ) . '" class="gutentor-post-image-link woocommerce-LoopProduct-link woocommerce-loop-product__link ' . esc_attr( gutentor_concat_space( $link_class ) ) . '" ' . gutentor_concat_space( $target, $rel ) . '>';
+				$image_output      .= $image_without_link;
+				$image_output      .= '</a>';
+			}
+			$image_output = apply_filters( 'gutentor_save_post_module_featured_image_data', $image_output, $post, $attributes );
 			return $image_output;
-
 		}
 
 		/**
@@ -2245,9 +2547,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param object $product
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -2261,7 +2563,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$target = ( isset( $attributes['pFPImgOpenNewTab'] ) ) ? 'target="_blank"' : '';
 			}
 			if ( array_key_exists( 'pFPImgLinkRel', $attributes ) ) {
-				$rel = ( $attributes['pFPImgLinkRel'] ) ? 'rel="' . $attributes['pFPImgLinkRel'] . '"' : '';
+				$rel = ( $attributes['pFPImgLinkRel'] ) ? 'rel="' . esc_attr( $attributes['pFPImgLinkRel'] ) . '"' : '';
 
 			}
 			if ( array_key_exists( 'pFPImgClass', $attributes ) ) {
@@ -2274,20 +2576,20 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			$overlay        = ( $overlay_enable ) ? 'gutentor-overlay' : '';
 			if ( isset( $attributes['pOnFImg'] ) && $attributes['pOnFImg'] ) {
 				$image_output  = '';
-				$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-image-thumb', $overlay ) . '">';
-				if ( $image_link_enable ) {
-					$link          = apply_filters( 'woocommerce_loop_product_link', get_the_permalink( $post->ID ), $product );
-					$image_output .= '<a href="' . esc_url( $link ) . '" class="woocommerce-LoopProduct-link woocommerce-loop-product__link ' . gutentor_concat_space( $link_class ) . '" ' . gutentor_concat_space( $target, $rel ) . '>';
-					$image_output .= woocommerce_get_product_thumbnail( $thumbnail_size );
-					$image_output .= '</a>';
-				} else {
-					$image_output .= woocommerce_get_product_thumbnail( $thumbnail_size );
-				}
-
+				$image_output .= '<div class="' . esc_attr( gutentor_concat_space( 'gutentor-image-thumb', $overlay ) ) . '">';
+				$image_output .= woocommerce_get_product_thumbnail( $thumbnail_size );
 				$image_output .= '</div>';
 			}
+			if ( $image_link_enable ) {
+				$link               = apply_filters( 'woocommerce_loop_product_link', get_the_permalink( $post->ID ), $product ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook invocation.
+				$image_without_link = $image_output;
+				$image_output       = '';
+				$image_output      .= '<a href="' . esc_url( $link ) . '" class="gutentor-post-image-link woocommerce-LoopProduct-link woocommerce-loop-product__link ' . esc_attr( gutentor_concat_space( $link_class ) ) . '" ' . gutentor_concat_space( $target, $rel ) . '>';
+				$image_output      .= $image_without_link;
+				$image_output      .= '</a>';
+			}
+			$image_output = apply_filters( 'gutentor_p6_post_module_featured_image_data', $image_output, $post, $attributes );
 			return $image_output;
-
 		}
 
 		/**
@@ -2295,8 +2597,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -2312,7 +2614,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$target     = ( $openNewTab ) ? 'target="_blank"' : '';
 			}
 			if ( array_key_exists( 'pFPImgLinkRel', $attributes ) ) {
-				$rel = ( $attributes['pFPImgLinkRel'] ) ? 'rel="' . $attributes['pFPImgLinkRel'] . '"' : '';
+				$rel = ( $attributes['pFPImgLinkRel'] ) ? 'rel="' . esc_attr( $attributes['pFPImgLinkRel'] ) . '"' : '';
 
 			}
 			if ( array_key_exists( 'pFPImgClass', $attributes ) ) {
@@ -2326,23 +2628,24 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			if ( has_post_thumbnail( $post->ID ) ) {
 				$get_thumbnail = get_the_post_thumbnail( $post->ID, $thumbnail_size, '' );
 			} else {
-				$get_thumbnail = '<img src="' . GUTENTOR_URL . 'assets/img/default-image.jpg">';
+				$get_thumbnail = '<img src="' . esc_url( GUTENTOR_URL . 'assets/img/default-image.jpg' ) . '">';
 			}
 			if ( isset( $attributes['pOnFPFImg'] ) && $attributes['pOnFPFImg'] ) {
 				$image_output  = '';
-				$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-image-thumb', $overlay ) . '">';
-				if ( $image_link_enable ) {
-					$image_output .= '<a href="' . esc_url( get_the_permalink( $post->ID ) ) . '" class="' . gutentor_concat_space( $link_class ) . '" ' . gutentor_concat_space( $target, $rel ) . '>';
-					$image_output .= $get_thumbnail;
-					$image_output .= '</a>';
-				} else {
-					$image_output .= $get_thumbnail;
-				}
+				$image_output .= '<div class="' . esc_attr( gutentor_concat_space( 'gutentor-image-thumb', $overlay ) ) . '">';
+				$image_output .= $get_thumbnail;
 				$image_output .= '</div>';
 
 			}
+			if ( $image_link_enable ) {
+				$image_without_link = $image_output;
+				$image_output       = '';
+				$image_output      .= '<a href="' . esc_url( get_the_permalink( $post->ID ) ) . '" class="gutentor-post-image-link ' . esc_attr( gutentor_concat_space( $link_class ) . '" ' . gutentor_concat_space( $target, $rel ) ) . '>';
+				$image_output      .= $image_without_link;
+				$image_output      .= '</a>';
+			}
+			$image_output = apply_filters( 'gutentor_p6_post_module_featured_image_data', $image_output, $post, $attributes );
 			return $image_output;
-
 		}
 
 		/*=== Term Module Start =====*/
@@ -2350,37 +2653,41 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		/**
 		 * Check if term has thumbnail
 		 *
-		 * @param {object} $term
-		 * @return {boolean}
+		 * @param object $term
+		 * @return bool
 		 */
 		public function has_term_thumbnail( $term ) {
 
 			if ( ! $term ) {
 				return false;
 			}
-			switch ( $term->taxonomy ) :
-				case 'product_cat':
-					$flag = ( get_term_meta( $term->term_id, 'thumbnail_id', true ) );
-					break;
-				case 'category':
-				case 'post_tag':
-				case 'product_tag':
-					$gutentor_meta = $term && ! empty( $term->term_id ) ? get_term_meta( $term->term_id, 'gutentor_meta', true ) : false;
-					$flag          = ( isset( $gutentor_meta['featured-image'] ) && ( $gutentor_meta['featured-image'] ) );
-					break;
-				default:
-					$flag = false;
-					break;
-			endswitch;
-
+			$flag = false;
+			if ( 'product_cat' === $term->taxonomy ) {
+				$flag = ( get_term_meta( $term->term_id, 'thumbnail_id', true ) );
+			} else {
+				$tax_in_image = gutentor_get_options( 'tax-in-image' );
+				if ( is_array( $tax_in_image ) ) {
+					if ( in_array( $term->taxonomy, $tax_in_image ) ) {
+						switch ( $term->taxonomy ) :
+							case 'product_cat':
+								$flag = ( get_term_meta( $term->term_id, 'thumbnail_id', true ) );
+								break;
+							default:
+								$gutentor_meta = $term && ! empty( $term->term_id ) ? get_term_meta( $term->term_id, 'gutentor_meta', true ) : false;
+								$flag          = ( isset( $gutentor_meta['featured-image'] ) && ( $gutentor_meta['featured-image'] ) );
+								break;
+						endswitch;
+					}
+				}
+			}
 			return $flag;
 		}
 
 		/**
 		 * Get term thumbnail id
 		 *
-		 * @param {object} $term
-		 * @return {boolean}
+		 * @param object $term
+		 * @return bool
 		 */
 		public function get_term_thumbnail_id( $term ) {
 			if ( ! $term ) {
@@ -2391,14 +2698,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					$flag = get_term_meta( $term->term_id, 'thumbnail_id', true );
 					break;
 
-				case 'category':
-				case 'post_tag':
-				case 'product_tag':
+				default:
 					$gutentor_meta = $term && ! empty( $term->term_id ) ? get_term_meta( $term->term_id, 'gutentor_meta', true ) : false;
 					$flag          = isset( $gutentor_meta['featured-image'] ) ? $gutentor_meta['featured-image'] : false;
-					break;
-				default:
-					$flag = false;
 					break;
 			endswitch;
 
@@ -2409,8 +2711,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * Get Term Featured Image
 		 *
 		 * @access public
-		 * @param {object} $term
-		 * @param {array}  $attributes
+		 * @param object $term
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
@@ -2429,7 +2731,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$url           = $image_url[0];
 				$image_class   = 'gtf-image';
 				$output_image .= '<div class="gtf-image-box">';
-				$output_image .= '<div class="' . gutentor_concat_space( $image_class, $overlay ) . '">';
+				$output_image .= '<div class="' . esc_attr( gutentor_concat_space( $image_class, $overlay ) ) . '">';
 				$output_image .= '<img class="normal-image" src="' . esc_url( $url ) . '">';
 				$output_image .= '</div>';
 				$output_image .= '</div>';
@@ -2437,15 +2739,14 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 
 			}
 			return $output;
-
 		}
 
 		/**
 		 * Get Term Title
 		 *
 		 * @access public
-		 * @param {object} $term
-		 * @param {array}  $attributes
+		 * @param object $term
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
@@ -2453,23 +2754,22 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		public function get_term_title( $term, $attributes ) {
 			$output = '';
 			if ( isset( $attributes['tOnTitle'] ) && $attributes['tOnTitle'] ) {
-				$title_tag = $attributes['tTitleTag'];
-				$output   .= '<' . $title_tag . ' class="g-d-title">';
+				$title_tag = gutentor_get_title_tag( $attributes['tTitleTag'] );
+				$output   .= '<' . esc_attr( $title_tag ) . ' class="g-d-title">';
 				$output   .= '<a href="' . esc_url( get_term_link( $term ) ) . '" rel="bookmark">';
 				$output   .= esc_html( $term->name );
 				$output   .= '</a>';
-				$output   .= '</' . $title_tag . '>';
+				$output   .= '</' . esc_attr( $title_tag ) . '>';
 			}
 			return $output;
-
 		}
 
 		/**
 		 * Get Term Count
 		 *
 		 * @access public
-		 * @param {object} $term
-		 * @param {array}  $attributes
+		 * @param object $term
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
@@ -2488,19 +2788,18 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					$termCount = $termCount . $suffix;
 				}
 				$output .= '<span class="g-d-count">';
-				$output .= $termCount;
+				$output .= esc_html( $termCount );
 				$output .= '</span>';
 			}
 			return $output;
-
 		}
 
 		/**
 		 * Get Term Title And Count
 		 *
 		 * @access public
-		 * @param {object} $term
-		 * @param {array}  $attributes
+		 * @param object $term
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
@@ -2536,16 +2835,15 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					break;
 			}
 			return $output;
-
 		}
 
 		/**
 		 * Term Title And Count Updated
 		 *
 		 * @access public
-		 * @param {object} $term
-		 * @param {array}  $attributes
-		 *
+		 * @param object $term
+		 * @param array $attributes
+		 * @param string $sortingItem
 		 * @return string
 		 * @since 3.0.0
 		 */
@@ -2589,41 +2887,41 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				}
 			}
 			return $output;
-
 		}
 
 		/**
 		 * Get Term Description
 		 *
 		 * @access public
-		 * @param {object} $term
-		 * @param {array}  $attributes
+		 * @param object $term
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
 		 */
 		public function get_term_description( $term, $attributes ) {
-			$output = '';
+			$output    = '';
+			$in_words  = ( isset( $attributes['tExcerptLenInWords'] ) && $attributes['tExcerptLenInWords'] );
+			$term_desc = gutentor_get_term_description( $term, $attributes['tExcerptLen'], $in_words );
 			if ( ! isset( $attributes['tExcerptLen'] ) ||
 				! isset( $attributes['tOnDesc'] ) ||
 				! $attributes['tOnDesc'] ||
+				! $term_desc ||
 				$attributes['tExcerptLen'] <= 0 ) {
 				return $output;
 			}
-			$in_words = ( isset( $attributes['tExcerptLenInWords'] ) && $attributes['tExcerptLenInWords'] );
-			$output  .= '<div class="g-d-desc">';
-			$output  .= '<p>' . gutentor_get_term_description( $term, $attributes['tExcerptLen'], $in_words ) . '</p>';
-			$output  .= '</div>';
+			$output .= '<div class="g-d-desc">';
+			$output .= '<p>' . esc_html( $term_desc ) . '</p>';
+			$output .= '</div>';
 			return $output;
-
 		}
 
 		/**
 		 * Term Button
 		 *
 		 * @access public
-		 * @param {object} $term
-		 * @param {array}  $attributes
+		 * @param object $term
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
@@ -2636,10 +2934,10 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$icon_options        = ( isset( $attributes['tBtnIconOpt'] ) ) ? $attributes['tBtnIconOpt'] : '';
 				$icon_position_class = GutentorButtonOptionsClasses( $icon_options );
 				if ( $icon_position_class && $icon_position_class !== 'gutentor-icon-hide' ) {
-					$icon = ( isset( $attributes['tBtnIcon'] ) && $attributes['tBtnIcon']['value'] ) ? '<i class="gtf-btn-icon ' . $attributes['tBtnIcon']['value'] . '" ></i>' : '';
+					$icon = ( isset( $attributes['tBtnIcon'] ) && $attributes['tBtnIcon']['value'] ) ? '<i class="gutentor-button-icon ' . esc_attr( $attributes['tBtnIcon']['value'] ) . '" ></i>' : '';
 				}
 				$link_options = ( isset( $attributes['tBtnLink'] ) ) ? $attributes['tBtnLink'] : '';
-				$output      .= '<a class="' . gutentor_concat_space( $default_class, $custom_class, GutentorButtonOptionsClasses( $icon_options ) ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_term_link( $term ) ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['tBtnTxt'] ) . '</span></a>';
+				$output      .= '<a class="' . esc_attr( gutentor_concat_space( $default_class, $custom_class, GutentorButtonOptionsClasses( $icon_options ) ) ) . '" ' . apply_filters( 'gutentor_save_link_attr', '', esc_url( get_term_link( $term ) ), $link_options ) . '>' . $icon . '<span>' . esc_html( $attributes['tBtnTxt'] ) . '</span></a>';
 			}
 			return $output;
 		}
@@ -2648,14 +2946,14 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * Edd Add to cart
 		 *
 		 * @access public
-		 * @param {object} $post
-		 * @param {array}  $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
 		 */
 		public function get_edd_button( $post, $attributes ) {
-			$output = $icon = $data_icon_attrs = '';
+			$output = $data_icon_attrs = '';
 			if ( isset( $attributes['pOnBtn'] ) && $attributes['pOnBtn'] ) {
 				$btnClass            = isset( $attributes['pBtnCName'] ) ? $attributes['pBtnCName'] : '';
 				$default_class       = gutentor_concat_space( 'gutentor-button', 'gutentor-post-button', $btnClass );
@@ -2663,7 +2961,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$icon_position_class = GutentorButtonOptionsClasses( $icon_options );
 				if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
 					$icon            = ( isset( $attributes['pBtnIcon'] ) && $attributes['pBtnIcon']['value'] ) ? $attributes['pBtnIcon']['value'] : '';
-					$data_icon_attrs = 'data-icon="' . $icon . '"';
+					$data_icon_attrs = 'data-icon="' . esc_attr( $icon ) . '"';
 				}
 				if ( gutentor_is_edd_wishlist_active() ) {
 					remove_action( 'edd_purchase_link_top', 'edd_wl_load_wish_list_link' );
@@ -2689,7 +2987,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 					add_action( 'edd_purchase_link_top', 'edd_favorites_load_link' );
 				}
 
-				$output .= '<div class="g-edd-cart" ' . $data_icon_attrs . '>' . $purchase_link . '</div>';
+				$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_post_module_download_button_class', 'g-edd-cart', $post, $attributes ) ) . "' " . $data_icon_attrs . '>';
+				$output .= $purchase_link;
+				$output .= '</div>';
 
 			}
 			return $output;
@@ -2699,8 +2999,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * Edd Wish List
 		 *
 		 * @access public
-		 * @param {object} $post
-		 * @param {array}  $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
@@ -2730,8 +3030,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * Featured Post Edd Wish List
 		 *
 		 * @access public
-		 * @param {object} $post
-		 * @param {array}  $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
@@ -2761,14 +3061,14 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * Featured Edd Add to cart
 		 *
 		 * @access public
-		 * @param {object} $post
-		 * @param {array}  $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 *
 		 * @return string
 		 * @since 3.0.0
 		 */
 		public function p6_get_fp_edd_button( $post, $attributes ) {
-			$output = $icon = $data_icon_attrs = '';
+			$output = $data_icon_attrs = '';
 			if ( isset( $attributes['pOnFPBtn'] ) && $attributes['pOnFPBtn'] ) {
 				$btnClass            = isset( $attributes['pFPBtnCName'] ) ? $attributes['pFPBtnCName'] : '';
 				$default_class       = gutentor_concat_space( 'gutentor-button', 'gutentor-post-featured-button', $btnClass );
@@ -2776,7 +3076,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$icon_position_class = GutentorButtonOptionsClasses( $icon_options );
 				if ( $icon_position_class == 'gutentor-icon-before' || $icon_position_class == 'gutentor-icon-after' ) {
 					$icon            = ( isset( $attributes['pFPBtnIcon'] ) && $attributes['pFPBtnIcon']['value'] ) ? $attributes['pFPBtnIcon']['value'] : '';
-					$data_icon_attrs = 'data-icon="' . $icon . '"';
+					$data_icon_attrs = 'data-icon="' . esc_attr( $icon ) . '"';
 				}
 				if ( gutentor_is_edd_wishlist_active() ) {
 					remove_action( 'edd_purchase_link_top', 'edd_wl_load_wish_list_link' );
@@ -2799,7 +3099,9 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				if ( gutentor_is_edd_favorites_active() ) {
 					add_action( 'edd_purchase_link_top', 'edd_favorites_load_link' );
 				}
-				$output .= '<div class="g-edd-cart" ' . $data_icon_attrs . '>' . $purchase_link . '</div>';
+				$output .= "<div class='" . esc_attr( apply_filters( 'gutentor_post_module_download_button_class', 'g-edd-cart', $post, $attributes ) ) . "' " . $data_icon_attrs . '>';
+				$output .= $purchase_link;
+				$output .= '</div>';
 
 			}
 			return $output;
@@ -2810,8 +3112,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 *
 		 * @static
 		 * @access public
-		 * @param {array} $post
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 * @since 2.0.1
 		 */
@@ -2827,7 +3129,7 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$target     = ( $openNewTab ) ? 'target="_blank"' : '';
 			}
 			if ( array_key_exists( 'pImgLinkRel', $attributes ) ) {
-				$rel = ( $attributes['pImgLinkRel'] ) ? 'rel="' . $attributes['pImgLinkRel'] . '"' : '';
+				$rel = ( $attributes['pImgLinkRel'] ) ? 'rel="' . esc_attr( $attributes['pImgLinkRel'] ) . '"' : '';
 
 			}
 			if ( array_key_exists( 'pImgClass', $attributes ) ) {
@@ -2841,32 +3143,31 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 			if ( has_post_thumbnail( $post->ID ) ) {
 				$get_thumbnail = get_the_post_thumbnail( $post->ID, $thumbnail_size, '' );
 			} else {
-				$get_thumbnail = '<img src="' . GUTENTOR_URL . 'assets/img/default-image.jpg">';
+				$get_thumbnail = '<img src="' . esc_url( GUTENTOR_URL . 'assets/img/default-image.jpg' ) . '">';
 			}
 			if ( isset( $attributes['pOnFImg'] ) && $attributes['pOnFImg'] ) {
 				$image_output  = '';
 				$image_output .= '<div class="' . gutentor_concat_space( 'gutentor-image-thumb', $overlay ) . '">';
-				if ( $image_link_enable ) {
-					$image_output .= '<a href="' . esc_url( get_the_permalink( $post->ID ) ) . '" class="' . gutentor_concat_space( $link_class ) . '" ' . gutentor_concat_space( $target, $rel ) . '>';
-					$image_output .= $get_thumbnail;
-					$image_output .= '</a>';
-				} else {
-					$image_output .= $get_thumbnail;
-				}
+				$image_output .= $get_thumbnail;
 				$image_output .= '</div>';
-
 			}
+			if ( $image_link_enable ) {
+				$image_without_link = $image_output;
+				$image_output       = '';
+				$image_output      .= '<a href="' . esc_url( get_the_permalink( $post->ID ) ) . '" class="gutentor-post-image-link ' . gutentor_concat_space( $link_class ) . '" ' . gutentor_concat_space( $target, $rel ) . '>';
+				$image_output      .= $image_without_link;
+				$image_output      .= '</a>';
+			}
+			$image_output = apply_filters( 'gutentor_save_post_module_featured_image_data', $image_output, $post, $attributes );
 			return $image_output;
-
 		}
 
 		/**
 		 * Get updated Edd price
 		 * updated_wc_price
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 */
 		function updated_edd_price( $post, $attributes ) {
@@ -2875,18 +3176,16 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$output .= '<div class="gutentor-edd-price">';
 				if ( edd_has_variable_prices( $post->ID ) ) {
 					$output .= edd_price_range( $post->ID );
-				} else {
-					if ( edd_get_download_price( $post->ID ) == 0 ) {
-						if ( isset( $attributes['wooOnFreeTxt'] ) && $attributes['wooOnFreeTxt'] ) {
-							$output .= '<div class="edd_price">';
-							$output .= isset( $attributes['wooFreeTxt'] ) ? $attributes['wooFreeTxt'] : '';
-							$output .= '</div>';
-						} else {
-							$output .= edd_price( $post->ID, false );
-						}
+				} elseif ( edd_get_download_price( $post->ID ) == 0 ) {
+					if ( isset( $attributes['wooOnFreeTxt'] ) && $attributes['wooOnFreeTxt'] ) {
+						$output .= '<div class="edd_price">';
+						$output .= isset( $attributes['wooFreeTxt'] ) ? esc_html( $attributes['wooFreeTxt'] ) : '';
+						$output .= '</div>';
 					} else {
 						$output .= edd_price( $post->ID, false );
 					}
+				} else {
+					$output .= edd_price( $post->ID, false );
 				}
 				$output .= '</div>';
 			}
@@ -2897,9 +3196,8 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 		 * Get Featured Edd price
 		 * updated_wc_price
 		 *
-		 * @param {array} $post
-		 * @param {array} $product
-		 * @param {array} $attributes
+		 * @param object $post
+		 * @param array $attributes
 		 * @return string
 		 */
 		function p6_featured_edd_price( $post, $attributes ) {
@@ -2908,23 +3206,20 @@ if ( ! class_exists( 'Gutentor_Query_Elements' ) ) {
 				$output .= '<div class="gutentor-fp-edd-price">';
 				if ( edd_has_variable_prices( $post->ID ) ) {
 					$output .= edd_price_range( $post->ID );
-				} else {
-					if ( edd_get_download_price( $post->ID ) == 0 ) {
-						if ( isset( $attributes['fpWooOnFreeTxt'] ) && $attributes['fpWooOnFreeTxt'] ) {
-							$output .= '<div class="edd_price">';
-							$output .= isset( $attributes['fpWooFreeTxt'] ) ? $attributes['fpWooFreeTxt'] : '';
-							$output .= '</div>';
-						} else {
-							$output .= edd_price( $post->ID, false );
-						}
+				} elseif ( edd_get_download_price( $post->ID ) == 0 ) {
+					if ( isset( $attributes['fpWooOnFreeTxt'] ) && $attributes['fpWooOnFreeTxt'] ) {
+						$output .= '<div class="edd_price">';
+						$output .= isset( $attributes['fpWooFreeTxt'] ) ? esc_html( $attributes['fpWooFreeTxt'] ) : '';
+						$output .= '</div>';
 					} else {
 						$output .= edd_price( $post->ID, false );
 					}
+				} else {
+					$output .= edd_price( $post->ID, false );
 				}
 				$output .= '</div>';
 			}
 			return $output;
 		}
-
 	}
 }

@@ -13,17 +13,6 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 	 */
 	class Gutentor_Block_Hooks {
 
-
-
-		/**
-		 * Prevent some functions to called many times
-		 *
-		 * @access private
-		 * @since 2.0.0
-		 * @var integer
-		 */
-		private static $counter = 0;
-
 		/**
 		 * Gets an instance of this object.
 		 * Prevents duplicate instances which avoid artefacts and improves performance.
@@ -34,17 +23,16 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 		 * @since 2.0.0
 		 */
 		public static function get_instance() {
-			 // Store the instance locally to avoid private static replication.
+			// Store the instance locally to avoid private static replication.
 			static $instance = null;
 
-			// Only run these methods if they haven't been ran previously
+			// Only run these methods if they haven't been ran previously.
 			if ( null === $instance ) {
 				$instance = new self();
 			}
 
-			// Always return the instance
+			// Always return the instance.
 			return $instance;
-
 		}
 
 		/**
@@ -77,14 +65,18 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 				'<svg width="100%" height="100px" viewBox="0 0 1280 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 140h1280C573.08 140 0 0 0 0z" fill-opacity=".3" style="fill-rule:evenodd; transform: rotate(180deg); transform-origin:50% 50%;"/><path d="M0 140h1280C573.08 140 0 30 0 30z" fill-opacity=".5" style="fill-rule:evenodd; transform: rotate(180deg); transform-origin:50% 50%;"/><path d="M0 140h1280C573.08 140 0 60 0 60z" style="fill-rule:evenodd; transform: rotate(180deg); transform-origin:50% 50%;"/></svg>',
 			);
 
-			$shape = apply_filters( 'gutentor_shape_list', $shape );
-			return $shape;
+			return apply_filters( 'gutentor_shape_list', $shape );
 		}
 
 		/**
 		 * Add Filter
 		 *
 		 * @access public
+		 * @param string $hook Hook name.
+		 * @param object $component Object instance that owns the callback.
+		 * @param string $callback Callback method name on the component.
+		 * @param int    $priority Hook priority.
+		 * @param int    $accepted_args Number of accepted callback args.
 		 * @return void
 		 * @since 2.0.0
 		 */
@@ -96,6 +88,11 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 		 * Add Action
 		 *
 		 * @access public
+		 * @param string $hook Hook name.
+		 * @param object $component Object instance that owns the callback.
+		 * @param string $callback Callback method name on the component.
+		 * @param int    $priority Hook priority.
+		 * @param int    $accepted_args Number of accepted callback args.
 		 * @return void
 		 * @since 2.0.0
 		 */
@@ -123,13 +120,16 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			$this->add_filter( 'gutentor_save_grid_column_class', $this, 'add_column_remove_space_classes', 15, 2 );
 			$this->add_filter( 'gutentor_save_before_container', $this, 'addAdvancedBlockShapeTop', 15, 2 );
 			$this->add_filter( 'gutentor_save_after_container', $this, 'addAdvancedBlockShapeBottom', 15, 2 );
-			$this->add_filter( 'gutentor_save_grid_row_class', $this, 'add_Item_wrap_animation_class', 15, 2 );
+			$this->add_filter( 'gutentor_save_grid_row_class', $this, 'add_item_wrap_animation_class', 15, 2 );
 			$this->add_filter( 'gutentor_save_item_image_display_data', $this, 'add_link_to_post_thumbnails', 15, 3 );
 			$this->add_filter( 'gutentor_save_grid_column_class', $this, 'add_column_class', 10, 2 );
 			$this->add_filter( 'gutentor_save_before_block_items', $this, 'add_block_save_header', 10, 2 );
 			$this->add_filter( 'gutentor_save_link_attr', $this, 'addButtonLinkAttr', 10, 3 );
+			$this->add_filter( 'gutentor_edit_post_module_readmore_button_data', $this, 'addButtonWrap', 10, 3 );
 			$this->add_filter( 'gutentor_save_block_header_data', $this, 'gutentor_heading_title', 10, 2 );
 			$this->add_filter( 'gutentor_save_grid_column_class', $this, 'addingBlogStyleOptionsClass', 15, 2 );
+			$this->add_filter( 'gutentor_post_module_product_button_class', $this, 'addingProductButtonWrap', 10, 3 );
+			$this->add_filter( 'gutentor_post_module_download_button_class', $this, 'addingProductButtonWrap', 10, 3 );
 			$this->add_filter( 'gutentor_edit_enable_column', $this, 'remove_column_class_blog_post', 8, 2 );
 
 			/*Get dynamic CSS location*/
@@ -139,9 +139,9 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 		/**
 		 * Adding Google Map Section Classes
 		 *
-		 * @param {array} output
-		 * @param {object} props
-		 * @return {array}
+		 * @param string $output
+		 * @param array $attributes
+		 * @return array
 		 */
 		public function add_element_google_map_section_classes( $output, $attributes ) {
 			if ( $attributes['gName'] != 'gutentor/e4' ) {
@@ -193,7 +193,8 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 				if ( $is_m_hide ) {
 					$device_class .= ' d-none';
 					if ( ! $is_t_hide ) {
-						$device_class .= ' d-sm-block';
+						// $device_class .= ' d-sm-block';
+						$device_class .= ' d-md-block';
 					}
 					if ( ! $device_class && ! strpos( $device_class, 'd-lg-block' ) ) {
 						$device_class .= ' d-lg-block';
@@ -205,16 +206,16 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			/*Concat Output with local data*/
 			$local_data = gutentor_concat_space( $output, $local_data );
 
+			/*Checked: escaped last*/
 			return $local_data;
-
 		}
 
 		/**
 		 * Adding Section Classes
 		 *
-		 * @param {array} output
-		 * @param {object} props
-		 * @return {array}
+		 * @param string $output
+		 * @param array $attributes
+		 * @return array
 		 */
 		public function add_section_classes( $output, $attributes ) {
 			$local_data                  = '';
@@ -302,7 +303,8 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			if ( $is_m_hide ) {
 				$device_class .= ' d-none';
 				if ( ! $is_t_hide ) {
-					$device_class .= ' d-sm-block';
+					// $device_class .= ' d-sm-block';
+					$device_class .= ' d-md-block';
 				}
 				if ( ! $device_class && ! strpos( $device_class, 'd-lg-block' ) ) {
 					$device_class .= ' d-lg-block';
@@ -328,15 +330,15 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			/*Concat Output with local data*/
 			$local_data = gutentor_concat_space( $output, $local_data );
 
+			/*Checked: escaped last*/
 			return $local_data;
-
 		}
 
 		/**
 		 * Adding Content align Class
 		 *
-		 * @param {array} output
-		 * @param {object} props
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string
 		 */
 		public function added_content_align_classes( $output, $attributes ) {
@@ -374,16 +376,16 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 				$mobile_align_data = $mobile_v_align . '-mobile';
 				$output            = gutentor_concat_space( $output, $mobile_align_data );
 			}
+			/*Checked: escaped last*/
 			return $output;
-
 		}
 
 		/**
 		 * Advanced Options Video Output
 		 *
-		 * @param {object} output
-		 * @param {object} props
-		 * @return {object} Inline CSS
+		 * @param string $output
+		 * @param array $attributes
+		 * @return object Inline CSS
 		 */
 		public function addAdvancedVideoOutput( $output, $attributes ) {
 			$gutentorBlockName = ( isset( $attributes['gutentorBlockName'] ) ) ? $attributes['gutentorBlockName'] : '';
@@ -396,24 +398,24 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			if ( 'video' !== $blockComponentBGType ) {
 				return $output;
 			}
-			$blockComponentBGVideo = ( isset( $attributes['blockComponentBGVideo'] ) ) ? $attributes['blockComponentBGVideo'] : '';
-			if ( ! $blockComponentBGVideo ) {
-				return $output;
-			}
+			$blockComponentBGVideo      = ( isset( $attributes['blockComponentBGVideo'] ) ) ? $attributes['blockComponentBGVideo'] : '';
 			$blockComponentBGVideoLoop  = ( isset( $attributes['blockComponentBGVideoLoop'] ) ) ? $attributes['blockComponentBGVideoLoop'] : '';
 			$blockComponentBGVideoMuted = ( isset( $attributes['blockComponentBGVideoMuted'] ) ) ? $attributes['blockComponentBGVideoMuted'] : '';
-			$videoOutput                = GutentorBackgroundVideoOutput( $blockComponentBGType, $blockComponentBGVideo, $blockComponentBGVideoLoop, $blockComponentBGVideoMuted );
+			$backgroundVideoSrc         = ( isset( $attributes['mBGVideoSrc'] ) ) ? $attributes['mBGVideoSrc'] : '';
+			$backgroundVideoUrl         = ( isset( $attributes['mBGVideoUrl'] ) ) ? $attributes['mBGVideoUrl'] : '';
+			$videoOutput                = GutentorUpdatedBackgroundVideoOutput( $blockComponentBGType, $backgroundVideoSrc, $blockComponentBGVideo, $backgroundVideoUrl, $blockComponentBGVideoLoop, $blockComponentBGVideoMuted );
 			if ( $videoOutput ) {
 				$output = gutentor_concat_space( $output, $videoOutput );
 			}
+			/*Checked: escaped*/
 			return $output;
 		}
 
 		/**
 		 * Adding Container Remove Classes
 		 *
-		 * @param {array} output
-		 * @param {object} props
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string
 		 */
 		public function add_container_remove_space_classes( $output, $attributes ) {
@@ -439,16 +441,17 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			$local_data = gutentor_concat_space( $local_data, $container_mobile );
 
 			$local_data = gutentor_concat_space( $output, $local_data );
-			return $local_data;
 
+			/*Checked: escaped last*/
+			return $local_data;
 		}
 
 
 		/**
 		 * Adding Row Remove Classes
 		 *
-		 * @param {array} output
-		 * @param {object} props
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string
 		 */
 		public function add_row_remove_space_classes( $output, $attributes ) {
@@ -474,15 +477,16 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			$local_data = gutentor_concat_space( $local_data, $row_mobile );
 
 			$local_data = gutentor_concat_space( $output, $local_data );
-			return $local_data;
 
+			/*Checked: escaped last*/
+			return $local_data;
 		}
 
 		/**
 		 * Adding Column Remove Classes
 		 *
-		 * @param {array} output
-		 * @param {object} props
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string
 		 */
 		public function add_column_remove_space_classes( $output, $attributes ) {
@@ -508,28 +512,31 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			$local_data = gutentor_concat_space( $local_data, $column_mobile );
 
 			$local_data = gutentor_concat_space( $output, $local_data );
-			return $local_data;
 
+			/*Checked: escaped last*/
+			return $local_data;
 		}
 
 		/**
 		 * Adding Section Animation Class
 		 *
-		 * @param {array} output
-		 * @param {object} props
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string
 		 */
 		public function add_animation_class( $output, $attributes ) {
 			$blockComponentAnimation = isset( $attributes['blockComponentAnimation'] ) ? $attributes['blockComponentAnimation'] : '';
 			$animation_class         = ( $blockComponentAnimation && $attributes['blockComponentAnimation']['Animation'] && 'none' != $attributes['blockComponentAnimation']['Animation'] ) ? gutentor_concat_space( 'wow animated ', $attributes['blockComponentAnimation']['Animation'] ) : '';
+
+			/*Checked: escaped last*/
 			return gutentor_concat_space( $output, $animation_class );
 		}
 
 		/**
 		 * Advanced Block Shape Before Container
 		 *
-		 * @param {string} $output
-		 * @param {array}  $attributes
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string $attributes
 		 */
 		public function addAdvancedBlockShapeTop( $output, $attributes ) {
@@ -544,14 +551,16 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 				return $output;
 			}
 			$shape_data = '<div class="gutentor-block-shape-top"><span>' . $shape[ $attributes['blockShapeTopSelect'] ] . '</span></div>';
+
+			/*Checked: $shape[ $attributes['blockShapeTopSelect'] ] is predefined*/
 			return $output . $shape_data;
 		}
 
 		/**
 		 * Advanced Block Shape Before Container
 		 *
-		 * @param {string} $output
-		 * @param {array}  $attributes
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string $attributes
 		 */
 		public function addAdvancedBlockShapeBottom( $output, $attributes ) {
@@ -566,32 +575,39 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 				return $output;
 			}
 			$shape_data = '<div class="gutentor-block-shape-bottom"><span>' . $shape[ $attributes['blockShapeBottomSelect'] ] . '</span></div>';
+
+			/*Checked: $shape[ $attributes['blockShapeTopSelect'] ] is predefined*/
 			return $output . $shape_data;
 		}
 
 		/**
 		 * Adding Item Wrap Animation Class
 		 *
-		 * @param {array} output
-		 * @param {object} props
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string
 		 */
-		public function add_Item_wrap_animation_class( $output, $attributes ) {
-			 $blockItemsWrapAnimation = isset( $attributes['blockItemsWrapAnimation'] ) ? $attributes['blockItemsWrapAnimation'] : '';
-			$animation_class          = ( $blockItemsWrapAnimation && $attributes['blockItemsWrapAnimation']['Animation'] && 'none' != $attributes['blockItemsWrapAnimation']['Animation'] ) ? gutentor_concat_space( 'wow animated ', $attributes['blockItemsWrapAnimation']['Animation'] ) : '';
+		public function add_item_wrap_animation_class( $output, $attributes ) {
+			$blockItemsWrapAnimation = isset( $attributes['blockItemsWrapAnimation'] ) ? $attributes['blockItemsWrapAnimation'] : '';
+			$animation_class         = ( $blockItemsWrapAnimation && $attributes['blockItemsWrapAnimation']['Animation'] && 'none' != $attributes['blockItemsWrapAnimation']['Animation'] ) ? gutentor_concat_space( 'wow animated ', $attributes['blockItemsWrapAnimation']['Animation'] ) : '';
+
+			/*Checked: escaped last*/
 			return gutentor_concat_space( $output, $animation_class );
 		}
 
 		/**
 		 * Adding Link to Post Thumbnails
 		 *
-		 * @param {array} output
-		 * @param {object} props
+		 * @param string $output
+		 * @param string $url
+		 * @param array $attributes
 		 * @return string
 		 */
 		public function add_link_to_post_thumbnails( $output, $url, $attributes ) {
+
 			$output_wrap = '';
 			$target      = '';
+			$class       = '';
 			$rel         = '';
 			if ( empty( $output ) || $output == null ) {
 				return $output;
@@ -605,23 +621,27 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			if ( array_key_exists( 'blockImageBoxLinkOpenNewTab', $attributes ) ) {
 				$target = $attributes['blockImageBoxLinkOpenNewTab'] ? 'target="_blank"' : '';
 			}
+			if ( array_key_exists( 'blockImageBoxLinkClass', $attributes ) ) {
+				$class = $attributes['blockImageBoxLinkClass'] ? $attributes['blockImageBoxLinkClass'] : '';
+			}
 			if ( array_key_exists( 'blockImageBoxLinkRel', $attributes ) ) {
 				$rel = ( $attributes['blockImageBoxLinkRel'] ) ? 'rel="' . $attributes['blockImageBoxLinkRel'] . '"' : '';
 
 			}
 
-			$output_wrap .= '<a class="gutentor-single-item-image-link" href="' . $url . '" ' . $target . ' ' . $rel . '>';
+			$output_wrap .= '<a class="gutentor-single-item-image-link ' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '" ' . esc_attr( $target ) . ' ' . esc_attr( $rel ) . '>';
 			$output_wrap .= $output;
 			$output_wrap .= '</a>';
-			return $output_wrap;
 
+			/*Checked: escaped*/
+			return $output_wrap;
 		}
 
 		/**
 		 * Adding Block Header
 		 *
-		 * @param {array} output
-		 * @param {object} props
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string
 		 */
 		public function add_column_class( $output, $attributes ) {
@@ -635,32 +655,36 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			$local_data               = gutentor_concat_space( $local_data, $blockItemsColumn_tablet );
 			$blockItemsColumn_mobile  = ( isset( $attributes['blockItemsColumn']['mobile'] ) ) ? $attributes['blockItemsColumn']['mobile'] : '';
 			$local_data               = gutentor_concat_space( $local_data, $blockItemsColumn_mobile );
+
+			/*Checked: escaped last*/
 			return gutentor_concat_space( $output, $local_data );
 		}
 
 		/**
 		 * Adding Block Header
 		 *
-		 * @param {array} output
-		 * @param {object} props
+		 * @param string $output
+		 * @param array $attributes
 		 * @return string
 		 */
 		public function add_block_save_header( $output, $attributes ) {
 			if ( ! apply_filters( 'gutentor_save_block_header_data_enable', true, $attributes ) ) {
 				return $output;
 			}
-			$blockHeader  = '<div class="' . apply_filters( 'gutentor_save_block_header_class', 'gutentor-block-header', $attributes ) . '">';
+			$blockHeader  = '<div class="' . esc_attr( apply_filters( 'gutentor_save_block_header_class', 'gutentor-block-header', $attributes ) ) . '">';
 			$blockHeader .= apply_filters( 'gutentor_save_block_header_data', '', $attributes );
 			$blockHeader .= '</div>';
+
+			/*Checked: escaped*/
 			return $output . $blockHeader;
 		}
 
 		/**
 		 * Add Button Attributes
 		 *
-		 * @param {object} output
-		 * @param {string} buttonLink
-		 * @param {object} buttonLinkOptions
+		 * @param string $output
+		 * @param string $buttonLink
+		 * @param array $buttonLinkOptions
 		 * @return string
 		 */
 		public function addButtonLinkAttr( $output, $buttonLink, $buttonLinkOptions ) {
@@ -673,23 +697,62 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			if ( $relOptions ) {
 				$rel = ( $buttonLinkOptions['rel'] ) ? $buttonLinkOptions['rel'] : '';
 			}
-			$a_href     = ( $buttonLink ) ? 'href="' . $buttonLink . '"' : '';
-			$a_target   = ( $target ) ? 'target="' . $target . '" ' : '';
+			/*New-tab links always carry noopener noreferrer, without duplicating tokens a user already set.*/
+			if ( $target ) {
+				$rel_tokens = preg_split( '/\s+/', strtolower( trim( $rel ) ), -1, PREG_SPLIT_NO_EMPTY );
+				if ( ! in_array( 'noopener', $rel_tokens, true ) ) {
+					$rel = gutentor_concat_space( 'noopener noreferrer', $rel );
+				} elseif ( ! in_array( 'noreferrer', $rel_tokens, true ) ) {
+					$rel = gutentor_concat_space( $rel, 'noreferrer' );
+				}
+			}
+			$a_href     = ( $buttonLink ) ? 'href="' . esc_url( $buttonLink ) . '"' : '';
+			$a_target   = ( $target ) ? 'target="' . esc_attr( $target ) . '" ' : '';
 			$local_data = gutentor_concat_space( $a_href, $a_target );
-			$a_rel      = ( $rel ) ? 'rel="' . $rel . '" ' : '';
+			$a_rel      = ( $rel ) ? 'rel="' . esc_attr( $rel ) . '" ' : '';
 			$local_data = gutentor_concat_space( $local_data, $a_rel );
+
+			/*Checked: escaped*/
 			return gutentor_concat_space( $output, $local_data );
+		}
+
+		/**
+		 * Add Button Wrap Attributes
+		 *
+		 * @param object $output
+		 * @param string $post
+		 * @param array $attributes
+		 * @return string
+		 */
+		public function addButtonWrap( $output, $post, $attributes ) {
+
+			if ( $attributes['gName'] != 'gutentor/p1' ) {
+				return $output;
+			}
+			$outPutData    = '';
+			$enable_height = ( $attributes['pEqlHeight'] ) ? $attributes['pEqlHeight'] : false;
+			if ( ! $enable_height ) {
+				return $output;
+			}
+			$outPutData .= '<div class="gutentor-button-wrap">';
+			$outPutData .= $output;
+			$outPutData .= '</div>';
+
+			/*Checked: escaped*/
+			return $outPutData;
 		}
 
 		/**
 		 * Callback functions for body_class,
 		 * Adding Admin Body Class.
 		 *
-		 * @return string
-		 * @since    1.0.0
-		 * @access   public
-		 */
-		public function gutentor_heading_title( $data, $attributes ) {
+	 * @param string $data
+	 * @param array $attributes
+	 * @return string
+	 * @since    1.0.0
+	 * @access   public
+	 */
+	public function gutentor_heading_title( $data, $attributes ) {
 			$output                        = '';
 			$block_title_tag               = '';
 			$block_title                   = '';
@@ -720,38 +783,62 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 				$block_design_title = ( $attributes['blockComponentTitleDesignEnable'] && $attributes['blockComponentTitleSeperatorPosition'] ) ? $attributes['blockComponentTitleSeperatorPosition'] : 'seperator-bottom';
 			}
 
+			$block_title_tag           = gutentor_get_title_tag( $block_title_tag );
 			$blockComponentTitleEnable = isset( $attributes['blockComponentTitleEnable'] ) ? $attributes['blockComponentTitleEnable'] : false;
 			if ( $blockComponentTitleEnable ) {
-				$output .= '<div class="gutentor-section-title ' . gutentor_concat_space( $block_enable_design_title, $block_design_title ) . ' ' . gutentor_concat_space( $section_title_align, $section_title_animation_class ) . ' "  ' . GutentorAnimationOptionsDataAttr( $section_title_animation ) . '>' . "\n";
-				$output .= '<' . $block_title_tag . ' class="gutentor-title">' . "\n";
-				$output .= $block_title;
-				$output .= '</' . $block_title_tag . '>' . "\n";
+				$output .= '<div class="gutentor-section-title ' . esc_attr( gutentor_concat_space( $block_enable_design_title, $block_design_title ) ) . ' ' . esc_attr( gutentor_concat_space( $section_title_align, $section_title_animation_class ) ) . ' "  ' . GutentorAnimationOptionsDataAttr( $section_title_animation ) . '>' . "\n";
+				$output .= '<' . esc_attr( $block_title_tag ) . ' class="gutentor-title">' . "\n";
+				$output .= wp_kses_post( $block_title );
+				$output .= '</' . esc_attr( $block_title_tag ) . '>' . "\n";
 				$output .= '</div>' . "\n";
 			}
+			/*Checked: escaped*/
 			return $data . $output;
 		}
 
 		/**
 		 * Adding Class
 		 *
-		 * @param {array} output
-		 * @param {object} props
-		 * @return {array}
+		 * @param string $output
+		 * @param array $attributes
+		 * @return array
 		 */
 		public function addingBlogStyleOptionsClass( $output, $attributes ) {
 			if ( 'gutentor/blog-post' !== $attributes['gutentorBlockName'] ) {
 				return $output;
 			}
 			$blog_style_class = $attributes['blockBlogStyle'] ? $attributes['blockBlogStyle'] : '';
+
+			/*Checked: escaped last*/
 			return gutentor_concat_space( $output, $blog_style_class );
+		}
+
+		/**
+		 * Adding Product
+		 *
+		 * @param string $output
+		 * @param array $attributes
+		 * @return array
+		 */
+		public function addingProductButtonWrap( $output, $post, $attributes ) {
+			if ( $attributes['gName'] != 'gutentor/p1' ) {
+				return $output;
+			}
+			$enable_height = ( $attributes['pEqlHeight'] ) ? $attributes['pEqlHeight'] : false;
+			if ( ! $enable_height ) {
+				return $output;
+			}
+
+			/*Checked: escaped last*/
+			return gutentor_concat_space( $output, 'gutentor-button-wrap' );
 		}
 
 		/**
 		 * Remove Column Class in Blog post
 		 *
-		 * @param {array} output
-		 * @param {object} attributes
-		 * @return string
+		 * @param string $output
+		 * @param array $attributes
+		 * @return string|bool
 		 */
 		public function remove_column_class_blog_post( $output, $attributes ) {
 			if ( 'gutentor/blog-post' !== $attributes['gutentorBlockName'] ) {
@@ -760,19 +847,21 @@ if ( ! class_exists( 'Gutentor_Block_Hooks' ) ) {
 			if ( $attributes['blockBlogStyle'] === 'blog-list' ) {
 				return false;
 			}
+			/*Checked: escaped last*/
 			return $output;
 		}
 
 		/**
 		 * Get value of gutentor_dynamic_style_location
 		 *
-		 * @param {string} $gutentor_dynamic_style_location
+		 * @param string $gutentor_dynamic_style_location
 		 * @return string
 		 */
 		public function get_dynamic_style_location( $gutentor_dynamic_style_location ) {
-			if ( gutentor_get_options( 'gutentor_dynamic_style_location' ) ) {
-				$gutentor_dynamic_style_location = gutentor_get_options( 'gutentor_dynamic_style_location' );
+			if ( gutentor_get_options( 'dynamic-res-location' ) ) {
+				$gutentor_dynamic_style_location = gutentor_get_options( 'dynamic-res-location' );
 			}
+			/*Checked: escaped last*/
 			return $gutentor_dynamic_style_location;
 		}
 	}

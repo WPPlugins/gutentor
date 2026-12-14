@@ -24,17 +24,16 @@ if ( ! class_exists( 'Gutentor_Ticker_P5_Templates' ) ) {
 		 */
 		public static function get_instance() {
 
-			// Store the instance locally to avoid private static replication
+			// Store the instance locally to avoid private static replication.
 			static $instance = null;
 
-			// Only run these methods if they haven't been ran previously
+			// Only run these methods if they haven't been ran previously.
 			if ( null === $instance ) {
 				$instance = new self();
 			}
 
-			// Always return the instance
+			// Always return the instance.
 			return $instance;
-
 		}
 
 		/**
@@ -45,16 +44,16 @@ if ( ! class_exists( 'Gutentor_Ticker_P5_Templates' ) ) {
 		 * @return void
 		 */
 		public function run() {
-			add_filter( 'gutentor_post_module_p5_template_data', array( $this, 'load_blog_post_template' ), 99999, 3 );
+			add_filter( 'gutentor_post_module_p5_query_data', array( $this, 'load_blog_post_template' ), 99999, 3 );
 		}
 
 		/**
 		 * Load Template 1
 		 *
-		 * @param {string} $data
-		 * @param {array}  $post
-		 * @param {array}  $attributes
-		 * @return {mix}
+		 * @param string $data
+		 * @param WP_Post $post
+		 * @param array $attributes
+		 * @return string
 		 */
 		public function gutentor_p5_template1( $data, $post, $attributes ) {
 			$output  = '';
@@ -67,12 +66,11 @@ if ( ! class_exists( 'Gutentor_Ticker_P5_Templates' ) ) {
 		/**
 		 * Blog Post Templates
 		 *
-		 * @param {string} $data
-		 * @param {array}  $post
-		 * @param {array}  $attributes
-		 * @return {mix}
+		 * @param string $data
+		 * @param WP_Post $post
+		 * @param array $attributes
+		 * @return string
 		 */
-
 		public function load_blog_post_template( $data, $post, $attributes ) {
 			$output   = $data;
 			$template = ( isset( $attributes['p5Temp'] ) ) ? $attributes['p5Temp'] : '';
@@ -81,7 +79,6 @@ if ( ! class_exists( 'Gutentor_Ticker_P5_Templates' ) ) {
 			}
 			return $output;
 		}
-
 	}
 }
 Gutentor_Ticker_P5_Templates::get_instance()->run();

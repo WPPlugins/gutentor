@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Fired during plugin deactivation
  *
@@ -29,5 +31,13 @@ class Gutentor_Deactivator {
 	 */
 	public static function deactivate() {
 		update_option( '__gutentor_do_redirect', false );
+
+		$user_id                  = get_current_user_id();
+		$ignored_notice_partially = get_user_meta( $user_id, 'gutentor_templateberg_notice_calendar', true );
+
+		// Delete partial notice remove data.
+		if ( $ignored_notice_partially ) {
+			delete_user_meta( $user_id, 'gutentor_templateberg_notice_calendar' );
+		}
 	}
 }
